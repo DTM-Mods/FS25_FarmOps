@@ -66,10 +66,27 @@ for key, values in texts.items():
     name = key if key.startswith(make_l10n.RAW_PREFIXES) else make_l10n.PREFIX + key
     lua_texts[name] = values[0]
     check(all(len(v) > 0 for v in values), f"text {key} not empty")
-    if len(values) > 1:
-        a = re.findall(r"%[-0-9.]*[dsf]", values[0])
-        b = re.findall(r"%[-0-9.]*[dsf]", values[1])
-        check(a == b, f"same placeholders in every language: {key}", f"{a} vs {b}")
+
+# every language file: the same keys as English, placeholders string.format takes the same way
+import l10n_sheets  # noqa: E402
+
+LANGUAGE_FILES = {}
+for lang in make_l10n.LANGS:
+    path = ROOT / "translations" / f"translation_{lang}.xml"
+    check(path.exists(), f"language file {lang}")
+    if not path.exists():
+        continue
+    values = {e.get("name"): e.get("text") for e in ET.parse(path).getroot().iter("text")}
+    LANGUAGE_FILES[lang] = values
+    check(set(values) == set(lua_texts), f"language {lang} has every key", str(len(set(lua_texts) ^ set(values))))
+    bad = [f"{k}: {l10n_sheets.placeholder_problem(lua_texts[k], v)}" for k, v in values.items()
+           if k in lua_texts and l10n_sheets.placeholder_problem(lua_texts[k], v)]
+    check(not bad, f"language {lang} placeholders", " | ".join(bad[:5]))
+
+# the mod description: every language has this version's changelog (ModHub)
+version = moddesc.findtext("version")
+for desc in moddesc.find("description"):
+    check(f"Changelog {version}:" in (desc.text or ""), f"description {desc.tag} has the changelog of {version}")
 
 # ---------------------------------------------------------------------------------------------------------------------
 # the GUI tree for the fake GUI
@@ -218,6 +235,28 @@ for i in range(len(mods)):
             """)
             preview_screen.shoot(lua, lua.eval("FOScreen.instance"), ROOT / "previews" / "shots" / f"{module.id}_{tab.id}.png")
 print(f"{len(mods)} modules, {total_tabs} tabs built")
+
+# every tab once more in each other language (FarmOps's own language setting): a translated text that string.format
+# can't take breaks the tab there
+translated = 0
+for lang, values in LANGUAGE_FILES.items():
+    if lang == "en" or all(values.get(k) == v for k, v in lua_texts.items()):
+        continue
+    translated += 1
+    g.FO_TEST_LANGUAGE = lua_table(values)
+    lua.execute("FarmOps.languageTexts = FO_TEST_LANGUAGE")
+    broken = []
+    for i in range(len(mods)):
+        module = mods[i + 1]
+        for j in range(len(module.tabs)):
+            tab = module.tabs[j + 1]
+            result = inspect(module.id, tab.id)
+            errs = list(result.errors.values())
+            if errs:
+                broken.append(f"{module.id}/{tab.id}: {errs[0][:160]}")
+    lua.execute("FarmOps.languageTexts = nil")
+    check(not broken, f"every tab builds in {lang}", " | ".join(broken[:4]))
+print(f"tabs built in {translated} more languages")
 
 # ---------------------------------------------------------------------------------------------------------------------
 # HUD, alerts, notifications, history, settings, shared data

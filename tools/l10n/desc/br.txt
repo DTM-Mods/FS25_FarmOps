@@ -1,0 +1,35 @@
+Descrição: Uma janela para administrar a fazenda inteira. Campos e os próximos trabalhos deles, um plano de cultivo de cinco anos, o calendário agrícola, animais, produções, estoque, máquinas, contratos, dinheiro e preços, com um mapa e um pequeno HUD.
+Atalhos: Alt+C abre e fecha a janela do FarmOps. Controle: nenhum por padrão, defina em Configurações > Controles ("FarmOps").
+GitHub: https://github.com/DTM-Mods/FS25_FarmOps
+
+Módulos:
+- Início: a fazenda em um relance, uma lista de tarefas de todos os módulos, notificações, atividade, estatísticas ao longo do tempo, metas e uma pesquisa sobre tudo
+- Mapa: o mapa do jogo com camadas de culturas, crescimento, solo e terrenos, suas máquinas, marcadores compartilhados, construções e pontos de venda, suas próprias áreas de campo; filtro de campos e uma ferramenta de medição
+- Calendário: meses de semeadura e colheita de cada cultura, seus campos ao longo do ano, este mês, os próximos 12 meses, lembretes compartilhados, a previsão do tempo com janelas de pulverização e colheita
+- Campos: cada campo com cultura, crescimento, fertilizante, calcário, ervas daninhas e pedras; dados de solo com Precision Farming; histórico; terrenos; o que cada colheita rendeu por hectare
+- Trabalhos: do que cada campo precisa em seguida, por quê e quando; um plano de trabalho compartilhado, trabalhos concluídos, suas próprias regras, as sementes e o fertilizante necessários, o tempo de trabalho com as suas máquinas
+- Plano de cultivo: planeje cinco anos por campo, sugestões de rotação e o porquê, demanda de ração e de produção, previsão de colheita e de receita, sugestões com culturas de cobertura, um calendário do plano
+- Animais: construções, rebanhos, comida e água restantes, produtos, reprodução, produtividade, histórico diário, um planejador de ração com misturas
+- Produção: produções, receitas, estoque, lucro por hora, de onde vem cada insumo, análise diária
+- Estoque: cada produto da fazenda, por local, silos trincheira, paletes e fardos, tanques, histórico, quando a comida e os insumos acabam
+- Máquinas: a frota com estado, combustível e valor; quais máquinas estão livres e o melhor conjunto para cada trabalho, onde estão, reparo, pintura, ajudantes, histórico, custos
+- Contratos: contratos disponíveis classificados por lucro por hora, os em andamento e os encerrados com o resultado líquido, o quadro de contratos
+- Economia: saldo com previsão de fluxo de caixa, receitas e despesas, histórico mês a mês, rentabilidade por área, orçamentos, empréstimo, valor da fazenda
+- Mercado: melhores preços e onde vender, um conselheiro de venda (onde e quando), o valor do seu estoque, histórico e comparação de preços, demandas especiais
+- Multijogador: jogadores, fazendas, um quadro de tarefas compartilhado, atividade, funções e permissões, uma visão geral do servidor para admins
+- Configurações: dez temas e cores de destaque, HUD, notificações, menu, idioma, as configurações do jogo salvo, mods ativos, as configurações de cada módulo
+
+HUD: saldo, o alerta mais urgente, o campo em que você está, o que a sua máquina está fazendo e o campo mais próximo que precisa de trabalho.
+Precision Farming: tipo de solo, pH e nitrogênio aparecem na lista de campos, nos detalhes do campo, no mapa e no HUD quando o DLC está ativo.
+Multijogador: suportado. O plano de cultivo, o quadro de tarefas, os marcadores do mapa, o plano de trabalho, os lembretes, as metas, os orçamentos e as áreas de campo pertencem à fazenda e são salvos pelo servidor; só os jogadores da própria fazenda (ou um admin) podem mudá-los. O servidor também guarda os registros de dinheiro, colheita, máquinas e estoque da fazenda, então todos os jogadores da fazenda veem o mesmo histórico.
+
+Changelog 1.2.0.0:
+- 25 idiomas a mais, 27 no total (traduções novas: correções são bem-vindas no GitHub)
+
+Changelog 1.1.0.0:
+- 39 abas novas, 105 no total: estatísticas, metas e pesquisa em Início; objetos e áreas de campo no Mapa; ano, lembretes e clima no Calendário; análise de colheita dos campos; plano de trabalho, trabalhos concluídos, regras e insumos; calendário, motivos e configurações do plano de cultivo; produtividade, histórico e planejador de ração dos animais; cadeias e análise de produção; tanques, histórico e previsão do estoque; disponibilidade, localização e histórico das máquinas; contratos por lucro por hora e o quadro de contratos; histórico, rentabilidade e orçamentos da economia; conselheiro de venda e comparação de preços; funções e admin do multijogador; configurações do jogo, integrações e configurações dos módulos
+- Áreas de campo: unir campos, recortar áreas, desenhar seus próprios campos, notas e rótulos no mapa
+- Logs do servidor: dinheiro, colheitas, máquinas, animais, produções e estoque são registrados pelo servidor para a fazenda inteira
+- Mapa: a legenda também alterna camadas e filtra campos; camadas do Precision Farming e amostragem de solo; ferramenta de medição
+- HUD: o que a sua máquina está fazendo e o trabalho de campo mais próximo
+- Configuração de idioma própria do FarmOps

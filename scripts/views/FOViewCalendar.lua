@@ -45,11 +45,11 @@ local function strip(sow, harvest, now, extra)
         local initial = string.sub(F.periodName(p, true), 1, 1)
         local cell
         if s and h then
-            cell = {color = "info", text = "S H", alpha = 0.9}
+            cell = {color = "info", text = T("cal_letterSow") .. " " .. T("cal_letterHarvest"), alpha = 0.9}
         elseif s then
-            cell = {color = "good", text = "S", alpha = 0.85}
+            cell = {color = "good", text = T("cal_letterSow"), alpha = 0.85}
         elseif h then
-            cell = {color = "accent", text = "H", alpha = 0.9}
+            cell = {color = "accent", text = T("cal_letterHarvest"), alpha = 0.9}
         end
         if extra ~= nil and extra[p] ~= nil then
             cell = extra[p]

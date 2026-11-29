@@ -1,0 +1,35 @@
+Mô tả: Một cửa sổ để điều hành cả trang trại. Ruộng và việc tiếp theo của chúng, kế hoạch trồng năm năm, lịch cây trồng, vật nuôi, sản xuất, kho, máy móc, hợp đồng, tiền và giá cả, cùng một bản đồ và một HUD nhỏ.
+Phím tắt: Alt+C mở và đóng cửa sổ FarmOps. Tay cầm: mặc định không có, hãy đặt trong Cài đặt > Điều khiển ("FarmOps").
+GitHub: https://github.com/DTM-Mods/FS25_FarmOps
+
+Mô-đun:
+- Trang chủ: toàn cảnh trang trại, danh sách việc cần làm từ mọi mô-đun, thông báo, hoạt động, thống kê theo thời gian, mục tiêu và một ô tìm kiếm cho mọi thứ
+- Bản đồ: bản đồ của game với các lớp cây trồng, sinh trưởng, đất và khu đất, máy móc của bạn, ghim chung, công trình và điểm bán, vùng ruộng riêng của bạn; bộ lọc ruộng và công cụ đo
+- Lịch: tháng gieo và tháng thu hoạch của mọi cây trồng, ruộng của bạn trong năm, tháng này, 12 tháng tới, lời nhắc chung, dự báo thời tiết với khung thời gian phun thuốc và thu hoạch
+- Ruộng: mọi ruộng với cây trồng, sinh trưởng, phân bón, vôi, cỏ dại và đá; dữ liệu đất với Precision Farming; lịch sử; khu đất; năng suất mỗi héc-ta của từng lần thu hoạch
+- Việc đồng áng: mỗi ruộng cần gì tiếp theo, vì sao và khi nào; kế hoạch chăm sóc chung, việc đã làm, quy tắc riêng của bạn, hạt giống và phân bón cần dùng, thời gian làm với máy móc của bạn
+- Kế hoạch trồng: lên kế hoạch năm năm cho mỗi ruộng, lời khuyên luân canh và lý do, nhu cầu thức ăn và sản xuất, dự báo năng suất và thu nhập, gợi ý kèm cây che phủ, lịch kế hoạch
+- Vật nuôi: chuồng trại, đàn, thức ăn và nước còn lại, sản phẩm, sinh sản, năng suất, lịch sử hằng ngày, công cụ lập kế hoạch thức ăn với khẩu phần trộn
+- Sản xuất: cơ sở sản xuất, công thức, kho, lợi nhuận mỗi giờ, mỗi nguyên liệu đến từ đâu, phân tích hằng ngày
+- Kho: mọi hàng hóa trong trang trại, theo nơi chứa, hầm ủ chua, pallet và kiện, bồn chứa, lịch sử, khi nào thức ăn và nguyên liệu sẽ hết
+- Máy móc: đội xe với tình trạng, nhiên liệu và giá trị; máy nào đang rảnh và bộ máy tốt nhất cho từng việc, chúng ở đâu, sửa chữa, sơn lại, trợ lý, lịch sử, chi phí
+- Hợp đồng: các hợp đồng có thể nhận xếp theo lợi nhuận mỗi giờ, hợp đồng đang chạy và đã kết thúc cùng kết quả ròng, bảng tin hợp đồng
+- Kinh tế: số dư với dự báo dòng tiền, thu nhập và chi phí, lịch sử theo từng tháng, khả năng sinh lời theo lĩnh vực, ngân sách, khoản vay, giá trị trang trại
+- Thị trường: giá tốt nhất và nơi bán, tư vấn bán (ở đâu và khi nào), giá trị hàng trong kho, lịch sử và so sánh giá, nhu cầu đặc biệt
+- Nhiều người chơi: người chơi, trang trại, bảng nhiệm vụ chung, hoạt động, vai trò và quyền hạn, tổng quan máy chủ cho quản trị viên
+- Cài đặt: mười chủ đề và màu nhấn, HUD, thông báo, menu, ngôn ngữ, cài đặt game của bản lưu, các mod đang hoạt động, cài đặt của từng mô-đun
+
+HUD: số dư, cảnh báo gấp nhất, ruộng bạn đang đứng, máy của bạn đang làm gì và ruộng gần nhất cần làm việc.
+Precision Farming: loại đất, pH và nitơ hiện trong danh sách ruộng, chi tiết ruộng, bản đồ và HUD khi DLC đang hoạt động.
+Nhiều người chơi: được hỗ trợ. Kế hoạch trồng, bảng nhiệm vụ, ghim bản đồ, kế hoạch chăm sóc, lời nhắc, mục tiêu, ngân sách và vùng ruộng thuộc về trang trại và được máy chủ lưu lại; chỉ người chơi của trang trại (hoặc quản trị viên) mới có thể thay đổi chúng. Máy chủ cũng lưu nhật ký tiền, thu hoạch, máy móc và tồn kho của trang trại, nên mọi người chơi của trang trại đều thấy cùng một lịch sử.
+
+Changelog 1.2.0.0:
+- Thêm 25 ngôn ngữ, tổng cộng 27 (bản dịch mới: hoan nghênh mọi góp ý sửa lỗi trên GitHub)
+
+Changelog 1.1.0.0:
+- 39 tab mới, tổng cộng 105: thống kê, mục tiêu và tìm kiếm ở Trang chủ; đối tượng và vùng ruộng trên Bản đồ; năm, lời nhắc và thời tiết trong Lịch; phân tích thu hoạch của ruộng; kế hoạch chăm sóc, việc đã làm, quy tắc và vật tư; lịch, lý do và cài đặt của kế hoạch trồng; năng suất, lịch sử và lập kế hoạch thức ăn cho vật nuôi; chuỗi và phân tích sản xuất; bồn chứa, lịch sử và dự báo kho; tình trạng sẵn sàng, vị trí và lịch sử máy móc; hợp đồng theo lợi nhuận mỗi giờ và bảng tin hợp đồng; lịch sử, khả năng sinh lời và ngân sách kinh tế; tư vấn bán và so sánh giá; vai trò và quản trị nhiều người chơi; cài đặt game, tích hợp và cài đặt mô-đun
+- Vùng ruộng: gộp ruộng, cắt bỏ vùng, tự vẽ ruộng riêng, ghi chú và nhãn trên bản đồ
+- Nhật ký máy chủ: tiền, thu hoạch, máy móc, vật nuôi, sản xuất và tồn kho được máy chủ ghi lại cho cả trang trại
+- Bản đồ: chú giải còn bật tắt lớp phủ và lọc ruộng; các lớp Precision Farming và lấy mẫu đất; công cụ đo
+- HUD: máy của bạn đang làm gì và việc đồng áng gần nhất
+- Cài đặt ngôn ngữ riêng của FarmOps

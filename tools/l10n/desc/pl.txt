@@ -1,0 +1,35 @@
+Opis: Jedno okno do prowadzenia całego gospodarstwa. Pola i ich kolejne prace, pięcioletni plan upraw, kalendarz upraw, zwierzęta, produkcje, magazyny, maszyny, zlecenia, pieniądze i ceny, a do tego mapa i mały HUD.
+Skróty klawiszowe: Alt+C otwiera i zamyka okno FarmOps. Kontroler: domyślnie brak, ustaw go w Ustawienia > Sterowanie („FarmOps”).
+GitHub: https://github.com/DTM-Mods/FS25_FarmOps
+
+Moduły:
+- Start: gospodarstwo w skrócie, lista do zrobienia ze wszystkich modułów, powiadomienia, aktywność, statystyki w czasie, cele i jedno wyszukiwanie po wszystkim
+- Mapa: mapa gry z warstwami upraw, wzrostu, gleby i działek, Twoje maszyny, wspólne pinezki, budynki i punkty sprzedaży, własne obszary pól; filtr pól i narzędzie pomiaru
+- Kalendarz: miesiące siewu i zbioru każdej uprawy, Twoje pola w ciągu roku, ten miesiąc, następne 12 miesięcy, wspólne przypomnienia, prognoza pogody z oknami na oprysk i zbiór
+- Pola: każde pole z uprawą, wzrostem, nawozem, wapnem, chwastami i kamieniami; dane gleby z Precision Farming; historia; działki; ile dał każdy zbiór na hektar
+- Prace polowe: czego każde pole potrzebuje dalej, dlaczego i kiedy; wspólny plan zabiegów, wykonane prace, własne reguły, potrzebne nasiona i nawóz, czas pracy Twoimi maszynami
+- Plan upraw: plan na pięć lat dla każdego pola, porady płodozmianu z uzasadnieniem, zapotrzebowanie zwierząt i produkcji, prognoza plonów i dochodów, sugestie z międzyplonami, kalendarz planu
+- Zwierzęta: budynki, stada, zapas paszy i wody, produkty, rozród, produktywność, historia dzienna, planer paszy z mieszankami
+- Produkcja: punkty produkcyjne, receptury, zapasy, zysk na godzinę, skąd pochodzi każdy surowiec, analiza dzienna
+- Magazyny: każdy towar w gospodarstwie, wg miejsca, silosy przejazdowe, palety i bele, zbiorniki, historia, kiedy skończy się pasza i surowce
+- Maszyny: flota ze stanem, paliwem i wartością; które maszyny są wolne i najlepszy zestaw do każdej pracy, gdzie są, naprawa, lakierowanie, pomocnicy, historia, koszty
+- Zlecenia: dostępne zlecenia uszeregowane wg zysku na godzinę, trwające i zakończone z wynikiem netto, tablica zleceń
+- Finanse: saldo z prognozą przepływów pieniężnych, dochody i wydatki, historia miesiąc po miesiącu, rentowność wg obszaru, budżety, kredyt, wartość gospodarstwa
+- Rynek: najlepsze ceny i gdzie sprzedawać, doradca sprzedaży (gdzie i kiedy), wartość Twoich zapasów, historia i porównanie cen, specjalny popyt
+- Multiplayer: gracze, gospodarstwa, wspólna tablica zadań, aktywność, role i uprawnienia, przegląd serwera dla adminów
+- Ustawienia: dziesięć motywów i kolorów akcentu, HUD, powiadomienia, menu, język, ustawienia gry z zapisu, aktywne mody, ustawienia każdego modułu
+
+HUD: saldo, najpilniejszy alert, pole, na którym stoisz, co robi Twoja maszyna i najbliższe pole wymagające pracy.
+Precision Farming: rodzaj gleby, pH i azot są widoczne na liście pól, w szczegółach pola, na mapie i w HUD, gdy DLC jest aktywne.
+Multiplayer: obsługiwany. Plan upraw, tablica zadań, pinezki na mapie, plan zabiegów, przypomnienia, cele, budżety i obszary pól należą do gospodarstwa i są zapisywane przez serwer; zmieniać je mogą tylko gracze tego gospodarstwa (lub admin). Serwer prowadzi też dzienniki pieniędzy, zbiorów, maszyn i zapasów gospodarstwa, więc każdy gracz gospodarstwa widzi tę samą historię.
+
+Changelog 1.2.0.0:
+- 25 nowych języków, łącznie 27 (nowe tłumaczenia: poprawki mile widziane na GitHubie)
+
+Changelog 1.1.0.0:
+- 39 nowych kart, łącznie 105: statystyki, cele i wyszukiwanie w Start; obiekty i obszary pól na Mapie; rok, przypomnienia i pogoda w Kalendarzu; analiza zbiorów pól; plan zabiegów, wykonane prace, reguły i środki; kalendarz, uzasadnienia i ustawienia planu upraw; produktywność, historia i planer paszy zwierząt; łańcuchy i analiza produkcji; zbiorniki, historia i prognoza magazynów; dostępność, położenie i historia maszyn; zlecenia wg zysku na godzinę i tablica zleceń; historia, rentowność i budżety finansów; doradca sprzedaży i porównanie cen; role i panel admina w multiplayerze; ustawienia gry, integracje i ustawienia modułów
+- Obszary pól: łączenie pól, wycinanie obszarów, rysowanie własnych pól, notatki i etykiety na mapie
+- Dzienniki serwera: pieniądze, zbiory, maszyny, zwierzęta, produkcje i zapasy są zapisywane przez serwer dla całego gospodarstwa
+- Mapa: legenda przełącza też nakładki i filtruje pola; warstwy Precision Farming i pobieranie próbek gleby; narzędzie pomiaru
+- HUD: co robi Twoja maszyna i najbliższa praca na polu
+- Własne ustawienie języka FarmOps

@@ -15,7 +15,7 @@ screen knows about the game's data.
 - Multiplayer: the window runs on every player's PC. Data reads must work on a client (no server-only fields
   without a fallback). Changes to the game go through the game's events (`g_client:getServerConnection():sendEvent(...)`).
 - Every text the player sees comes from `FarmOps.text(key, ...)` (local `T`), defined in `tools/l10n/<area>.py`
-  in English and German. Text keys of one area start with that area's prefix (e.g. `anim_`, `prod_`).
+  in English and German (the other 25 languages: `tools/l10n/i18n/<lang>/`, see below). Text keys of one area start with that area's prefix (e.g. `anim_`, `prod_`).
 
 ## Files
 
@@ -27,6 +27,8 @@ screen knows about the game's data.
 | `scripts/views/FOView<Module>.lua` | one module: its tabs' build functions, `FarmOps.registerModule{...}` |
 | `scripts/gui/FOScreen.lua` | the window; its header documents the view model |
 | `tools/l10n/<area>.py` | `TEXTS = {"key": ("English", "Deutsch")}`; `python tools/make_l10n.py` writes `translations/` |
+| `tools/l10n/i18n/<lang>/<area>.py` | the other languages: `{"key": ("text", "the English it was made from")}`, made by `tools/l10n_sheets.py import` |
+| `tools/l10n/desc/<lang>.txt` | the mod description per language; `make_l10n.py` writes them into `modDesc.xml` |
 | `tests/fakegame.lua` | the fake game for the offline tests (shared; don't edit, add your own fakes instead) |
 | `tests/fake/<area>.lua` | your domain's fake game objects (loaded after fakegame.lua) |
 | `tests/test_offline.py` | builds every tab of every module through the fake window; `python tests/test_offline.py` |

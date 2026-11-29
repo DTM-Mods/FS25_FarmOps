@@ -61,6 +61,10 @@ harvesting into which tank) and the nearest field that needs work. Corner, size 
 machine is badly damaged), FarmOps shows the game's own notification once and keeps it in Home > Notifications.
 Each area can be switched off in Settings.
 
+**Languages**: all 27 languages of the game. FarmOps follows the game's language, or Settings > Look > Language
+picks another one for FarmOps alone. The translations are new: corrections are welcome as an issue or pull
+request (texts in `tools/l10n/i18n/<language>/`).
+
 **Changes go through the game**: repairing, accepting a contract, buying land or switching a recipe uses the game's
 own functions and prices, and always asks first.
 
@@ -89,6 +93,9 @@ See [PATCH_NOTES.md](PATCH_NOTES.md) for what changed in each version.
 `docs/DEV_GUIDE.md` explains the structure: one generic screen (`scripts/gui/FOScreen.lua`) draws view models that
 each module's tabs return (`scripts/views/`), from readers in `scripts/data/`.
 
+- Texts: English and German in `tools/l10n/<area>.py`; the other 25 languages in `tools/l10n/i18n/<lang>/<area>.py`
+  (`python tools/l10n_sheets.py status` lists what is missing or older than the English; `export` / `import`
+  move translation sheets in and out); the mod description of each language in `tools/l10n/desc/<lang>.txt`.
 - Generated, edit the generators: `tools/make_gui.py` (window XML + `scripts/gui/FOLayout.lua`), `tools/make_textures.py`
   (`gui/farmOps_ui.dds`), `tools/make_l10n.py` (`translations/` from `tools/l10n/*.py`), `tools/make_icon.py`.
 - Tests: `python tests/test_offline.py` (Lua 5.1 via `lupa`, a fake game and a fake GUI built from the real XML;

@@ -260,6 +260,8 @@ TEXTS = {
     "set_lang_ct": ("繁體中文", "繁體中文"),
     "set_lang_ea": ("Español (Latinoamérica)", "Español (Latinoamérica)"),
     "set_lang_fc": ("Français (Canada)", "Français (Canada)"),
+    "set_lang_id": ("Bahasa Indonesia", "Bahasa Indonesia"),
+    "set_lang_vi": ("Tiếng Việt", "Tiếng Việt"),
 
     # notify: the new categories
     "set_notifyReminders": ("Reminders", "Erinnerungen"),
@@ -397,7 +399,7 @@ TEXTS = {
     "int_pf_does": ("FarmOps reads its soil map, pH, nitrogen and yield potential (Fields, Map, Field work) and can order its soil sampling service after you confirm. Settings > Data > Use Precision Farming switches this off.",
                     "FarmOps liest Bodenkarte, pH-Wert, Stickstoff und Ertragspotenzial (Felder, Karte, Feldarbeit) und kann nach deiner Bestätigung den Bodenproben-Service bestellen. Einstellungen > Daten > Precision Farming nutzen schaltet das ab."),
     "int_els": ("Enhanced Loan System", "Enhanced Loan System"),
-    "int_els_does": ("FarmOps counts its loans in Finances > Loan and in the net worth. It never changes a loan.",
+    "int_els_does": ("FarmOps counts its loans in Economy > Loan and in the net worth. It never changes a loan.",
                      "FarmOps zählt seine Kredite unter Finanzen > Kredit und im Vermögen mit. Es ändert nie einen Kredit."),
     "int_autodrive": ("AutoDrive", "AutoDrive"),
     "int_autodrive_does": ("Detected only: FarmOps doesn't read or change its routes; its vehicles show in Machines like any other.",
@@ -409,7 +411,7 @@ TEXTS = {
     "int_betterContracts_does": ("Detected only: FarmOps reads the contracts from the game, so the contracts it adds show in Contracts too.",
                                  "Nur erkannt: FarmOps liest die Aufträge aus dem Spiel, daher erscheinen auch die, die es hinzufügt, unter Aufträge."),
     "int_monthlyExpenses": ("Monthly Expense Sheet", "Monthly Expense Sheet"),
-    "int_monthlyExpenses_does": ("Detected only: FarmOps keeps its own income and expenses (Finances); both can run side by side.",
+    "int_monthlyExpenses_does": ("Detected only: FarmOps keeps its own income and expenses (Economy); both can run side by side.",
                                  "Nur erkannt: FarmOps führt eigene Einnahmen und Ausgaben (Finanzen); beide können nebeneinander laufen."),
     "int_farmInventory": ("Farm Inventory", "Farm Inventory"),
     "int_farmInventory_does": ("Detected only: FarmOps reads storage from the game itself (Storage); both can run side by side.",

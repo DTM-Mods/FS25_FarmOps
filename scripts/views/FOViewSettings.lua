@@ -52,7 +52,7 @@ end
 
 -- the languages the game has (codes of its translation files); a choice only when FarmOps has that file
 local LANGUAGE_CODES = {"en", "de", "fr", "es", "it", "pl", "cz", "nl", "pt", "br", "ru", "uk", "hu", "ro", "tr", "da", "sv",
-                        "no", "fi", "jp", "kr", "cs", "ct", "ea", "fc"}
+                        "no", "fi", "jp", "kr", "cs", "ct", "ea", "fc", "id", "vi"}
 
 local function languagePath(code)
     return F.MOD_DIR .. "translations/translation_" .. code .. ".xml"

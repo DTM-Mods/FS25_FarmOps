@@ -14,7 +14,10 @@ TEXTS = {
     "cal_sowNow": ("Can be sown now", "Jetzt säbar"),
     "cal_harvestNow": ("Harvest time", "Erntezeit"),
     "cal_legend": ("S = sowing month, H = harvest month, the bright cell is this month. Harvest months follow the crop's growth after sowing in its sowing months.",
-                   "S = Saatmonat, H = Erntemonat, die helle Zelle ist dieser Monat. Die Erntemonate folgen aus dem Wachstum nach einer Saat in den Saatmonaten."),
+                   "S = Saatmonat, E = Erntemonat, die helle Zelle ist dieser Monat. Die Erntemonate folgen aus dem Wachstum nach einer Saat in den Saatmonaten."),
+    # the letters in the month cells (Calendar crops, Crop plan calendar); the legends explain them
+    "cal_letterSow": ("S", "S"),
+    "cal_letterHarvest": ("H", "E"),
     "cal_planIt": ("Plan it", "Einplanen"),
     "cal_kpiMonth": ("Month", "Monat"),
     "cal_kpiSowNow": ("Sow now", "Jetzt säen"),

@@ -1,0 +1,35 @@
+Kuvaus: Yksi ikkuna koko tilan pyörittämiseen. Pellot ja niiden seuraavat työt, viisivuotinen viljelysuunnitelma, kasvikalenteri, eläimet, tuotannot, varasto, koneet, sopimukset, rahat ja hinnat sekä kartta ja pieni HUD.
+Pikanäppäimet: Alt+C avaa ja sulkee FarmOps-ikkunan. Ohjain: oletuksena ei mitään, aseta se kohdassa Asetukset > Ohjaimet ("FarmOps").
+GitHub: https://github.com/DTM-Mods/FS25_FarmOps
+
+Moduulit:
+- Koti: tila yhdellä silmäyksellä, tehtävälista kaikista moduuleista, ilmoitukset, tapahtumat, tilastot ajan mittaan, tavoitteet ja yksi haku kaikkeen
+- Kartta: pelin kartta kasvi-, kasvu-, maaperä- ja maa-aluetasoineen, koneesi, jaetut merkit, rakennukset ja myyntipisteet, omat peltoalueesi; peltosuodatin ja mittaustyökalu
+- Kalenteri: jokaisen kasvin kylvö- ja korjuukuukaudet, peltosi vuoden mittaan, tämä kuu, seuraavat 12 kuukautta, jaetut muistutukset, sääennuste ruiskutus- ja korjuuikkunoineen
+- Pellot: jokainen pelto kasveineen, kasvuineen, lannoituksineen, kalkkeineen, rikkakasveineen ja kivineen; maaperätiedot Precision Farmingilla; historia; maa-alueet; mitä kukin sadonkorjuu tuotti hehtaarilta
+- Peltotyöt: mitä kukin pelto tarvitsee seuraavaksi, miksi ja milloin; jaettu hoitosuunnitelma, tehdyt työt, omat sääntösi, siemenet ja lannoitteet, joita se vaatii, työaika koneillasi
+- Viljelysuunnitelma: suunnittele viisi vuotta pelloittain, viljelykiertoneuvot perusteluineen, rehun ja tuotannon tarve, sato- ja tuloennuste, ehdotukset kerääjäkasveineen, suunnitelmakalenteri
+- Eläimet: navetat, laumat, jäljellä oleva rehu ja vesi, tuotteet, lisääntyminen, tuottavuus, päivittäinen historia, ruokintasuunnittelu seosrehuineen
+- Tuotanto: tuotantolaitokset, reseptit, varasto, voitto tunnissa, mistä jokainen raaka-aine tulee, päivittäinen analyysi
+- Varasto: jokainen tilan tuote, paikoittain, aumasiilot, lavat ja paalit, säiliöt, historia, milloin rehu ja raaka-aineet loppuvat
+- Koneet: kalusto kuntoineen, polttoaineineen ja arvoineen; mitkä koneet ovat vapaina ja paras yhdistelmä kuhunkin työhön, missä ne ovat, korjaus, maalaus, apulaiset, historia, kulut
+- Sopimukset: tarjolla olevat sopimukset tuntivoiton mukaan järjestettyinä, käynnissä olevat ja päättyneet nettotuloksineen, sopimustaulu
+- Talous: saldo ja kassavirtaennuste, tulot ja menot, kuukausittainen historia, kannattavuus alueittain, budjetit, laina, tilan arvo
+- Markkinat: parhaat hinnat ja missä myydä, myyntineuvoja (missä ja milloin), varastosi arvo, hintahistoria ja vertailu, erikoiskysynnät
+- Moninpeli: pelaajat, tilat, jaettu tehtävätaulu, tapahtumat, roolit ja oikeudet, palvelinkatsaus ylläpitäjille
+- Asetukset: kymmenen teemaa ja korostevärit, HUD, ilmoitukset, valikko, kieli, tallennuksen peliasetukset, aktiiviset modit, jokaisen moduulin asetukset
+
+HUD: saldo, kiireellisin hälytys, pelto, jolla seisot, mitä koneesi tekee ja lähin pelto, joka tarvitsee työtä.
+Precision Farming: maalaji, pH ja typpi näkyvät peltolistassa, pellon tiedoissa, kartalla ja HUDissa, kun DLC on käytössä.
+Moninpeli: tuettu. Viljelysuunnitelma, tehtävätaulu, karttamerkit, hoitosuunnitelma, muistutukset, tavoitteet, budjetit ja peltoalueet kuuluvat tilalle, ja palvelin tallentaa ne; vain tilan omat pelaajat (tai ylläpitäjä) voivat muuttaa niitä. Palvelin pitää myös tilan raha-, sato-, kone- ja varastolokeja, joten jokainen tilan pelaaja näkee saman historian.
+
+Changelog 1.2.0.0:
+- 25 kieltä lisää, yhteensä 27 (uudet käännökset: korjaukset ovat tervetulleita GitHubissa)
+
+Changelog 1.1.0.0:
+- 39 uutta välilehteä, yhteensä 105: Kodin tilastot, tavoitteet ja haku; Kartan kohteet ja peltoalueet; Kalenterin vuosi, muistutukset ja sää; peltojen satoanalyysi; hoitosuunnitelma, tehdyt työt, säännöt ja panokset; viljelysuunnitelman kalenteri, perustelut ja asetukset; eläinten tuottavuus, historia ja ruokintasuunnittelu; tuotantoketjut ja analyysi; varaston säiliöt, historia ja ennuste; koneiden saatavuus, sijainti ja historia; sopimukset tuntivoiton mukaan ja sopimustaulu; talouden historia, kannattavuus ja budjetit; myyntineuvoja ja hintavertailu; moninpelin roolit ja ylläpito; peli-, integraatio- ja moduuliasetukset
+- Peltoalueet: yhdistä peltoja, rajaa alueita pois, piirrä omia peltoja, huomautukset ja nimikkeet kartalla
+- Palvelinlokit: palvelin kirjaa rahat, sadot, koneet, eläimet, tuotannot ja varastot koko tilalle
+- Kartta: selite kytkee myös karttatasoja ja suodattaa peltoja; Precision Farming -tasot ja maanäytteet; mittaustyökalu
+- HUD: mitä koneesi tekee ja lähin peltotyö
+- FarmOpsin oma kieliasetus

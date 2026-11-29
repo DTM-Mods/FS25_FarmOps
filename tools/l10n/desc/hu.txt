@@ -1,0 +1,35 @@
+Leírás: Egyetlen ablak az egész farm irányításához. Szántóföldek és a következő munkáik, ötéves vetésterv, terménynaptár, állatok, termelések, tárolás, gépek, szerződések, pénz és árak, térképpel és egy kis HUD-dal.
+Gyorsbillentyűk: az Alt+C nyitja meg és zárja be a FarmOps ablakot. Kontroller: alapból nincs, a Beállítások > Irányítás alatt állíthatod be („FarmOps”).
+GitHub: https://github.com/DTM-Mods/FS25_FarmOps
+
+Modulok:
+- Főoldal: a farm egy pillantásra, teendőlista minden modulból, értesítések, tevékenység, statisztikák az idő során, célok és egy keresés mindenre
+- Térkép: a játék térképe termény-, növekedési, talaj- és földterületrétegekkel, a gépeid, közös jelölők, épületek és eladási pontok, a saját szántóföld-területeid; szántóföldszűrő és mérőeszköz
+- Naptár: minden termény vetési és betakarítási hónapjai, a szántóföldjeid az év során, ez a hónap, a következő 12 hónap, közös emlékeztetők, időjárás-előrejelzés permetezési és betakarítási időablakokkal
+- Szántóföldek: minden szántóföld terménnyel, növekedéssel, műtrágyával, mésszel, gyomokkal és kövekkel; talajadatok Precision Farming esetén; előzmények; földterületek; mennyit hozott hektáronként minden betakarítás
+- Munkák: mire van szüksége legközelebb minden szántóföldnek, miért és mikor; közös kezelési terv, elvégzett munkák, saját szabályok, a szükséges vetőmag és műtrágya, a munkaidő a gépeiddel
+- Vetésterv: ötéves tervezés szántóföldenként, vetésforgó-tanács indoklással, takarmány- és termelési igény, hozam- és bevétel-előrejelzés, javaslatok takarónövényekkel, tervnaptár
+- Állatok: istállók, állományok, maradék takarmány és víz, termékek, tenyésztés, termelékenység, napi előzmények, takarmánytervező keverékadagokkal
+- Termelés: termelések, receptek, készlet, óránkénti nyereség, honnan jön minden alapanyag, napi elemzés
+- Tárolás: minden áru a farmon, helyenként, bunkersilók, raklapok és bálák, tartályok, előzmények, mikor fogy ki a takarmány és az alapanyag
+- Gépek: a géppark állapottal, üzemanyaggal és értékkel; mely gépek szabadok és a legjobb összeállítás minden munkához, hol vannak, javítás, újrafestés, segítők, előzmények, költségek
+- Szerződések: az elérhető szerződések óránkénti nyereség szerint rangsorolva, a futó és befejezett szerződések nettó eredménnyel, a hirdetőtábla
+- Pénzügyek: egyenleg pénzforgalmi előrejelzéssel, bevételek és kiadások, havi előzmények, jövedelmezőség ágazatonként, költségvetések, hitel, a farm értéke
+- Piac: legjobb árak és hol érdemes eladni, eladási tanácsadó (hol és mikor), a készleted értéke, ártörténet és összehasonlítás, különleges kereslet
+- Többjátékos: játékosok, farmok, közös feladattábla, tevékenység, szerepek és jogosultságok, szerveráttekintés adminoknak
+- Beállítások: tíz téma és kiemelőszínek, HUD, értesítések, menü, nyelv, a játékállás játékbeállításai, aktív modok, minden modul beállításai
+
+HUD: egyenleg, a legsürgősebb figyelmeztetés, a szántóföld, amelyen állsz, mit csinál a géped, és a legközelebbi munkát igénylő szántóföld.
+Precision Farming: a talajtípus, a pH és a nitrogén megjelenik a szántóföldlistában, a szántóföld részleteiben, a térképen és a HUD-on, ha a DLC aktív.
+Többjátékos: támogatott. A vetésterv, a feladattábla, a térképjelölők, a kezelési terv, az emlékeztetők, a célok, a költségvetések és a szántóföld-területek a farmhoz tartoznak, és a szerver menti őket; csak a farm saját játékosai (vagy egy admin) módosíthatják őket. A szerver a farm pénz-, betakarítási, gép- és készletnaplóit is vezeti, így a farm minden játékosa ugyanazokat az előzményeket látja.
+
+Changelog 1.2.0.0:
+- 25 további nyelv, összesen 27 (új fordítások: a javításokat szívesen fogadjuk a GitHubon)
+
+Changelog 1.1.0.0:
+- 39 új lap, összesen 105: Főoldal statisztikák, célok és keresés; Térkép objektumok és szántóföld-területek; Naptár év, emlékeztetők és időjárás; szántóföldi betakarítás-elemzés; kezelési terv, elvégzett munkák, szabályok és anyagok; vetésterv-naptár, indoklások és beállítások; állati termelékenység, előzmények és takarmánytervező; termelési láncok és elemzés; tárolási tartályok, előzmények és előrejelzés; gépek elérhetősége, helyzete és előzményei; szerződések óránkénti nyereség szerint és a hirdetőtábla; pénzügyi előzmények, jövedelmezőség és költségvetések; eladási tanácsadó és árösszehasonlítás; többjátékos szerepek és admin; játék-, integrációs és modulbeállítások
+- Szántóföld-területek: szántóföldek összevonása, területek kivágása, saját szántóföldek rajzolása, megjegyzések és címkék a térképen
+- Szervernaplók: a pénzt, a betakarításokat, a gépeket, az állatokat, a termeléseket és a készletet a szerver rögzíti az egész farmra
+- Térkép: a jelmagyarázat rétegeket is kapcsol és szántóföldeket szűr; Precision Farming rétegek és talajmintavétel; mérőeszköz
+- HUD: mit csinál a géped, és a legközelebbi szántóföldi munka
+- A FarmOps saját nyelvbeállítása

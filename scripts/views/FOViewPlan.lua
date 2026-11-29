@@ -752,15 +752,15 @@ local function planStrip(info, year, crop, catch)
         local s = crop ~= nil and crop.sow[p]
         local h = harvest ~= nil and harvest[p]
         if s and h then
-            cell = {color = "info", text = "S H", alpha = 0.9}
+            cell = {color = "info", text = T("cal_letterSow") .. " " .. T("cal_letterHarvest"), alpha = 0.9}
         elseif s then
-            cell = {color = "good", text = "S", alpha = 0.85}
+            cell = {color = "good", text = T("cal_letterSow"), alpha = 0.85}
         elseif h then
-            cell = {color = "accent", text = "H", alpha = 0.6}
+            cell = {color = "accent", text = T("cal_letterHarvest"), alpha = 0.6}
         elseif growing ~= nil and growing[p] then
-            cell = {color = "warn", text = "N", alpha = 0.8}
+            cell = {color = "warn", text = T("pln_letterNow"), alpha = 0.8}
         elseif catch ~= nil and catch.sow[p] then
-            cell = {color = "lime", text = "C", alpha = 0.7}
+            cell = {color = "lime", text = T("pln_letterCatch"), alpha = 0.7}
         end
         local initial = string.sub(F.periodName(p, true), 1, 1)
         if cell == nil then

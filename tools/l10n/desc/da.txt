@@ -1,0 +1,35 @@
+Beskrivelse: Ét vindue til at drive hele gården. Marker og deres næste opgaver, en femårig afgrødeplan, afgrødekalenderen, dyr, produktioner, lager, maskiner, kontrakter, penge og priser, med et kort og en lille HUD.
+Genvejstaster: Alt+C åbner og lukker FarmOps-vinduet. Controller: ingen som standard, sæt den under Indstillinger > Styring ("FarmOps").
+GitHub: https://github.com/DTM-Mods/FS25_FarmOps
+
+Moduler:
+- Hjem: gården på et øjeblik, en opgaveliste fra alle moduler, beskeder, aktivitet, statistik over tid, mål og én søgning i det hele
+- Kort: spillets kort med lag for afgrøder, vækst, jord og grunde, dine maskiner, delte nåle, bygninger og salgssteder, dine egne markarealer; markfilter og et måleværktøj
+- Kalender: så- og høstmåneder for alle afgrøder, dine marker over året, denne måned, de næste 12 måneder, delte påmindelser, vejrprognosen med vinduer til sprøjtning og høst
+- Marker: alle marker med afgrøde, vækst, gødning, kalk, ukrudt og sten; jorddata med Precision Farming; historik; grunde; hvad hver høst gav pr. hektar
+- Markarbejde: hvad hver mark har brug for næste gang, hvorfor og hvornår; en delt behandlingsplan, udført arbejde, dine egne regler, den såsæd og gødning, det kræver, arbejdstiden med dine maskiner
+- Afgrødeplan: planlæg fem år pr. mark, sædskifteråd og hvorfor, behov til foder og produktion, prognose for udbytte og indtægt, forslag med efterafgrøder, en plankalender
+- Dyr: stalde, besætninger, foder og vand tilbage, produkter, avl, produktivitet, daglig historik, en foderplanlægger med fuldfoderblandinger
+- Produktion: produktioner, opskrifter, lager, fortjeneste pr. time, hvor hver råvare kommer fra, daglig analyse
+- Lager: alle varer på gården, efter sted, plansiloer, paller og baller, tanke, historik, hvornår foder og driftsmidler slipper op
+- Maskiner: maskinparken med stand, brændstof og værdi; hvilke maskiner er ledige og det bedste sæt til hver opgave, hvor de er, reparation, omlakering, medhjælpere, historik, omkostninger
+- Kontrakter: ledige kontrakter rangeret efter fortjeneste pr. time, igangværende og afsluttede med deres nettoresultat, kontrakttavlen
+- Økonomi: saldo med likviditetsprognose, indtægter og udgifter, historik måned for måned, rentabilitet pr. område, budgetter, lån, gårdens værdi
+- Marked: bedste priser og hvor der kan sælges, en salgsrådgiver (hvor og hvornår), dit lagers værdi, prishistorik og sammenligning, særlig efterspørgsel
+- Multiplayer: spillere, gårde, en delt opgavetavle, aktivitet, roller og rettigheder, et serveroverblik for admins
+- Indstillinger: ti temaer og accentfarver, HUD, beskeder, menu, sprog, spillets indstillinger for det gemte spil, aktive mods, alle modulers indstillinger
+
+HUD: saldo, den mest hastende advarsel, marken du står på, hvad din maskine laver, og den nærmeste mark, der har brug for arbejde.
+Precision Farming: jordtype, pH og kvælstof vises i marklisten, markdetaljerne, på kortet og i HUD'en, når DLC'en er aktiv.
+Multiplayer: understøttet. Afgrødeplanen, opgavetavlen, kortnålene, behandlingsplanen, påmindelser, mål, budgetter og markarealer tilhører gården og gemmes af serveren; kun gårdens egne spillere (eller en admin) kan ændre dem. Serveren gemmer også gårdens logge over penge, høst, maskiner og lager, så alle gårdens spillere ser den samme historik.
+
+Changelog 1.2.0.0:
+- 25 sprog mere, 27 i alt (nye oversættelser: rettelser er velkomne på GitHub)
+
+Changelog 1.1.0.0:
+- 39 nye faner, 105 i alt: statistik, mål og søgning under Hjem; objekter og markarealer på Kort; år, påmindelser og vejr i Kalender; høstanalyse for marker; behandlingsplan, udført arbejde, regler og driftsmidler; afgrødeplanens kalender, begrundelser og indstillinger; dyrenes produktivitet, historik og foderplanlægger; produktionskæder og analyse; lagerets tanke, historik og prognose; maskiners tilgængelighed, placering og historik; kontrakter efter fortjeneste pr. time og kontrakttavlen; økonomihistorik, rentabilitet og budgetter; salgsrådgiver og prissammenligning; multiplayerroller og admin; spil-, integrations- og modulindstillinger
+- Markarealer: sammenlæg marker, skær områder ud, tegn dine egne marker, noter og etiketter på kortet
+- Serverlogge: penge, høst, maskiner, dyr, produktioner og lager registreres af serveren for hele gården
+- Kort: forklaringen slår også kortlag til og fra og filtrerer marker; Precision Farming-lag og jordprøver; måleværktøj
+- HUD: hvad din maskine laver, og den nærmeste markopgave
+- FarmOps' egen sprogindstilling

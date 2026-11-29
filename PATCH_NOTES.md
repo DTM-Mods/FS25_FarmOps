@@ -4,6 +4,14 @@
 
 # Patch notes
 
+## 1.2.0.0
+
+- FarmOps in all 27 languages of the game: besides English and German now French, French (Canada), Spanish,
+  Spanish (Latin America), Italian, Portuguese, Portuguese (Brazil), Dutch, Polish, Czech, Hungarian, Romanian,
+  Turkish, Russian, Ukrainian, Danish, Finnish, Norwegian, Swedish, Japanese, Korean, Chinese (Simplified),
+  Chinese (Traditional), Indonesian and Vietnamese. The translations are new: corrections are welcome on GitHub.
+- Settings > Look > Language offers every one of them, for FarmOps alone.
+
 ## 1.1.0.0
 
 The big feature round: 39 new tabs, 105 in all.

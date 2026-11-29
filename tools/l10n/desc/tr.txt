@@ -1,0 +1,35 @@
+Açıklama: Tüm çiftliği yönetmek için tek pencere. Tarlalar ve sonraki işleri, beş yıllık ekin planı, ekin takvimi, hayvanlar, üretimler, depolama, makineler, sözleşmeler, para ve fiyatlar; bir harita ve küçük bir HUD ile.
+Kısayol tuşları: Alt+C FarmOps penceresini açar ve kapatır. Oyun kumandası: varsayılan olarak yok, Ayarlar > Kontroller bölümünden atayın ("FarmOps").
+GitHub: https://github.com/DTM-Mods/FS25_FarmOps
+
+Modüller:
+- Ana sayfa: çiftliğe bir bakışta genel durum, tüm modüllerden bir yapılacaklar listesi, bildirimler, etkinlik, zaman içindeki istatistikler, hedefler ve her şeyde tek bir arama
+- Harita: ekin, büyüme, toprak ve arazi katmanlarıyla oyunun haritası, makineleriniz, paylaşılan işaretler, binalar ve satış noktaları, kendi tarla alanlarınız; tarla filtresi ve ölçüm aracı
+- Takvim: her ekinin ekim ve hasat ayları, tarlalarınız yıl boyunca, bu ay, önümüzdeki 12 ay, paylaşılan hatırlatıcılar, ilaçlama ve hasat pencereleriyle hava tahmini
+- Tarlalar: ekin, büyüme, gübre, kireç, yabani ot ve taşlarıyla her tarla; Precision Farming ile toprak verileri; geçmiş; araziler; her hasadın hektar başına ne verdiği
+- Tarla işleri: her tarlanın sonraki ihtiyacı, nedeni ve zamanı; paylaşılan bir uygulama planı, yapılan işler, kendi kurallarınız, gereken tohum ve gübre, makinelerinizle iş süresi
+- Ekin planı: tarla başına beş yıl planlama, ekim nöbeti önerisi ve nedeni, yem ve üretim ihtiyacı, verim ve gelir tahmini, ara ekinli öneriler, bir plan takvimi
+- Hayvanlar: ahırlar, sürüler, kalan yem ve su, ürünler, üreme, verimlilik, günlük geçmiş, karışık rasyonlu bir yem planlayıcı
+- Üretim: üretimler, tarifler, stok, saatlik kâr, her girdinin nereden geldiği, günlük analiz
+- Depolama: çiftlikteki her ürün, yere göre, bunker silolar, paletler ve balyalar, tanklar, geçmiş, yemin ve girdilerin ne zaman biteceği
+- Makineler: durumu, yakıtı ve değeriyle filo; hangi makinelerin boşta olduğu ve her iş için en iyi set, nerede oldukları, onarım, boya, yardımcılar, geçmiş, maliyetler
+- Sözleşmeler: saatlik kâra göre sıralanmış mevcut sözleşmeler, net sonuçlarıyla süren ve biten sözleşmeler, sözleşme panosu
+- Ekonomi: nakit akışı tahminiyle bakiye, gelir ve giderler, ay ay geçmiş, bölüm başına kârlılık, bütçeler, kredi, çiftlik değeri
+- Piyasa: en iyi fiyatlar ve nerede satılacağı, bir satış danışmanı (nerede ve ne zaman), stoğunuzun değeri, fiyat geçmişi ve karşılaştırma, özel talepler
+- Çok oyunculu: oyuncular, çiftlikler, paylaşılan bir görev panosu, etkinlik, roller ve izinler, yöneticiler için sunucu özeti
+- Ayarlar: on tema ve vurgu renkleri, HUD, bildirimler, menü, dil, kayıtlı oyunun oyun ayarları, etkin modlar, her modülün ayarları
+
+HUD: bakiye, en acil uyarı, üzerinde durduğunuz tarla, makinenizin ne yaptığı ve iş gerektiren en yakın tarla.
+Precision Farming: DLC etkin olduğunda toprak türü, pH ve azot tarla listesinde, tarla ayrıntılarında, haritada ve HUD'da görünür.
+Çok oyunculu: desteklenir. Ekin planı, görev panosu, harita işaretleri, uygulama planı, hatırlatıcılar, hedefler, bütçeler ve tarla alanları çiftliğe aittir ve sunucu tarafından kaydedilir; bunları yalnızca çiftliğin kendi oyuncuları (veya bir yönetici) değiştirebilir. Sunucu ayrıca çiftliğin para, hasat, makine ve stok günlüklerini tutar, böylece çiftliğin her oyuncusu aynı geçmişi görür.
+
+Changelog 1.2.0.0:
+- 25 yeni dil, toplam 27 (yeni çeviriler: düzeltmelerinizi GitHub'da bekliyoruz)
+
+Changelog 1.1.0.0:
+- 39 yeni sekme, toplam 105: Ana sayfa istatistikleri, hedefler ve arama; Harita nesneleri ve tarla alanları; Takvim yılı, hatırlatıcılar ve hava durumu; tarla hasat analizi; uygulama planı, yapılan işler, kurallar ve girdiler; ekin planı takvimi, nedenler ve ayarlar; hayvan verimliliği, geçmişi ve yem planlayıcı; üretim zincirleri ve analiz; depolama tankları, geçmiş ve tahmin; makine uygunluğu, konumu ve geçmişi; saatlik kâra göre sözleşmeler ve sözleşme panosu; ekonomi geçmişi, kârlılık ve bütçeler; satış danışmanı ve fiyat karşılaştırması; çok oyunculu roller ve yönetici; oyun, entegrasyonlar ve modül ayarları
+- Tarla alanları: tarlaları birleştirin, alanları çıkarın, kendi tarlalarınızı çizin, haritada notlar ve etiketler
+- Sunucu günlükleri: para, hasatlar, makineler, hayvanlar, üretimler ve stok tüm çiftlik için sunucu tarafından kaydedilir
+- Harita: gösterge ayrıca katmanları açıp kapatır ve tarlaları filtreler; Precision Farming katmanları ve toprak numunesi alma; ölçüm aracı
+- HUD: makinenizin ne yaptığı ve en yakın tarla işi
+- FarmOps'un kendi dil ayarı

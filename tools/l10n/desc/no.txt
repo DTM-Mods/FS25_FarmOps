@@ -1,0 +1,35 @@
+Beskrivelse: Ett vindu for å drive hele gården. Jordene og de neste jobbene deres, en femårig avlingsplan, avlingskalenderen, dyr, produksjoner, lager, maskiner, kontrakter, penger og priser, med et kart og en liten HUD.
+Hurtigtaster: Alt+C åpner og lukker FarmOps-vinduet. Kontroller: ingen som standard, sett den under Innstillinger > Kontroller («FarmOps»).
+GitHub: https://github.com/DTM-Mods/FS25_FarmOps
+
+Moduler:
+- Hjem: gården på et øyeblikk, en gjøremålsliste fra alle moduler, varsler, aktivitet, statistikk over tid, mål og ett søk i alt
+- Kart: spillets kart med lag for avlinger, vekst, jordsmonn og eiendommer, maskinene dine, delte markører, bygninger og salgssteder, dine egne jordeområder; jordefilter og et måleverktøy
+- Kalender: så- og høstemåneder for alle avlinger, jordene dine gjennom året, denne måneden, de neste 12 månedene, delte påminnelser, værprognosen med vinduer for sprøyting og høsting
+- Jorder: hvert jorde med avling, vekst, gjødsel, kalk, ugress og stein; jorddata med Precision Farming; historikk; eiendommer; hva hver høsting ga per hektar
+- Markarbeid: hva hvert jorde trenger neste gang, hvorfor og når; en delt behandlingsplan, utført arbeid, dine egne regler, såfrøet og gjødselen som trengs, arbeidstiden med maskinene dine
+- Avlingsplan: planlegg fem år per jorde, råd om vekstskifte og hvorfor, behov for fôr og produksjon, prognose for avling og inntekt, forslag med fangvekster, en plankalender
+- Dyr: fjøs, flokker, fôr og vann igjen, produkter, avl, produktivitet, daglig historikk, en fôrplanlegger med blandede rasjoner
+- Produksjon: produksjoner, oppskrifter, lager, fortjeneste per time, hvor hver innsatsvare kommer fra, daglig analyse
+- Lager: hver vare på gården, etter sted, plansiloer, paller og baller, tanker, historikk, når fôr og innsatsvarer tar slutt
+- Maskiner: maskinparken med tilstand, drivstoff og verdi; hvilke maskiner som er ledige og det beste settet for hver jobb, hvor de er, reparasjon, lakkering, medhjelpere, historikk, kostnader
+- Kontrakter: tilgjengelige kontrakter rangert etter fortjeneste per time, pågående og avsluttede med nettoresultat, kontrakttavlen
+- Økonomi: saldo med likviditetsprognose, inntekter og utgifter, historikk måned for måned, lønnsomhet per område, budsjetter, lån, gårdens verdi
+- Marked: beste priser og hvor du selger, en salgsrådgiver (hvor og når), verdien av lageret ditt, prishistorikk og sammenligning, høy etterspørsel
+- Flerspiller: spillere, gårder, en delt oppgavetavle, aktivitet, roller og rettigheter, en serveroversikt for administratorer
+- Innstillinger: ti temaer og aksentfarger, HUD, varsler, meny, språk, spillinnstillingene i det lagrede spillet, aktive modder, innstillingene til hver modul
+
+HUD: saldo, det mest presserende varselet, jordet du står på, hva maskinen din gjør og det nærmeste jordet som trenger arbeid.
+Precision Farming: jordtype, pH og nitrogen vises i jordlisten, jordedetaljene, på kartet og i HUD-en når DLC-en er aktiv.
+Flerspiller: støttet. Avlingsplanen, oppgavetavlen, kartmarkørene, behandlingsplanen, påminnelsene, målene, budsjettene og jordeområdene tilhører gården og lagres av serveren; bare gårdens egne spillere (eller en administrator) kan endre dem. Serveren fører også gårdens logger for penger, høsting, maskiner og lager, så alle spillere på gården ser den samme historikken.
+
+Changelog 1.2.0.0:
+- 25 nye språk, 27 totalt (nye oversettelser: rettelser tas gjerne imot på GitHub)
+
+Changelog 1.1.0.0:
+- 39 nye faner, 105 totalt: statistikk, mål og søk i Hjem; objekter og jordeområder på Kart; år, påminnelser og vær i Kalender; høsteanalyse for jorder; behandlingsplan, utført arbeid, regler og innsatsvarer; kalender, begrunnelser og innstillinger for avlingsplanen; produktivitet, historikk og fôrplanlegger for dyr; produksjonskjeder og analyse; tanker, historikk og prognose for lager; tilgjengelighet, plassering og historikk for maskiner; kontrakter etter fortjeneste per time og kontrakttavlen; historikk, lønnsomhet og budsjetter i økonomi; salgsrådgiver og prissammenligning; roller og admin i flerspiller; spill-, integrasjons- og modulinnstillinger
+- Jordeområder: slå sammen jorder, skjær ut områder, tegn dine egne jorder, notater og etiketter på kartet
+- Serverlogger: penger, høstinger, maskiner, dyr, produksjoner og lager registreres av serveren for hele gården
+- Kart: tegnforklaringen slår også kartlag av og på og filtrerer jorder; Precision Farming-lag og jordprøver; måleverktøy
+- HUD: hva maskinen din gjør og nærmeste jordejobb
+- FarmOps' egen språkinnstilling

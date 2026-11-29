@@ -1,0 +1,35 @@
+Descrição: Uma janela para gerir toda a quinta. Campos e os seus próximos trabalhos, um plano de culturas a cinco anos, o calendário de culturas, animais, produções, armazenamento, máquinas, contratos, dinheiro e preços, com um mapa e um pequeno HUD.
+Atalhos: Alt+C abre e fecha a janela do FarmOps. Comando: nenhum por predefinição, defina-o em Definições > Controlos ("FarmOps").
+GitHub: https://github.com/DTM-Mods/FS25_FarmOps
+
+Módulos:
+- Início: a quinta num relance, uma lista de tarefas de todos os módulos, notificações, atividade, estatísticas ao longo do tempo, objetivos e uma pesquisa sobre tudo
+- Mapa: o mapa do jogo com camadas de culturas, crescimento, solo e terrenos, as suas máquinas, marcadores partilhados, edifícios e pontos de venda, as suas próprias áreas de campo; filtro de campos e uma ferramenta de medição
+- Calendário: meses de sementeira e colheita de cada cultura, os seus campos ao longo do ano, este mês, os próximos 12 meses, lembretes partilhados, a previsão do tempo com janelas para pulverizar e colher
+- Campos: todos os campos com cultura, crescimento, fertilizante, cal, ervas daninhas e pedras; dados do solo com o Precision Farming; histórico; terrenos; o que cada colheita rendeu por hectare
+- Trabalho de campo: o que cada campo precisa a seguir, porquê e quando; um plano de tratamentos partilhado, trabalho feito, as suas próprias regras, a semente e o fertilizante necessários, o tempo de trabalho com as suas máquinas
+- Plano de culturas: planeie cinco anos por campo, conselhos de rotação e porquê, necessidades de ração e de produção, previsão de colheita e de receitas, sugestões com culturas de cobertura, um calendário do plano
+- Animais: estábulos, rebanhos, comida e água restantes, produtos, reprodução, produtividade, histórico diário, um planeador de ração com rações misturadas
+- Produção: produções, receitas, stock, lucro por hora, de onde vem cada matéria-prima, análise diária
+- Armazenamento: todos os produtos da quinta, por local, silos trincheira, paletes e fardos, tanques, histórico, quando a ração e as matérias-primas acabam
+- Máquinas: a frota com estado, combustível e valor; que máquinas estão livres e o melhor conjunto para cada trabalho, onde estão, reparar, pintar, ajudantes, histórico, custos
+- Contratos: contratos disponíveis ordenados por lucro por hora, os em curso e os terminados com o resultado líquido, o quadro de contratos
+- Economia: saldo com previsão de tesouraria, receitas e despesas, histórico mês a mês, rentabilidade por área, orçamentos, empréstimo, valor da quinta
+- Mercado: melhores preços e onde vender, um conselheiro de venda (onde e quando), o valor do seu stock, histórico e comparação de preços, procuras especiais
+- Multijogador: jogadores, quintas, um quadro de tarefas partilhado, atividade, funções e permissões, uma visão geral do servidor para admins
+- Definições: dez temas e cores de destaque, HUD, notificações, menu, idioma, as definições de jogo do jogo guardado, mods ativos, as definições de cada módulo
+
+HUD: saldo, o alerta mais urgente, o campo onde está, o que a sua máquina está a fazer e o campo mais próximo que precisa de trabalho.
+Precision Farming: o tipo de solo, o pH e o azoto aparecem na lista de campos, nos detalhes do campo, no mapa e no HUD quando o DLC está ativo.
+Multijogador: suportado. O plano de culturas, o quadro de tarefas, os marcadores do mapa, o plano de tratamentos, os lembretes, os objetivos, os orçamentos e as áreas de campo pertencem à quinta e são guardados pelo servidor; só os jogadores da própria quinta (ou um admin) os podem alterar. O servidor também guarda os registos de dinheiro, colheitas, máquinas e stock da quinta, para que todos os jogadores da quinta vejam o mesmo histórico.
+
+Changelog 1.2.0.0:
+- Mais 25 idiomas, 27 no total (traduções novas: correções são bem-vindas no GitHub)
+
+Changelog 1.1.0.0:
+- 39 separadores novos, 105 no total: estatísticas, objetivos e pesquisa no Início; objetos e áreas de campo no Mapa; ano, lembretes e meteorologia no Calendário; análise de colheitas dos campos; plano de tratamentos, trabalho feito, regras e insumos; calendário, razões e definições do plano de culturas; produtividade, histórico e planeador de ração dos animais; cadeias e análise de produção; tanques, histórico e previsão do armazenamento; disponibilidade, localização e histórico das máquinas; contratos por lucro por hora e o quadro de contratos; histórico, rentabilidade e orçamentos da economia; conselheiro de venda e comparação de preços; funções e admin do multijogador; definições de jogo, integrações e módulos
+- Áreas de campo: unir campos, recortar áreas, desenhar os seus próprios campos, notas e etiquetas no mapa
+- Registos do servidor: dinheiro, colheitas, máquinas, animais, produções e stock são registados pelo servidor para toda a quinta
+- Mapa: a legenda também alterna camadas e filtra campos; camadas do Precision Farming e amostragem de solo; ferramenta de medição
+- HUD: o que a sua máquina está a fazer e o trabalho de campo mais próximo
+- Definição de idioma própria do FarmOps

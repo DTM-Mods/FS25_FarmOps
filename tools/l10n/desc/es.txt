@@ -1,0 +1,35 @@
+Descripción: Una sola ventana para gestionar toda la granja. Los campos y sus próximas labores, un plan de cultivos a cinco años, el calendario de cultivos, animales, producciones, almacén, máquinas, contratos, dinero y precios, con un mapa y un pequeño HUD.
+Teclas: Alt+C abre y cierra la ventana de FarmOps. Mando: ninguna por defecto, asígnala en Ajustes > Controles ("FarmOps").
+GitHub: https://github.com/DTM-Mods/FS25_FarmOps
+
+Módulos:
+- Inicio: la granja de un vistazo, una lista de pendientes de todos los módulos, notificaciones, actividad, estadísticas a lo largo del tiempo, objetivos y una búsqueda sobre todo
+- Mapa: el mapa del juego con capas de cultivos, crecimiento, suelo y terrenos, tus máquinas, marcadores compartidos, edificios y puntos de venta, tus propias zonas de campo; filtro de campos y una herramienta de medición
+- Calendario: meses de siembra y cosecha de cada cultivo, tus campos a lo largo del año, este mes, los próximos 12 meses, recordatorios compartidos, la previsión del tiempo con ventanas para pulverizar y cosechar
+- Campos: cada campo con cultivo, crecimiento, fertilizante, cal, malas hierbas y piedras; datos del suelo con Precision Farming; historial; terrenos; lo que rindió cada cosecha por hectárea
+- Labores: lo que necesita cada campo a continuación, por qué y cuándo; un plan de tratamientos compartido, labores hechas, tus propias reglas, la semilla y el fertilizante necesarios, el tiempo de trabajo con tus máquinas
+- Plan de cultivos: planifica cinco años por campo, consejos de rotación y su motivo, demanda de alimento y de producción, previsión de rendimiento e ingresos, sugerencias con cultivos intermedios, un calendario del plan
+- Animales: establos, rebaños, alimento y agua restantes, productos, cría, productividad, historial diario, un planificador de alimento con raciones mixtas
+- Producción: producciones, recetas, existencias, beneficio por hora, de dónde viene cada insumo, análisis diario
+- Almacén: cada producto de la granja, por lugar, silos búnker, palés y pacas, depósitos, historial, cuándo se acaban el alimento y los insumos
+- Máquinas: la flota con estado, combustible y valor; qué máquinas están libres y el mejor equipo para cada labor, dónde están, reparar, repintar, ayudantes, historial, costes
+- Contratos: contratos disponibles ordenados por beneficio por hora, los activos y terminados con su resultado neto, el tablón de contratos
+- Economía: saldo con previsión de flujo de caja, ingresos y gastos, historial mes a mes, rentabilidad por área, presupuestos, préstamo, valor de la granja
+- Mercado: mejores precios y dónde vender, un asesor de ventas (dónde y cuándo), el valor de tus existencias, historial y comparación de precios, demandas especiales
+- Multijugador: jugadores, granjas, un tablón de tareas compartido, actividad, roles y permisos, un resumen del servidor para administradores
+- Ajustes: diez temas y colores de acento, HUD, notificaciones, menú, idioma, los ajustes de juego de la partida, mods activos, los ajustes de cada módulo
+
+HUD: saldo, el aviso más urgente, el campo en el que estás, lo que está haciendo tu máquina y el campo más cercano que necesita trabajo.
+Precision Farming: el tipo de suelo, el pH y el nitrógeno aparecen en la lista de campos, los detalles del campo, el mapa y el HUD cuando el DLC está activo.
+Multijugador: compatible. El plan de cultivos, el tablón de tareas, los marcadores del mapa, el plan de tratamientos, los recordatorios, los objetivos, los presupuestos y las zonas de campo pertenecen a la granja y los guarda el servidor; solo los jugadores de la granja (o un administrador) pueden cambiarlos. El servidor también guarda los registros de dinero, cosechas, máquinas y existencias de la granja, así que todos los jugadores de la granja ven el mismo historial.
+
+Changelog 1.2.0.0:
+- 25 idiomas más, 27 en total (traducciones nuevas: las correcciones son bienvenidas en GitHub)
+
+Changelog 1.1.0.0:
+- 39 pestañas nuevas, 105 en total: estadísticas, objetivos y búsqueda en Inicio; objetos y zonas de campo en el Mapa; año, recordatorios y tiempo en el Calendario; análisis de cosecha de los campos; plan de tratamientos, labores hechas, reglas e insumos; calendario, motivos y ajustes del plan de cultivos; productividad, historial y planificador de alimento de los animales; cadenas y análisis de producción; depósitos, historial y previsión del almacén; disponibilidad, ubicación e historial de las máquinas; contratos por beneficio por hora y el tablón de contratos; historial, rentabilidad y presupuestos de la economía; asesor de ventas y comparación de precios; roles y administración en multijugador; ajustes de juego, integraciones y módulos
+- Zonas de campo: une campos, recorta zonas, dibuja tus propios campos, notas y etiquetas en el mapa
+- Registros del servidor: el servidor registra el dinero, las cosechas, las máquinas, los animales, las producciones y las existencias de toda la granja
+- Mapa: la leyenda también activa capas y filtra campos; capas de Precision Farming y muestreo del suelo; herramienta de medición
+- HUD: lo que está haciendo tu máquina y la labor de campo más cercana
+- Ajuste de idioma propio de FarmOps

@@ -1,0 +1,35 @@
+Description : une seule fenêtre pour gérer toute la ferme. Les champs et leurs prochains travaux, un assolement sur cinq ans, le calendrier cultural, les animaux, les productions, l'entreposage, les machines, les contrats, l'argent et les prix, avec une carte et un petit HUD.
+Raccourcis : Alt+C ouvre et ferme la fenêtre FarmOps. Manette : aucune touche par défaut, à définir dans Paramètres > Commandes (« FarmOps »).
+GitHub: https://github.com/DTM-Mods/FS25_FarmOps
+
+Modules :
+- Accueil : la ferme en un coup d'œil, une liste À faire issue de tous les modules, les notifications, l'activité, des statistiques dans le temps, des objectifs et une recherche dans tout
+- Carte : la carte du jeu avec des couches cultures, croissance, sol et parcelles, vos machines, des repères partagés, les bâtiments et points de vente, vos propres surfaces de champs ; filtre des champs et outil de mesure
+- Calendrier : les mois de semis et de récolte de chaque culture, vos champs sur l'année, ce mois-ci, les 12 prochains mois, des rappels partagés, la prévision météo avec les créneaux de pulvérisation et de récolte
+- Champs : chaque champ avec culture, croissance, engrais, chaux, mauvaises herbes et pierres ; données de sol avec Precision Farming ; historique ; parcelles ; ce que chaque récolte a donné par hectare
+- Travaux : ce dont chaque champ a besoin ensuite, pourquoi et quand ; un plan de traitement partagé, les travaux faits, vos propres règles, les semences et l'engrais nécessaires, le temps de travail avec vos machines
+- Assolement : planifiez cinq ans par champ, conseils de rotation et leurs raisons, besoins des animaux et des productions, prévision de rendement et de revenu, suggestions avec cultures intermédiaires, un calendrier du plan
+- Animaux : bâtiments, troupeaux, nourriture et eau restantes, produits, reproduction, productivité, historique quotidien, un planificateur d'alimentation avec rations mélangées
+- Production : productions, recettes, inventaire, bénéfice par heure, d'où vient chaque intrant, analyse quotidienne
+- Entreposage : chaque produit de la ferme, par lieu, silos couloirs, palettes et balles, cuves, historique, quand la nourriture et les intrants s'épuisent
+- Machines : le parc avec état, carburant et valeur ; quelles machines sont libres et le meilleur ensemble pour chaque travail, où elles sont, réparation, peinture, ouvriers, historique, coûts
+- Contrats : contrats disponibles classés par bénéfice par heure, contrats en cours et terminés avec leur résultat net, le tableau des contrats
+- Économie : solde avec prévision de trésorerie, revenus et dépenses, historique mois par mois, rentabilité par domaine, budgets, prêt, valeur de la ferme
+- Marché : meilleurs prix et où vendre, un conseiller de vente (où et quand), la valeur de votre inventaire, historique et comparaison des prix, demandes spéciales
+- Multijoueur : joueurs, fermes, un tableau des tâches partagé, activité, rôles et permissions, un aperçu du serveur pour les admins
+- Paramètres : dix thèmes et couleurs d'accent, HUD, notifications, menu, langue, les paramètres de jeu de la partie, les mods actifs, les paramètres de chaque module
+
+HUD : solde, l'alerte la plus urgente, le champ sur lequel vous êtes, ce que fait votre machine et le champ le plus proche qui a besoin d'un travail.
+Precision Farming : type de sol, pH et azote s'affichent dans la liste des champs, les détails du champ, la carte et le HUD quand le DLC est actif.
+Multijoueur : pris en charge. L'assolement, le tableau des tâches, les repères de carte, le plan de traitement, les rappels, les objectifs, les budgets et les surfaces des champs appartiennent à la ferme et sont enregistrés par le serveur ; seuls les joueurs de la ferme (ou un admin) peuvent les modifier. Le serveur conserve aussi les journaux d'argent, de récoltes, de machines et d'inventaire de la ferme, pour que chaque joueur de la ferme voie le même historique.
+
+Changelog 1.2.0.0:
+- 25 langues de plus, 27 au total (nouvelles traductions : les corrections sont les bienvenues sur GitHub)
+
+Changelog 1.1.0.0:
+- 39 nouveaux onglets, 105 au total : statistiques, objectifs et recherche dans Accueil ; objets et surfaces des champs dans Carte ; année, rappels et météo dans Calendrier ; analyse des récoltes des champs ; plan de traitement, travaux faits, règles et intrants ; calendrier, raisons et paramètres de l'assolement ; productivité, historique et planificateur d'alimentation des animaux ; chaînes et analyse de production ; cuves, historique et prévisions de l'entreposage ; disponibilité, position et historique des machines ; contrats par bénéfice par heure et tableau des contrats ; historique, rentabilité et budgets de l'économie ; conseiller de vente et comparaison des prix ; rôles et admin en multijoueur ; paramètres du jeu, intégrations et paramètres des modules
+- Surfaces des champs : fusionner des champs, exclure des zones, dessiner vos propres champs, notes et étiquettes sur la carte
+- Journaux du serveur : l'argent, les récoltes, les machines, les animaux, les productions et l'inventaire sont enregistrés par le serveur pour toute la ferme
+- Carte : la légende bascule aussi les calques et filtre les champs ; couches Precision Farming et échantillonnage du sol ; outil de mesure
+- HUD : ce que fait votre machine et le travail le plus proche
+- Paramètre de langue propre à FarmOps

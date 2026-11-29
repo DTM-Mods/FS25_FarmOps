@@ -1,0 +1,35 @@
+Descriere: O singură fereastră pentru a conduce toată ferma. Câmpurile și următoarele lor lucrări, un plan de culturi pe cinci ani, calendarul culturilor, animale, producții, depozitare, utilaje, contracte, bani și prețuri, cu o hartă și un HUD mic.
+Taste rapide: Alt+C deschide și închide fereastra FarmOps. Controller: implicit nicio tastă, seteaz-o în Setări > Comenzi („FarmOps”).
+GitHub: https://github.com/DTM-Mods/FS25_FarmOps
+
+Module:
+- Acasă: ferma dintr-o privire, o listă de făcut din fiecare modul, notificări, activitate, statistici în timp, obiective și o singură căutare peste tot
+- Hartă: harta jocului cu straturi de culturi, creștere, sol și terenuri, utilajele tale, marcaje comune, clădiri și puncte de vânzare, zonele propriilor câmpuri; filtru de câmpuri și o unealtă de măsurare
+- Calendar: lunile de semănat și de recoltare ale fiecărei culturi, câmpurile tale de-a lungul anului, luna aceasta, următoarele 12 luni, mementouri comune, prognoza meteo cu ferestre pentru stropit și recoltare
+- Câmpuri: fiecare câmp cu cultură, creștere, îngrășământ, var, buruieni și pietre; date de sol cu Precision Farming; istoric; terenuri; ce a dat fiecare recoltă la hectar
+- Lucrări câmp: de ce are nevoie fiecare câmp în continuare, de ce și când; un plan de tratamente comun, lucrări făcute, regulile tale, sămânța și îngrășământul necesare, timpul de lucru cu utilajele tale
+- Plan culturi: planifică cinci ani pe fiecare câmp, sfaturi de rotație și motivul lor, necesarul de furaje și de producție, prognoza de randament și venit, sugestii cu culturi intermediare, un calendar al planului
+- Animale: grajduri, efective, hrana și apa rămase, produse, reproducere, productivitate, istoric zilnic, un planificator de hrană cu rații amestecate
+- Producție: producții, rețete, stoc, profit pe oră, de unde vine fiecare materie primă, analiză zilnică
+- Depozitare: fiecare produs de la fermă, pe locuri, silozuri buncăr, paleți și baloți, rezervoare, istoric, când se termină hrana și materiile prime
+- Utilaje: flota cu stare, combustibil și valoare; ce utilaje sunt libere și cel mai bun set pentru fiecare lucrare, unde sunt, reparație, revopsire, ajutoare, istoric, costuri
+- Contracte: contractele disponibile ordonate după profitul pe oră, cele în curs și cele încheiate cu rezultatul lor net, panoul de contracte
+- Economie: sold cu prognoză de numerar, venituri și cheltuieli, istoric lună de lună, rentabilitate pe zone, bugete, împrumut, valoarea fermei
+- Piață: cele mai bune prețuri și unde să vinzi, un consilier de vânzări (unde și când), valoarea stocului tău, istoric și comparație de prețuri, cereri speciale
+- Multiplayer: jucători, ferme, un panou comun de sarcini, activitate, roluri și permisiuni, o privire de ansamblu asupra serverului pentru admini
+- Setări: zece teme și culori de accent, HUD, notificări, meniu, limbă, setările de joc ale salvării, moduri active, setările fiecărui modul
+
+HUD: soldul, cea mai urgentă alertă, câmpul pe care stai, ce face utilajul tău și cel mai apropiat câmp care are nevoie de lucru.
+Precision Farming: tipul de sol, pH-ul și azotul apar în lista de câmpuri, în detaliile câmpului, pe hartă și în HUD când DLC-ul e activ.
+Multiplayer: suportat. Planul de culturi, panoul de sarcini, marcajele de pe hartă, planul de tratamente, mementourile, obiectivele, bugetele și zonele câmpurilor aparțin fermei și sunt salvate de server; doar jucătorii fermei (sau un admin) le pot schimba. Serverul păstrează și jurnalele de bani, recolte, utilaje și stocuri ale fermei, așa că fiecare jucător al fermei vede același istoric.
+
+Changelog 1.2.0.0:
+- Încă 25 de limbi, 27 în total (traduceri noi: corecturile sunt binevenite pe GitHub)
+
+Changelog 1.1.0.0:
+- 39 de file noi, 105 în total: statistici, obiective și căutare în Acasă; obiecte și zone de câmp pe Hartă; an, mementouri și vreme în Calendar; analiza recoltelor pe câmpuri; plan de tratamente, lucrări făcute, reguli și consumabile; calendarul, motivele și setările planului de culturi; productivitatea, istoricul și planificatorul de hrană al animalelor; lanțuri și analiză de producție; rezervoare, istoric și prognoză la depozitare; disponibilitatea, locația și istoricul utilajelor; contracte după profitul pe oră și panoul de contracte; istoric, rentabilitate și bugete la economie; consilier de vânzări și comparație de prețuri; roluri și admin în multiplayer; setări de joc, integrări și setări ale modulelor
+- Zone de câmp: unește câmpuri, decupează zone, desenează propriile câmpuri, note și etichete pe hartă
+- Jurnale de server: banii, recoltele, utilajele, animalele, producțiile și stocurile sunt înregistrate de server pentru toată ferma
+- Hartă: legenda comută și straturile și filtrează câmpurile; straturi Precision Farming și prelevare de probe de sol; unealtă de măsurare
+- HUD: ce face utilajul tău și cea mai apropiată lucrare pe câmp
+- Setare proprie de limbă pentru FarmOps

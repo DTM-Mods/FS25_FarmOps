@@ -1,0 +1,35 @@
+Beschrijving: Eén venster om de hele boerderij te runnen. Velden en hun volgende klussen, een bouwplan voor vijf jaar, de teeltkalender, dieren, producties, opslag, machines, contracten, geld en prijzen, met een kaart en een kleine HUD.
+Sneltoetsen: Alt+C opent en sluit het FarmOps-venster. Controller: standaard geen, stel hem in onder Instellingen > Besturing ("FarmOps").
+GitHub: https://github.com/DTM-Mods/FS25_FarmOps
+
+Modules:
+- Start: de boerderij in één oogopslag, een takenlijst uit elke module, meldingen, activiteit, statistieken door de tijd, doelen en één zoekfunctie over alles
+- Kaart: de kaart van het spel met lagen voor gewassen, groei, bodem en percelen, je machines, gedeelde markers, gebouwen en verkooppunten, je eigen veldgebieden; veldfilter en een meetfunctie
+- Kalender: zaai- en oogstmaanden van elk gewas, je velden door het jaar, deze maand, de komende 12 maanden, gedeelde herinneringen, de weersverwachting met spuit- en oogstvensters
+- Velden: elk veld met gewas, groei, bemesting, kalk, onkruid en stenen; bodemgegevens met Precision Farming; historie; percelen; wat elke oogst per hectare opbracht
+- Veldwerk: wat elk veld als volgende nodig heeft, waarom en wanneer; een gedeeld behandelplan, gedaan werk, je eigen regels, het zaad en de kunstmest die het kost, de werktijd met je machines
+- Bouwplan: plan vijf jaar per veld, rotatieadvies en waarom, behoefte van voer en productie, prognose van opbrengst en inkomsten, suggesties met vanggewassen, een plankalender
+- Dieren: stallen, kuddes, resterend voer en water, producten, fokken, productiviteit, historie per dag, een voerplanner met mengrantsoenen
+- Productie: producties, recepten, voorraad, winst per uur, waar elke grondstof vandaan komt, analyse per dag
+- Opslag: elk product op de boerderij, per locatie, sleufsilo's, pallets en balen, tanks, historie, wanneer voer en grondstoffen opraken
+- Machines: het wagenpark met staat, brandstof en waarde; welke machines vrij zijn en de beste combinatie voor elke klus, waar ze zijn, repareren, overspuiten, helpers, historie, kosten
+- Contracten: beschikbare contracten gerangschikt naar winst per uur, lopende en afgeronde met hun nettoresultaat, het prikbord met contracten
+- Economie: saldo met een kasstroomprognose, inkomsten en uitgaven, historie per maand, rendement per onderdeel, budgetten, lening, waarde van de boerderij
+- Markt: beste prijzen en waar je verkoopt, een verkoopadvies (waar en wanneer), de waarde van je voorraad, prijshistorie en vergelijking, grote vraag
+- Multiplayer: spelers, boerderijen, een gedeeld takenbord, activiteit, rollen en rechten, een serveroverzicht voor admins
+- Instellingen: tien thema's en accentkleuren, HUD, meldingen, menu, taal, de spelinstellingen van de savegame, actieve mods, de instellingen van elke module
+
+HUD: saldo, de dringendste waarschuwing, het veld waarop je staat, wat je machine doet en het dichtstbijzijnde veld dat werk nodig heeft.
+Precision Farming: grondsoort, pH en stikstof verschijnen in de veldlijst, de velddetails, de kaart en de HUD als de DLC actief is.
+Multiplayer: ondersteund. Het bouwplan, takenbord, kaartmarkers, behandelplan, herinneringen, doelen, budgetten en veldgebieden horen bij de boerderij en worden door de server opgeslagen; alleen de eigen spelers van de boerderij (of een admin) kunnen ze wijzigen. De server houdt ook de logboeken van geld, oogst, machines en voorraad van de boerderij bij, zodat elke speler van de boerderij dezelfde historie ziet.
+
+Changelog 1.2.0.0:
+- 25 extra talen, 27 in totaal (nieuwe vertalingen: correcties zijn welkom op GitHub)
+
+Changelog 1.1.0.0:
+- 39 nieuwe tabbladen, 105 in totaal: statistieken, doelen en zoeken in Start; objecten en veldgebieden op de Kaart; jaar, herinneringen en weer in de Kalender; oogstanalyse per veld; behandelplan, gedaan werk, regels en middelen; kalender, redenen en instellingen van het bouwplan; productiviteit, historie en voerplanner voor dieren; productieketens en analyse; tanks, historie en prognose van de opslag; beschikbaarheid, locatie en historie van machines; contracten naar winst per uur en het prikbord; historie, rendement en budgetten in de economie; verkoopadvies en prijsvergelijking; rollen en admin in multiplayer; instellingen voor spel, integraties en modules
+- Veldgebieden: velden samenvoegen, gebieden uitsnijden, je eigen velden tekenen, notities en labels op de kaart
+- Serverlogs: geld, oogsten, machines, dieren, producties en voorraad worden door de server voor de hele boerderij vastgelegd
+- Kaart: de legenda schakelt ook lagen en filtert velden; Precision Farming-lagen en bodembemonstering; meetfunctie
+- HUD: wat je machine doet en de dichtstbijzijnde veldklus
+- Eigen taalinstelling van FarmOps

@@ -1,0 +1,35 @@
+Popis: Jedno okno pro řízení celé farmy. Pole a jejich další práce, pětiletý osevní plán, kalendář plodin, zvířata, výroba, sklady, stroje, zakázky, peníze a ceny, s mapou a malým HUD.
+Klávesy: Alt+C otevírá a zavírá okno FarmOps. Ovladač: ve výchozím stavu bez přiřazení, nastavte ho v Nastavení > Ovládání („FarmOps“).
+GitHub: https://github.com/DTM-Mods/FS25_FarmOps
+
+Moduly:
+- Domů: farma na první pohled, seznam úkolů ze všech modulů, oznámení, aktivita, statistiky v čase, cíle a jedno hledání ve všem
+- Mapa: mapa hry s vrstvami plodin, růstu, půdy a pozemků, vaše stroje, sdílené značky, budovy a prodejní místa, vlastní plochy polí; filtr polí a nástroj na měření
+- Kalendář: měsíce setí a sklizně všech plodin, vaše pole během roku, tento měsíc, příštích 12 měsíců, sdílené připomínky, předpověď počasí s okny pro postřik a sklizeň
+- Pole: každé pole s plodinou, růstem, hnojením, vápnem, plevelem a kameny; údaje o půdě s Precision Farming; historie; pozemky; co každá sklizeň přinesla na hektar
+- Polní práce: co které pole potřebuje dál, proč a kdy; sdílený plán ošetření, hotové práce, vlastní pravidla, potřebné osivo a hnojivo, pracovní čas s vašimi stroji
+- Osevní plán: plánování na pět let pro každé pole, rady ke střídání plodin a jejich zdůvodnění, poptávka krmiva a výroby, prognóza výnosu a příjmů, návrhy s meziplodinami, kalendář plánu
+- Zvířata: stáje, stáda, zbývající krmivo a voda, produkty, rozmnožování, produktivita, denní historie, plánovač krmiva se směsnými dávkami
+- Výroba: výrobny, recepty, zásoby, zisk za hodinu, odkud pochází každá surovina, denní analýza
+- Sklady: veškeré zboží na farmě, podle místa, silážní jámy, palety a balíky, nádrže, historie, kdy dojde krmivo a suroviny
+- Stroje: vozový park se stavem, palivem a hodnotou; které stroje jsou volné a nejlepší sestava pro každou práci, kde jsou, oprava, lakování, pomocníci, historie, náklady
+- Zakázky: dostupné zakázky seřazené podle zisku za hodinu, probíhající a dokončené s čistým výsledkem, nástěnka zakázek
+- Ekonomika: zůstatek s prognózou peněžních toků, příjmy a výdaje, historie po měsících, ziskovost podle oblastí, rozpočty, úvěr, hodnota farmy
+- Trh: nejlepší ceny a kde prodat, poradce prodeje (kde a kdy), hodnota vašich zásob, historie a srovnání cen, mimořádné poptávky
+- Multiplayer: hráči, farmy, sdílená nástěnka úkolů, aktivita, role a oprávnění, přehled serveru pro adminy
+- Nastavení: deset motivů a barvy zvýraznění, HUD, oznámení, menu, jazyk, herní nastavení uložené hry, aktivní mody, nastavení všech modulů
+
+HUD: zůstatek, nejnaléhavější upozornění, pole, na kterém stojíte, co dělá váš stroj a nejbližší pole, které potřebuje práci.
+Precision Farming: typ půdy, pH a dusík se zobrazují v seznamu polí, v podrobnostech pole, na mapě a v HUD, když je DLC aktivní.
+Multiplayer: podporován. Osevní plán, nástěnka úkolů, značky na mapě, plán ošetření, připomínky, cíle, rozpočty a plochy polí patří farmě a ukládá je server; měnit je mohou jen hráči dané farmy (nebo admin). Server také vede deníky peněz, sklizní, strojů a zásob farmy, takže všichni hráči farmy vidí stejnou historii.
+
+Changelog 1.2.0.0:
+- 25 dalších jazyků, celkem 27 (nové překlady: opravy jsou na GitHubu vítány)
+
+Changelog 1.1.0.0:
+- 39 nových karet, celkem 105: statistiky, cíle a hledání v Domů; objekty a plochy polí na Mapě; rok, připomínky a počasí v Kalendáři; analýza sklizní polí; plán ošetření, hotové práce, pravidla a vstupy; kalendář, zdůvodnění a nastavení osevního plánu; produktivita, historie a plánovač krmiva u zvířat; řetězce a analýza výroby; nádrže, historie a prognóza skladů; dostupnost, poloha a historie strojů; zakázky podle zisku za hodinu a nástěnka zakázek; historie, ziskovost a rozpočty v ekonomice; poradce prodeje a srovnání cen; role a admin v multiplayeru; nastavení hry, integrace a modulů
+- Plochy polí: slučování polí, vyřezávání ploch, kreslení vlastních polí, poznámky a popisky na mapě
+- Deníky serveru: peníze, sklizně, stroje, zvířata, výrobu a zásoby zaznamenává server pro celou farmu
+- Mapa: legenda také přepíná překryvy a filtruje pole; vrstvy Precision Farming a odběr půdních vzorků; nástroj na měření
+- HUD: co dělá váš stroj a nejbližší práce na poli
+- Vlastní nastavení jazyka FarmOps

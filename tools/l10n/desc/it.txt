@@ -1,0 +1,35 @@
+Descrizione: una sola finestra per gestire tutta la fattoria. Campi e i loro prossimi lavori, un piano colture a cinque anni, il calendario colture, animali, produzioni, deposito, macchine, contratti, denaro e prezzi, con una mappa e un piccolo HUD.
+Tasti: Alt+C apre e chiude la finestra di FarmOps. Controller: nessun tasto predefinito, impostalo in Impostazioni > Comandi ("FarmOps").
+GitHub: https://github.com/DTM-Mods/FS25_FarmOps
+
+Moduli:
+- Home: la fattoria a colpo d'occhio, una lista di cose da fare da ogni modulo, notifiche, attività, statistiche nel tempo, obiettivi e una ricerca su tutto
+- Mappa: la mappa del gioco con i livelli colture, crescita, suolo e terreni, le tue macchine, segnaposto condivisi, edifici e punti vendita, le tue aree dei campi; filtro dei campi e uno strumento di misura
+- Calendario: mesi di semina e raccolta di ogni coltura, i tuoi campi durante l'anno, questo mese, i prossimi 12 mesi, promemoria condivisi, le previsioni meteo con le finestre per irrorare e raccogliere
+- Campi: ogni campo con coltura, crescita, fertilizzante, calce, erbacce e pietre; dati del suolo con Precision Farming; storico; terreni; quanto ha reso ogni raccolto per ettaro
+- Lavorazioni: di cosa ha bisogno ogni campo, perché e quando; un piano trattamenti condiviso, lavori fatti, regole tue, il seme e il fertilizzante necessari, il tempo di lavoro con le tue macchine
+- Piano colture: pianifica cinque anni per campo, consigli sulla rotazione e il perché, fabbisogno di mangime e produzioni, previsione di resa e di entrate, suggerimenti con colture intercalari, un calendario del piano
+- Animali: stalle, mandrie, cibo e acqua rimasti, prodotti, riproduzione, produttività, storico giornaliero, un piano razioni con razioni miste
+- Produzione: produzioni, ricette, scorte, profitto all'ora, da dove viene ogni ingrediente, analisi giornaliera
+- Deposito: ogni merce della fattoria, per luogo, silos a trincea, pallet e balle, serbatoi, storico, quando finiscono mangimi e ingredienti
+- Macchine: il parco macchine con stato, carburante e valore; quali macchine sono libere e l'abbinamento migliore per ogni lavoro, dove si trovano, riparazione, riverniciatura, aiutanti, storico, costi
+- Contratti: contratti disponibili classificati per profitto all'ora, quelli in corso e conclusi con il loro risultato netto, la bacheca dei contratti
+- Economia: saldo con previsione di cassa, entrate e uscite, storico mese per mese, redditività per settore, budget, prestito, valore della fattoria
+- Mercato: prezzi migliori e dove vendere, un consulente di vendita (dove e quando), il valore delle tue scorte, storico e confronto dei prezzi, domande speciali
+- Multigiocatore: giocatori, fattorie, una bacheca compiti condivisa, attività, ruoli e permessi, una panoramica del server per gli admin
+- Impostazioni: dieci temi e colori d'accento, HUD, notifiche, menu, lingua, le impostazioni di gioco del salvataggio, mod attive, le impostazioni di ogni modulo
+
+HUD: saldo, l'avviso più urgente, il campo su cui ti trovi, cosa sta facendo la tua macchina e il campo più vicino che ha bisogno di lavoro.
+Precision Farming: tipo di suolo, pH e azoto compaiono nell'elenco dei campi, nei dettagli del campo, sulla mappa e nell'HUD quando il DLC è attivo.
+Multigiocatore: supportato. Piano colture, bacheca compiti, segnaposto, piano trattamenti, promemoria, obiettivi, budget e aree dei campi appartengono alla fattoria e vengono salvati dal server; solo i giocatori della fattoria (o un admin) possono modificarli. Il server tiene anche i registri di denaro, raccolti, macchine e scorte della fattoria, così ogni giocatore della fattoria vede lo stesso storico.
+
+Changelog 1.2.0.0:
+- 25 lingue in più, 27 in tutto (traduzioni nuove: le correzioni sono benvenute su GitHub)
+
+Changelog 1.1.0.0:
+- 39 nuove schede, 105 in tutto: statistiche, obiettivi e ricerca in Home; oggetti e aree dei campi nella Mappa; anno, promemoria e meteo nel Calendario; analisi dei raccolti dei campi; piano trattamenti, lavori fatti, regole e materiali; calendario, motivi e impostazioni del piano colture; produttività, storico e piano razioni degli animali; filiere e analisi della produzione; serbatoi, storico e previsione del deposito; disponibilità, posizione e storico delle macchine; contratti per profitto all'ora e la bacheca dei contratti; storico, redditività e budget dell'economia; consulente di vendita e confronto prezzi; ruoli e admin del multigiocatore; impostazioni di gioco, integrazioni e impostazioni dei moduli
+- Aree dei campi: unisci campi, ritaglia aree, disegna campi tuoi, note ed etichette sulla mappa
+- Registri del server: denaro, raccolti, macchine, animali, produzioni e scorte vengono registrati dal server per tutta la fattoria
+- Mappa: la legenda attiva anche le sovrapposizioni e filtra i campi; livelli di Precision Farming e campionamento del suolo; strumento di misura
+- HUD: cosa sta facendo la tua macchina e il lavoro più vicino su un campo
+- Impostazione della lingua propria di FarmOps

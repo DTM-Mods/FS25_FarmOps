@@ -1,0 +1,35 @@
+Description: One window for running the whole farm. Fields and their next jobs, a five-year crop plan, the crop calendar, animals, productions, storage, machines, contracts, money and prices, with a map and a small HUD.
+Hotkeys: Alt+C opens and closes the FarmOps window. Controller: none by default, set it under Settings > Controls ("FarmOps").
+GitHub: https://github.com/DTM-Mods/FS25_FarmOps
+
+Modules:
+- Home: the farm at a glance, a to-do list from every module, notifications, activity, statistics over time, goals and one search over everything
+- Map: the game's map with crop, growth, soil and farmland layers, your machines, shared pins, buildings and selling points, your own field areas; field filter and a measure tool
+- Calendar: sowing and harvest months of every crop, your fields over the year, this month, the next 12 months, shared reminders, the weather forecast with spraying and harvest windows
+- Fields: every field with crop, growth, fertilizer, lime, weeds and stones; soil data with Precision Farming; history; farmlands; what each harvest brought per hectare
+- Field work: what each field needs next, why and when; a shared treatment plan, done work, your own rules, the seed and fertilizer it takes, the work time with your machines
+- Crop plan: plan five years per field, rotation advice and why, feed and production demand, yield and income forecast, suggestions with catch crops, a plan calendar
+- Animals: barns, herds, feed and water left, products, breeding, productivity, daily history, a feed planner with mixed rations
+- Production: productions, recipes, stock, profit per hour, where every input comes from, daily analysis
+- Storage: every good on the farm, by place, bunker silos, pallets and bales, tanks, history, when feed and inputs run out
+- Machines: the fleet with condition, fuel and value; which machines are free and the best set for each job, where they are, repair, repaint, helpers, history, costs
+- Contracts: available contracts ranked by profit per hour, running and finished ones with their net result, the contract board
+- Economy: balance with a cash-flow forecast, income and expenses, month by month history, profitability per area, budgets, loan, farm value
+- Market: best prices and where to sell, a sell advisor (where and when), your stock's value, price history and comparison, special demands
+- Multiplayer: players, farms, a shared task board, activity, roles and permissions, a server overview for admins
+- Settings: ten themes and accent colours, HUD, notifications, menu, language, the savegame's game settings, active mods, every module's settings
+
+HUD: balance, the most urgent alert, the field you stand on, what your machine is doing and the nearest field that needs work.
+Precision Farming: soil type, pH and nitrogen show in the field list, field details, the map and the HUD when the DLC is active.
+Multiplayer: supported. The crop plan, task board, map pins, treatment plan, reminders, goals, budgets and field areas belong to the farm and are saved by the server; only the farm's own players (or an admin) can change them. The server also keeps the farm's money, harvest, machine and stock logs, so every player of the farm sees the same history.
+
+Changelog 1.2.0.0:
+- 25 more languages, 27 in all (new translations: corrections are welcome on GitHub)
+
+Changelog 1.1.0.0:
+- 39 new tabs, 105 in all: Home statistics, goals and search; Map objects and field areas; Calendar year, reminders and weather; field harvest analysis; treatment plan, done work, rules and inputs; crop plan calendar, reasons and settings; animal productivity, history and feed planner; production chains and analysis; storage tanks, history and forecast; machine availability, location and history; contracts by profit per hour and the contract board; economy history, profitability and budgets; sell advisor and price comparison; multiplayer roles and admin; game, integrations and module settings
+- Field areas: merge fields, cut out areas, draw your own fields, notes and labels on the map
+- Server logs: money, harvests, machines, animals, productions and stock are recorded by the server for the whole farm
+- Map: the legend also switches overlays and filters fields; Precision Farming layers and soil sampling; measure tool
+- HUD: what your machine is doing and the nearest field job
+- FarmOps's own language setting
