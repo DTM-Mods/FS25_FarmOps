@@ -98,3 +98,84 @@ end
 function FONotify.clear()
     FONotify.list = {}
 end
+
+---------------------------------------------------------------------------------------------------------------------
+-- File: modSettings/FS25_FarmOps/notifications/<savegame>.xml (this PC; the centre survives quitting)
+---------------------------------------------------------------------------------------------------------------------
+
+function FONotify.getPath()
+    return FarmOps.getSettingsFolder() .. "notifications/" .. FarmOps.getSavegameKey() .. ".xml"
+end
+
+local SAVED = {"key", "category", "title", "text", "module", "tab", "rowKey", "icon"}
+
+function FONotify.load()
+    FONotify.reset()
+    local path = FONotify.getPath()
+    if XMLFile == nil or fileExists == nil or not fileExists(path) then
+        return
+    end
+    local xml = XMLFile.loadIfExists("foNotify", path)
+    if xml == nil then
+        return
+    end
+    local i = 0
+    while true do
+        local k = string.format("notifications.n(%d)", i)
+        local title = xml:getString(k .. "#title")
+        if title == nil then
+            break
+        end
+        local entry = {severity = xml:getInt(k .. "#severity") or 2, read = xml:getBool(k .. "#read") or false,
+            stamp = {year = xml:getInt(k .. "#y") or 1, period = xml:getInt(k .. "#m") or 1, day = xml:getInt(k .. "#d") or 1,
+                     hour = xml:getInt(k .. "#h") or 0, minute = xml:getInt(k .. "#min") or 0}}
+        for _, key in ipairs(SAVED) do
+            entry[key] = xml:getString(k .. "#" .. key)
+        end
+        if entry.rowKey ~= nil and tonumber(entry.rowKey) ~= nil then
+            entry.rowKey = tonumber(entry.rowKey)
+        end
+        entry.stamp.dayInPeriod = entry.stamp.day
+        table.insert(FONotify.list, entry)
+        if entry.key ~= nil then
+            FONotify.seen[entry.key] = xml:getInt(k .. "#seenDay")
+        end
+        i = i + 1
+    end
+    xml:delete()
+end
+
+function FONotify.save()
+    if XMLFile == nil then
+        return
+    end
+    if createFolder ~= nil then
+        createFolder(FarmOps.getSettingsFolder())
+        createFolder(FarmOps.getSettingsFolder() .. "notifications/")
+    end
+    local xml = XMLFile.create("foNotify", FONotify.getPath(), "notifications")
+    if xml == nil then
+        return
+    end
+    for i, entry in ipairs(FONotify.list) do
+        local k = string.format("notifications.n(%d)", i - 1)
+        for _, key in ipairs(SAVED) do
+            if entry[key] ~= nil then
+                xml:setString(k .. "#" .. key, tostring(entry[key]))
+            end
+        end
+        xml:setInt(k .. "#severity", entry.severity or 2)
+        xml:setBool(k .. "#read", entry.read == true)
+        local s = entry.stamp or {}
+        xml:setInt(k .. "#y", s.year or 1)
+        xml:setInt(k .. "#m", s.period or 1)
+        xml:setInt(k .. "#d", s.dayInPeriod or s.day or 1)
+        xml:setInt(k .. "#h", s.hour or 0)
+        xml:setInt(k .. "#min", s.minute or 0)
+        if entry.key ~= nil and FONotify.seen[entry.key] ~= nil then
+            xml:setInt(k .. "#seenDay", FONotify.seen[entry.key])
+        end
+    end
+    xml:save()
+    xml:delete()
+end

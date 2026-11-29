@@ -49,6 +49,21 @@ for _, def in ipairs(FOSettings.DEFS) do
     FOSettings.byKey[def.key] = def
 end
 
+-- a module's own setting (call when its script loads, before the savegame): def like the ones above;
+-- group = the module's id puts it on Settings > Modules. Returns the def.
+function FOSettings.register(def)
+    assert(def.key ~= nil and def.kind ~= nil, "a setting needs key and kind")
+    if FOSettings.byKey[def.key] == nil then
+        table.insert(FOSettings.DEFS, def)
+    end
+    FOSettings.byKey[def.key] = def
+    local s = FarmOps.settings
+    if s ~= nil and s[def.key] == nil then
+        s[def.key] = def.default
+    end
+    return def
+end
+
 function FOSettings.defaults()
     local s = {hiddenModules = {}, lastModule = "home", lastTab = {}}
     for _, def in ipairs(FOSettings.DEFS) do

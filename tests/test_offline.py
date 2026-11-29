@@ -307,6 +307,54 @@ lua.execute("""
 check(len(lua.eval("broadcasted")) == 0, "the server refuses changes to another farm")
 lua.execute("g_currentMission.missionDynamicInfo.isMultiplayer = false")
 
+# server logs: append, daily sampler, save / load, a client fetching its farm's entries (and not another farm's)
+lua.execute("""
+    FOServerLog.register("testLog", {max = 3})
+    for i = 1, 5 do FOServerLog.append("testLog", 1, {amount = i * 10, note = "a;b=c%d"}) end
+    FOServerLog.addDailySampler("testDaily", function(farmId) return {farm = farmId} end)
+    FOServerLog.lastDay = nil
+    FOServerLog.update(1)
+    FOServerLog.save(); FOServerLog.load()
+""")
+entries = lua.eval("FOServerLog.get('testLog', 1)")
+check(len(entries) == 3 and entries[1].amount == 30 and entries[3].note == "a;b=c%d", "server log keeps the newest entries, escapes text",
+      f"{len(entries)}")
+check(len(lua.eval("FOServerLog.get('testDaily', 1)")) == 1 and len(lua.eval("FOServerLog.get('testDaily', 2)")) == 1,
+      "daily sampler runs once for every farm")
+lua.execute("""
+    streamReset()
+    local q = FOLogRequestEvent.new("testLog", 1, 3)
+    q:writeStream(1, {})
+    local r = FOLogRequestEvent.emptyNew()
+    sentBack = {}
+    r:readStream(1, {getIsServer = function() return false end, userId = 2, sendEvent = function(_, e) sentBack[#sentBack + 1] = e end})
+    deniedCount = #sentBack
+    streamReset()
+    q:writeStream(1, {})
+    r = FOLogRequestEvent.emptyNew()
+    r:readStream(1, {getIsServer = function() return false end, userId = 1, sendEvent = function(_, e) sentBack[#sentBack + 1] = e end})
+    streamReset()
+    sentBack[1]:writeStream(1, {})
+    local d = FOLogDataEvent.emptyNew()
+    d:readStream(1, {getIsServer = function() return true end})
+    gotEntries = #d.entries
+""")
+check(lua.eval("deniedCount") == 0, "server log: another farm's player gets nothing")
+check(lua.eval("gotEntries") == 2, "server log: own farm's newer entries come over the network", str(lua.eval("gotEntries")))
+
+# a tab added from another file, a module's own setting, notifications saved
+lua.execute("""
+    FarmOps.addTab("fields", {id = "testTab", build = function() return {rows = {}} end}, "list")
+    FOSettings.register({key = "testSetting", kind = "bool", default = true, group = "fields"})
+    FONotify.list = {{key = "k1", severity = 2, title = "Saved note", text = "t", read = false, stamp = FarmOps.now()}}
+    FONotify.save(); FONotify.load()
+""")
+fields_tabs = lua.eval("FarmOps.getModule('fields').tabs")
+check(fields_tabs[2].id == "testTab", "addTab puts a tab behind the named one")
+check(lua.eval("FOSettings.get('testSetting')") is True, "a registered setting has its default")
+check(len(lua.eval("FONotify.list")) == 1 and lua.eval("FONotify.list[1].title") == "Saved note", "notifications survive save/load")
+lua.execute("table.remove(FarmOps.getModule('fields').tabs, 2)")
+
 # repair / repaint only at a workshop unless the setting allows anywhere
 at_ws = lua.eval("""(function()
     FOData.invalidate()

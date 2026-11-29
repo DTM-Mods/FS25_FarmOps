@@ -195,3 +195,52 @@ every row a unique key, and every text key must exist (also keys built at run ti
 domain in `tests/fake/<area>.lua` (placeables in `g_currentMission.placeableSystem.placeables`, vehicles in
 `g_currentMission.vehicleSystem.vehicles`, managers as globals), with realistic variety (e.g. one barn low on food).
 Then `python tools/make_l10n.py --check` must list no missing text.
+
+
+## Building blocks added in the parity round
+
+The mod is **FarmOps** (was Farm Assist): Lua tables `FarmOps` / `FO<Name>`, text keys `fo_<key>`, files `scripts/FO*.lua`.
+
+- **Tabs from another file**: `FarmOps.addTab(moduleId, {id = "analysis", build = fn}, "afterTabId")`. A module shows
+  at most **8 tabs** (window limit); the title text is `tab_<module>_<tab>`. Existing tab ids never change (links).
+- **A module's own settings**: `FOSettings.register({key = "workFertThreshold", kind = "choice", default = 2,
+  choices = {1, 2, 3}, group = "<moduleId>", show = fn})` when the script loads; `FOSettings.get(key)`. Texts
+  `set_<key>` and `set_<key>_desc`. Settings > Modules lists every setting whose group is a module id.
+- **Farm data shared through the server** (like the crop plan): `FOShared.registerKind(kind, {max = 200,
+  validate = function(record, data, senderFarmId, isAdmin) return true end})` when the script loads, then
+  `FOShared.put(kind, gid or nil, data)`, `FOShared.remove(kind, gid)`, `FOShared.get(kind, gid)`,
+  `FOShared.list(kind)` (copies with `.gid`). `data` is a flat table of strings / numbers / booleans. Saved with the
+  savegame, sent to joining players, only the farm's players (or an admin) can change it. `put` returns false when
+  refused locally; in multiplayer the change shows after the server echoes it (rebuild a moment later).
+- **Logs the server keeps** (history that is complete even while no player was online):
+  `FOServerLog.register(name, {max = 2000})`; on the server / in single player `FOServerLog.append(name, farmId,
+  entry)` (entry = flat table; gets `.seq` and `.day`); `FOServerLog.addDailySampler(name, function(farmId) return
+  entry end)` runs once per in-game day for every farm - it must read THAT farm's data (pass farmId to the readers,
+  never `FarmOps.getFarmId()`); anywhere `FOServerLog.get(name, farmId)` (a client gets what it has and fetches newer
+  entries in the background; the view simply shows what is there).
+- **Game hooks**: `Utils.appendedFunction` / `prependedFunction` / `overwrittenFunction` on a game class, in your own
+  file, at load time, with nil checks (`if Class ~= nil and Class.fn ~= nil then`). Never change the original's
+  arguments or results; never let an error out of your part (check every value). Server-only work checks
+  `FarmOps.isServer() or not FarmOps.isMultiplayer()`.
+- **Map tools**: a map view may set `map.onClick = function(x, z, ctx) ... end` (gets every click instead of `pick`;
+  return true to rebuild or a row key to select) and `map.shapes = {{points = {{x, z}, ...}, color = role,
+  closed = bool, label = text, vertices = bool}}` (dotted outlines drawn over the map).
+- **Field areas**: `FOFieldAreas.postProcess(list)` (if defined) gets every field info after reading and returns the
+  list to use: merge fields, subtract excluded areas, add own drawn fields.
+- **Own language**: `FarmOps.languageTexts = {["fo_key"] = "text", ...}` makes `FarmOps.text` use those texts first.
+- `FarmOps.guard(name, fn, ...)` runs fn and catches an error (logged); use it around anything risky in hooks.
+
+## Who owns which files in the parity round
+
+| Area | Files (create / edit only these) |
+|------|-----------|
+| Economy + Market | `data/FOEconomy.lua`, `data/FOMarket.lua`, `data/FOMoneyLog.lua`, `views/FOViewEconomy.lua`, `views/FOViewMarket.lua`, `tools/l10n/economy.py`, `market.py`, `tests/fake/economy.lua`, `market.lua` |
+| Fields + Field work + Crop plan | `data/FOFields.lua`, `data/FOCrops.lua`, `data/FOHarvestLog.lua`, `data/FOTreatments.lua`, `views/FOViewFields.lua`, `FOViewWork.lua`, `FOViewPlan.lua`, `tools/l10n/fields.py`, `work.py`, `plan.py`, `tests/fake/fields.lua` |
+| Map + Precision Farming + HUD | `gui/FOMap.lua`, `views/FOViewMap.lua`, `data/FOPF.lua`, `data/FOMapLayers.lua`, `FOHud.lua`, `tools/l10n/map.py`, `hud.py`, `tests/fake/map.lua` |
+| Field areas | `data/FOFieldAreas.lua`, `views/FOViewAreas.lua`, `tools/l10n/areas.py`, `tests/fake/areas.lua` |
+| Animals + Production + Storage | `data/FOAnimals.lua`, `FOProduction.lua`, `FOStorage.lua`, `FOSnapshots.lua`, their views, `tools/l10n/animals.py`, `production.py`, `storage.py`, their fakes |
+| Machines + Contracts | `data/FOFleet.lua`, `FOContracts.lua`, `FOFleetLog.lua`, their views, `tools/l10n/machines.py`, `contracts.py`, their fakes |
+| Home + Calendar + Multiplayer + Settings | `views/FOViewHome.lua`, `FOViewCalendar.lua`, `FOViewMultiplayer.lua`, `FOViewSettings.lua`, `data/FOPlayers.lua`, `FOReminders.lua`, `FOIntegrations.lua`, `tools/l10n/home.py`, `calendar.py`, `multiplayer.py`, `settings.py`, their fakes |
+
+Everything else (core, screen, shared store, server log, events, settings core, history, notify, layout, fakegame,
+tests runner, core.py texts) is the lead's: ask in your report instead of editing.

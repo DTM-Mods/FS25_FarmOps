@@ -513,6 +513,46 @@ function FOMap.draw(screen, area, mapView)
             end
         end
     end
+    -- shapes of the view: {{points = {{x, z}, ...}, color = role, closed = bool, label = text, vertices = bool}, ...}
+    for _, shape in ipairs(mapView.shapes or {}) do
+        local points = shape.points or {}
+        local r, g, b = FarmOps.getColor(shape.color or "accent")
+        local n = #points
+        local last = shape.closed and n or n - 1
+        for i = 1, last do
+            local a, c = points[i], points[i % n + 1]
+            local sx1, sy1 = toScreen(area, a[1], a[2])
+            local sx2, sy2 = toScreen(area, c[1], c[2])
+            local dx, dy = sx2 - sx1, (sy2 - sy1) * (px / py)
+            local steps = math.min(400, math.max(1, math.floor(math.sqrt(dx * dx + dy * dy) / (7 * px))))
+            for k = 0, steps - 1 do
+                local t = k / steps
+                local qx, qy = sx1 + (sx2 - sx1) * t, sy1 + (sy2 - sy1) * t
+                if inside(area, qx, qy) then
+                    drawDot(qx, qy, 5 * px, 5 * py, r, g, b, 1)
+                end
+            end
+        end
+        if shape.vertices ~= false then
+            for _, point in ipairs(points) do
+                local sx, sy = toScreen(area, point[1], point[2])
+                if inside(area, sx, sy) then
+                    drawDot(sx, sy, 12 * px, 12 * py, 0, 0, 0, 0.7)
+                    drawDot(sx, sy, 8 * px, 8 * py, r, g, b, 1)
+                end
+            end
+        end
+        if shape.label ~= nil and n > 0 then
+            local cx, cz = 0, 0
+            for _, point in ipairs(points) do
+                cx, cz = cx + point[1], cz + point[2]
+            end
+            local sx, sy = toScreen(area, cx / n, cz / n)
+            if inside(area, sx, sy) then
+                drawLabel(sx, sy, 13 * py, shape.label, 1, 1, 1, 1, true)
+            end
+        end
+    end
     -- the player
     local x, z = FarmOps.getPlayerPosition()
     if x ~= nil then
@@ -582,10 +622,25 @@ end
 function FOMap.pick(screen, area, posX, posY)
     local view = screen.view
     local mapView = view ~= nil and view.map or nil
-    if mapView == nil or mapView.pick == nil then
+    if mapView == nil then
         return
     end
     local x, z = toWorld(area, posX, posY)
+    -- a drawing tool (e.g. an area being drawn): the click goes to the view; true = build the view again,
+    -- anything else = the row key to select
+    if mapView.onClick ~= nil then
+        local ok, result = FarmOps.guard("map click", mapView.onClick, x, z, screen.ctx)
+        if ok and result == true then
+            FOData.invalidate()
+            screen:rebuild(true)
+        elseif ok and result ~= nil then
+            screen:selectRowKey(result)
+        end
+        return
+    end
+    if mapView.pick == nil then
+        return
+    end
     local ok, key = FarmOps.guard("map pick", mapView.pick, x, z, screen.ctx)
     if ok and key ~= nil then
         screen:selectRowKey(key)

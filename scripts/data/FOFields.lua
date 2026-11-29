@@ -279,6 +279,10 @@ function FOFields.getAll()
             end
         end
         FarmOps.sortBy(list, function(f) return f.number end)
+        -- merged fields, excluded areas, own fields drawn on the map (FOFieldAreas, when it is there)
+        if FOFieldAreas ~= nil and FOFieldAreas.postProcess ~= nil then
+            list = FOFieldAreas.postProcess(list) or list
+        end
         FOFields.index = {}
         for _, info in ipairs(list) do
             if info.id ~= nil then

@@ -60,6 +60,9 @@ Mehrspieler: unterstützt. Anbauplan, Aufgabentafel und Kartenmarkierungen gehö
         <sourceFile filename="scripts/FarmOps.lua"/>
         <sourceFile filename="scripts/FOSettings.lua"/>
         <sourceFile filename="scripts/data/FOData.lua"/>
+        <sourceFile filename="scripts/FOShared.lua"/>
+        <sourceFile filename="scripts/FOEvents.lua"/>
+        <sourceFile filename="scripts/FOServerLog.lua"/>
         <sourceFile filename="scripts/data/FOCrops.lua"/>
         <sourceFile filename="scripts/data/FOPF.lua"/>
         <sourceFile filename="scripts/data/FOFields.lua"/>
@@ -71,8 +74,15 @@ Mehrspieler: unterstützt. Anbauplan, Aufgabentafel und Kartenmarkierungen gehö
         <sourceFile filename="scripts/data/FOEconomy.lua"/>
         <sourceFile filename="scripts/data/FOMarket.lua"/>
         <sourceFile filename="scripts/data/FOPlayers.lua"/>
-        <sourceFile filename="scripts/FOShared.lua"/>
-        <sourceFile filename="scripts/FOEvents.lua"/>
+        <sourceFile filename="scripts/data/FOMoneyLog.lua"/>
+        <sourceFile filename="scripts/data/FOHarvestLog.lua"/>
+        <sourceFile filename="scripts/data/FOTreatments.lua"/>
+        <sourceFile filename="scripts/data/FOMapLayers.lua"/>
+        <sourceFile filename="scripts/data/FOFieldAreas.lua"/>
+        <sourceFile filename="scripts/data/FOSnapshots.lua"/>
+        <sourceFile filename="scripts/data/FOFleetLog.lua"/>
+        <sourceFile filename="scripts/data/FOReminders.lua"/>
+        <sourceFile filename="scripts/data/FOIntegrations.lua"/>
         <sourceFile filename="scripts/FOHistory.lua"/>
         <sourceFile filename="scripts/FONotify.lua"/>
         <sourceFile filename="scripts/FOHud.lua"/>
@@ -94,6 +104,7 @@ Mehrspieler: unterstützt. Anbauplan, Aufgabentafel und Kartenmarkierungen gehö
         <sourceFile filename="scripts/views/FOViewMarket.lua"/>
         <sourceFile filename="scripts/views/FOViewMultiplayer.lua"/>
         <sourceFile filename="scripts/views/FOViewSettings.lua"/>
+        <sourceFile filename="scripts/views/FOViewAreas.lua"/>
         <sourceFile filename="scripts/FOMain.lua"/>
     </extraSourceFiles>
     <actions>

@@ -1,0 +1,1 @@
+-- FOViewAreas: placeholder, filled in by the field areas work (see docs/DEV_GUIDE.md).

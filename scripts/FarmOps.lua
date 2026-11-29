@@ -53,7 +53,11 @@ end
 function FarmOps.text(key, ...)
     local full = FarmOps.TEXT_PREFIX .. key
     local value
-    if g_i18n ~= nil and g_i18n.hasText ~= nil and g_i18n:hasText(full) then
+    -- the player's own FarmOps language (Settings), loaded from translations/translation_<lang>.xml
+    local own = FarmOps.languageTexts
+    if own ~= nil and own[full] ~= nil then
+        value = own[full]
+    elseif g_i18n ~= nil and g_i18n.hasText ~= nil and g_i18n:hasText(full) then
         value = g_i18n:getText(full)
     else
         value = key
@@ -65,7 +69,11 @@ function FarmOps.text(key, ...)
 end
 
 function FarmOps.hasText(key)
-    return g_i18n ~= nil and g_i18n.hasText ~= nil and g_i18n:hasText(FarmOps.TEXT_PREFIX .. key)
+    local full = FarmOps.TEXT_PREFIX .. key
+    if FarmOps.languageTexts ~= nil and FarmOps.languageTexts[full] ~= nil then
+        return true
+    end
+    return g_i18n ~= nil and g_i18n.hasText ~= nil and g_i18n:hasText(full)
 end
 
 -- a text of the game itself (not ours), or the fallback
@@ -501,6 +509,11 @@ function FarmOps.registerModule(def)
     assert(def.id ~= nil and def.tabs ~= nil, "module needs an id and tabs")
     def.icon = def.icon or FarmOps.MODULE_ICON[def.id] or "info"
     FarmOps.moduleById[def.id] = def
+    for _, pending in ipairs(FarmOps.pendingTabs) do
+        if pending.moduleId == def.id then
+            insertTab(def, pending.tab, pending.after)
+        end
+    end
     FarmOps.modules = {}
     for _, id in ipairs(FarmOps.MODULE_ORDER) do
         if FarmOps.moduleById[id] ~= nil then
@@ -519,6 +532,34 @@ function FarmOps.registerModule(def)
         end
     end
     return def
+end
+
+-- a tab added to another module from a different file (the module may register later): tab = {id, build},
+-- after = the tab id to put it behind (nil = at the end). Its title is the text "tab_<module>_<tab>".
+FarmOps.pendingTabs = FarmOps.pendingTabs or {}
+
+local function insertTab(module, tab, after)
+    for _, existing in ipairs(module.tabs) do
+        if existing.id == tab.id then
+            return
+        end
+    end
+    local index = #module.tabs + 1
+    for i, existing in ipairs(module.tabs) do
+        if existing.id == after then
+            index = i + 1
+        end
+    end
+    table.insert(module.tabs, index, tab)
+end
+
+function FarmOps.addTab(moduleId, tab, after)
+    local module = FarmOps.moduleById[moduleId]
+    if module == nil then
+        table.insert(FarmOps.pendingTabs, {moduleId = moduleId, tab = tab, after = after})
+        return
+    end
+    insertTab(module, tab, after)
 end
 
 function FarmOps.getModule(id)

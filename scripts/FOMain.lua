@@ -61,9 +61,13 @@ function FOListener:loadMap(name)
     end
     if FarmOps.isServer() or not FarmOps.isMultiplayer() then
         FOShared.load()
+        FOServerLog.load()
+    else
+        FOServerLog.reset()
     end
     if g_dedicatedServer == nil then
         FOHistory.load()
+        FONotify.load()
     end
     FOMain.historyTimer = FOMain.HISTORY_SAVE_INTERVAL
     FarmOps.isLoaded = true
@@ -82,6 +86,7 @@ function FOListener:update(dt)
     FOHistory.update(dt)
     FONotify.update(dt)
     FOHud.update(dt)
+    FOServerLog.update(dt)
     if FOPlayers ~= nil and FOPlayers.update ~= nil then
         FOPlayers.update(dt)
     end
@@ -91,6 +96,7 @@ function FOListener:update(dt)
         FOMain.historyTimer = FOMain.HISTORY_SAVE_INTERVAL
         if g_dedicatedServer == nil then
             FOHistory.save()
+            FONotify.save()
         end
     end
 end
@@ -108,6 +114,7 @@ function FOListener:deleteMap()
     FOSettings.save()
     if g_dedicatedServer == nil then
         FOHistory.save()
+        FONotify.save()
     end
     if FOMap ~= nil then
         FOMap.reset()
@@ -133,9 +140,11 @@ if ItemSystem ~= nil and ItemSystem.save ~= nil then
         if FarmOps.isLoaded then
             if FarmOps.isServer() or not FarmOps.isMultiplayer() then
                 FOShared.save()
+                FOServerLog.save()
             end
             if g_dedicatedServer == nil then
                 FOHistory.save()
+                FONotify.save()
             end
         end
     end)
