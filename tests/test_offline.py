@@ -1,0 +1,324 @@
+"""Offline tests for FarmAssist: the real scripts in Lua 5.1 (lupa) against a fake game (tests/fakegame.lua and
+tests/fake/*.lua) and a fake GUI built from the real gui/FarmAssistScreen.xml. No game needed.
+
+    pip install lupa
+    python tests/test_offline.py              exit code 0 = all passed
+    python tests/test_offline.py -v           also print every check
+    python tests/test_offline.py --shots      also draw every tab to previews/shots/<module>_<tab>.png
+
+What is checked:
+  - every script loads in Lua 5.1 in modDesc order; no pcall / xpcall / goto; Lua lines under 200 characters
+  - every module and tab is registered, has a title text, builds a view without an error, every row has a unique
+    key and cells that fit their column kind; every row's details build; the window draws them (fake GUI)
+  - HUD, alerts, notifications, history, settings and the shared farm data (incl. the network events) work
+  - every text key the scripts ask for exists (also the ones built at run time)
+"""
+import json
+import pathlib
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+import lupa.lua51 as lua51
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import make_l10n  # noqa: E402
+
+VERBOSE = "-v" in sys.argv
+DUMP = "--dump" in sys.argv
+SHOTS = "--shots" in sys.argv
+failures = []
+
+
+def check(cond, name, detail=""):
+    if cond:
+        if VERBOSE:
+            print("ok  ", name)
+    else:
+        failures.append(f"{name}: {detail}")
+        print("FAIL", name, detail)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# static checks
+# ---------------------------------------------------------------------------------------------------------------------
+
+moddesc = ET.parse(ROOT / "modDesc.xml").getroot()
+scripts = [e.get("filename") for e in moddesc.iter("sourceFile")]
+for rel in scripts:
+    path = ROOT / rel
+    if not path.exists():
+        check(False, f"script exists {rel}", "missing")
+        continue
+    src = path.read_text(encoding="utf-8")
+    check(re.search(r"\b(pcall|xpcall)\s*\(", src) is None, f"no pcall in {rel}")
+    check(re.search(r"\bgoto\b", src) is None, f"no goto in {rel}")
+    long = [i + 1 for i, line in enumerate(src.splitlines()) if len(line) > 200]
+    check(not long, f"lines under 200 chars in {rel}", str(long[:5]))
+
+texts, _ = make_l10n.load_tables()
+make_l10n.write(texts)
+missing_static = make_l10n.check(texts)
+check(not missing_static, "every literal text key exists", ", ".join(missing_static))
+lua_texts = {}
+for key, values in texts.items():
+    name = key if key.startswith(make_l10n.RAW_PREFIXES) else make_l10n.PREFIX + key
+    lua_texts[name] = values[0]
+    check(all(len(v) > 0 for v in values), f"text {key} not empty")
+    if len(values) > 1:
+        a = re.findall(r"%[-0-9.]*[dsf]", values[0])
+        b = re.findall(r"%[-0-9.]*[dsf]", values[1])
+        check(a == b, f"same placeholders in every language: {key}", f"{a} vs {b}")
+
+# ---------------------------------------------------------------------------------------------------------------------
+# the GUI tree for the fake GUI
+# ---------------------------------------------------------------------------------------------------------------------
+
+gui = ET.parse(ROOT / "gui" / "FarmAssistScreen.xml").getroot()
+root_el = next(e for e in gui if e.get("id") == "dialogElement")
+ids = [e.get("id") for e in gui.iter() if e.get("id")]
+check(len(ids) == len(set(ids)), "GUI ids are unique", str([i for i in ids if ids.count(i) > 1][:5]))
+
+
+def px_box(e):
+    pos, size = e.get("position"), e.get("size")
+    if pos is None or size is None or "px" not in pos or "px" not in size:
+        return None
+    x, y = (float(v.replace("px", "")) for v in pos.split())
+    w, h = (float(v.replace("px", "")) for v in size.split())
+    return [x, -y, w, h]
+
+
+def to_tree(e):
+    return {"kind": e.tag, "id": e.get("id"), "name": e.get("name"), "profile": e.get("profile"),
+            "text": e.get("text"), "px": px_box(e), "children": [to_tree(c) for c in e]}
+
+
+lua = lua51.LuaRuntime(unpack_returned_tuples=True)
+g = lua.globals()
+
+
+def lua_table(value):
+    if isinstance(value, dict):
+        return lua.table_from({k: lua_table(v) for k, v in value.items() if v is not None})
+    if isinstance(value, list):
+        return lua.table_from([lua_table(v) for v in value])
+    return value
+
+
+g.TEXTS = lua_table(lua_texts)
+g.FAKE_GUI_TREE = lua_table(to_tree(root_el))
+g.FAKE_XML = lua.table()
+
+
+def run(path):
+    src = pathlib.Path(path).read_text(encoding="utf-8")
+    fn = lua.eval("function(src, name) local f, err = loadstring(src, '@' .. name) if f == nil then error(err) end f() end")
+    fn(src, str(pathlib.Path(path).relative_to(ROOT)))
+
+
+run(ROOT / "tests" / "fakegame.lua")
+for path in sorted((ROOT / "tests" / "fake").glob("*.lua")):
+    run(path)
+for rel in scripts:
+    if (ROOT / rel).exists():
+        try:
+            run(ROOT / rel)
+        except Exception as e:  # a script that doesn't load
+            check(False, f"script loads {rel}", str(e).splitlines()[0])
+
+lua.execute("""
+    for _, l in ipairs(modListeners) do l:loadMap("test") end
+    Mission00.loadMission00Finished()
+    PlayerInputComponent.registerGlobalPlayerActionEvents({}, "PLAYER")
+""")
+
+# ---------------------------------------------------------------------------------------------------------------------
+# modules and tabs through the window
+# ---------------------------------------------------------------------------------------------------------------------
+
+EXPECTED = ["home", "map", "calendar", "fields", "work", "plan", "animals", "production", "storage", "machines",
+            "contracts", "economy", "market", "multiplayer", "settings"]
+mods = lua.eval("FarmAssist.modules")
+have = [mods[i + 1].id for i in range(len(mods))]
+for m in EXPECTED:
+    check(m in have, f"module {m} registered")
+
+check(lua.eval("FASScreen.instance ~= nil"), "screen registered")
+check(len(lua.eval("g_inputBinding.events")) > 0, "hotkey registered")
+
+lua.execute("FASScreen.open()")
+check(lua.eval("FASScreen.getIsOpen()"), "screen opens")
+
+inspect = lua.eval("""
+function(moduleId, tabId)
+    local screen = FASScreen.instance
+    local before = #errors
+    FASScreen.open(moduleId, tabId)
+    local view = screen.view
+    local out = {errors = {}, rows = 0, keys = {}, problems = {}}
+    for i = before + 1, #errors do out.errors[#out.errors + 1] = errors[i] end
+    if view == nil then out.problems[#out.problems + 1] = "no view" return out end
+    if screen.tab == nil or screen.tab.id ~= tabId then out.problems[#out.problems + 1] = "tab not selected" end
+    local kinds = {}
+    for _, col in ipairs(view.columns or {}) do
+        if col.key == nil then out.problems[#out.problems + 1] = "column without key" end
+        kinds[col.key or "?"] = col.kind or "text"
+    end
+    local seen = {}
+    for i, row in ipairs(view.rows or {}) do
+        out.rows = out.rows + 1
+        if row.key == nil then out.problems[#out.problems + 1] = "row " .. i .. " has no key"
+        elseif seen[row.key] then out.problems[#out.problems + 1] = "duplicate row key " .. tostring(row.key)
+        end
+        if row.key ~= nil then seen[row.key] = true end
+        for key, value in pairs(row.cells or {}) do
+            local kind = kinds[key]
+            if kind == "bar" and (type(value) ~= "table" or value.value == nil) then
+                out.problems[#out.problems + 1] = "bar cell " .. key .. " needs {value}"
+            elseif kind == "months" and type(value) ~= "table" then
+                out.problems[#out.problems + 1] = "months cell " .. key .. " needs a table"
+            elseif (kind == "text" or kind == "badge") and type(value) == "table" and value.text == nil then
+                out.problems[#out.problems + 1] = "cell " .. key .. " table needs .text"
+            end
+        end
+        if i <= 25 then
+            screen:setRow(row)
+        end
+    end
+    for i = before + 1, #errors do out.errors[#out.errors + 1] = errors[i] end
+    if view.empty ~= nil and string.find(view.empty, "error", 1, true) then out.problems[#out.problems + 1] = view.empty end
+    return out
+end
+""")
+
+dump = {}
+total_tabs = 0
+for i in range(len(mods)):
+    module = mods[i + 1]
+    check(lua.eval(f'FarmAssist.hasText("module_{module.id}")'), f"title text of module {module.id}")
+    for j in range(len(module.tabs)):
+        tab = module.tabs[j + 1]
+        total_tabs += 1
+        check(lua.eval(f'FarmAssist.hasText("tab_{module.id}_{tab.id}")'), f"title text of tab {module.id}/{tab.id}")
+        result = inspect(module.id, tab.id)
+        errs = list(result.errors.values())
+        probs = list(result.problems.values())
+        check(not errs, f"tab {module.id}/{tab.id} builds without errors", " | ".join(errs)[:400])
+        check(not probs, f"tab {module.id}/{tab.id} view model", " | ".join(probs)[:400])
+        if SHOTS:
+            import preview_screen
+            lua.execute("""
+                local s = FASScreen.instance
+                if s.rows[1] ~= nil and s.itemList ~= nil then s.itemList:setSelectedItem(1, 1) end
+                s:updateTopBar()
+            """)
+            preview_screen.shoot(lua, lua.eval("FASScreen.instance"), ROOT / "previews" / "shots" / f"{module.id}_{tab.id}.png")
+print(f"{len(mods)} modules, {total_tabs} tabs built")
+
+# ---------------------------------------------------------------------------------------------------------------------
+# HUD, alerts, notifications, history, settings, shared data
+# ---------------------------------------------------------------------------------------------------------------------
+
+before = len(lua.eval("errors"))
+lua.execute("FASScreen.instance:close()")
+lua.execute("g_time = g_time + 5000; FASHud.update(2000); rendered = {}; FASHud.draw()")
+rendered = list(lua.eval("rendered").values())
+check(len(rendered) > 3, "HUD draws", str(rendered[:6]))
+check(any("Field 2" in str(t) for t in rendered), "HUD shows the field under the player", str(rendered[:12]))
+
+alerts = lua.eval("FASData.getAlerts()")
+check(len(alerts) > 0, "alerts exist")
+lua.execute("FASNotify.timer = 0; FASNotify.update(1); g_time = g_time + 20000; FASData.invalidate()")
+check(len(lua.eval("FASNotify.list")) > 0, "notifications collected")
+
+lua.execute("""
+    FASHistory.sampleFields()
+    fieldDefs[3].fruit = BARLEY.index; fieldDefs[3].growth = 1; fieldDefs[3].ground = FieldGroundType.SOWN
+    g_time = g_time + 10000; FASData.invalidate()
+    FASHistory.sampleFields()
+    FASHistory.save()
+    FASHistory.load()
+""")
+check(len(lua.eval("FASHistory.getFieldEvents(3)")) > 0, "field history records a sowing and survives save/load")
+check(len(lua.eval("FASHistory.activity")) > 0, "activity log")
+
+lua.execute("""
+    FASSettings.set("theme", "night"); FASSettings.set("hudScale", 1.25); FASSettings.save()
+    FarmAssist.settings = nil; FASSettings.load()
+""")
+check(lua.eval('FarmAssist.settings.theme') == "night", "settings survive save/load")
+check(abs(lua.eval('FarmAssist.settings.hudScale') - 1.25) < 0.001, "number settings survive save/load")
+lua.execute('FASSettings.set("theme", "violet")')
+
+lua.execute("""
+    FASShared.request({kind = "plan", fieldId = 3, year = 2, crop = "BARLEY"})
+    FASShared.request({kind = "plan", fieldId = 7, year = 2, crop = "WHEAT"})
+    FASShared.request({kind = "task", op = "add", text = "Fix the fence", author = "Player One"})
+    FASShared.save(); FASShared.load()
+""")
+check(lua.eval('FASShared.getPlannedCrop(3, 2)') == "BARLEY", "plan saved and loaded")
+check(lua.eval('FASShared.getPlannedCrop(7, 2)') is None, "a farm can't plan a field it doesn't own")
+check(len(lua.eval("FASShared.getTasks(1)")) == 1, "task board saved and loaded")
+
+# network: a client sends a change, the server checks and broadcasts; a joining player gets everything
+lua.execute("""
+    g_currentMission.missionDynamicInfo.isMultiplayer = true
+    streamReset()
+    local e = FASSharedEvent.new({kind = "task", op = "add", farmId = 1, text = "From a client"})
+    e:writeStream(1, {})
+    local r = FASSharedEvent.emptyNew()
+    broadcasted = {}
+    r:readStream(1, {getIsServer = function() return false end, userId = 1})
+    streamReset()
+    local s = FASSyncEvent.new(FASShared.allRecords())
+    s:writeStream(1, {})
+    local c = FASSyncEvent.emptyNew()
+    c:readStream(1, {getIsServer = function() return true end})
+""")
+check(len(lua.eval("broadcasted")) == 1, "the server broadcasts an allowed change")
+check(len(lua.eval("FASShared.getTasks(1)")) == 2, "a joining player gets the full farm data")
+lua.execute("""
+    streamReset()
+    local e = FASSharedEvent.new({kind = "task", op = "add", farmId = 1, text = "Sneaky"})
+    e:writeStream(1, {})
+    local r = FASSharedEvent.emptyNew()
+    broadcasted = {}
+    r:readStream(1, {getIsServer = function() return false end, userId = 2})
+""")
+check(len(lua.eval("broadcasted")) == 0, "the server refuses changes to another farm")
+lua.execute("g_currentMission.missionDynamicInfo.isMultiplayer = false")
+
+# repair / repaint only at a workshop unless the setting allows anywhere
+at_ws = lua.eval("""(function()
+    FASData.invalidate()
+    local at, away
+    for _, e in ipairs(FASFleet.getAll()) do
+        if e.vehicle.rootNode.x == 20 and e.vehicle.rootNode.z == 40 then at = e.vehicle end
+        if e.vehicle.rootNode.x == -450 then away = e.vehicle end
+    end
+    FarmAssist.settings.serviceAnywhere = false
+    local a = FASFleet.canService(at)
+    local b = FASFleet.canService(away)
+    FarmAssist.settings.serviceAnywhere = true
+    local c = FASFleet.canService(away)
+    FarmAssist.settings.serviceAnywhere = false
+    return tostring(a) .. "," .. tostring(b) .. "," .. tostring(c)
+end)()""")
+check(at_ws == "true,false,true", "repair only at a workshop unless allowed anywhere", at_ws)
+
+lua.execute("FASMain:consoleInfo()")
+lua.execute("for _, l in ipairs(modListeners) do l:deleteMap() end")
+after = list(lua.eval("errors").values())[before:]
+check(not after, "no errors in HUD / alerts / history / shared / console", " | ".join(after)[:400])
+
+missing = sorted(lua.eval("missingTexts").keys())
+check(not missing, "every text key asked for at run time exists", ", ".join(missing[:40]))
+
+
+print()
+if failures:
+    print(f"{len(failures)} FAILED")
+    sys.exit(1)
+print("ALL OK")

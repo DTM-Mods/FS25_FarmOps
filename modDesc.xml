@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<modDesc descVersion="116" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
+    <author>DTM Mods, Fennell</author>
+    <version>1.0.0.0</version>
+    <title>
+        <en>Farm Assist</en>
+    </title>
+    <description>
+        <en><![CDATA[Description: One window for running the whole farm. Fields and their next jobs, a five-year crop plan, the crop calendar, animals, productions, storage, machines, contracts, money and prices, with a map and a small HUD.
+Hotkeys: Alt+C opens and closes the Farm Assist window. Controller: none by default, set it under Settings > Controls ("Farm Assist").
+GitHub: https://github.com/DTM-Mods/FS25_FarmAssist
+
+Modules:
+- Home: the farm at a glance, a to-do list from every module, notifications and an activity log
+- Map: the game's map with crop, growth, soil and farmland layers, your machines and shared map pins
+- Calendar: sowing and harvest months of every crop, your fields over the year, what fits this month
+- Fields: every field with crop, growth, fertilizer, lime, weeds and stones; soil data with Precision Farming; history; farmlands
+- Field work: what each field needs next, why, and when
+- Crop plan: plan five years per field, rotation advice, feed and production demand, yield and income forecast, suggestions
+- Animals: barns, herds, feed and water left, products, breeding
+- Production: productions, recipes, stock and profit per hour
+- Storage: every good on the farm, by location, bunker silos, pallets and bales
+- Machines: the fleet with condition, fuel and value; repair, repaint and helpers
+- Contracts: available, active and finished contracts with their net result
+- Economy: balance, income and expenses, loan, farm value
+- Market: best prices and where to sell, your stock's value, price history, special demands
+- Multiplayer: players, farms, a shared task board
+- Settings: ten themes and accent colours, HUD, notifications, hidden modules
+
+Precision Farming: soil type, pH and nitrogen show in the field list, field details and HUD when the DLC is active.
+Multiplayer: supported. The crop plan, the task board and map pins belong to the farm and are saved by the server; only the farm's own players (or an admin) can change them.]]></en>
+        <de><![CDATA[Beschreibung: Ein Fenster für den ganzen Hof. Felder und ihre nächsten Arbeiten, ein Fünf-Jahres-Anbauplan, der Anbaukalender, Tiere, Produktionen, Lager, Maschinen, Aufträge, Geld und Preise, mit Karte und kleinem HUD.
+Tastenkombinationen: Alt+C öffnet und schließt das Farm-Assist-Fenster. Controller: standardmäßig keine Belegung, unter Einstellungen > Steuerung festlegen ("Farm Assist").
+GitHub: https://github.com/DTM-Mods/FS25_FarmAssist
+
+Module:
+- Start: der Hof auf einen Blick, eine Aufgabenliste aus allen Modulen, Meldungen und ein Aktivitätsprotokoll
+- Karte: die Karte des Spiels mit Ebenen für Früchte, Wachstum, Boden und Grundstücke, deinen Maschinen und gemeinsamen Markierungen
+- Kalender: Saat- und Erntemonate jeder Frucht, deine Felder übers Jahr, was in diesen Monat passt
+- Felder: jedes Feld mit Frucht, Wachstum, Dünger, Kalk, Unkraut und Steinen; Bodendaten mit Precision Farming; Verlauf; Grundstücke
+- Feldarbeit: was jedes Feld als Nächstes braucht, warum und wann
+- Anbauplan: fünf Jahre pro Feld planen, Fruchtfolge-Tipps, Bedarf für Tiere und Produktionen, Ertrags- und Erlösprognose, Vorschläge
+- Tiere: Ställe, Herden, Futter und Wasser, Erzeugnisse, Zucht
+- Produktion: Produktionen, Rezepte, Bestand und Gewinn pro Stunde
+- Lager: alle Waren des Hofs, nach Ort, Fahrsilos, Paletten und Ballen
+- Maschinen: der Fuhrpark mit Zustand, Kraftstoff und Wert; Reparieren, Lackieren und Helfer
+- Aufträge: verfügbare, laufende und erledigte Aufträge mit ihrem Ergebnis
+- Finanzen: Kontostand, Einnahmen und Ausgaben, Kredit, Hofwert
+- Markt: beste Preise und wo verkaufen, Wert deiner Bestände, Preisverlauf, Sonderbedarf
+- Mehrspieler: Spieler, Höfe, eine gemeinsame Aufgabentafel
+- Einstellungen: zehn Designs und Akzentfarben, HUD, Meldungen, ausgeblendete Module
+
+Precision Farming: Bodenart, pH-Wert und Stickstoff erscheinen in der Feldliste, den Felddetails und im HUD, wenn das DLC aktiv ist.
+Mehrspieler: unterstützt. Anbauplan, Aufgabentafel und Kartenmarkierungen gehören dem Hof und werden vom Server gespeichert; ändern können sie nur die Spieler des Hofs (oder ein Admin).]]></de>
+    </description>
+    <iconFilename>icon_FarmAssist.dds</iconFilename>
+    <multiplayer supported="true"/>
+    <l10n filenamePrefix="translations/translation"/>
+    <extraSourceFiles>
+        <sourceFile filename="scripts/FarmAssist.lua"/>
+        <sourceFile filename="scripts/FASSettings.lua"/>
+        <sourceFile filename="scripts/data/FASData.lua"/>
+        <sourceFile filename="scripts/data/FASCrops.lua"/>
+        <sourceFile filename="scripts/data/FASPF.lua"/>
+        <sourceFile filename="scripts/data/FASFields.lua"/>
+        <sourceFile filename="scripts/data/FASAnimals.lua"/>
+        <sourceFile filename="scripts/data/FASProduction.lua"/>
+        <sourceFile filename="scripts/data/FASStorage.lua"/>
+        <sourceFile filename="scripts/data/FASFleet.lua"/>
+        <sourceFile filename="scripts/data/FASContracts.lua"/>
+        <sourceFile filename="scripts/data/FASEconomy.lua"/>
+        <sourceFile filename="scripts/data/FASMarket.lua"/>
+        <sourceFile filename="scripts/data/FASPlayers.lua"/>
+        <sourceFile filename="scripts/FASShared.lua"/>
+        <sourceFile filename="scripts/FASEvents.lua"/>
+        <sourceFile filename="scripts/FASHistory.lua"/>
+        <sourceFile filename="scripts/FASNotify.lua"/>
+        <sourceFile filename="scripts/FASHud.lua"/>
+        <sourceFile filename="scripts/gui/FASLayout.lua"/>
+        <sourceFile filename="scripts/gui/FASScreen.lua"/>
+        <sourceFile filename="scripts/gui/FASMap.lua"/>
+        <sourceFile filename="scripts/views/FASViewHome.lua"/>
+        <sourceFile filename="scripts/views/FASViewMap.lua"/>
+        <sourceFile filename="scripts/views/FASViewCalendar.lua"/>
+        <sourceFile filename="scripts/views/FASViewFields.lua"/>
+        <sourceFile filename="scripts/views/FASViewWork.lua"/>
+        <sourceFile filename="scripts/views/FASViewPlan.lua"/>
+        <sourceFile filename="scripts/views/FASViewAnimals.lua"/>
+        <sourceFile filename="scripts/views/FASViewProduction.lua"/>
+        <sourceFile filename="scripts/views/FASViewStorage.lua"/>
+        <sourceFile filename="scripts/views/FASViewMachines.lua"/>
+        <sourceFile filename="scripts/views/FASViewContracts.lua"/>
+        <sourceFile filename="scripts/views/FASViewEconomy.lua"/>
+        <sourceFile filename="scripts/views/FASViewMarket.lua"/>
+        <sourceFile filename="scripts/views/FASViewMultiplayer.lua"/>
+        <sourceFile filename="scripts/views/FASViewSettings.lua"/>
+        <sourceFile filename="scripts/FASMain.lua"/>
+    </extraSourceFiles>
+    <actions>
+        <action name="FAS_MENU" category="ONFOOT VEHICLE"/>
+    </actions>
+    <inputBinding>
+        <actionBinding action="FAS_MENU">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lalt KEY_c"/>
+        </actionBinding>
+    </inputBinding>
+</modDesc>
