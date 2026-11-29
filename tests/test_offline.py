@@ -157,6 +157,8 @@ function(moduleId, tabId)
     local before = #errors
     FOScreen.open(moduleId, tabId)
     local view = screen.view
+    -- draw the window once (the map tabs draw the map, layers, labels, shapes)
+    FarmOps.guard("draw " .. moduleId .. "/" .. tabId, screen.draw, screen)
     local out = {errors = {}, rows = 0, keys = {}, problems = {}}
     for i = before + 1, #errors do out.errors[#out.errors + 1] = errors[i] end
     if view == nil then out.problems[#out.problems + 1] = "no view" return out end
@@ -345,12 +347,17 @@ check(lua.eval("gotEntries") == 2, "server log: own farm's newer entries come ov
 # a tab added from another file, a module's own setting, notifications saved
 lua.execute("""
     FarmOps.addTab("fields", {id = "testTab", build = function() return {rows = {}} end}, "list")
+    FarmOps.addTab("laterModule", {id = "early", build = function() return {rows = {}} end})
+    FarmOps.registerModule({id = "laterModule", tabs = {{id = "first", build = function() return {rows = {}} end}}})
+    laterTabs = #FarmOps.getModule("laterModule").tabs
+    FarmOps.moduleById.laterModule = nil
     FOSettings.register({key = "testSetting", kind = "bool", default = true, group = "fields"})
     FONotify.list = {{key = "k1", severity = 2, title = "Saved note", text = "t", read = false, stamp = FarmOps.now()}}
     FONotify.save(); FONotify.load()
 """)
 fields_tabs = lua.eval("FarmOps.getModule('fields').tabs")
 check(fields_tabs[2].id == "testTab", "addTab puts a tab behind the named one")
+check(lua.eval("laterTabs") == 2, "addTab before the module registers")
 check(lua.eval("FOSettings.get('testSetting')") is True, "a registered setting has its default")
 check(len(lua.eval("FONotify.list")) == 1 and lua.eval("FONotify.list[1].title") == "Saved note", "notifications survive save/load")
 lua.execute("table.remove(FarmOps.getModule('fields').tabs, 2)")

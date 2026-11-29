@@ -61,7 +61,8 @@ end
 -- Generic kinds
 ---------------------------------------------------------------------------------------------------------------------
 
--- def = {max = entries per farm (default 200), validate = function(record, data, senderFarmId, isAdmin) -> bool}
+-- def = {max = entries per farm (default 200), validate = function(record, data, senderFarmId, isAdmin) -> bool,
+--        validateDelete = function(record, existingData, senderFarmId, isAdmin) -> bool (optional; default: allowed)}
 -- validate runs on the server (and in single player) before a put is applied; data is the decoded table
 function FOShared.registerKind(kind, def)
     FOShared.kinds[kind] = def or {}
@@ -154,7 +155,10 @@ local NUMBERS = {farmId = true, fieldId = true, year = true, id = true, x = true
 -- strings from the network back to numbers / booleans
 function FOShared.normalize(record)
     for key, value in pairs(record) do
-        if NUMBERS[key] then
+        if key == "fieldId" then
+            -- game fields have numbers, fields drawn in FarmOps have ids like "c4"
+            record[key] = tonumber(value) or value
+        elseif NUMBERS[key] then
             record[key] = tonumber(value)
         elseif key == "done" then
             record[key] = value == true or value == "true"
@@ -226,7 +230,17 @@ function FOShared.isAllowed(record, senderFarmId, isAdmin)
     local def = FOShared.kinds[record.kind]
     if def ~= nil then
         if record.op == "delete" then
-            return record.gid ~= nil
+            if record.gid == nil then
+                return false
+            end
+            -- a kind may protect its entries from being deleted (validateDelete gets the entry being removed)
+            if def.validateDelete ~= nil then
+                local byFarm = FOShared.store[record.kind]
+                local entries = byFarm ~= nil and byFarm[record.farmId] or nil
+                local existing = entries ~= nil and entries[record.gid] or nil
+                return def.validateDelete(record, existing, senderFarmId, isAdmin) == true
+            end
+            return true
         elseif record.op ~= "put" then
             return false
         end

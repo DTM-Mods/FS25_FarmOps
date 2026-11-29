@@ -37,24 +37,25 @@ crops, animals, productions, storage, machines, contracts, money, prices) and tu
 
 | Module | Tabs |
 |---|---|
-| Home | Overview (the farm at a glance, what needs you now), To do (everything waiting, from every module), Notifications, Activity |
-| Map | The game's map with crop, growth, soil and farmland layers (wheel zooms, drag moves, click a field), your machines, shared map pins |
-| Calendar | Crop calendar (sowing and harvest months of every crop), My fields over the year, This month |
-| Fields | All fields (crop, growth, fertilizer, lime, weeds, stones, what each needs), Soil (with Precision Farming: soil type, pH, nitrogen), History, Farmlands (buy and sell land) |
-| Field work | Work list (every job, most urgent first, and why), By work, Schedule (the next 12 months) |
-| Crop plan | 5-year plan per field, Rotation advice, Demand (what animals and productions use against stock and harvest), Forecast (yield and income), Suggestions |
-| Animals | Barns, Herds, Feed (days left), Products, Breeding |
-| Production | Productions, Recipes (switch them on and off), Stock, Profit per hour |
-| Storage | Every good on the farm, by location, bunker silos, pallets and bales |
-| Machines | Fleet, Needs attention, Service (repair and repaint), Helpers, Costs |
-| Contracts | Available (accept), Active, Finished, Profit |
-| Economy | Overview, Income, Expenses, Loan, Farm value |
-| Market | Best prices and where to sell, the value of your stock, selling points, price history, special demands |
-| Multiplayer | Players, Farms, a shared Task board, Activity |
-| Settings | Look (10 themes, accent colours), HUD, Notifications, Menu (hide modules), Data |
+| Home | Overview (the farm at a glance, what needs you now), To do (everything waiting, from every module), Notifications, Activity, Statistics (the farm over time), Goals (shared by the farm), Search (fields, machines, goods, contracts, players ... in one box) |
+| Map | The game's map with crop, growth, soil and farmland layers (wheel zooms, drag moves, click a field), your machines, shared map pins, Areas (merge fields, cut out areas, draw your own fields, notes), Objects (buildings, selling points, productions). The legend also switches overlays, filters fields and has a measure tool; Precision Farming layers and soil sampling |
+| Calendar | Crop calendar (sowing and harvest months of every crop), My fields over the year, This month, Year (the next 12 months: sowings, harvests, contracts, births, best month to sell), Reminders (shared), Weather (forecast with spraying and harvest windows) |
+| Fields | All fields (crop, growth, fertilizer, lime, weeds, stones, what each needs), Soil (with Precision Farming: soil type, pH, nitrogen), History, Farmlands (buy and sell land), Analysis (what each harvest brought per hectare) |
+| Field work | Work list (every job, most urgent first, and why), By work, Schedule (the next 12 months), Treatment plan (shared: planned / done / skipped, who and when), Done work, Rules (your own thresholds), Inputs (seed, fertilizer, lime and herbicide needed against stock) |
+| Crop plan | 5-year plan per field, Rotation advice, Demand (what animals and productions use against stock and harvest), Forecast (yield and income), Suggestions (with catch crops), Calendar, Why (the reasons step by step), Settings (crops the farm leaves out) |
+| Animals | Barns, Herds, Feed (days left), Products, Breeding, Productivity (what holds it back), History (daily), Feed planner (mixed rations from your stock) |
+| Production | Productions, Recipes (switch them on and off), Stock, Profit per hour, Chains (where every input comes from), Analysis (daily) |
+| Storage | Every good on the farm, by location, bunker silos, pallets and bales, Tanks, History (daily), Forecast (when feed and inputs run out) |
+| Machines | Fleet, Availability (free machines and the best set for each kind of job), Location (distance, GPS target, get in), Needs attention, Service (repair and repaint), Helpers, History (hours, repairs, value), Costs |
+| Contracts | Available (accept), Best per hour (expected profit per hour), Active, Finished, Profit, Board (contracts per farm, admins set the limit) |
+| Economy | Overview (with a 12-month cash-flow forecast), Income, Expenses, History (month by month), Profitability (per area), Budget (monthly limits, shared), Loan, Farm value |
+| Market | Best prices and where to sell, the value of your stock, Sell advisor (where and when), selling points, price history, Comparison, special demands |
+| Multiplayer | Players, Farms, a shared Task board, Activity, Roles (farm permissions), Admin (server overview for admins) |
+| Settings | Look (10 themes, accent colours, language), HUD, Notifications, Menu (hide modules), Data, Game (the savegame's settings), Integrations (known mods and DLCs), Modules (every module's own settings) |
 
 **HUD**: a small panel with your balance, the most urgent alert and, while you stand on a field, its crop, growth,
-what it needs and the Precision Farming soil data. Corner, size and content are set in Settings.
+what it needs and the Precision Farming soil data; what the machine you drive is doing (spraying at which rate,
+harvesting into which tank) and the nearest field that needs work. Corner, size and content are set in Settings.
 
 **Notifications**: when something needs you (a field is ready, a barn runs out of food, a production lacks inputs, a
 machine is badly damaged), FarmOps shows the game's own notification once and keeps it in Home > Notifications.
@@ -65,9 +66,12 @@ own functions and prices, and always asks first.
 
 ### Multiplayer
 
-Supported. The window runs on each player's PC. The crop plan, the task board and the map pins belong to the farm:
-the server saves them with the savegame (`farmOps.xml`) and only that farm's players (or an admin) can change them.
-Each player's settings and history stay on their own PC (`modSettings/FS25_FarmOps/`).
+Supported. The window runs on each player's PC. The crop plan, the task board, map pins, the treatment plan,
+reminders, goals, budgets and field areas belong to the farm: the server saves them with the savegame (`farmOps.xml`)
+and only that farm's players (or an admin) can change them. The server also keeps daily logs for every farm (money,
+harvests, machines, animals, productions, stock; `farmOpsLogs.xml`) and sends them to the farm's players, so everybody
+sees the same history. Each player's settings, notifications and price history stay on their own PC
+(`modSettings/FS25_FarmOps/`).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/DTM-Mods/.github/main/assets/installation.jpg" alt="Installation" width="100%">

@@ -37,21 +37,24 @@ Load order is `modDesc.xml` `<extraSourceFiles>` (already lists every file). Dat
 
 | Module | Tabs |
 |--------|------|
-| home | overview, todo, notifications, activity |
-| map | crops, growth, soil, farmlands, machines, pins |
-| calendar | crops, fields, month |
-| fields | list, soil, history, farmlands |
-| work | list, bytype, schedule |
-| plan | plan, rotation, demand, forecast, suggest |
-| animals | barns, herds, feed, products, breeding |
-| production | plants, recipes, stock, profit |
-| storage | goods, locations, bunkers, objects |
-| machines | fleet, attention, service, helpers, costs |
-| contracts | available, active, finished, profit |
-| economy | overview, income, expenses, loan, assets |
-| market | prices, deals, stations, history, demands |
-| multiplayer | players, farms, tasks, activity |
-| settings | look, hud, notify, menu, data |
+| home | overview, todo, notifications, activity, statistics, goals, search |
+| map | crops, growth, soil, farmlands, machines, pins, areas (FOViewAreas, added with `FarmOps.addTab`), objects |
+| calendar | crops, fields, month, year, schedule, weather |
+| fields | list, soil, history, farmlands, analysis |
+| work | list, bytype, schedule, plan, history, rules, inputs |
+| plan | plan, rotation, demand, forecast, suggest, calendar, why, settings |
+| animals | barns, herds, feed, products, breeding, productivity, history, planner |
+| production | plants, recipes, stock, profit, chains, analysis |
+| storage | goods, locations, bunkers, objects, tanks, history, forecast |
+| machines | fleet, availability, location, attention, service, helpers, history, costs |
+| contracts | available, ranking, active, finished, profit, admin |
+| economy | overview, income, expenses, history, profitability, budget, loan, assets |
+| market | prices, deals, advisor, stations, history, comparison, demands |
+| multiplayer | players, farms, tasks, activity, roles, admin |
+| settings | look, hud, notify, menu, data, game, integrations, modules |
+
+Full modules (8 tabs): map, plan, animals, machines, economy, settings. A new tab there replaces nothing: split the
+module's content or ask first.
 
 Titles: text keys `module_<id>` (in `tools/l10n/core.py`, done) and `tab_<module>_<tab>` (your area's file, except
 home/map/calendar/fields/work/plan which are in core.py).

@@ -1,10 +1,14 @@
 -- FOViewMarket: the Market module.
 --   prices    every good sold somewhere: best price per 1000 l, where, trend of the recorded prices, versus the base
 --             price; details with the other offers and the game's price curve over the year
---   deals     what the farm holds (FOStorage) at the best price: value, where to sell, how far
---   stations  the selling points: goods they take, what they pay the most for, distance, your stock's value there
---   history   chart of the best price per day of one good (FOHistory, recorded on this PC); Extra 2 picks the good
---   demands   the game's special demands: station, good, price factor, start and end
+--   deals       what the farm holds (FOStorage) at the best price: value, where to sell, how far
+--   advisor     where and when to sell each good the farm holds: the best selling point now, the best month by the
+--               game's seasonal price curve, the expected gain from waiting and a plain recommendation
+--   stations    the selling points: goods they take, what they pay the most for, distance, your stock's value there
+--   history     chart of the best price per day of one good (FOHistory, recorded on this PC); Extra 2 picks the good
+--   comparison  the recorded prices of several goods side by side (change, range, a 12-step strip of the history);
+--               Extra 2 picks the group: in stock (default), crops, other goods, biggest movers
+--   demands     the game's special demands: station, good, price factor, start and end
 -- Data: FOMarket (scripts/data/FOMarket.lua), FOHistory, FOStorage (through FOMarket.getStock).
 
 local T = function(key, ...) return FarmOps.text(key, ...) end
@@ -823,13 +827,422 @@ local function buildDemands(ctx)
     }
 end
 
+---------------------------------------------------------------------------------------------------------------------
+-- advisor
+---------------------------------------------------------------------------------------------------------------------
+
+local ADVICE_COLOR = {demand = "good", waitDemand = "info", wait = "warn", peak = "good", sell = "good", hold = "dim",
+                      flat = "dim", nobuyer = "faint"}
+local ADVICE_ORDER = {demand = 1, peak = 2, sell = 3, waitDemand = 4, wait = 5, hold = 6, flat = 7, nobuyer = 8}
+
+-- the recommendation as a sentence
+local function adviceText(a)
+    if a.advice == "demand" then
+        return T("mkt_adv_demandText", a.demand.stationName, demandFactorText(a.demand.factor))
+    elseif a.advice == "waitDemand" then
+        return T("mkt_adv_waitDemandText", inHours(a.planned.startsIn), a.planned.stationName, demandFactorText(a.planned.factor))
+    elseif a.advice == "wait" then
+        return T("mkt_adv_waitText", F.periodName(a.bestPeriod), signedPercent(a.gainShare))
+    elseif a.advice == "peak" then
+        return T("mkt_adv_peakText", a.stats ~= nil and a.stats.n or 0)
+    elseif a.advice == "sell" then
+        return T("mkt_adv_sellText")
+    elseif a.advice == "hold" then
+        return T("mkt_adv_holdText", signedPercent(a.gainShare or 0), F.periodName(a.bestPeriod or 1))
+    elseif a.advice == "flat" then
+        return T("mkt_adv_flatText")
+    end
+    return T("mkt_adv_nobuyerText")
+end
+
+local function adviceDetail(a)
+    if a == nil then
+        return nil
+    end
+    local now = F.now()
+    local lines = {{label = T("mkt_colAmount"), value = F.formatVolume(a.liters)}}
+    if a.good == nil then
+        return {title = a.title, sub = adviceText(a), image = a.icon, icon = "market", lines = lines, notes = T("mkt_noBuyer"),
+                actions = {{text = T("module_storage"), run = function(_, c) c.open("storage", "goods") end}}}
+    end
+    table.insert(lines, {label = T("mkt_bestNow"), value = F.formatPrice(a.best) .. "  ·  " .. a.bestInfo.name, color = "accent"})
+    table.insert(lines, {label = T("mkt_adv_valueNow"), value = F.formatMoney(a.value), color = "accent"})
+    if a.demand ~= nil then
+        table.insert(lines, {label = T("mkt_demandAt", a.demand.stationName), value = demandFactorText(a.demand.factor) .. "  ·  "
+            .. hoursLeft(a.demand.endsIn), color = "good"})
+        table.insert(lines, {label = T("mkt_adv_normal"), value = F.formatPrice(a.normal), color = "dim"})
+    end
+    if a.planned ~= nil then
+        table.insert(lines, {label = T("mkt_adv_plannedDemand", a.planned.stationName),
+                             value = demandFactorText(a.planned.factor) .. "  ·  " .. inHours(a.planned.startsIn), color = "info"})
+    end
+    if a.season ~= nil then
+        table.insert(lines, {label = T("mkt_adv_overYear"), value = "", header = true})
+        table.insert(lines, {label = T("mkt_adv_factorNow", F.periodName(now.period)), value = string.format("x %.2f", a.factorNow)})
+        table.insert(lines, {label = T("mkt_adv_bestMonth"), value = F.periodName(a.bestPeriod) .. string.format("  ·  x %.2f", a.factorBest),
+                             color = a.wait > 0 and "good" or "dim"})
+        if a.wait > 0 then
+            table.insert(lines, {label = T("mkt_adv_expected", F.periodName(a.bestPeriod)), value = F.formatPrice(a.expected)})
+            table.insert(lines, {label = T("mkt_adv_gainWaiting", a.wait), value = F.formatSignedMoney(a.gain) .. "  ·  " .. signedPercent(a.gainShare),
+                                 color = a.gain > 0 and "good" or "bad"})
+        end
+    end
+    if a.stats ~= nil then
+        table.insert(lines, {label = T("mkt_recordedRange", a.stats.n), value = F.formatPrice(a.stats.min) .. "  –  " .. F.formatPrice(a.stats.max),
+                             color = a.atPeak and "good" or "info"})
+    end
+    -- the price over the year (normal best price scaled by the game's curve), this month and the best one marked
+    local chart
+    if a.season ~= nil then
+        local bars = {}
+        for i = 0, 11 do
+            local period = (now.period - 1 + i) % 12 + 1
+            local price = a.normal * a.season[period] / a.factorNow
+            table.insert(bars, {value = price * 1000, label = F.periodName(period, true),
+                                color = i == 0 and "accent" or (period == a.bestPeriod and "good" or "info")})
+        end
+        chart = {title = T("mkt_adv_chart"), bars = bars}
+    end
+    local actions = {}
+    local target = targetAction(a.demand ~= nil and a.demand.info or a.bestInfo)
+    if target ~= nil then
+        table.insert(actions, target)
+    end
+    table.insert(actions, {text = T("mkt_showHistory"), run = function(_, c) c.open("market", "history", a.fillTypeIndex) end})
+    table.insert(actions, {text = T("mkt_showPrices"), run = function(_, c) c.open("market", "prices", a.fillTypeIndex) end})
+    return {
+        title = a.title,
+        sub = adviceText(a),
+        image = a.icon,
+        icon = "market",
+        badge = {text = T("mkt_adv_" .. a.advice), color = ADVICE_COLOR[a.advice]},
+        lines = lines,
+        chart = chart,
+        notes = chart == nil and T("mkt_noSeason") or nil,
+        actions = actions,
+    }
+end
+
+local function buildAdvisor(ctx)
+    local list = FOMarket.getAdvisor()
+    local rows = {}
+    local valueNow, sellNow, sellValue, waiting, waitGain, noBuyer = 0, 0, 0, 0, 0, 0
+    local bestWait
+    for _, a in ipairs(list) do
+        local sellsNow = a.advice == "demand" or a.advice == "peak" or a.advice == "sell"
+        if a.good ~= nil then
+            valueNow = valueNow + a.value
+        else
+            noBuyer = noBuyer + 1
+        end
+        if sellsNow then
+            sellNow = sellNow + 1
+            sellValue = sellValue + a.value
+        elseif a.advice == "wait" then
+            waiting = waiting + 1
+            waitGain = waitGain + math.max(a.gain or 0, 0)
+            if bestWait == nil or (a.gain or 0) > (bestWait.gain or 0) then
+                bestWait = a
+            end
+        end
+        local monthCell = {text = "-", color = "faint"}
+        if a.bestPeriod ~= nil then
+            monthCell = a.wait > 0 and {text = F.periodName(a.bestPeriod, true) .. "  " .. signedPercent(a.factorBest / a.factorNow - 1, 0), color = "info"}
+                or {text = T("mkt_adv_nowShort"), color = "good"}
+        end
+        local gainCell = {text = "-", color = "faint"}
+        if a.gain ~= nil and a.wait ~= nil and a.wait > 0 then
+            gainCell = {text = F.formatSignedMoney(a.gain), color = a.gain > 0 and "good" or "bad"}
+        end
+        table.insert(rows, {
+            key = a.fillTypeIndex,
+            icon = a.icon ~= nil and {file = a.icon, cell = "market"} or "market",
+            dim = a.good == nil,
+            cells = {
+                good = a.title,
+                amount = F.formatVolumeShort(a.liters),
+                price = a.good ~= nil and {text = F.formatPrice(a.best), color = "accent"} or {text = "-", color = "faint"},
+                station = a.good ~= nil and (a.demand ~= nil and a.demand.stationName or a.bestInfo.name) or {text = "-", color = "faint"},
+                value = a.good ~= nil and F.formatMoney(a.value) or {text = T("mkt_noBuyerShort"), color = "faint"},
+                month = monthCell,
+                gain = gainCell,
+                advice = {text = T("mkt_adv_" .. a.advice), color = ADVICE_COLOR[a.advice]},
+            },
+            sort = {good = F.lower(a.title), amount = a.liters, price = a.best or 0, station = a.good ~= nil and F.lower(a.bestInfo.name) or "~",
+                    value = a.value or 0, month = a.wait or 99, gain = a.gain or -1e12, advice = ADVICE_ORDER[a.advice] or 9},
+        })
+    end
+    return {
+        kpis = {
+            {label = T("mkt_kpiStockValue"), value = F.formatMoney(valueNow, true), sub = T("mkt_kpiStockValueSub"), color = "accent", icon = "coins"},
+            {label = T("mkt_kpiAdvSell"), value = tostring(sellNow), sub = T("mkt_kpiAdvSellSub", F.formatMoney(sellValue, true)),
+             color = sellNow > 0 and "good" or "faint", icon = "check"},
+            {label = T("mkt_kpiAdvWait"), value = tostring(waiting), sub = T("mkt_kpiAdvWaitSub", F.formatSignedMoney(waitGain)),
+             color = waiting > 0 and "warn" or "faint", icon = "clock"},
+            {label = T("mkt_kpiAdvBest"), value = bestWait ~= nil and F.formatSignedMoney(bestWait.gain) or "-",
+             sub = bestWait ~= nil and T("mkt_kpiAdvBestSub", bestWait.title, F.periodName(bestWait.bestPeriod)) or T("mkt_kpiAdvNoWait"),
+             color = "info", icon = "calendar"},
+            {label = T("mkt_kpiAdvNoBuyer"), value = tostring(noBuyer), sub = T("mkt_kpiAdvNoBuyerSub"), color = noBuyer > 0 and "warn" or "faint",
+             icon = "warn"},
+        },
+        columns = {
+            {key = "good", title = T("mkt_colGood")},
+            {key = "amount", title = T("mkt_colAmount"), w = 80, align = "right"},
+            {key = "price", title = T("mkt_colBest"), w = 100, align = "right"},
+            {key = "station", title = T("mkt_colWhere"), w = 150},
+            {key = "value", title = T("mkt_colValue"), w = 100, align = "right"},
+            {key = "month", title = T("mkt_colBestMonth"), w = 95, align = "right"},
+            {key = "gain", title = T("mkt_colGain"), w = 100, align = "right"},
+            {key = "advice", title = T("mkt_colAdvice"), w = 115, kind = "badge"},
+        },
+        rows = rows,
+        sort = {key = "value", desc = true},
+        empty = FOMarket.hasStockReader() and T("mkt_noStock") or T("mkt_noStockReader"),
+        status = T("mkt_advStatus"),
+        detail = function(row)
+            for _, a in ipairs(list) do
+                if a.fillTypeIndex == row.key then
+                    return adviceDetail(a)
+                end
+            end
+            return nil
+        end,
+    }
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- comparison
+---------------------------------------------------------------------------------------------------------------------
+
+local COMPARE_GROUPS = {"stock", "crops", "other", "movers"}
+local COMPARE_MAX = 30
+local STRIP = 12
+
+-- the price history as 12 cells (oldest left, today right), each coloured by where it sits between min and max
+local function priceStrip(series)
+    local strip = {}
+    local prices = series.prices
+    local n = #prices
+    local range = series.max - series.min
+    local function cell(price, isToday)
+        local level = range > 0 and (price - series.min) / range or 0.5
+        return {color = F.levelColor(level), alpha = isToday and 1 or 0.75}
+    end
+    if n <= STRIP then
+        for i = 1, n do
+            strip[STRIP - n + i] = cell(prices[i].price, prices[i].today)
+        end
+    else
+        -- 11 buckets of the past days (averaged) and today in the last cell
+        local past = n - 1
+        for b = 1, STRIP - 1 do
+            local from = math.floor((b - 1) * past / (STRIP - 1)) + 1
+            local to = math.max(from, math.floor(b * past / (STRIP - 1)))
+            local sum = 0
+            for i = from, to do
+                sum = sum + prices[i].price
+            end
+            strip[b] = cell(sum / (to - from + 1), false)
+        end
+        strip[STRIP] = cell(prices[n].price, true)
+    end
+    return strip
+end
+
+local function changeBadge(change)
+    if change == nil then
+        return {text = T("mkt_noTrend"), color = "faint"}
+    end
+    return {text = signedPercent(change), color = change > 0.005 and "good" or (change < -0.005 and "bad" or "dim")}
+end
+
+-- the goods of a group: {fillTypeIndex, ...}
+local function compareGoods(group, goods, stock)
+    local list = {}
+    local crops = {}
+    if FOCrops ~= nil and FOCrops.getAll ~= nil then
+        for _, crop in ipairs(FOCrops.getAll() or {}) do
+            if crop.fillTypeIndex ~= nil then
+                crops[crop.fillTypeIndex] = true
+            end
+        end
+    end
+    for fillTypeIndex, good in pairs(goods) do
+        local liters = stockOf(stock, fillTypeIndex)
+        local take = (group == "stock" and liters > 0) or (group == "crops" and crops[fillTypeIndex] == true)
+            or (group == "other" and crops[fillTypeIndex] ~= true) or group == "movers"
+        if take then
+            table.insert(list, {fillTypeIndex = fillTypeIndex, order = liters * good.best})
+        end
+    end
+    if group == "movers" then
+        local movers = {}
+        for _, e in ipairs(list) do
+            local series = FOMarket.getSeries(e.fillTypeIndex)
+            if series ~= nil and series.changeAll ~= nil then
+                table.insert(movers, {fillTypeIndex = e.fillTypeIndex, order = math.abs(series.changeAll)})
+            end
+        end
+        list = movers
+    end
+    FarmOps.sortBy(list, function(e) return e.order end, true)
+    local result = {}
+    for i = 1, math.min(COMPARE_MAX, #list) do
+        table.insert(result, list[i].fillTypeIndex)
+    end
+    return result
+end
+
+local function compareDetail(fillTypeIndex, series, good, stock)
+    local liters = stockOf(stock, fillTypeIndex)
+    local lines = {
+        {label = T("mkt_bestNow"), value = F.formatPrice(series.now) .. "  ·  " .. good.bestInfo.name, color = "accent"},
+        {label = T("mkt_highest"), value = F.formatPrice(series.max), color = "good"},
+        {label = T("mkt_lowestRecorded"), value = F.formatPrice(series.min), color = "bad"},
+        {label = T("mkt_average"), value = F.formatPrice(series.avg)},
+        {label = T("mkt_cmp_vsAverage"), value = series.avg > 0 and signedPercent(series.now / series.avg - 1) or "-",
+         color = series.now >= series.avg and "good" or "bad"},
+        {label = T("mkt_cmp_change7"), value = series.change7 ~= nil and signedPercent(series.change7) or T("ui_noData"),
+         color = series.change7 ~= nil and (series.change7 >= 0 and "good" or "bad") or "faint"},
+        {label = T("mkt_cmp_changeAll", math.max(series.span or 1, 1)), value = series.changeAll ~= nil and signedPercent(series.changeAll) or T("ui_noData"),
+         color = series.changeAll ~= nil and (series.changeAll >= 0 and "good" or "bad") or "faint"},
+    }
+    if series.position ~= nil then
+        table.insert(lines, {label = T("mkt_cmp_inRange"), value = F.formatPercent(series.position), bar = series.position,
+                             barColor = F.levelColor(series.position)})
+    end
+    if liters > 0 then
+        table.insert(lines, {label = T("mkt_inStock"), value = F.formatVolumeShort(liters) .. "  ·  " .. F.formatMoney(liters * series.now),
+                             color = "accent"})
+        local extra = liters * (series.max - series.now)
+        if extra > 0.5 then
+            table.insert(lines, {label = T("mkt_cmp_atHighest"), value = F.formatSignedMoney(extra), color = "dim"})
+        end
+    end
+    local bars = {}
+    local prices = series.prices
+    local lastPeriod
+    for i = math.max(1, #prices - 11), #prices do
+        local entry = prices[i]
+        local label = ""
+        if entry.today then
+            label = T("mkt_today")
+        elseif entry.period ~= nil and entry.period ~= lastPeriod then
+            label = F.periodName(entry.period, true)
+        end
+        lastPeriod = entry.period
+        table.insert(bars, {value = entry.price * 1000, label = label, color = entry.today and "accent" or "info"})
+    end
+    return {
+        title = good.title,
+        sub = series.n > 1 and T("mkt_cmp_sub", series.n) or T("mkt_cmp_subToday"),
+        image = good.icon,
+        icon = "market",
+        badge = changeBadge(series.changeAll),
+        lines = lines,
+        chart = #bars > 1 and {title = T("mkt_cmp_chart"), bars = bars} or nil,
+        notes = #bars <= 1 and T("mkt_historyLegendEmpty") or nil,
+        actions = {
+            {text = T("mkt_showHistory"), run = function(_, c) c.open("market", "history", fillTypeIndex) end},
+            {text = T("tab_market_advisor"), run = function(_, c) c.open("market", "advisor", fillTypeIndex) end},
+            {text = T("mkt_showPrices"), run = function(_, c) c.open("market", "prices", fillTypeIndex) end},
+        },
+    }
+end
+
+local function buildComparison(ctx)
+    local goods = FOMarket.getGoods()
+    local stock = FOMarket.getStock()
+    local state = ctx.state
+    state.group = state.group or 1
+    local group = COMPARE_GROUPS[state.group] or "stock"
+    local rows = {}
+    local riser, faller
+    local peaks, days = 0, 0
+    local seriesOf = {}
+    for _, fillTypeIndex in ipairs(compareGoods(group, goods, stock)) do
+        local good = goods[fillTypeIndex]
+        local series = FOMarket.getSeries(fillTypeIndex)
+        if good ~= nil and series ~= nil then
+            seriesOf[fillTypeIndex] = series
+            days = math.max(days, series.n)
+            if series.changeAll ~= nil and series.changeAll > 0.0005 and (riser == nil or series.changeAll > riser.change) then
+                riser = {title = good.title, change = series.changeAll}
+            end
+            if series.changeAll ~= nil and series.changeAll < -0.0005 and (faller == nil or series.changeAll < faller.change) then
+                faller = {title = good.title, change = series.changeAll}
+            end
+            if series.position ~= nil and series.position >= 0.999 then
+                peaks = peaks + 1
+            end
+            local vsAvg = series.avg > 0 and series.now / series.avg - 1 or nil
+            table.insert(rows, {
+                key = fillTypeIndex,
+                icon = goodIcon(good),
+                cells = {
+                    good = good.title,
+                    price = {text = F.formatPrice(series.now), color = "accent"},
+                    change7 = changeBadge(series.change7),
+                    changeAll = changeBadge(series.changeAll),
+                    range = series.position ~= nil and {value = series.position, text = F.formatPercent(series.position),
+                                                        color = F.levelColor(series.position)} or {value = 0, text = "-"},
+                    avg = vsAvg ~= nil and series.n > 1 and {text = signedPercent(vsAvg), color = vsAvg >= 0 and "good" or "bad"}
+                        or {text = "-", color = "faint"},
+                    strip = priceStrip(series),
+                },
+                sort = {good = F.lower(good.title), price = series.now, change7 = series.change7 or -99, changeAll = series.changeAll or -99,
+                        range = series.position or -1, avg = vsAvg or -99, strip = series.n},
+            })
+        end
+    end
+    return {
+        kpis = {
+            {label = T("mkt_kpiCmpGoods"), value = tostring(#rows), sub = T("mkt_cmp_group_" .. group), icon = "market"},
+            {label = T("mkt_kpiCmpRiser"), value = riser ~= nil and signedPercent(riser.change) or "-",
+             sub = riser ~= nil and riser.title or T("mkt_kpiCmpNoRise"), color = "good", icon = "up"},
+            {label = T("mkt_kpiCmpFaller"), value = faller ~= nil and signedPercent(faller.change) or "-",
+             sub = faller ~= nil and faller.title or T("mkt_kpiCmpNoFall"), color = "bad", icon = "down"},
+            {label = T("mkt_kpiCmpPeaks"), value = tostring(peaks), sub = T("mkt_kpiCmpPeaksSub"), color = peaks > 0 and "good" or "faint",
+             icon = "star"},
+            {label = T("mkt_kpiCmpDays"), value = tostring(days), sub = T("mkt_kpiCmpDaysSub"), color = "info", icon = "calendar"},
+        },
+        columns = {
+            {key = "good", title = T("mkt_colGood")},
+            {key = "price", title = T("mkt_colBest"), w = 100, align = "right"},
+            {key = "change7", title = T("mkt_colChange7"), w = 85, kind = "badge"},
+            {key = "changeAll", title = T("mkt_colChangeAll"), w = 85, kind = "badge"},
+            {key = "range", title = T("mkt_colRange"), w = 125, kind = "bar"},
+            {key = "avg", title = T("mkt_colVsAvg"), w = 75, align = "right"},
+            {key = "strip", title = T("mkt_colStrip"), w = 170, kind = "months"},
+        },
+        rows = rows,
+        sort = {key = "changeAll", desc = true},
+        empty = group == "stock" and (FOMarket.hasStockReader() and T("mkt_cmp_noStock") or T("mkt_noStockReader")) or T("mkt_noMatch"),
+        status = T("mkt_cmp_status"),
+        detail = function(row)
+            local good = goods[row.key]
+            local series = seriesOf[row.key]
+            if good == nil or series == nil then
+                return nil
+            end
+            return compareDetail(row.key, series, good, stock)
+        end,
+        tabAction = {text = T("mkt_cmp_groupButton", T("mkt_cmp_group_" .. group)), run = function(c)
+            c.state.group = (c.state.group or 1) % #COMPARE_GROUPS + 1
+            return true
+        end},
+    }
+end
+
 FarmOps.registerModule({
     id = "market",
     tabs = {
         {id = "prices", build = buildPrices},
         {id = "deals", build = buildDeals},
+        {id = "advisor", build = buildAdvisor},
         {id = "stations", build = buildStations},
         {id = "history", build = buildHistory},
+        {id = "comparison", build = buildComparison},
         {id = "demands", build = buildDemands},
     },
 })

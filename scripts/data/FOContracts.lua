@@ -6,6 +6,14 @@
 --   FOContracts.getFinished()   the farm's finished contracts: the game's own + the ones recorded this session
 --   FOContracts.getStats()      finished contracts per contract type {{typeName, title, count, success, total, average}}
 --   FOContracts.byKey(key), FOContracts.formatLeft(minutes), FOContracts.resultText(kind) / resultColor(kind)
+--   FOContracts.jobKind(c)      the kind of field work (FOFleet.KINDS) a contract asks for, or nil (transport, wood ...)
+--   FOContracts.estimate(c)     with own machines (FOFleet.matchJob) and with the borrowed ones: hours, costs, profit,
+--                               profit per hour, which way pays better {kind, own, ownHours, ownCost, ownProfit,
+--                               ownPerHour, borrowHours, borrowCost, borrowProfit, borrowPerHour, best, perHour}
+--   FOContracts.getRanking()    the contracts on offer with their estimate, best profit per hour first
+--   FOContracts.getAdminInfo()  generation timer, limits, totals per contract type (read-only for everybody)
+--   FOContracts.setRules(t)     admins: {limit = n | 0 (game default)} or {generate = true}; FOShared kind "conAdmin"
+--                               (saved with the savegame, checked by the server, applied on every PC)
 -- Contract fields: key, mission, typeName, title, fieldId, fieldName, areaHa, location, reward, vehicleCosts, net,
 -- canLease, vehicles ({name, image}), leased, progress (0..1), minutesLeft, state ("available" | "preparing" | "active" |
 -- "finished"), dismissed, farmId, result ("success" | "failed" | "timedOut" | "canceled" | "unknown"), totalReward, x, z.
@@ -35,6 +43,22 @@
 --                                                                  (mission.id = network object id: unverified)
 --   mission:getWorldPosition()                                     AbstractMission.lua:1016, AbstractFieldMission.lua:98
 --   g_storeManager:getItemByXMLFilename(f).name / imageFilename    shop/StoreManager.lua:695, 933, 940       verified
+--   mission.workAreaTypes {[WorkAreaType.X] = true} (what work counts)  AbstractFieldMission.lua:34, 609, PlowMission.lua:30
+--                                                                                                            verified
+--   mission.fillTypeIndex (fertilize / herbicide / lime / sow contracts)  FS25_BetterContracts betterContracts.lua:746-763
+--                                                                                                            unverified
+-- Admin (read by everybody; changed only by admins, nothing is deleted):
+--   g_missionManager.generationTimer (game ms until the next contract is made; counted down on the server only)
+--                                                                  MissionManager.lua:106, 297-308, 353      verified
+--   g_missionManager.missionGenerationInProgress                   MissionManager.lua:298, 346, 355          verified
+--   MissionManager.MAX_MISSIONS / MISSION_GENERATION_INTERVAL      MissionManager.lua:298, 353 (values stripped;
+--                                                                  30 and 360000 by FarmAssistent's probe)   verified names
+--   MissionManager.MAX_MISSIONS_PER_FARM (read by hasFarmReachedMissionLimit at every start)  MissionManager.lua:580-589
+--                                                                                                            verified
+--   g_missionManager.missionTypes {name, data = {numInstances, maxNumInstances}}  MissionManager.lua:92, 706-718 verified
+--   MissionManager:update(dt) (every frame, server and clients; we apply the admin rules there)  MissionManager.lua:304
+--   "Generate now" sets generationTimer below 0 on the server: the game then makes its next contract as usual
+--   (getCanStartNewMissionGeneration, MissionManager.lua:297).
 
 FOContracts = {}
 FOContracts.TTL = 2000
@@ -91,7 +115,8 @@ local function storeVehicle(filename)
     if filename ~= nil and g_storeManager ~= nil and g_storeManager.getItemByXMLFilename ~= nil then
         item = g_storeManager:getItemByXMLFilename(filename)
     end
-    return {name = item ~= nil and item.name or tostring(filename or "?"), image = item ~= nil and item.imageFilename or nil}
+    return {name = item ~= nil and item.name or tostring(filename or "?"), image = item ~= nil and item.imageFilename or nil,
+            item = item}
 end
 
 local function readMission(m)
@@ -191,10 +216,20 @@ function FOContracts.getAll()
         local farmId = F.getFarmId()
         local stamp = F.formatNow()
         local present = {}
+        local first = FOContracts.seenKeys == nil
+        FOContracts.seenKeys = FOContracts.seenKeys or {}
         for _, m in ipairs(g_missionManager:getMissions() or {}) do
             local c = readMission(m)
             table.insert(list, c)
             present[c.key] = true
+            -- new contracts on the board (this PC's own look: the generation timer is only known on the server)
+            if not FOContracts.seenKeys[c.key] then
+                FOContracts.seenKeys[c.key] = true
+                if not first and c.state == "available" then
+                    FOContracts.lastNewSeen = stamp
+                    FOContracts.newSeenCount = (FOContracts.newSeenCount or 0) + 1
+                end
+            end
             if farmId ~= nil and farmId ~= 0 and c.farmId == farmId and c.state ~= "available" then
                 record(c, stamp)
             end
@@ -361,3 +396,343 @@ FOData.registerAlertSource("contracts", function()
     end
     return alerts
 end)
+
+---------------------------------------------------------------------------------------------------------------------
+-- Job matcher for contracts: can the farm do it with its own machines, how long, what does it leave per hour?
+---------------------------------------------------------------------------------------------------------------------
+
+FOSettings.register({key = "conRankHelper", kind = "bool", default = true, group = "contracts"})
+
+-- contract type names (without "Mission") and the kind of field work they are
+local TYPE_KIND = {plow = "plow", cultivate = "cultivate", sow = "sow", harvest = "harvest", weed = "weed", herbicide = "weed",
+                   fertilize = "fertilize", lime = "lime", mow = "mow", mowbale = "mow", tedder = "tedder", bale = "bale",
+                   stonepick = "stones", roll = "roll", roller = "roll", hoe = "weed", mulch = "clear", chaff = "harvest"}
+
+local function baseTypeName(typeName)
+    local base = string.lower(tostring(typeName or ""))
+    base = (string.gsub(base, "mission$", ""))
+    return base
+end
+
+local function kindFromName(typeName)
+    return TYPE_KIND[baseTypeName(typeName)]
+end
+
+-- the kind of field work a contract counts (its work area types first, then its type name)
+function FOContracts.jobKind(c)
+    if c == nil then
+        return nil
+    end
+    local m = c.mission
+    if m ~= nil and type(m.workAreaTypes) == "table" and FOFleet ~= nil and FOFleet.areaTypeName ~= nil then
+        for index, on in pairs(m.workAreaTypes) do
+            local name = on and FOFleet.areaTypeName(index) or nil
+            if name == "SPRAYER" then
+                local fillName = m.fillTypeIndex ~= nil and F.getFillTypeName(m.fillTypeIndex) or nil
+                if fillName == "LIME" then
+                    return "lime"
+                elseif fillName == "HERBICIDE" then
+                    return "weed"
+                end
+                local byName = kindFromName(c.typeName)
+                if byName == "lime" or byName == "weed" then
+                    return byName
+                end
+                return "fertilize"
+            elseif name ~= nil and FOFleet.AREA_KIND[name] ~= nil then
+                return FOFleet.AREA_KIND[name]
+            end
+        end
+    end
+    return kindFromName(c.typeName)
+end
+
+-- hours with the borrowed machines: the widest of them (shop specs), at the kind's usual speed
+function FOContracts.borrowedHours(c, kind, fallbackWidth)
+    if c.areaHa == nil or c.areaHa <= 0 then
+        return nil
+    end
+    local width
+    for _, v in ipairs(c.vehicles or {}) do
+        local specs = FOFleet.storeSpecs(v.item)
+        local w = tonumber(specs.workingWidth)
+        if w ~= nil and w > 0 and (width == nil or w > width) then
+            width = w
+        end
+    end
+    width = width or fallbackWidth or FOFleet.DEFAULT_WIDTH
+    local rate = width * (FOFleet.KIND_SPEED[kind] or 10) * FOFleet.efficiency() / 10
+    return rate > 0 and c.areaHa / rate or nil
+end
+
+-- own machines vs borrowed ones for a contract on offer (nil for contracts that are not field work)
+function FOContracts.estimate(c, list)
+    if c == nil or FOFleet == nil or FOFleet.matchJob == nil then
+        return nil
+    end
+    local kind = FOContracts.jobKind(c)
+    if kind == nil or c.areaHa == nil or c.areaHa <= 0 then
+        return nil
+    end
+    local helper = FOSettings.get("conRankHelper") ~= false
+    local wagePerHour = helper and FOFleet.helperWagePerHour() or 0
+    local est = {kind = kind, areaHa = c.areaHa, helper = helper}
+    local own = FOFleet.matchJob(kind, c.areaHa, list)
+    est.own = own
+    if own.ok and own.hours ~= nil then
+        est.ownHours = own.hours
+        est.ownCost = (own.fuelCost or 0) + own.hours * wagePerHour
+        est.ownProfit = (c.reward or 0) - est.ownCost
+        est.ownPerHour = est.ownProfit / math.max(own.hours, 0.05)
+    end
+    if c.canLease then
+        local hours = FOContracts.borrowedHours(c, kind, own.ok and own.width or nil)
+        est.borrowHours = hours
+        est.borrowCost = (c.vehicleCosts or 0) + (hours or 0) * wagePerHour
+        est.borrowProfit = (c.reward or 0) - est.borrowCost
+        if hours ~= nil then
+            est.borrowPerHour = est.borrowProfit / math.max(hours, 0.05)
+        end
+    end
+    -- the better way: own machines when they are ready and pay at least as well
+    local ownReady = est.ownPerHour ~= nil and own.free and not own.weak
+    if ownReady and (est.borrowPerHour == nil or est.ownPerHour >= est.borrowPerHour) then
+        est.best = "own"
+    elseif est.borrowPerHour ~= nil then
+        est.best = "borrow"
+    elseif est.ownPerHour ~= nil then
+        est.best = "own"
+    end
+    if est.best == "own" then
+        est.perHour, est.hours, est.profit = est.ownPerHour, est.ownHours, est.ownProfit
+    elseif est.best == "borrow" then
+        est.perHour, est.hours, est.profit = est.borrowPerHour, est.borrowHours, est.borrowProfit
+    end
+    return est
+end
+
+-- the contracts on offer with their estimate, best profit per hour first (no estimate last)
+function FOContracts.getRanking()
+    return FOData.cached("contracts.ranking", 3000, function()
+        local fleet = FOFleet ~= nil and FOFleet.getAll() or {}
+        local list = {}
+        for _, c in ipairs(FOContracts.getAvailable()) do
+            table.insert(list, {contract = c, est = FOContracts.estimate(c, fleet)})
+        end
+        F.sortBy(list, function(r) return r.est ~= nil and r.est.perHour or nil end, true)
+        return list
+    end)
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- Admin: generation timer, contracts per farm, totals per contract type
+---------------------------------------------------------------------------------------------------------------------
+
+FOContracts.ADMIN_KIND = "conAdmin"
+FOContracts.MAX_LIMIT = 20
+
+FOShared.registerKind(FOContracts.ADMIN_KIND, {max = 2, validate = function(record, data, senderFarmId, isAdmin)
+    if F.isMultiplayer() and not isAdmin then
+        return false
+    end
+    local limit = data.limit
+    if limit ~= nil and (type(limit) ~= "number" or limit < 0 or limit > FOContracts.MAX_LIMIT) then
+        return false
+    end
+    return true
+end, validateDelete = function(record, existing, senderFarmId, isAdmin)
+    return not F.isMultiplayer() or isAdmin == true
+end})
+
+function FOContracts.isAdmin()
+    return not F.isMultiplayer() or F.isMasterUser()
+end
+
+-- the newest admin record of any farm (an admin writes it under their own farm)
+function FOContracts.getRules()
+    if FOContracts.rulesVersion == FOShared.version then
+        return FOContracts.rules
+    end
+    local best
+    local farms = g_farmManager ~= nil and g_farmManager.getFarms ~= nil and g_farmManager:getFarms() or {}
+    for _, farm in ipairs(farms) do
+        if farm.farmId ~= nil and farm.farmId > 0 then
+            local rec = FOShared.get(FOContracts.ADMIN_KIND, "rules", farm.farmId)
+            if rec ~= nil and (best == nil or (rec.rev or 0) > (best.rev or 0)) then
+                best = rec
+            end
+        end
+    end
+    FOContracts.rules = best
+    FOContracts.rulesVersion = FOShared.version
+    return best
+end
+
+-- applies the admin rules on this PC: the contracts-per-farm limit (every PC, so the game's screens agree) and a
+-- generation an admin asked for (server)
+function FOContracts.applyRules(manager)
+    if MissionManager == nil then
+        return
+    end
+    if FOContracts.gameLimit == nil then
+        FOContracts.gameLimit = MissionManager.MAX_MISSIONS_PER_FARM
+    end
+    local rules = FOContracts.getRules()
+    local limit = rules ~= nil and tonumber(rules.limit) or 0
+    if limit ~= nil and limit > 0 then
+        if MissionManager.MAX_MISSIONS_PER_FARM ~= limit then
+            MissionManager.MAX_MISSIONS_PER_FARM = limit
+        end
+        FOContracts.overriding = true
+    elseif FOContracts.overriding and FOContracts.gameLimit ~= nil then
+        MissionManager.MAX_MISSIONS_PER_FARM = FOContracts.gameLimit
+        FOContracts.overriding = false
+    end
+    local gen = rules ~= nil and tonumber(rules.gen) or 0
+    manager = manager or g_missionManager
+    if FOContracts.genSeen == nil then
+        FOContracts.genSeen = gen
+    elseif gen > FOContracts.genSeen then
+        FOContracts.genSeen = gen
+        if (F.isServer() or not F.isMultiplayer()) and manager ~= nil and manager.generationTimer ~= nil then
+            manager.generationTimer = -1
+        end
+    end
+end
+
+if MissionManager ~= nil and MissionManager.update ~= nil then
+    MissionManager.update = Utils.prependedFunction(MissionManager.update, function(self, dt)
+        if FOShared ~= nil and FOContracts.appliedVersion ~= FOShared.version then
+            FOContracts.appliedVersion = FOShared.version
+            FOContracts.applyRules(self)
+        end
+    end)
+end
+
+local function firstFarmId()
+    local farmId = F.getFarmId()
+    if farmId ~= nil and farmId > 0 then
+        return farmId
+    end
+    local farms = g_farmManager ~= nil and g_farmManager.getFarms ~= nil and g_farmManager:getFarms() or {}
+    for _, farm in ipairs(farms) do
+        if farm.farmId ~= nil and farm.farmId > 0 then
+            return farm.farmId
+        end
+    end
+    return nil
+end
+
+-- an admin's change: {limit = n} (0 = the game's own) or {generate = true}; false when refused here
+function FOContracts.setRules(changes)
+    if not FOContracts.isAdmin() then
+        return false
+    end
+    FOContracts.applyRules()
+    local rules = FOContracts.getRules() or {}
+    local data = {limit = rules.limit or 0, gen = rules.gen or 0, rev = (rules.rev or 0) + 1}
+    if changes.limit ~= nil then
+        data.limit = F.clamp(math.floor(changes.limit), 0, FOContracts.MAX_LIMIT)
+    end
+    if changes.generate then
+        data.gen = data.gen + 1
+    end
+    local farmId = firstFarmId()
+    if farmId == nil then
+        return false
+    end
+    local ok = FOShared.put(FOContracts.ADMIN_KIND, "rules", data, farmId)
+    FOContracts.applyRules()
+    return ok
+end
+
+-- a contract type's title: the title of one of its contracts, the game's text, or its name made readable
+local function typeTitle(name, titles)
+    if titles[name] ~= nil then
+        return titles[name]
+    end
+    local base = string.gsub(tostring(name or "?"), "[Mm]ission$", "")
+    local key = "contract_field_" .. base .. "_title"
+    if g_i18n ~= nil and g_i18n.hasText ~= nil and g_i18n:hasText(key) then
+        return g_i18n:getText(key)
+    end
+    local spaced = string.gsub(base, "(%l)(%u)", "%1 %2")
+    return string.upper(string.sub(spaced, 1, 1)) .. string.lower(string.sub(spaced, 2))
+end
+
+function FOContracts.getAdminInfo()
+    FOContracts.applyRules()
+    local manager = g_missionManager
+    local farmId = F.getFarmId()
+    local info = {isServer = F.isServer() or not F.isMultiplayer(), isAdmin = FOContracts.isAdmin(), types = {},
+                  offered = 0, running = 0, mine = 0, total = 0}
+    if MissionManager ~= nil then
+        info.limit = MissionManager.MAX_MISSIONS_PER_FARM
+        info.maxMissions = MissionManager.MAX_MISSIONS
+        info.interval = MissionManager.MISSION_GENERATION_INTERVAL
+    end
+    info.gameLimit = FOContracts.gameLimit or info.limit
+    local rules = FOContracts.getRules()
+    if rules ~= nil and (tonumber(rules.limit) or 0) > 0 then
+        info.custom = rules.limit
+    end
+    if info.isServer and manager ~= nil then
+        info.timer = tonumber(manager.generationTimer)
+        info.generating = manager.missionGenerationInProgress == true
+    end
+    info.lastNew = FOContracts.lastNewSeen
+    info.newCount = FOContracts.newSeenCount or 0
+    -- totals per contract type
+    local byName, titles = {}, {}
+    local function typeOf(name)
+        local t = byName[name]
+        if t == nil then
+            t = {name = name, offered = 0, running = 0, mine = 0, finished = 0, done = 0, earned = 0, reward = 0}
+            byName[name] = t
+            table.insert(info.types, t)
+        end
+        return t
+    end
+    if manager ~= nil and manager.missionTypes ~= nil then
+        for _, mt in ipairs(manager.missionTypes) do
+            if mt.name ~= nil then
+                local t = typeOf(mt.name)
+                if mt.data ~= nil then
+                    t.instances = mt.data.numInstances
+                    t.maxInstances = mt.data.maxNumInstances
+                end
+            end
+        end
+    end
+    for _, c in ipairs(FOContracts.getAll()) do
+        local t = typeOf(c.typeName)
+        titles[c.typeName] = titles[c.typeName] or c.title
+        info.total = info.total + 1
+        if c.state == "available" and c.farmId == nil then
+            t.offered = t.offered + 1
+            t.reward = t.reward + (c.reward or 0)
+            info.offered = info.offered + 1
+        elseif c.state == "active" or c.state == "preparing" then
+            t.running = t.running + 1
+            info.running = info.running + 1
+            if c.farmId == farmId then
+                t.mine = t.mine + 1
+                info.mine = info.mine + 1
+            end
+        end
+    end
+    for _, c in ipairs(FOContracts.getFinished()) do
+        local t = typeOf(c.typeName)
+        titles[c.typeName] = titles[c.typeName] or c.title
+        t.finished = t.finished + 1
+        if c.result == "success" then
+            t.done = t.done + 1
+        end
+        t.earned = t.earned + FOContracts.earned(c)
+    end
+    for _, t in ipairs(info.types) do
+        t.title = typeTitle(t.name, titles)
+        t.key = "type_" .. tostring(t.name)
+    end
+    return info
+end

@@ -3,8 +3,21 @@
 --   farms     every farm: colour, players online, owned fields and area, machines, balance
 --   tasks     the farm's shared task board (FOShared): add, done / undo, assign to me, delete; filter open/done/all
 --   activity  who joined / left / changed farm this session (FOPlayers) and the farm's activity log (FOHistory)
--- Data: FOPlayers (scripts/data/FOPlayers.lua), FOShared (tasks), FOHistory (activity), FOFields (field names).
--- In single player the players tab shows the player alone; the tasks work the same (saved with the savegame).
+--   roles     every farm member the game knows (also offline) and everybody online: admin / farm manager / worker and
+--             the farm permissions (buy vehicles, sell, manage contracts, hire assistants, ...) - read-only; filter
+--             own farm / all farms
+--   admin     for server admins (master users) only: what the server runs (players, game time and speed, savegame,
+--             map, mods and DLCs via FOIntegrations, farms, FarmOps's shared data) - read-only, nothing to change
+-- Data: FOPlayers (scripts/data/FOPlayers.lua), FOShared (tasks), FOHistory (activity), FOFields (field names),
+-- FOIntegrations (mods). In single player the players tab shows the player alone; the tasks work the same.
+-- Game API of the admin tab (SG = seen in a real savegame, VS = game source, MOD = other mods, UNV = unverified):
+--   missionInfo.savegameName / creationDate / saveDateFormatted / mapTitle / timeScale / autoSaveInterval /
+--     trafficEnabled                                    SG careerSavegame.xml <settings>; savegameName MOD (Courseplay)
+--   missionInfo.playTime (minutes)                      SG careerSavegame.xml <statistics><playTime>; field name UNV
+--   g_currentMission:getEffectiveTimeScale()            VS BaleManager.lua:276
+--   missionDynamicInfo.serverName / .capacity           serverName MOD (one use); capacity UNV
+--   g_gameVersionDisplay                                API notes (runtime)
+-- The server password is never read.
 
 local T = function(key, ...) return FarmOps.text(key, ...) end
 local F = FarmOps
@@ -700,6 +713,401 @@ local function buildActivity(ctx)
     }
 end
 
+---------------------------------------------------------------------------------------------------------------------
+-- roles (read-only: what the game says each player may do)
+---------------------------------------------------------------------------------------------------------------------
+
+local ROLE_FILTERS = {"farm", "all"}
+-- the permissions a short list names first
+local KEY_PERMISSIONS = {"buyVehicle", "sellVehicle", "manageContracts", "hireAssistant", "tradeAnimals", "manageProductions",
+                         "transferMoney", "manageRights"}
+
+local function permissionText(name)
+    for _, known in ipairs(FOPlayers.PERMISSIONS) do
+        if known == name then
+            return T("mp_perm_" .. name)
+        end
+    end
+    return tostring(name)
+end
+
+local function countAllowed(permissions)
+    if permissions == nil then
+        return nil, nil
+    end
+    local yes, total = 0, 0
+    for _, v in pairs(permissions) do
+        total = total + 1
+        if v then
+            yes = yes + 1
+        end
+    end
+    return yes, total
+end
+
+local function roleOf(entry)
+    if entry.farmId == nil or entry.farmId <= 0 then
+        return "spectator"
+    elseif entry.isFarmManager then
+        return "manager"
+    end
+    return "worker"
+end
+
+local ROLE_COLOR = {manager = "info", worker = "text", spectator = "faint"}
+
+local function roleBadgeOf(entry)
+    local role = roleOf(entry)
+    return {text = T("mp_role_" .. role), color = ROLE_COLOR[role]}
+end
+
+local function permissionsCell(entry)
+    local yes, total = countAllowed(entry.permissions)
+    if yes == nil then
+        return {text = T("mp_permUnknown"), color = "faint"}
+    end
+    local names = {}
+    for _, name in ipairs(KEY_PERMISSIONS) do
+        if entry.permissions[name] then
+            table.insert(names, T("mp_permShort_" .. name))
+        end
+    end
+    local text = T("mp_permCount", yes, total)
+    if #names > 0 then
+        text = text .. "  ·  " .. table.concat(names, ", ")
+    end
+    return {text = shorten(text, 44), color = yes == total and "good" or (yes == 0 and "bad" or "text")}
+end
+
+local function roleDetail(entry)
+    if entry == nil then
+        return nil
+    end
+    local lines = {
+        {label = T("mp_colRole"), value = roleBadgeOf(entry).text, color = roleBadgeOf(entry).color},
+        {label = T("mp_colFarm"), value = entry.farmId > 0 and entry.farmName or T("mp_spectator")},
+        {label = T("mp_colOnline"), value = entry.online and T("mp_online") or (entry.lastSeen or T("mp_offline")),
+         color = entry.online and "good" or "faint"},
+    }
+    if entry.isAdmin and F.isMultiplayer() then
+        table.insert(lines, {label = T("mp_admin"), value = T("ui_yes"), color = "violet"})
+    end
+    local denied = {}
+    if entry.permissions ~= nil then
+        local names = {}
+        for _, name in ipairs(FOPlayers.PERMISSIONS) do
+            if entry.permissions[name] ~= nil then
+                table.insert(names, name)
+            end
+        end
+        local extra = {}
+        for name in pairs(entry.permissions) do
+            local known = false
+            for _, n in ipairs(names) do
+                if n == name then
+                    known = true
+                end
+            end
+            if not known then
+                table.insert(extra, name)
+            end
+        end
+        table.sort(extra)
+        for _, name in ipairs(extra) do
+            table.insert(names, name)
+        end
+        local shown = 0
+        for _, name in ipairs(names) do
+            local allowed = entry.permissions[name] == true
+            if not allowed then
+                table.insert(denied, permissionText(name))
+            end
+            if #lines < 13 then
+                table.insert(lines, {label = permissionText(name), value = allowed and T("mp_permYes") or T("mp_permNo"),
+                    color = allowed and "good" or "bad"})
+                shown = shown + 1
+            end
+        end
+        if shown < #names then
+            lines[#lines] = {label = T("mp_permMore", #names - shown + 1), value = "", color = "faint"}
+        end
+    end
+    local notes
+    if entry.permissions == nil then
+        notes = T("mp_permUnknownNote")
+    elseif #denied > 0 then
+        notes = T("mp_permDenied", table.concat(denied, ", "))
+    else
+        notes = T("mp_permAll")
+    end
+    local actions = {}
+    if entry.online and entry.user ~= nil then
+        table.insert(actions, {text = T("mp_showPlayer"), run = function(_, c) c.open("multiplayer", "players", entry.user.key) end})
+    end
+    if entry.farmId > 0 then
+        table.insert(actions, {text = T("mp_showFarm"), run = function(_, c) c.open("multiplayer", "farms", "f" .. tostring(entry.farmId)) end})
+    end
+    return {
+        title = entry.name,
+        sub = entry.farmId > 0 and entry.farmName or T("mp_spectator"),
+        icon = "user",
+        iconColor = entry.color or (entry.isYou and "accent" or "dim"),
+        badge = entry.isYou and {text = T("mp_youBadge"), color = "accent"} or roleBadgeOf(entry),
+        lines = lines,
+        notes = notes,
+        actions = actions,
+    }
+end
+
+local function buildRoles(ctx)
+    local state = ctx.state
+    state.filter = state.filter or 1
+    if ROLE_FILTERS[state.filter] == nil then
+        state.filter = 1
+    end
+    local filter = ROLE_FILTERS[state.filter]
+    local ownFarmId = F.getFarmId()
+    if ownFarmId <= 0 then
+        -- a spectator has no farm of their own: everybody
+        filter = "all"
+    end
+    local roles = FOPlayers.getRoles()
+    local rows = {}
+    local members, managers, online = 0, 0, 0
+    local you = nil
+    for _, entry in ipairs(roles) do
+        if entry.isYou then
+            you = entry
+        end
+        if entry.farmId == ownFarmId and ownFarmId > 0 then
+            members = members + 1
+            if entry.isFarmManager then
+                managers = managers + 1
+            end
+            if entry.online then
+                online = online + 1
+            end
+        end
+        if filter == "all" or entry.farmId == ownFarmId then
+            local yes = countAllowed(entry.permissions)
+            table.insert(rows, {
+                key = entry.key,
+                icon = "user",
+                iconColor = entry.color or (entry.isYou and "accent" or "dim"),
+                dim = not entry.online,
+                cells = {
+                    name = entry.isYou and {text = T("mp_you", entry.name), color = "accent"} or entry.name,
+                    farm = farmBadge(entry.farmId, entry.farmName, entry.color),
+                    role = roleBadgeOf(entry),
+                    permissions = permissionsCell(entry),
+                    online = entry.online and {text = T("mp_online"), color = "good"} or {text = entry.lastSeen or T("mp_offline"), color = "faint"},
+                },
+                sort = {name = (entry.isYou and "0" or "1") .. F.lower(entry.name), farm = F.lower(entry.farmName or ""),
+                        role = entry.isFarmManager and 0 or 1, permissions = yes or -1, online = entry.online and 0 or 1},
+            })
+        end
+    end
+    local yourYes, yourTotal = nil, nil
+    if you ~= nil then
+        yourYes, yourTotal = countAllowed(you.permissions)
+    end
+    return {
+        kpis = {
+            {label = T("mp_kpiMembers"), value = tostring(members), sub = T("mp_kpiMembersSub"), icon = "people"},
+            {label = T("mp_kpiManagers"), value = tostring(managers), sub = T("mp_kpiManagersSub"), color = "info", icon = "star"},
+            {label = T("mp_kpiMembersOnline"), value = tostring(online), sub = T("mp_kpiOf", members), color = "good", icon = "user",
+             progress = members > 0 and online / members or 0},
+            {label = T("mp_kpiYourRole"), value = you ~= nil and roleBadgeOf(you).text or "-", sub = you ~= nil and you.isAdmin
+                 and F.isMultiplayer() and T("mp_admin") or T("mp_kpiYourRoleSub"), color = "accent", icon = "lock"},
+            {label = T("mp_kpiYourPermissions"), value = yourYes ~= nil and T("mp_permCount", yourYes, yourTotal) or "-",
+             sub = T("mp_kpiYourPermissionsSub"), color = "violet", icon = "check",
+             progress = yourYes ~= nil and yourTotal > 0 and yourYes / yourTotal or nil},
+        },
+        columns = {
+            {key = "name", title = T("mp_colName"), w = 190},
+            {key = "farm", title = T("mp_colFarm"), w = 170, kind = "badge"},
+            {key = "role", title = T("mp_colRole"), w = 140, kind = "badge"},
+            {key = "permissions", title = T("mp_colPermissions")},
+            {key = "online", title = T("mp_colOnline"), w = 150},
+        },
+        rows = rows,
+        sort = {key = "role"},
+        empty = T("mp_noRoles"),
+        detail = function(row)
+            local list = FOPlayers.getRoles()
+            return roleDetail(list.byKey ~= nil and list.byKey[row.key] or nil)
+        end,
+        tabAction = {text = T("ui_filter", T("mp_roleFilter_" .. filter)), run = function(c)
+            c.state.filter = c.state.filter % #ROLE_FILTERS + 1
+            return true
+        end},
+    }
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- admin (server admins only; read-only)
+---------------------------------------------------------------------------------------------------------------------
+
+local function missionInfo()
+    return g_currentMission ~= nil and g_currentMission.missionInfo or {}
+end
+
+local function timeScaleText()
+    local scale
+    if g_currentMission ~= nil and g_currentMission.getEffectiveTimeScale ~= nil then
+        scale = tonumber(g_currentMission:getEffectiveTimeScale())
+    end
+    scale = scale or tonumber(missionInfo().timeScale)
+    if scale == nil then
+        return nil
+    end
+    return T("mp_timeScale", F.formatNumber(scale, scale < 1 and 1 or 0))
+end
+
+-- the admin rows: {id, icon, value, color, lines, link = {module, tab}}
+local function adminRows()
+    local list = {}
+    local function add(id, icon, value, color, lines, link)
+        if value ~= nil then
+            table.insert(list, {id = id, icon = icon, value = tostring(value), color = color or "text", lines = lines or {}, link = link})
+        end
+    end
+    local info = missionInfo()
+    local dyn = g_currentMission ~= nil and g_currentMission.missionDynamicInfo or {}
+    local users = FOPlayers.getUsers()
+    local admins = 0
+    for _, u in ipairs(users) do
+        if u.isAdmin then
+            admins = admins + 1
+        end
+    end
+    local capacity = tonumber(dyn.capacity)
+    add("players", "people", capacity ~= nil and T("mp_adminOf", FOPlayers.countOnline(), capacity) or tostring(FOPlayers.countOnline()), "good",
+        {{label = T("mp_kpiAdmins"), value = tostring(admins)}}, {"multiplayer", "players"})
+    if type(dyn.serverName) == "string" and dyn.serverName ~= "" then
+        add("server", "logo", dyn.serverName, "accent")
+    end
+    local mode = not F.isMultiplayer() and T("mp_modeSingle") or (F.isServer() and T("mp_modeHost") or T("mp_modeClient"))
+    add("mode", "gear", mode, "info")
+    local now = F.now()
+    add("time", "clock", F.formatNow(now), "accent", {{label = T("ui_year", now.year), value = F.seasonName(now.period)},
+        {label = T("mp_adminDaysPerMonth"), value = tostring(now.daysPerPeriod)}})
+    add("speed", "refresh", timeScaleText(), "info")
+    if type(info.savegameName) == "string" then
+        local lines = {}
+        if info.savegameIndex ~= nil then
+            table.insert(lines, {label = T("mp_adminSlot"), value = tostring(info.savegameIndex)})
+        end
+        if type(info.creationDate) == "string" then
+            table.insert(lines, {label = T("mp_adminCreated"), value = info.creationDate})
+        end
+        if type(info.saveDateFormatted) == "string" then
+            table.insert(lines, {label = T("mp_adminSaved"), value = info.saveDateFormatted})
+        end
+        add("savegame", "box", info.savegameName, "text", lines)
+    end
+    local autosave = tonumber(info.autoSaveInterval)
+    if autosave ~= nil then
+        add("autosave", "refresh", autosave > 0 and T("mp_adminMinutes", F.formatNumber(autosave, 0)) or T("ui_off"), autosave > 0 and "good" or "warn")
+    end
+    local playTime = tonumber(info.playTime)
+    if playTime ~= nil then
+        add("playTime", "clock", F.formatHours(playTime / 60), "info")
+    end
+    if FOIntegrations ~= nil and FOIntegrations.getMap ~= nil then
+        local map = FOIntegrations.getMap()
+        add("map", "map", map.title, "accent", {{label = T("mp_adminMapMod"), value = map.modName or T("mp_adminBaseGame")}})
+        local mods, dlcs = FOIntegrations.counts()
+        add("mods", "box", tostring(mods), "info", {{label = T("mp_adminDlcs"), value = tostring(dlcs)}}, {"settings", "integrations"})
+    end
+    local farms = FOPlayers.getFarms()
+    local fields, ha = 0, 0
+    for _, f in ipairs(farms) do
+        fields, ha = fields + f.fieldCount, ha + f.fieldAreaHa
+    end
+    add("farms", "flag", tostring(#farms), "text", {{label = T("mp_colFields"), value = tostring(fields)},
+        {label = T("mp_colArea"), value = F.formatArea(ha, 1)}}, {"multiplayer", "farms"})
+    if info.trafficEnabled ~= nil then
+        add("traffic", "truck", info.trafficEnabled and T("ui_on") or T("ui_off"), info.trafficEnabled and "good" or "faint")
+    end
+    if type(g_gameVersionDisplay) == "string" then
+        add("version", "info", g_gameVersionDisplay, "dim", {{label = T("mp_adminFarmOps"), value = F.VERSION}})
+    end
+    if FOShared ~= nil and FOShared.allRecords ~= nil then
+        local logs = 0
+        if FOServerLog ~= nil and type(FOServerLog.logs) == "table" then
+            for _, byFarm in pairs(FOServerLog.logs) do
+                for _, b in pairs(byFarm) do
+                    logs = logs + #(b.entries or {})
+                end
+            end
+        end
+        add("shared", "link", tostring(#FOShared.allRecords()), "text", {{label = T("mp_adminLogEntries"), value = tostring(logs)}})
+    end
+    return list
+end
+
+local function buildAdmin(ctx)
+    local isAdmin = F.isMasterUser() or not F.isMultiplayer()
+    if not isAdmin then
+        return {
+            kpis = {{label = T("mp_kpiOnline"), value = tostring(FOPlayers.countOnline()), sub = T("mp_kpiOnlineSub"), icon = "people"},
+                    {label = T("mp_admin"), value = T("ui_no"), sub = T("mp_adminOnlySub"), color = "faint", icon = "lock"}},
+            columns = {{key = "name", title = T("mp_colInfo")}},
+            rows = {},
+            empty = T("mp_adminOnly"),
+            summary = {title = T("tab_multiplayer_admin"), icon = "lock", notes = T("mp_adminOnlyNote")},
+        }
+    end
+    local rows, byKey = {}, {}
+    for i, item in ipairs(adminRows()) do
+        local key = "adm_" .. item.id
+        byKey[key] = item
+        table.insert(rows, {
+            key = key,
+            icon = item.icon,
+            iconColor = "accent",
+            cells = {name = T("mp_admin_" .. item.id), value = {text = shorten(item.value, 50), color = item.color},
+                     state = {text = T("mp_readOnly"), color = "faint"}},
+            sort = {name = i, value = item.value},
+        })
+    end
+    local mods, dlcs = 0, 0
+    if FOIntegrations ~= nil and FOIntegrations.counts ~= nil then
+        mods, dlcs = FOIntegrations.counts()
+    end
+    return {
+        kpis = {
+            {label = T("mp_kpiOnline"), value = tostring(FOPlayers.countOnline()), sub = F.isMultiplayer() and T("mp_kpiOnlineSub")
+                 or T("mp_singlePlayer"), icon = "people"},
+            {label = T("mp_admin_speed"), value = timeScaleText() or "-", sub = T("mp_kpiSpeedSub"), color = "info", icon = "refresh"},
+            {label = T("mp_admin_mods"), value = tostring(mods), sub = T("mp_kpiModsSub", dlcs), color = "accent", icon = "box"},
+            {label = T("mp_kpiFarms"), value = tostring(#FOPlayers.getFarms()), sub = T("mp_kpiFarmsSub"), icon = "flag"},
+        },
+        columns = {
+            {key = "name", title = T("mp_colInfo"), w = 260},
+            {key = "value", title = T("mp_colValue")},
+            {key = "state", title = "", w = 130},
+        },
+        rows = rows,
+        sort = {key = "name"},
+        empty = T("mp_noAdminData"),
+        summary = {title = T("tab_multiplayer_admin"), icon = "lock", notes = T("mp_adminNoteRead")},
+        detail = function(row)
+            local item = byKey[row.key]
+            if item == nil then
+                return nil
+            end
+            local actions = {}
+            if item.link ~= nil then
+                table.insert(actions, {text = T("ui_open"), run = function(_, c) c.open(item.link[1], item.link[2]) end})
+            end
+            return {title = T("mp_admin_" .. item.id), sub = T("tab_multiplayer_admin"), icon = item.icon, badge = {text = shorten(item.value, 24),
+                    color = item.color}, lines = item.lines, notes = T("mp_admin_" .. item.id .. "_desc"), actions = actions}
+        end,
+    }
+end
+
 FarmOps.registerModule({
     id = "multiplayer",
     tabs = {
@@ -707,5 +1115,7 @@ FarmOps.registerModule({
         {id = "farms", build = buildFarms, noFarmNeeded = true},
         {id = "tasks", build = buildTasks},
         {id = "activity", build = buildActivity, noFarmNeeded = true},
+        {id = "roles", build = buildRoles, noFarmNeeded = true},
+        {id = "admin", build = buildAdmin, noFarmNeeded = true},
     },
 })

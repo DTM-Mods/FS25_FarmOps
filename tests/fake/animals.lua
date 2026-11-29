@@ -1,5 +1,6 @@
 -- Fake animals for the offline tests (loaded after tests/fakegame.lua): the animal system (types, subtypes with their
--- food/water/straw/product curves, visuals), the animal food system and five husbandries:
+-- food/water/straw/product curves, visuals), the animal food system (with a TMR recipe), the game's period change
+-- (births) and five husbandries, plus 30 days of snapshot history (FOSnapshots, see the end):
 --   farm 1  Cow Barn        low on food (warning), milk tank 95 % full, one sick group, heifers too young to breed
 --   farm 1  Chicken Coop    everything fine, eggs on pallets
 --   farm 1  Pig Barn        sows close to giving birth (more young than free places), water empty, no straw, no manure heap
@@ -129,6 +130,13 @@ local foods = {
 }
 local animalFoodSystem = {foods = foods}
 function animalFoodSystem:getAnimalFood(typeIndex) return foods[typeIndex] end
+-- the mixer wagon recipe of the total mixed ration (MixerWagon.lua:147: ingredients with min / max share 0..1)
+local recipes = {[ft("FORAGE")] = {fillType = ft("FORAGE"), ingredients = {
+    {name = "hay", minPercentage = 0.2, maxPercentage = 0.4, ratio = 0.3, fillTypes = {ft("HAY")}},
+    {name = "silage", minPercentage = 0.4, maxPercentage = 0.6, ratio = 0.5, fillTypes = {ft("SILAGE")}},
+    {name = "straw", minPercentage = 0.1, maxPercentage = 0.3, ratio = 0.2, fillTypes = {ft("STRAW")}}}}}
+function animalFoodSystem:getRecipeByFillTypeIndex(fillTypeIndex) return recipes[fillTypeIndex] end
+function animalFoodSystem:getMixtureByFillType(fillTypeIndex) return nil end
 g_currentMission.animalFoodSystem = animalFoodSystem
 
 ---------------------------------------------------------------------------------------------------------------------
@@ -152,6 +160,34 @@ local function newCluster(subTypeIndex, numAnimals, age, health, reproduction)
         return s.supportsReproduction and self.age >= s.reproductionMinAgeMonth and self.health / 100 >= s.reproductionMinHealth
     end
     return c
+end
+
+-- the game's cluster factory (the births in onPeriodChanged come from here)
+function animalSystem:createClusterFromSubTypeIndex(subTypeIndex)
+    return newCluster(subTypeIndex, 0, 0, 100, 0)
+end
+
+-- the game's period change of a husbandry (PlaceableHusbandryAnimals.lua:611-645, shortened): a group whose
+-- reproduction is done has one young per animal, as far as there are free places; the young wait in pendingClusters
+PlaceableHusbandryAnimals = PlaceableHusbandryAnimals or {}
+function PlaceableHusbandryAnimals.onPeriodChanged(self)
+    if not self.isServer then
+        return
+    end
+    local free = math.max(self:getMaxNumOfAnimals() - self:getNumOfAnimals(), 0)
+    for _, cluster in ipairs(self:getClusters()) do
+        if cluster:getCanReproduce() and cluster.reproduction >= 100 then
+            local young = math.min(cluster.numAnimals, free)
+            if young > 0 then
+                local born = g_currentMission.animalSystem:createClusterFromSubTypeIndex(cluster.subTypeIndex)
+                born.numAnimals = young
+                free = free - young
+                self.pendingClusters = self.pendingClusters or {}
+                table.insert(self.pendingClusters, born)
+            end
+            cluster.reproduction = 0
+        end
+    end
 end
 
 -- the game's onHusbandryAnimalsUpdate: liters a day of every animal / 24
@@ -360,25 +396,25 @@ local function newHusbandry(def)
 end
 
 -- farm 1: a big cow barn, short of food (about 1.2 days), milk tank 95 % full, one sick group, heifers
-newHusbandry({name = "Cow Barn", farmId = 1, typeIndex = AnimalType.COW, capacity = 80, x = 200, z = 300,
+local cowBarn = newHusbandry({name = "Cow Barn", farmId = 1, typeIndex = AnimalType.COW, capacity = 80, x = 200, z = 300,
     clusters = {newCluster(HOLSTEIN, 45, 40, 92, 60), newCluster(HOLSTEIN, 12, 10, 88, 0), newCluster(HOLSTEIN, 6, 30, 45, 20)},
     food = {FORAGE = 6200, HAY = 1800, SILAGE = 900, GRASS = 0}, foodCapacity = 60000,
     water = {8000, 20000}, straw = {5000, 12000}, manure = {12000, 50000}, slurry = {60000, 200000}, milk = {28500, 30000},
     productivity = {0.85, 0.9}})
 
 -- farm 1: a chicken coop where everything is fine
-newHusbandry({name = "Chicken Coop", farmId = 1, typeIndex = AnimalType.CHICKEN, capacity = 300, x = 260, z = 340,
+local chickenCoop = newHusbandry({name = "Chicken Coop", farmId = 1, typeIndex = AnimalType.CHICKEN, capacity = 300, x = 260, z = 340,
     clusters = {newCluster(HEN, 180, 14, 98, 30), newCluster(HEN, 20, 2, 95, 0)},
     food = {WHEAT = 600, BARLEY = 300}, foodCapacity = 1000, pallets = {EGG = {400, 2000}}, productivity = {0.95, 1}})
 
 -- farm 1: a pig barn: sows give birth next month (30 young, only 20 free places), water empty, no straw, no manure heap
-newHusbandry({name = "Pig Barn", farmId = 1, typeIndex = AnimalType.PIG, capacity = 90, x = 320, z = 280,
+local pigBarn = newHusbandry({name = "Pig Barn", farmId = 1, typeIndex = AnimalType.PIG, capacity = 90, x = 320, z = 280,
     clusters = {newCluster(LANDRACE, 30, 20, 85, 80), newCluster(LANDRACE, 40, 2, 90, 0)},
     food = {MAIZE = 6000, WHEAT = 3000, SOYBEAN = 2400, SUGARBEET = 600}, foodCapacity = 20000,
     water = {0, 10000}, straw = {0, 6000}, slurry = {30000, 40000}, productivity = {0.7, 0.8}})
 
 -- farm 1: sheep with automatic water; the wool pallets are almost full
-newHusbandry({name = "Sheep Pasture", farmId = 1, typeIndex = AnimalType.SHEEP, capacity = 40, x = 150, z = 380,
+local sheepPasture = newHusbandry({name = "Sheep Pasture", farmId = 1, typeIndex = AnimalType.SHEEP, capacity = 40, x = 150, z = 380,
     clusters = {newCluster(MERINO, 25, 24, 80, 10), newCluster(MERINO, 10, 4, 85, 0)},
     food = {GRASS = 3000, HAY = 1000}, foodCapacity = 8000, water = "auto", pallets = {WOOL = {950, 1000}},
     productivity = {0.75, 1}})
@@ -387,3 +423,102 @@ newHusbandry({name = "Sheep Pasture", farmId = 1, typeIndex = AnimalType.SHEEP, 
 newHusbandry({name = "Neighbour Barn", farmId = 2, typeIndex = AnimalType.COW, capacity = 40, x = 600, z = -200,
     clusters = {newCluster(HOLSTEIN, 20, 30, 70, 0)}, food = {}, foodCapacity = 20000, water = {0, 10000},
     milk = {0, 10000}, productivity = {0.5, 0}})
+
+---------------------------------------------------------------------------------------------------------------------
+-- 30 days of snapshots (FOSnapshots), made with the real daily sampler: the fake animals are set to each past day,
+-- sampled and put back. The breeding groups give birth through the game's period change (counted by FOSnapshots).
+-- Runs once the mod has loaded (Mission00.loadMission00Finished, like the economy fake).
+---------------------------------------------------------------------------------------------------------------------
+
+FAKE_HISTORY_DAYS = 30
+
+-- sets the environment to an earlier monotonic day (00:00) and returns a function that puts it back
+function fakeSnapshotDay(day)
+    local env = g_currentMission.environment
+    local saved = {env.currentMonotonicDay, env.currentPeriod, env.currentDayInPeriod, env.currentYear, env.dayTime}
+    local index0 = (saved[3] - 1) - (saved[1] - day)
+    local offset = math.floor(index0 / env.daysPerPeriod)
+    env.currentMonotonicDay = day
+    env.currentPeriod = ((saved[2] - 1 + offset) % 12) + 1
+    env.currentDayInPeriod = index0 % env.daysPerPeriod + 1
+    env.currentYear = saved[4] + math.floor((saved[2] - 1 + offset) / 12)
+    env.dayTime = 0
+    FOData.invalidate()
+    return function()
+        env.currentMonotonicDay, env.currentPeriod, env.currentDayInPeriod, env.currentYear, env.dayTime = unpack(saved)
+        FOData.invalidate()
+    end
+end
+
+local function seedAnimalHistory()
+    if FOSnapshots == nil or FOServerLog == nil or #FOServerLog.get(FOSnapshots.ANIMALS, 1) > 0 then
+        return
+    end
+    local barns = {cowBarn, chickenCoop, pigBarn, sheepPasture}
+    local saved = {}
+    for _, p in ipairs(barns) do
+        local s = {clusters = {}, food = {}}
+        for i, c in ipairs(p.clusters) do
+            s.clusters[i] = {c.numAnimals, c.health, c.reproduction}
+        end
+        for fillTypeIndex, liters in pairs(p.spec_husbandryFood.fillLevels) do
+            s.food[fillTypeIndex] = liters
+        end
+        saved[p] = s
+    end
+    local today = g_currentMission.environment.currentMonotonicDay
+    local n = FAKE_HISTORY_DAYS
+    for k = 1, n do
+        local day = today - n - 1 + k
+        local back = n - k
+        local restore = fakeSnapshotDay(day)
+        for _, p in ipairs(barns) do
+            local s = saved[p]
+            for i, c in ipairs(p.clusters) do
+                local base = s.clusters[i]
+                -- the herds grew over the month; a few more animals were kept for a while and then sold
+                c.numAnimals = math.max(1, base[1] - math.floor(back / 5) + ((back >= 12 and back <= 16) and 3 or 0))
+                c.health = math.max(10, math.min(100, base[2] + (back % 7) - 3 + (base[2] < 50 and back or 0)))
+            end
+            for fillTypeIndex, liters in pairs(s.food) do
+                p.spec_husbandryFood.fillLevels[fillTypeIndex] = liters * (0.6 + 0.4 * ((back * 3) % 5) / 4)
+            end
+            updateRates(p)
+            -- the start of a month: the breeding groups give birth (the game's own period change)
+            if g_currentMission.environment.currentDayInPeriod == 1 and back % 12 == 0 and (p == cowBarn or p == pigBarn) then
+                for _, c in ipairs(p.clusters) do
+                    if c:getCanReproduce() then
+                        c.reproduction = 100
+                    end
+                end
+                PlaceableHusbandryAnimals.onPeriodChanged(p)
+                p.pendingClusters = nil
+            end
+        end
+        local entry = FOSnapshots.sampleAnimals(1)
+        if entry ~= nil then
+            entry.day = day
+            FOServerLog.append(FOSnapshots.ANIMALS, 1, entry)
+        end
+        restore()
+    end
+    for _, p in ipairs(barns) do
+        local s = saved[p]
+        for i, c in ipairs(p.clusters) do
+            c.numAnimals, c.health, c.reproduction = s.clusters[i][1], s.clusters[i][2], s.clusters[i][3]
+        end
+        for fillTypeIndex, liters in pairs(s.food) do
+            p.spec_husbandryFood.fillLevels[fillTypeIndex] = liters
+        end
+        updateRates(p)
+    end
+    FOData.invalidate()
+end
+
+local oldLoadFinished = Mission00.loadMission00Finished
+Mission00.loadMission00Finished = function(...)
+    seedAnimalHistory()
+    if oldLoadFinished ~= nil then
+        return oldLoadFinished(...)
+    end
+end

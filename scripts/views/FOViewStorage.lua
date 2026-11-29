@@ -4,7 +4,13 @@
 --   locations  every storage place with its used / capacity bar and its top goods (bunker silos too)
 --   bunkers    bunker silos: filling / fermenting / ready / open, fill level, compaction, fermentation
 --   objects    pallets, big bags and bales (loose and inside object storages): count and amount per fill type
--- Data: FOStorage (scripts/data/FOStorage.lua). Read-only.
+--   tanks      liquids (milk, slurry, water, fuels, sprays, oils ...) in every tank and silo with their level, and
+--              liquid pallets (IBC tanks)
+--   history    the server's daily snapshots (FOSnapshots): stock per good over the recorded days, biggest changes first;
+--              table, or a chart of the total value or of one good (tab button / detail button)
+--   forecast   when production inputs and animal feed run out at today's use (stock on the farm and in the troughs);
+--              alert below the setting storeOutDays (FOStorage)
+-- Data: FOStorage (scripts/data/FOStorage.lua), FOSnapshots. Read-only.
 
 local T = function(key, ...) return FarmOps.text(key, ...) end
 local F = FarmOps
@@ -580,6 +586,435 @@ local function buildObjects(ctx)
     }
 end
 
+---------------------------------------------------------------------------------------------------------------------
+-- tanks: liquids in tanks, silos and on pallets
+---------------------------------------------------------------------------------------------------------------------
+
+local function tankState(tank)
+    if tank.capacity <= 0 then
+        return {text = tank.count ~= nil and T("store_tankOnPallets", tank.count) or T("store_tankNoCap"), color = "dim"}
+    elseif tank.level < 0.5 then
+        return {text = T("store_tankEmpty"), color = "faint"}
+    elseif tank.fraction >= 0.999 then
+        return {text = T("store_tankFull"), color = "bad"}
+    elseif tank.fraction >= FOStorage.TANK_FULL then
+        return {text = T("store_tankAlmostFull"), color = "warn"}
+    end
+    return {text = T("store_tankOk"), color = "good"}
+end
+
+local function tankDetail(tank)
+    if tank == nil then
+        return nil
+    end
+    local lines = {
+        {label = T("store_amount"), value = F.formatVolume(tank.level)},
+    }
+    if tank.capacity > 0 then
+        table.insert(lines, {label = T("store_used"), value = F.formatPercent(tank.fraction), bar = tank.fraction,
+                             barColor = F.levelColor(tank.fraction, true)})
+        table.insert(lines, {label = T("store_capacity"), value = F.formatVolume(tank.capacity)})
+        table.insert(lines, {label = T("store_free"), value = F.formatVolume(math.max(tank.capacity - tank.level, 0))})
+    end
+    if tank.count ~= nil then
+        table.insert(lines, {label = T("store_count"), value = tostring(tank.count)})
+    end
+    table.insert(lines, {label = T("store_value"), value = F.formatMoney(tank.value), color = "accent"})
+    if FOMarket ~= nil and FOMarket.getBestStation ~= nil then
+        local best = FOMarket.getBestStation(tank.fillTypeIndex)
+        if best ~= nil and best.name ~= nil then
+            table.insert(lines, {label = T("store_bestAt"), value = tostring(best.name), color = "good"})
+        end
+    end
+    local notes = {}
+    if tank.shared then
+        table.insert(notes, T("store_tankShared"))
+    end
+    if tank.kind == "animals" then
+        table.insert(notes, T("store_tankAnimals"))
+    end
+    local actions = {}
+    if tank.location ~= nil then
+        table.insert(actions, {text = T("store_showPlace"), run = function(_, c) c.open("storage", "locations", tank.location.key) end})
+    end
+    table.insert(actions, {text = T("store_showGood"), run = function(_, c) c.open("storage", "goods", tostring(tank.fillTypeIndex)) end})
+    return {
+        title = tank.title,
+        sub = tank.name .. "  ·  " .. kindText(tank.kind == "pallet" and "shed" or tank.kind),
+        image = F.getFillTypeIcon(tank.fillTypeIndex),
+        icon = "drop",
+        badge = tankState(tank),
+        lines = lines,
+        notes = #notes > 0 and table.concat(notes, "\n") or T("store_tankNote"),
+        actions = actions,
+    }
+end
+
+local function buildTanks(ctx)
+    local tanks = FOStorage.getTanks()
+    local rows = {}
+    local liters, value, nearlyFull, empty, places = 0, 0, 0, 0, {}
+    for _, tank in ipairs(tanks) do
+        liters = liters + tank.level
+        value = value + tank.value
+        if tank.capacity > 0 and tank.fraction >= FOStorage.TANK_FULL then
+            nearlyFull = nearlyFull + 1
+        end
+        if tank.capacity > 0 and tank.level < 0.5 then
+            empty = empty + 1
+        end
+        places[tank.name] = true
+        table.insert(rows, {
+            key = tank.key,
+            icon = fillIcon(tank.fillTypeIndex, "drop"),
+            cells = {
+                liquid = tank.title,
+                place = tank.name,
+                kind = {text = tank.kind == "pallet" and T("store_obj_pallet") or kindText(tank.kind), color = "dim"},
+                level = tank.capacity > 0 and {value = tank.fraction, text = F.formatPercent(tank.fraction) .. "  ·  " .. F.formatVolumeShort(tank.level),
+                                               color = F.levelColor(tank.fraction, true)}
+                    or {value = 0, text = F.formatVolumeShort(tank.level), color = "dim"},
+                free = tank.capacity > 0 and F.formatVolumeShort(math.max(tank.capacity - tank.level, 0)) or "-",
+                value = F.formatMoney(tank.value),
+                state = tankState(tank),
+            },
+            sort = {liquid = F.lower(tank.title), place = F.lower(tank.name), kind = tank.kind, level = tank.fraction,
+                    free = math.max(tank.capacity - tank.level, 0), value = tank.value, state = -tank.fraction},
+        })
+    end
+    return {
+        kpis = {
+            {label = T("store_kpiLiquids"), value = F.formatVolumeShort(liters), sub = T("store_kpiLiquidsSub"), icon = "drop", color = "info"},
+            {label = T("store_kpiTanks"), value = tostring(#tanks), sub = T("store_kpiTanksSub", F.count(places)), icon = "silo"},
+            {label = T("store_kpiTanksFull"), value = tostring(nearlyFull), sub = T("store_kpiNearlyFullSub", F.formatPercent(FOStorage.TANK_FULL)),
+             icon = nearlyFull > 0 and "warn" or "check", color = nearlyFull > 0 and "warn" or "good"},
+            {label = T("store_kpiTanksEmpty"), value = tostring(empty), sub = T("store_kpiTanksEmptySub"), icon = "circle",
+             color = empty > 0 and "info" or "faint"},
+            {label = T("store_kpiValue"), value = F.formatMoney(value), sub = T("store_kpiValueSub"), icon = "coins", color = "accent"},
+        },
+        columns = {
+            {key = "liquid", title = T("store_colLiquid"), w = 140},
+            {key = "place", title = T("store_colPlace")},
+            {key = "kind", title = T("store_colKind"), w = 120},
+            {key = "level", title = T("store_colFill"), w = 190, kind = "bar"},
+            {key = "free", title = T("store_colFree"), w = 80, align = "right"},
+            {key = "value", title = T("store_colValue"), w = 100, align = "right"},
+            {key = "state", title = T("store_colState"), w = 110, kind = "badge"},
+        },
+        rows = rows,
+        sort = {key = "liquid"},
+        empty = T("store_noTanks"),
+        detail = function(row) return tankDetail(FOStorage.getTanks().byKey[row.key]) end,
+    }
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- history: the server's daily snapshots (FOSnapshots) per good
+---------------------------------------------------------------------------------------------------------------------
+
+-- per fill type name: {name, fillTypeIndex, title, series = {{snap, liters}}, first, last, min, max, change}
+local function goodHistory(snaps)
+    local list, byName = {}, {}
+    for _, snap in ipairs(snaps) do
+        for name in pairs(snap.goods) do
+            if byName[name] == nil then
+                local index = g_fillTypeManager ~= nil and g_fillTypeManager.getFillTypeIndexByName ~= nil
+                    and g_fillTypeManager:getFillTypeIndexByName(name) or nil
+                local g = {name = name, fillTypeIndex = index, title = index ~= nil and F.getFillTypeTitle(index) or name, series = {}}
+                byName[name] = g
+                table.insert(list, g)
+            end
+        end
+    end
+    for _, g in ipairs(list) do
+        for _, snap in ipairs(snaps) do
+            local liters = snap.goods[g.name] or 0
+            table.insert(g.series, {snap = snap, liters = liters})
+            g.min = g.min == nil and liters or math.min(g.min, liters)
+            g.max = g.max == nil and liters or math.max(g.max, liters)
+        end
+        g.first = g.series[1] ~= nil and g.series[1].liters or 0
+        g.last = g.series[#g.series] ~= nil and g.series[#g.series].liters or 0
+        g.change = g.last - g.first
+        local previous = g.series[#g.series - 1]
+        g.lastChange = previous ~= nil and (g.last - previous.liters) or 0
+    end
+    return list, byName
+end
+
+local function changeCell(liters)
+    if liters > 0.5 then
+        return {text = "+" .. F.formatVolumeShort(liters), color = "good"}
+    elseif liters < -0.5 then
+        return {text = "-" .. F.formatVolumeShort(-liters), color = "bad"}
+    end
+    return {text = "0", color = "dim"}
+end
+
+local function historyGoodDetail(g)
+    if g == nil then
+        return nil
+    end
+    local lines = {
+        {label = T("store_histNow"), value = F.formatVolume(g.last)},
+        {label = T("store_histStart"), value = F.formatVolume(g.first)},
+        {label = T("store_histChange"), value = changeCell(g.change).text, color = changeCell(g.change).color},
+        {label = T("store_histLastDay"), value = changeCell(g.lastChange).text, color = changeCell(g.lastChange).color},
+        {label = T("store_histRange"), value = F.formatVolumeShort(g.min or 0) .. " - " .. F.formatVolumeShort(g.max or 0)},
+        {label = T("store_histDays"), value = "", header = true},
+    }
+    for i = #g.series, math.max(1, #g.series - 6), -1 do
+        local point = g.series[i]
+        table.insert(lines, {label = FOSnapshots.dayLabel(point.snap), value = F.formatVolume(point.liters)})
+    end
+    local bars = {}
+    for _, point in ipairs(FOSnapshots.last(g.series, 12)) do
+        table.insert(bars, {value = point.liters, label = FOSnapshots.chartLabel(point.snap), color = "accent"})
+    end
+    return {
+        title = g.title,
+        sub = T("store_histSub", #g.series),
+        image = g.fillTypeIndex ~= nil and F.getFillTypeIcon(g.fillTypeIndex) or nil,
+        icon = "silo",
+        lines = lines,
+        chart = #bars > 1 and {title = T("store_histMini"), bars = bars} or nil,
+        notes = T("store_histNote"),
+        actions = {
+            {text = T("store_histShowChart"), run = function(_, c)
+                c.state.chart = g.name
+                return true
+            end},
+            {text = T("store_showGood"), run = function(_, c) c.open("storage", "goods", tostring(g.fillTypeIndex)) end},
+        },
+    }
+end
+
+local function buildHistory(ctx)
+    local snaps = FOSnapshots.getStorage()
+    local list, byName = goodHistory(snaps)
+    local rows = {}
+    local rise, fall = nil, nil
+    for _, g in ipairs(list) do
+        if g.change > 0.5 and (rise == nil or g.change > rise.change) then
+            rise = g
+        end
+        if g.change < -0.5 and (fall == nil or g.change < fall.change) then
+            fall = g
+        end
+        table.insert(rows, {
+            key = g.name,
+            icon = g.fillTypeIndex ~= nil and fillIcon(g.fillTypeIndex) or "silo",
+            cells = {
+                good = g.title,
+                now = F.formatVolumeShort(g.last),
+                start = {text = F.formatVolumeShort(g.first), color = "dim"},
+                change = changeCell(g.change),
+                day = changeCell(g.lastChange),
+                range = {text = F.formatVolumeShort(g.min or 0) .. " - " .. F.formatVolumeShort(g.max or 0), color = "dim"},
+                level = {value = (g.max or 0) > 0 and F.clamp(g.last / g.max, 0, 1) or 0, text = F.formatPercent((g.max or 0) > 0 and g.last / g.max or 0),
+                         color = "info"},
+            },
+            sort = {good = F.lower(g.title), now = g.last, start = g.first, change = math.abs(g.change), day = math.abs(g.lastChange),
+                    range = (g.max or 0) - (g.min or 0), level = (g.max or 0) > 0 and g.last / g.max or 0},
+        })
+    end
+    local first, last = snaps[1], snaps[#snaps]
+    local valueChange = first ~= nil and last ~= nil and (last.value - first.value) or nil
+    local view = {
+        kpis = {
+            {label = T("store_kpiHistDays"), value = tostring(#snaps), sub = first ~= nil and T("store_kpiHistSince", FOSnapshots.dayLabel(first))
+                or T("store_kpiHistNone"), icon = "calendar", color = "accent"},
+            {label = T("store_kpiHistValue"), value = last ~= nil and F.formatMoney(last.value, true) or "-",
+             sub = valueChange ~= nil and T("store_kpiHistValueSub", F.formatSignedMoney(valueChange)) or T("store_kpiValueSub"),
+             icon = "coins", color = valueChange ~= nil and (valueChange >= 0 and "good" or "bad") or "faint"},
+            {label = T("store_kpiHistRise"), value = rise ~= nil and ("+" .. F.formatVolumeShort(rise.change)) or "-",
+             sub = rise ~= nil and rise.title or T("store_kpiHistNoChange"), icon = "up", color = rise ~= nil and "good" or "faint"},
+            {label = T("store_kpiHistFall"), value = fall ~= nil and ("-" .. F.formatVolumeShort(-fall.change)) or "-",
+             sub = fall ~= nil and fall.title or T("store_kpiHistNoChange"), icon = "down", color = fall ~= nil and "bad" or "faint"},
+            {label = T("store_kpiHistGoods"), value = tostring(#list), sub = T("store_kpiHistGoodsSub"), icon = "box"},
+        },
+        columns = {
+            {key = "good", title = T("store_colGood"), w = 160},
+            {key = "now", title = T("store_colNow"), w = 90, align = "right"},
+            {key = "start", title = T("store_colStart"), w = 90, align = "right"},
+            {key = "change", title = T("store_colChange"), w = 100, align = "right"},
+            {key = "day", title = T("store_colLastDay"), w = 100, align = "right"},
+            {key = "range", title = T("store_colRange")},
+            {key = "level", title = T("store_colOfMax"), w = 130, kind = "bar"},
+        },
+        rows = rows,
+        sort = {key = "change", desc = true},
+        empty = T("store_histEmpty"),
+        summary = #snaps == 0 and {title = T("tab_storage_history"), sub = T("store_histEmptyTitle"), icon = "calendar",
+                                   notes = T("store_histEmpty")} or nil,
+        detail = function(row) return historyGoodDetail(byName[row.key]) end,
+    }
+    local chart = ctx.state.chart
+    if chart ~= nil and #snaps > 0 then
+        local bars = {}
+        local g = chart ~= true and byName[chart] or nil
+        for _, snap in ipairs(FOSnapshots.last(snaps, 24)) do
+            if g ~= nil then
+                table.insert(bars, {value = snap.goods[g.name] or 0, label = FOSnapshots.chartLabel(snap), color = "accent"})
+            else
+                table.insert(bars, {value = snap.value, label = FOSnapshots.chartLabel(snap), color = "accent"})
+            end
+        end
+        view.main = "chart"
+        view.chart = {title = g ~= nil and T("store_histChartGood", g.title) or T("store_histChartValue"),
+                      legend = T("store_histLegend"), bars = bars,
+                      format = g ~= nil and function(v) return F.formatVolumeShort(v) end or function(v) return F.formatMoney(v, true) end}
+        view.detail = nil
+        view.summary = {title = T("tab_storage_history"), sub = view.chart.title, icon = "calendar", notes = T("store_histNote")}
+    end
+    view.tabAction = {text = chart ~= nil and T("store_viewTable") or T("store_viewChart"), run = function(c)
+        if c.state.chart ~= nil then
+            c.state.chart = nil
+        else
+            c.state.chart = true
+        end
+        return true
+    end}
+    return view
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- forecast: when production inputs and animal feed run out at today's use
+---------------------------------------------------------------------------------------------------------------------
+
+local function outState(entry, limit)
+    if entry.days == nil then
+        return {text = T("store_outNoUse"), color = "faint"}, 5
+    elseif entry.stock < 0.5 then
+        return {text = T("store_outNow"), color = "bad"}, 0
+    elseif entry.days < limit then
+        return {text = T("store_outSoon"), color = "bad"}, 1
+    elseif entry.days < 7 then
+        return {text = T("store_outWeek"), color = "warn"}, 2
+    end
+    return {text = T("store_outOk"), color = "good"}, 3
+end
+
+local function forecastDetail(entry, limit)
+    if entry == nil then
+        return nil
+    end
+    local lines = {
+        {label = T("store_outStock"), value = F.formatVolume(entry.stock)},
+        {label = T("store_outUse"), value = T("store_perDay", F.formatVolume(entry.perDay))},
+    }
+    if entry.shared then
+        table.insert(lines, {label = T("store_outShared"), value = T("store_perDay", F.formatVolume(entry.drain)), color = "warn"})
+    end
+    table.insert(lines, {label = T("store_outDays"), value = FOStorage.daysText(entry.days),
+                         color = entry.days ~= nil and (entry.days < limit and "bad" or (entry.days < 7 and "warn" or "good")) or "faint"})
+    table.insert(lines, {label = T("store_outDate"), value = FOStorage.dateText(entry.date)})
+    if #entry.fillTypes > 1 then
+        table.insert(lines, {label = T("store_outGoods"), value = "", header = true})
+        local totals = FOStorage.getTotals()
+        local troughs = FOAnimals ~= nil and FOAnimals.getTroughLevels ~= nil and FOAnimals.getTroughLevels() or {}
+        for _, ft in ipairs(entry.fillTypes) do
+            if #lines < 13 then
+                table.insert(lines, {label = F.getFillTypeTitle(ft), value = F.formatVolume((totals[ft] or 0) + (troughs[ft] or 0))})
+            end
+        end
+    end
+    table.insert(lines, {label = T("store_outUsers"), value = tostring(#entry.users), header = true})
+    for _, name in ipairs(entry.users) do
+        if #lines < 13 then
+            table.insert(lines, {label = name, value = ""})
+        end
+    end
+    local actions = {}
+    if entry.fillTypeIndex ~= nil then
+        table.insert(actions, {text = T("store_showGood"), run = function(_, c) c.open("storage", "goods", tostring(entry.fillTypeIndex)) end})
+    end
+    if entry.production then
+        table.insert(actions, {text = T("store_showProduction"), run = function(_, c) c.open("production", "chains") end})
+    end
+    if entry.animals then
+        table.insert(actions, {text = T("store_showPlanner"), run = function(_, c) c.open("animals", "planner") end})
+    end
+    local state = outState(entry, limit)
+    return {
+        title = entry.title,
+        sub = T("store_outSub", FOStorage.daysText(entry.days)),
+        image = entry.fillTypeIndex ~= nil and F.getFillTypeIcon(entry.fillTypeIndex) or nil,
+        icon = "clock",
+        badge = state,
+        lines = lines,
+        notes = T("store_outNote", tostring(FOStorage.outDays())),
+        actions = actions,
+    }
+end
+
+local function buildForecast(ctx)
+    local list = FOStorage.getStockOut()
+    local limit = FOStorage.outDays()
+    local rows = {}
+    local soon, outNow, soonest, production, animals = 0, 0, nil, 0, 0
+    for _, entry in ipairs(list) do
+        local state, order = outState(entry, limit)
+        if order == 1 then
+            soon = soon + 1
+        elseif order == 0 then
+            outNow = outNow + 1
+        end
+        if entry.days ~= nil and entry.stock > 0.5 and (soonest == nil or entry.days < soonest.days) then
+            soonest = entry
+        end
+        if entry.production then
+            production = production + 1
+        end
+        if entry.animals then
+            animals = animals + 1
+        end
+        local horizon = 14
+        table.insert(rows, {
+            key = entry.key,
+            icon = entry.fillTypeIndex ~= nil and fillIcon(entry.fillTypeIndex, "clock") or (entry.animals and "wheat" or "clock"),
+            cells = {
+                good = entry.title,
+                users = {text = table.concat(entry.users, ", "), color = "dim"},
+                stock = F.formatVolumeShort(entry.stock),
+                perDay = T("store_perDay", F.formatVolumeShort(entry.drain or entry.perDay)),
+                days = {value = entry.days ~= nil and F.clamp(entry.days / horizon, 0, 1) or 0, text = FOStorage.daysText(entry.days),
+                        color = state.color},
+                date = FOStorage.dateText(entry.date),
+                state = state,
+            },
+            sort = {good = F.lower(entry.title), stock = entry.stock, perDay = entry.drain or entry.perDay, days = entry.days or 99999,
+                    date = entry.days or 99999, state = order},
+        })
+    end
+    return {
+        kpis = {
+            {label = T("store_kpiOutSoonest"), value = soonest ~= nil and FOStorage.daysText(soonest.days) or "-",
+             sub = soonest ~= nil and soonest.title or T("store_kpiOutNone"), icon = "clock",
+             color = soonest ~= nil and (soonest.days < limit and "bad" or (soonest.days < 7 and "warn" or "good")) or "faint"},
+            {label = T("store_kpiOutSoon"), value = tostring(soon), sub = T("store_kpiOutSoonSub", tostring(FOStorage.outDays())),
+             icon = soon > 0 and "warn" or "check", color = soon > 0 and "bad" or "good"},
+            {label = T("store_kpiOutNow"), value = tostring(outNow), sub = T("store_kpiOutNowSub"), icon = "cross",
+             color = outNow > 0 and "bad" or "good"},
+            {label = T("store_kpiOutProd"), value = tostring(production), sub = T("store_kpiOutProdSub"), icon = "factory"},
+            {label = T("store_kpiOutFeed"), value = tostring(animals), sub = T("store_kpiOutFeedSub"), icon = "animal"},
+        },
+        columns = {
+            {key = "good", title = T("store_colGood"), w = 150},
+            {key = "users", title = T("store_colUsers")},
+            {key = "stock", title = T("store_colStock"), w = 90, align = "right"},
+            {key = "perDay", title = T("store_colUse"), w = 100, align = "right"},
+            {key = "days", title = T("store_colLasts"), w = 130, kind = "bar"},
+            {key = "date", title = T("store_colOutOn"), w = 100},
+            {key = "state", title = T("store_colState"), w = 110, kind = "badge"},
+        },
+        rows = rows,
+        sort = {key = "days"},
+        empty = T("store_outEmpty"),
+        detail = function(row) return forecastDetail(FOStorage.getStockOut().byKey[row.key], limit) end,
+    }
+end
+
 FarmOps.registerModule({
     id = "storage",
     tabs = {
@@ -587,5 +1022,8 @@ FarmOps.registerModule({
         {id = "locations", build = buildLocations},
         {id = "bunkers", build = buildBunkers},
         {id = "objects", build = buildObjects},
+        {id = "tanks", build = buildTanks},
+        {id = "history", build = buildHistory},
+        {id = "forecast", build = buildForecast},
     },
 })

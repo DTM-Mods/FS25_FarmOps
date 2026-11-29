@@ -3,7 +3,9 @@
 --   soil       lime, fertilizer, weeds, stones; Precision Farming soil type, pH and nitrogen when the DLC runs
 --   history    what happened on each own field (FOHistory, recorded on this PC)
 --   farmlands  every farmland of the map: owner, size, price; buy land that is for sale
--- Data: FOFields (scripts/data/FOFields.lua), FOCrops, FOPF, FOShared (crop plan), FOHistory.
+--   analysis   what each harvest brought (the server's harvest log, FOHarvestLog): last harvests, yield per ha against
+--              the crop's base yield, the average over all seasons, best and worst field; a mini chart per season
+-- Data: FOFields (scripts/data/FOFields.lua), FOCrops, FOPF, FOShared (crop plan), FOHistory, FOHarvestLog.
 
 local T = function(key, ...) return FarmOps.text(key, ...) end
 local F = FarmOps
@@ -63,6 +65,10 @@ function FOFields.detail(info, ctx)
     end
     local crop = info.crop
     line(T("fld_crop"), crop ~= nil and crop.title or T("growth_empty"))
+    -- merged fields, excluded areas (FOFieldAreas)
+    if info.areaNote ~= nil and info.areaNote ~= "" then
+        line(T("fld_areaNote"), tostring(info.areaNote), "info")
+    end
     line(T("fld_growth"), info.growthText or "-", FOFields.growthColor(info.growthKind),
         crop ~= nil and info.growthKind == "growing" and info.growthFraction or nil, "good")
     if info.sprayMax ~= nil and info.sprayMax > 0 then
@@ -106,16 +112,22 @@ function FOFields.detail(info, ctx)
                 target ~= nil and target > 0 and F.clamp(info.pf.nitrogen / target, 0, 1) or nil, "info")
         end
     end
-    -- what to do and why
+    -- the farm's note on the field (FOFieldAreas), then what to do and why
     local notes = {}
+    if info.note ~= nil and info.note ~= "" then
+        table.insert(notes, T("fld_noteLine", tostring(info.note)))
+    end
     for i = 1, math.min(3, #info.needs) do
         local need = info.needs[i]
         table.insert(notes, FOFields.needText(need) .. ": " .. FOFields.needWhy(info, need))
     end
-    if #notes == 0 and info.isOwn then
+    if #info.needs == 0 and info.isOwn then
         table.insert(notes, T("fld_nothingToDo"))
     elseif not info.isOwn then
         table.insert(notes, T("fld_owner", FOFields.ownerName(info)))
+    end
+    while #lines > 13 do
+        table.remove(lines)
     end
     local actions = {}
     table.insert(actions, {text = T("ui_showOnMap"), run = function(_, c)
@@ -463,6 +475,185 @@ local function buildFarmlands(ctx)
     }
 end
 
+---------------------------------------------------------------------------------------------------------------------
+-- analysis (harvest records of the server: FOHarvestLog)
+---------------------------------------------------------------------------------------------------------------------
+
+local ANALYSIS_FILTERS = {"all", "records"}
+
+local function ratioCell(ratio)
+    if ratio == nil then
+        return {value = 0, text = "-", color = "faint"}
+    end
+    return {value = F.clamp(ratio / 1.5, 0, 1), text = F.formatPercent(ratio), color = F.levelColor(F.clamp((ratio - 0.5) / 0.7, 0, 1))}
+end
+
+local function perHaText(perHa)
+    if perHa == nil then
+        return "-"
+    end
+    return T("ui_perHa", F.formatVolumeShort(perHa))
+end
+
+local function seasonLine(s)
+    local value = F.formatVolumeShort(s.liters)
+    if s.perHa ~= nil then
+        value = value .. "  ·  " .. perHaText(s.perHa)
+    end
+    if s.ratio ~= nil then
+        value = value .. "  ·  " .. F.formatPercent(s.ratio)
+    end
+    return {label = T("ui_yearShort", s.year) .. "  " .. s.title, value = value,
+            color = s.ratio ~= nil and F.levelColor(F.clamp((s.ratio - 0.5) / 0.7, 0, 1)) or "text"}
+end
+
+local function analysisDetail(info, stat)
+    if info == nil then
+        return nil
+    end
+    local lines = {}
+    local seasons = stat ~= nil and stat.seasons or {}
+    table.insert(lines, {label = T("fld_lastHarvests"), value = T("fld_seasonsN", #seasons), header = true})
+    for i, s in ipairs(seasons) do
+        if i > 7 then
+            break
+        end
+        table.insert(lines, seasonLine(s))
+    end
+    if #seasons == 0 then
+        table.insert(lines, {label = T("ui_noData"), value = "", color = "faint"})
+    end
+    if stat ~= nil then
+        table.insert(lines, {label = T("fld_avgYield"), value = perHaText(stat.avgPerHa), color = "info"})
+        if stat.avgRatio ~= nil then
+            table.insert(lines, {label = T("fld_avgVsBase"), value = F.formatPercent(stat.avgRatio),
+                bar = F.clamp(stat.avgRatio / 1.5, 0, 1), barColor = F.levelColor(F.clamp((stat.avgRatio - 0.5) / 0.7, 0, 1))})
+        end
+        table.insert(lines, {label = T("fld_totalHarvested"), value = F.formatVolume(stat.total), color = "accent"})
+        local last = stat.last
+        if last ~= nil then
+            if last.base ~= nil and last.base > 0 then
+                table.insert(lines, {label = T("fld_baseYield", last.title), value = perHaText(last.base), color = "dim"})
+            end
+            for fill, liters in pairs(last.byproducts or {}) do
+                if #lines < 13 then
+                    local index = g_fillTypeManager ~= nil and g_fillTypeManager.getFillTypeIndexByName ~= nil
+                        and g_fillTypeManager:getFillTypeIndexByName(fill) or nil
+                    table.insert(lines, {label = T("fld_byproduct", index ~= nil and F.getFillTypeTitle(index) or fill),
+                        value = F.formatVolumeShort(liters), color = "dim"})
+                end
+            end
+        end
+    end
+    -- the mini chart: yield against the base, one bar per season (oldest left)
+    local bars = {}
+    for i = math.min(#seasons, 12), 1, -1 do
+        local s = seasons[i]
+        local ratio = s.ratio or 0
+        table.insert(bars, {value = ratio * 100, label = T("ui_yearShort", s.year),
+            color = s.ratio ~= nil and F.levelColor(F.clamp((ratio - 0.5) / 0.7, 0, 1)) or "faint"})
+    end
+    return {
+        title = FOFields.displayName(info),
+        sub = T("fld_analysisSub", F.formatArea(info.areaHa)),
+        icon = "wheat",
+        image = info.crop ~= nil and info.crop.icon or nil,
+        badge = stat ~= nil and stat.avgRatio ~= nil and {text = T("fld_avgBadge", F.formatPercent(stat.avgRatio)),
+            color = F.levelColor(F.clamp((stat.avgRatio - 0.5) / 0.7, 0, 1))} or {text = T("fld_noRecords"), color = "faint"},
+        lines = lines,
+        chart = #bars > 0 and {title = T("fld_chartSeasons"), bars = bars} or nil,
+        notes = #bars == 0 and T("fld_analysisNote") or nil,
+        actions = {
+            {text = T("ui_details"), run = function(_, c) c.open("fields", "list", info.id) end},
+            {text = T("fld_planCrop"), run = function(_, c) c.open("plan", "plan", info.id) end},
+            {text = T("ui_showOnMap"), run = function(_, c) c.open("map", "crops", info.id) end},
+        },
+    }
+end
+
+local function buildAnalysis(ctx)
+    local state = ctx.state
+    state.filter = state.filter or 1
+    local filter = ANALYSIS_FILTERS[state.filter] or "all"
+    local now = F.now()
+    local stats = FOHarvestLog ~= nil and FOHarvestLog.getFieldStats() or {}
+    local own = FOFields.getOwn()
+    local rows = {}
+    local withRecords, best, worst = 0, nil, nil
+    local sumRatio, nRatio, seasonsTotal = 0, 0, 0
+    for _, info in ipairs(own) do
+        local stat = stats[info.id]
+        local last = stat ~= nil and stat.last or nil
+        if stat ~= nil then
+            withRecords = withRecords + 1
+            seasonsTotal = seasonsTotal + #stat.seasons
+            if stat.avgRatio ~= nil then
+                sumRatio, nRatio = sumRatio + stat.avgRatio, nRatio + 1
+                if best == nil or stat.avgRatio > best.ratio then
+                    best = {info = info, ratio = stat.avgRatio}
+                end
+                if worst == nil or stat.avgRatio < worst.ratio then
+                    worst = {info = info, ratio = stat.avgRatio}
+                end
+            end
+        end
+        if filter == "all" or stat ~= nil then
+            table.insert(rows, {
+                key = info.id,
+                icon = last ~= nil and last.crop ~= nil and last.crop.icon ~= nil and {file = last.crop.icon, cell = "wheat"} or cropIcon(info),
+                dim = stat == nil,
+                cells = {
+                    field = FOFields.displayName(info),
+                    crop = last ~= nil and (T("ui_yearShort", last.year) .. "  " .. last.title) or {text = "-", color = "faint"},
+                    liters = last ~= nil and F.formatVolumeShort(last.liters) or "-",
+                    perHa = last ~= nil and perHaText(last.perHa) or "-",
+                    ratio = ratioCell(last ~= nil and last.ratio or nil),
+                    avg = ratioCell(stat ~= nil and stat.avgRatio or nil),
+                    seasons = stat ~= nil and tostring(#stat.seasons) or "0",
+                },
+                sort = {field = info.number, liters = last ~= nil and last.liters or -1, perHa = last ~= nil and (last.perHa or 0) or -1,
+                        ratio = last ~= nil and (last.ratio or 0) or -1, avg = stat ~= nil and (stat.avgRatio or 0) or -1,
+                        seasons = stat ~= nil and #stat.seasons or 0, crop = last ~= nil and last.year or 0},
+            })
+        end
+    end
+    local yearTotal = FOHarvestLog ~= nil and FOHarvestLog.getYearTotal(now.year) or 0
+    local avg = nRatio > 0 and sumRatio / nRatio or nil
+    return {
+        kpis = {
+            {label = T("fld_kpiHarvestYear"), value = F.formatVolumeShort(yearTotal), sub = T("fld_kpiHarvestYearSub", now.year),
+             color = "accent", icon = "wheat"},
+            {label = T("fld_kpiAvgBase"), value = avg ~= nil and F.formatPercent(avg) or "-", sub = T("fld_kpiAvgBaseSub"),
+             color = avg ~= nil and F.levelColor(F.clamp((avg - 0.5) / 0.7, 0, 1)) or "faint", icon = "star",
+             progress = avg ~= nil and F.clamp(avg / 1.5, 0, 1) or 0},
+            {label = T("fld_kpiBest"), value = best ~= nil and FOFields.displayName(best.info) or "-",
+             sub = best ~= nil and F.formatPercent(best.ratio) or T("ui_noData"), color = "good", icon = "up"},
+            {label = T("fld_kpiWorst"), value = worst ~= nil and FOFields.displayName(worst.info) or "-",
+             sub = worst ~= nil and F.formatPercent(worst.ratio) or T("ui_noData"), color = worst ~= nil and "warn" or "faint", icon = "down"},
+            {label = T("fld_kpiRecords"), value = tostring(seasonsTotal), sub = T("fld_kpiRecordsSub", withRecords, #own),
+             icon = "clock", progress = #own > 0 and withRecords / #own or 0},
+        },
+        columns = {
+            {key = "field", title = T("fld_colField"), w = 80},
+            {key = "crop", title = T("fld_colLastHarvest"), w = 150},
+            {key = "liters", title = T("fld_colHarvested"), w = 100, align = "right"},
+            {key = "perHa", title = T("fld_colPerHaYield"), w = 120, align = "right"},
+            {key = "ratio", title = T("fld_colVsBase"), w = 140, kind = "bar"},
+            {key = "avg", title = T("fld_colAverage"), w = 140, kind = "bar"},
+            {key = "seasons", title = T("fld_colSeasons"), align = "right"},
+        },
+        rows = rows,
+        sort = {key = "field"},
+        empty = #own == 0 and T("fld_noFields") or T("fld_noRecordsYet"),
+        summary = {title = T("tab_fields_analysis"), icon = "wheat", notes = T("fld_analysisNote")},
+        detail = function(row, c) return analysisDetail(FOFields.byId(row.key), stats[row.key]) end,
+        tabAction = {text = T("ui_filter", T("fld_afilter_" .. filter)), run = function(c)
+            c.state.filter = c.state.filter % #ANALYSIS_FILTERS + 1
+            return true
+        end},
+    }
+end
+
 FarmOps.registerModule({
     id = "fields",
     tabs = {
@@ -470,5 +661,6 @@ FarmOps.registerModule({
         {id = "soil", build = buildSoil},
         {id = "history", build = buildHistory},
         {id = "farmlands", build = buildFarmlands},
+        {id = "analysis", build = buildAnalysis},
     },
 })

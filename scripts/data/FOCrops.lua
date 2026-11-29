@@ -6,7 +6,14 @@
 --
 -- crop = {index, name, title, fillTypeIndex, icon, numGrowthStates, minHarvest, maxHarvest, cutState, witheredState,
 --         regrows, literPerSqm, seedUsagePerSqm, isCatchCrop, isGrass, group, color {r,g,b}, sow {[period] = true},
---         harvest {[period] = true} | nil, fruitType}
+--         harvest {[period] = true} | nil, fruitType, windrowLiterPerSqm, windrowFillTypeIndex}
+--
+-- Also here: crops the farm leaves out of suggestions (FOShared kind "planSkip", gid = crop name, shared by the farm),
+-- catch crops (FruitTypeDesc.isCatchCrop, e.g. oilseed radish: grown between two main crops) and the rotation check
+-- with the player's strictness (FOCrops.rotationCheck; FOCrops.rotationScore stays the plain rule).
+-- Game fields used: fruitType.isCatchCrop (FruitTypeDesc.lua:180, 266), literPerSqm (:494), seedUsagePerSqm (:531),
+--   windrowLiterPerSqm (:572), g_fruitTypeManager:getWindrowFillTypeIndexByFruitTypeIndex (FruitTypeManager.lua:677),
+--   :getConverterDataByName (:774, the shape of a converter's data is unverified: read with nil checks).
 
 FOCrops = {}
 FOCrops.list = nil
@@ -95,6 +102,10 @@ function FOCrops.getAll()
             }
             crop.isGrass = crop.group == "grass"
             crop.sow = FOCrops.readSowing(fruitType)
+            crop.windrowLiterPerSqm = fruitType.windrowLiterPerSqm
+            if manager.getWindrowFillTypeIndexByFruitTypeIndex ~= nil then
+                crop.windrowFillTypeIndex = manager:getWindrowFillTypeIndexByFruitTypeIndex(fruitType.index)
+            end
             table.insert(list, crop)
             FOCrops.byIdx[crop.index] = crop
             FOCrops.byNameMap[string.upper(name)] = crop
@@ -389,6 +400,175 @@ function FOCrops.rotationScore(previous, nextCrop)
         return 1, "rot_afterGrass"
     end
     return 0, "rot_neutral"
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- Yields (what a harvest brought, compared with the crop's base yield)
+---------------------------------------------------------------------------------------------------------------------
+
+-- the base yield of a crop per hectare in liters (the game's literPerSqm x 10 000; 100 % = an average field)
+function FOCrops.baseYieldPerHa(crop)
+    if crop == nil then
+        return 0
+    end
+    return (crop.literPerSqm or 0) * 10000
+end
+
+-- the base liters per ha for a fill type harvested from a crop: the crop itself, its windrow (grass, straw) or a
+-- converted fill type (chaff from a forage harvester: factor of the game's FORAGEHARVESTER converter, unverified)
+function FOCrops.baseYieldForFill(crop, fillTypeName)
+    if crop == nil then
+        return 0
+    end
+    local base = FOCrops.baseYieldPerHa(crop)
+    if fillTypeName == nil or fillTypeName == "" or g_fillTypeManager == nil then
+        return base
+    end
+    local fillTypeIndex = g_fillTypeManager.getFillTypeIndexByName ~= nil and g_fillTypeManager:getFillTypeIndexByName(fillTypeName) or nil
+    if fillTypeIndex == nil or fillTypeIndex == crop.fillTypeIndex then
+        return base
+    end
+    if crop.windrowFillTypeIndex ~= nil and crop.windrowFillTypeIndex == fillTypeIndex and crop.windrowLiterPerSqm ~= nil then
+        return crop.windrowLiterPerSqm * 10000
+    end
+    if fillTypeName == "DRYGRASS_WINDROW" and crop.windrowLiterPerSqm ~= nil then
+        return crop.windrowLiterPerSqm * 10000
+    end
+    local manager = g_fruitTypeManager
+    local converter = manager ~= nil and manager.getConverterDataByName ~= nil and manager:getConverterDataByName("FORAGEHARVESTER") or nil
+    local conversion = type(converter) == "table" and converter[crop.index] or nil
+    if type(conversion) == "table" and conversion.fillTypeIndex == fillTypeIndex and tonumber(conversion.conversionFactor) ~= nil then
+        return base * conversion.conversionFactor
+    end
+    return base
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- Catch crops and crops the farm leaves out
+---------------------------------------------------------------------------------------------------------------------
+
+-- the catch crops of the map (crops grown between two main crops: they cover the soil, nobody harvests them)
+function FOCrops.getCatchCrops()
+    local list = {}
+    for _, crop in ipairs(FOCrops.getPlantable()) do
+        if crop.isCatchCrop then
+            table.insert(list, crop)
+        end
+    end
+    return list
+end
+
+FOCrops.SKIP_KIND = "planSkip"
+if FOShared ~= nil and FOShared.registerKind ~= nil then
+    FOShared.registerKind(FOCrops.SKIP_KIND, {max = 80, validate = function(record, data)
+        return type(data.crop) == "string" and string.len(data.crop) <= 60 and data.crop == record.gid
+    end})
+end
+
+-- true when the farm left this crop out of the suggestions (Crop plan > Settings)
+function FOCrops.isSkipped(crop, farmId)
+    if crop == nil or FOShared == nil or FOShared.get == nil then
+        return false
+    end
+    return FOShared.get(FOCrops.SKIP_KIND, crop.name, farmId) ~= nil
+end
+
+-- leaves a crop out of the suggestions (skip = true) or takes it back; false when refused
+function FOCrops.setSkipped(crop, skip)
+    if crop == nil or FOShared == nil then
+        return false
+    end
+    if skip then
+        return FOShared.put(FOCrops.SKIP_KIND, crop.name, {crop = crop.name, by = FOShared.getOwnName()})
+    end
+    return FOShared.remove(FOCrops.SKIP_KIND, crop.name)
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- Rotation with the player's strictness
+---------------------------------------------------------------------------------------------------------------------
+
+FOCrops.STRICTNESS = {"relaxed", "normal", "strict"}
+
+-- the rotation verdict for `nextCrop` after `previous` (a catch crop in between: `previous` is the catch crop and
+-- `earlier` the main crop before it). strictness: "relaxed" | "normal" | "strict".
+-- Returns {score (-2 .. 2), reason (text key), steps = {{key, args = {...}}, ...}, main (the crop the rule compared)}
+function FOCrops.rotationCheck(previous, nextCrop, strictness, earlier)
+    local steps = {}
+    local function step(key, ...)
+        table.insert(steps, {key = key, args = {...}})
+    end
+    strictness = strictness or "normal"
+    local main = previous
+    local catch = nil
+    if previous ~= nil and previous.isCatchCrop then
+        catch = previous
+        main = earlier
+        step("pln_stepCatch", previous.title, earlier ~= nil and earlier.title or "-")
+    end
+    if main ~= nil then
+        step("pln_stepBefore", main.title, FarmOps.text("pln_group_" .. (main.group or "other")))
+    else
+        step("pln_stepNoBefore")
+    end
+    if nextCrop ~= nil then
+        step("pln_stepNext", nextCrop.title, FarmOps.text("pln_group_" .. (nextCrop.group or "other")))
+    end
+    local score, reason = FOCrops.rotationScore(main, nextCrop)
+    if main == nil and catch ~= nil then
+        score, reason = 1, "rot_afterCatch"
+    end
+    step("pln_stepRule", FarmOps.text(reason))
+    if catch ~= nil and main ~= nil then
+        if score < 2 then
+            score = score + 1
+        end
+        step("pln_stepCatchBonus", catch.title)
+    end
+    if strictness == "strict" and score == -1 then
+        score = -2
+        step("pln_stepStrict")
+    elseif strictness == "relaxed" and score == -2 then
+        score = -1
+        step("pln_stepRelaxed")
+    end
+    return {score = score, reason = reason, steps = steps, main = main, catch = catch}
+end
+
+-- months between the end of `previous`'s harvest and the first sowing month of `nextCrop` (the gap a catch crop can
+-- fill), and the first catch crop that can be sown in that gap. Returns catchCrop, sowPeriod or nil.
+function FOCrops.catchCropFor(previous, nextCrop)
+    if previous == nil or nextCrop == nil or previous.isCatchCrop or nextCrop.isCatchCrop then
+        return nil
+    end
+    local harvest = FOCrops.getHarvest(previous)
+    if harvest == nil then
+        return nil
+    end
+    -- the last harvest month of the main window (the month after which the field is free)
+    local last = nil
+    for p = 1, 12 do
+        if harvest[p] and not harvest[p % 12 + 1] then
+            last = p
+        end
+    end
+    if last == nil then
+        return nil
+    end
+    local free = last % 12 + 1
+    local untilSow = FOCrops.monthsUntil(nextCrop.sow, free)
+    if untilSow == nil or untilSow < 2 then
+        return nil
+    end
+    for _, crop in ipairs(FOCrops.getCatchCrops()) do
+        for i = 0, untilSow - 2 do
+            local p = (free - 1 + i) % 12 + 1
+            if crop.sow[p] then
+                return crop, p
+            end
+        end
+    end
+    return nil
 end
 
 function FOCrops.reset()

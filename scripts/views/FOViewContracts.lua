@@ -1,10 +1,15 @@
 -- FOViewContracts: the Contracts module.
 --   available  contracts the farm can take: type, field, reward, cost of the borrowed vehicles, net, time left;
---              accept one through the game's own mission start event (with or without borrowed vehicles)
+--              accept one through the game's own mission start event (with or without borrowed vehicles); details
+--              say whether the farm's own machines can do it, which ones, how long it takes and what it leaves per hour
+--   ranking    the contracts on offer by expected profit per hour (own machines: reward - fuel - helper wage; borrowed:
+--              reward - borrowing - helper wage; divided by the estimated hours); Extra 2: count the helper wage or not
 --   active     the farm's running contracts: progress, reward, time left; details with what the game shows
 --   finished   finished / failed contracts the game still knows, plus the ones this PC saw end this session
 --   profit     finished contracts per contract type: count, earned, average (or each contract as a chart)
--- Data: FOContracts (scripts/data/FOContracts.lua), FOFields (field names).
+--   admin      the contract board for everybody to read: next new contract (server), contracts per farm, totals per
+--              contract type; admins can allow more or fewer contracts per farm and ask for a new contract now
+-- Data: FOContracts (scripts/data/FOContracts.lua), FOFleet (job matcher), FOFields (field names).
 -- Game functions used here (besides FOContracts'):
 --   MissionStartEvent.new(mission, farmId, spawnVehicles) sent with g_client:getServerConnection():sendEvent
 --       not in the stripped game source; the call the game's contract screen makes, as used by FS25_BetterContracts
@@ -147,6 +152,57 @@ local function accept(c, lease, ctx)
 end
 
 ---------------------------------------------------------------------------------------------------------------------
+-- Job matcher lines: can the farm's own machines do it, how long, what does it leave per hour
+---------------------------------------------------------------------------------------------------------------------
+
+local function perHourText(v)
+    if v == nil then
+        return "-"
+    end
+    return T("con_moneyPerHour", F.formatMoney(v))
+end
+
+-- adds the estimate to a contract's detail lines (up to 12, the game's details get the rest); returns the estimate
+local function addEstimateLines(lines, c)
+    local est = FOContracts.estimate(c)
+    if est == nil then
+        return nil
+    end
+    local function add(label, value, color, header)
+        if #lines < 12 then
+            table.insert(lines, {label = label, value = value, color = color, header = header})
+        end
+    end
+    local own = est.own
+    local problem, color = FOFleet.setProblem(own)
+    add(T("con_withOwn"), "", nil, true)
+    if own.ok then
+        add(T("con_ownSet"), own.names, color)
+        add(T("con_ownTime"), (own.hours ~= nil and F.formatHours(own.hours) or "-") .. "  ·  " .. problem, color)
+        add(T("con_ownCosts"), F.formatMoney(est.ownCost or 0) .. "  ·  " .. F.formatVolume(own.fuelLiters or 0), "warn")
+        add(T("con_perHourOwn"), perHourText(est.ownPerHour), "good")
+    else
+        add(T("con_ownSet"), problem, "bad")
+    end
+    if est.borrowPerHour ~= nil then
+        add(T("con_perHourBorrow"), perHourText(est.borrowPerHour) .. "  ·  " .. F.formatHours(est.borrowHours or 0), "info")
+    end
+    return est
+end
+
+-- "4.0 m at 12 km/h, 80 % of the time working: 3.8 ha/h. Helper wage counted."
+local function estimateNote(est)
+    local own = est.own
+    local parts = {}
+    if own ~= nil and own.ok then
+        table.insert(parts, T("con_estimateNote", string.format("%.1f", own.width or 0), math.floor((own.speed or 0) + 0.5),
+            F.formatPercent(FOFleet.efficiency()), F.formatNumber(own.rate or 0, 1)))
+    end
+    table.insert(parts, est.helper and T("con_wageCounted") or T("con_wageNotCounted"))
+    return table.concat(parts, " ")
+end
+
+---------------------------------------------------------------------------------------------------------------------
 -- available
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -166,6 +222,7 @@ local function availableDetail(c)
         table.insert(lines, {label = T("con_vehicles"), value = tostring(#c.vehicles)})
     end
     table.insert(lines, {label = T("con_timeLeft"), value = FOContracts.formatLeft(c.minutesLeft), color = FOContracts.leftColor(c)})
+    local est = addEstimateLines(lines, c)
     addGameDetails(lines, c)
     local actions = {}
     if c.canLease then
@@ -178,6 +235,9 @@ local function availableDetail(c)
         notes = T("con_borrowNote", vehicleNames(c, 6))
     else
         notes = T("con_ownNote")
+    end
+    if est ~= nil and est.own ~= nil and est.own.ok then
+        notes = notes .. "\n" .. estimateNote(est)
     end
     return {
         title = c.title,
@@ -595,12 +655,346 @@ local function buildProfit(ctx)
     return view
 end
 
+---------------------------------------------------------------------------------------------------------------------
+-- ranking: the contracts on offer by expected profit per hour with own (or borrowed) machines
+---------------------------------------------------------------------------------------------------------------------
+
+local function wayBadge(est)
+    if est == nil then
+        return {text = T("con_way_none"), color = "faint"}, 4
+    elseif est.best == "own" then
+        if est.own.free and not est.own.weak then
+            return {text = T("con_way_own"), color = "good"}, 1
+        end
+        return {text = T("con_way_ownBusy"), color = "warn"}, 3
+    elseif est.best == "borrow" then
+        return {text = T("con_way_borrow"), color = "info"}, 2
+    end
+    return {text = T("con_way_none"), color = "faint"}, 4
+end
+
+local function rankDetail(r)
+    if r == nil then
+        return nil
+    end
+    local c, est = r.contract, r.est
+    local lines = {
+        {label = T("con_reward"), value = F.formatMoney(c.reward), color = "accent"},
+        {label = T("con_timeLeft"), value = FOContracts.formatLeft(c.minutesLeft), color = FOContracts.leftColor(c)},
+    }
+    local notes = T("con_noEstimate")
+    if est ~= nil then
+        local own = est.own
+        local problem, color = FOFleet.setProblem(own)
+        table.insert(lines, {label = T("con_withOwn"), value = "", header = true})
+        table.insert(lines, {label = T("con_ownSet"), value = own.ok and own.names or problem, color = own.ok and color or "bad"})
+        if own.ok then
+            table.insert(lines, {label = T("con_ownTime"), value = F.formatHours(own.hours or 0) .. "  ·  " .. problem, color = color})
+            table.insert(lines, {label = T("con_fuel"), value = F.formatVolume(own.fuelLiters or 0) .. "  ·  " .. F.formatMoney(own.fuelCost or 0)})
+            if est.helper then
+                table.insert(lines, {label = T("con_wage"), value = F.formatMoney(own.wage or 0)})
+            end
+            table.insert(lines, {label = T("con_profitOwn"), value = F.formatMoney(est.ownProfit or 0) .. "  ·  " .. perHourText(est.ownPerHour),
+                                 color = "good"})
+        end
+        if c.canLease then
+            table.insert(lines, {label = T("con_withBorrowed"), value = "", header = true})
+            table.insert(lines, {label = T("con_leaseCost"), value = F.formatSignedMoney(-(c.vehicleCosts or 0)), color = "warn"})
+            table.insert(lines, {label = T("con_ownTime"), value = est.borrowHours ~= nil and F.formatHours(est.borrowHours) or "-"})
+            table.insert(lines, {label = T("con_profitBorrow"), value = F.formatMoney(est.borrowProfit or 0) .. "  ·  "
+                .. perHourText(est.borrowPerHour), color = "info"})
+        end
+        notes = (own.ok and (estimateNote(est) .. "\n") or "") .. T("con_rankNote")
+    end
+    while #lines > 13 do
+        table.remove(lines)
+    end
+    local actions = {}
+    if c.canLease then
+        table.insert(actions, {text = T("con_acceptLease"), run = function(_, ctx) return accept(c, true, ctx) end})
+    end
+    table.insert(actions, {text = T("con_acceptOwn"), run = function(_, ctx) return accept(c, false, ctx) end})
+    table.insert(actions, mapAction(c))
+    local badge = wayBadge(est)
+    return {
+        title = c.title,
+        sub = placeText(c) .. (c.areaHa ~= nil and ("  ·  " .. F.formatArea(c.areaHa)) or ""),
+        icon = "contract",
+        badge = badge,
+        lines = lines,
+        notes = notes,
+        actions = actions,
+    }
+end
+
+local function buildRanking(ctx)
+    local list = FOContracts.getRanking()
+    local rows, byKey = {}, {}
+    local best, doable, sumPerHour, counted = nil, 0, 0, 0
+    for _, r in ipairs(list) do
+        local c, est = r.contract, r.est
+        byKey[c.key] = r
+        local badge, order = wayBadge(est)
+        if est ~= nil and est.perHour ~= nil then
+            if best == nil or est.perHour > best.est.perHour then
+                best = r
+            end
+            sumPerHour = sumPerHour + est.perHour
+            counted = counted + 1
+        end
+        if est ~= nil and est.own.ok and est.own.free and not est.own.weak then
+            doable = doable + 1
+        end
+        table.insert(rows, {
+            key = c.key,
+            icon = "contract",
+            iconColor = badge.color,
+            cells = {
+                contract = c.title,
+                field = fieldCell(c),
+                way = badge,
+                hours = (est ~= nil and est.hours ~= nil) and F.formatHours(est.hours) or {text = "-", color = "faint"},
+                profit = (est ~= nil and est.profit ~= nil) and F.formatMoney(est.profit) or {text = "-", color = "faint"},
+                perHour = (est ~= nil and est.perHour ~= nil) and {text = perHourText(est.perHour), color = est.perHour > 0 and "accent" or "bad"}
+                    or {text = "-", color = "faint"},
+                left = leftBadge(c),
+            },
+            sort = {contract = F.lower(c.title), field = c.fieldId or 100000, way = order, hours = est ~= nil and est.hours or 1e9,
+                    profit = est ~= nil and est.profit or -1e9, perHour = est ~= nil and est.perHour or -1e9, left = c.minutesLeft or 1e9},
+        })
+    end
+    local helper = FOSettings.get("conRankHelper") ~= false
+    return {
+        kpis = {
+            {label = T("con_kpiBestHour"), value = best ~= nil and perHourText(best.est.perHour) or "-",
+             sub = best ~= nil and (best.contract.title .. "  ·  " .. placeText(best.contract)) or T("con_kpiNone"), color = "accent", icon = "star"},
+            {label = T("con_kpiDoable"), value = string.format("%d / %d", doable, #list), sub = T("con_kpiDoableSub"),
+             color = doable > 0 and "good" or "warn", icon = "tractor", progress = #list > 0 and doable / #list or 0},
+            {label = T("con_kpiAvgHour"), value = counted > 0 and perHourText(sumPerHour / counted) or "-", sub = T("con_kpiAvgHourSub"),
+             color = "info", icon = "coins"},
+            {label = T("con_kpiWage"), value = helper and T("con_moneyPerHour", F.formatMoney(FOFleet.helperWagePerHour())) or T("ui_off"),
+             sub = helper and T("con_wageCounted") or T("con_wageNotCounted"), color = helper and "violet" or "faint", icon = "user"},
+        },
+        columns = {
+            {key = "contract", title = T("con_colContract")},
+            {key = "field", title = T("con_colField"), w = 70},
+            {key = "way", title = T("con_colWay"), w = 150, kind = "badge"},
+            {key = "hours", title = T("con_colHours"), w = 80, align = "right"},
+            {key = "profit", title = T("con_colProfit"), w = 110, align = "right"},
+            {key = "perHour", title = T("con_colPerHour"), w = 120, align = "right"},
+            {key = "left", title = T("con_colLeft"), w = 120, kind = "badge"},
+        },
+        rows = rows,
+        sort = {key = "perHour", desc = true},
+        empty = T("con_noAvailable"),
+        detail = function(row) return rankDetail(byKey[row.key]) end,
+        tabAction = {text = helper and T("con_rankWageOn") or T("con_rankWageOff"), run = function(c)
+            FOSettings.set("conRankHelper", not (FOSettings.get("conRankHelper") ~= false))
+            FOData.invalidate("contracts.ranking")
+            return true
+        end},
+    }
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- admin: the contract board (read-only for everybody; admins can change the per-farm limit and ask for a contract)
+---------------------------------------------------------------------------------------------------------------------
+
+local function nextText(info)
+    if not info.isServer then
+        return "-", T("con_serverOnly")
+    end
+    if info.maxMissions ~= nil and info.offered >= info.maxMissions then
+        return T("con_boardFull"), T("con_boardFullSub", info.maxMissions)
+    elseif info.generating then
+        return T("con_generating"), T("con_generatingSub")
+    elseif info.timer ~= nil then
+        local minutes = math.max(0, info.timer / 60000)
+        local interval = info.interval ~= nil and T("con_everyMinutes", math.floor(info.interval / 60000 + 0.5)) or ""
+        return FOContracts.formatLeft(minutes), interval
+    end
+    return "-", ""
+end
+
+local function changeLimit(info, delta, ctx)
+    if not info.isAdmin then
+        ctx.toast(T("con_adminOnly"), "bad")
+        return false
+    end
+    local current = info.limit or info.gameLimit or 1
+    local target = F.clamp(current + delta, 1, FOContracts.MAX_LIMIT)
+    if target == current then
+        ctx.toast(T("con_limitBound"), "warn")
+        return false
+    end
+    ctx.confirm(T("con_confirmLimit", target, current), function()
+        local value = target == info.gameLimit and 0 or target
+        if FOContracts.setRules({limit = value}) then
+            ctx.toast(T("con_limitSent", target), "good")
+        else
+            ctx.toast(T("ui_notAllowed"), "bad")
+        end
+        return true
+    end)
+    return false
+end
+
+local function resetLimit(info, ctx)
+    if not info.isAdmin then
+        ctx.toast(T("con_adminOnly"), "bad")
+        return false
+    end
+    ctx.confirm(T("con_confirmReset", info.gameLimit or 0), function()
+        if FOContracts.setRules({limit = 0}) then
+            ctx.toast(T("con_limitSent", info.gameLimit or 0), "good")
+        end
+        return true
+    end)
+    return false
+end
+
+local function generateNow(info, ctx)
+    if not info.isAdmin then
+        ctx.toast(T("con_adminOnly"), "bad")
+        return false
+    end
+    if info.maxMissions ~= nil and info.offered >= info.maxMissions then
+        ctx.toast(T("con_boardFull"), "warn")
+        return false
+    end
+    ctx.confirm(T("con_confirmGenerate"), function()
+        if FOContracts.setRules({generate = true}) then
+            ctx.toast(T("con_generateSent"), "good")
+        else
+            ctx.toast(T("ui_notAllowed"), "bad")
+        end
+        return true
+    end)
+    return false
+end
+
+local function adminActions(info)
+    if not info.isAdmin then
+        return {}
+    end
+    local current = info.limit or 1
+    return {
+        {text = T("con_limitMore"), enabled = current < FOContracts.MAX_LIMIT, run = function(_, c) return changeLimit(info, 1, c) end},
+        {text = T("con_limitLess"), enabled = current > 1, run = function(_, c) return changeLimit(info, -1, c) end},
+        {text = T("con_generateNow"), enabled = info.maxMissions == nil or info.offered < info.maxMissions,
+         run = function(_, c) return generateNow(info, c) end},
+    }
+end
+
+local function ruleLines(info, lines)
+    local nextValue = nextText(info)
+    table.insert(lines, {label = T("con_rules"), value = "", header = true})
+    table.insert(lines, {label = T("con_kpiLimit"), value = tostring(info.limit or "-")
+        .. (info.custom ~= nil and ("  ·  " .. T("con_limitCustom", tostring(info.gameLimit or "-"))) or ""), color = "accent"})
+    table.insert(lines, {label = T("con_kpiNext"), value = nextValue})
+    table.insert(lines, {label = T("con_kpiBoard"), value = info.maxMissions ~= nil and string.format("%d / %d", info.offered, info.maxMissions)
+        or tostring(info.offered)})
+end
+
+local function adminTypeDetail(t, info)
+    if t == nil then
+        return nil
+    end
+    local lines = {
+        {label = T("con_colOffered"), value = tostring(t.offered), color = "accent"},
+        {label = T("con_colRunning"), value = T("con_runningMine", t.running, t.mine)},
+        {label = T("con_colFinished"), value = string.format("%d / %d", t.done, t.finished), color = "good"},
+        {label = T("con_colEarned"), value = F.formatMoney(t.earned)},
+    }
+    if t.offered > 0 then
+        table.insert(lines, {label = T("con_avgReward"), value = F.formatMoney(t.reward / t.offered)})
+    end
+    if t.maxInstances ~= nil then
+        table.insert(lines, {label = T("con_colSlots"), value = string.format("%d / %d", t.instances or 0, t.maxInstances)})
+    end
+    ruleLines(info, lines)
+    return {
+        title = t.title,
+        sub = tostring(t.name),
+        icon = "contract",
+        badge = {text = tostring(t.offered), color = t.offered > 0 and "accent" or "faint"},
+        lines = lines,
+        notes = info.isAdmin and T("con_adminNote") or T("con_adminReadOnly"),
+        actions = adminActions(info),
+    }
+end
+
+local function buildAdmin(ctx)
+    local info = FOContracts.getAdminInfo()
+    local rows, byKey = {}, {}
+    for _, t in ipairs(info.types) do
+        byKey[t.key] = t
+        local slots = t.maxInstances ~= nil and string.format("%d / %d", t.instances or 0, t.maxInstances) or "-"
+        table.insert(rows, {
+            key = t.key,
+            icon = "contract",
+            iconColor = t.offered > 0 and "accent" or "faint",
+            dim = t.offered == 0 and t.running == 0 and t.finished == 0,
+            cells = {
+                type = t.title,
+                offered = {text = tostring(t.offered), color = t.offered > 0 and "accent" or "faint"},
+                running = tostring(t.running),
+                mine = {text = tostring(t.mine), color = t.mine > 0 and "good" or "faint"},
+                finished = t.finished > 0 and string.format("%d / %d", t.done, t.finished) or {text = "-", color = "faint"},
+                earned = t.earned ~= 0 and F.formatMoney(t.earned) or {text = "-", color = "faint"},
+                slots = slots,
+            },
+            sort = {type = F.lower(t.title), offered = t.offered, running = t.running, mine = t.mine, finished = t.finished,
+                    earned = t.earned, slots = t.instances or 0},
+        })
+    end
+    local nextValue, nextSub = nextText(info)
+    local summaryLines = {}
+    ruleLines(info, summaryLines)
+    table.insert(summaryLines, {label = T("con_kpiNewSeen"), value = info.lastNew or "-"})
+    return {
+        kpis = {
+            {label = T("con_kpiBoard"), value = info.maxMissions ~= nil and string.format("%d / %d", info.offered, info.maxMissions)
+                or tostring(info.offered), sub = T("con_kpiBoardSub", info.total), icon = "contract",
+             progress = info.maxMissions ~= nil and info.maxMissions > 0 and F.clamp(info.offered / info.maxMissions, 0, 1) or nil},
+            {label = T("con_kpiNext"), value = nextValue, sub = nextSub, color = info.isServer and "info" or "faint", icon = "clock"},
+            {label = T("con_kpiLimit"), value = tostring(info.limit or "-"),
+             sub = info.custom ~= nil and T("con_limitCustom", tostring(info.gameLimit or "-")) or T("con_limitGame"),
+             color = info.custom ~= nil and "warn" or "good", icon = "lock"},
+            {label = T("con_kpiRunningAll"), value = tostring(info.running), sub = T("con_kpiRunningAllSub", info.mine), color = "good",
+             icon = "work"},
+            {label = T("con_kpiNewSeen"), value = info.lastNew ~= nil and tostring(info.newCount) or "-",
+             sub = info.lastNew ~= nil and T("con_kpiNewSeenSub", info.lastNew) or T("con_kpiNewSeenNone"), icon = "plus"},
+        },
+        columns = {
+            {key = "type", title = T("con_colType")},
+            {key = "offered", title = T("con_colOffered"), w = 90, align = "right"},
+            {key = "running", title = T("con_colRunning"), w = 90, align = "right"},
+            {key = "mine", title = T("con_colMine"), w = 90, align = "right"},
+            {key = "finished", title = T("con_colFinished"), w = 100, align = "right"},
+            {key = "earned", title = T("con_colEarned"), w = 120, align = "right"},
+            {key = "slots", title = T("con_colSlots"), w = 100, align = "right"},
+        },
+        rows = rows,
+        sort = {key = "offered", desc = true},
+        empty = T("con_noTypes"),
+        detail = function(row) return adminTypeDetail(byKey[row.key], info) end,
+        summary = {title = T("tab_contracts_admin"), icon = "lock", lines = summaryLines,
+                   notes = info.isAdmin and T("con_adminNote") or T("con_adminReadOnly"), actions = adminActions(info)},
+        tabAction = (info.isAdmin and info.custom ~= nil) and {text = T("con_limitReset", tostring(info.gameLimit or "-")), run = function(c)
+            return resetLimit(info, c)
+        end} or nil,
+    }
+end
+
 FarmOps.registerModule({
     id = "contracts",
     tabs = {
         {id = "available", build = buildAvailable},
+        {id = "ranking", build = buildRanking},
         {id = "active", build = buildActive},
         {id = "finished", build = buildFinished},
         {id = "profit", build = buildProfit},
+        {id = "admin", build = buildAdmin},
     },
 })

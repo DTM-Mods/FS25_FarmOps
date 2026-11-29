@@ -9,7 +9,15 @@
 --   FOPlayers.getFarmColor(farm)   a farm's colour as an sRGB table {r, g, b} (usable as a colour role), or nil
 --   FOPlayers.getSessionEvents()   who joined, left or changed farm since this PC loaded the savegame (newest first)
 --   FOPlayers.update(dt)           optional tick for FOListener:update (see "Session" below)
--- Everything is read on the player's own PC (client or host); nothing goes over the network.
+--   FOPlayers.getRoles()           every farm's members (also offline ones the game remembers) and everybody online:
+--                                   {key, name, farmId, farmName, color, isFarmManager, isAdmin, isYou, online, lastSeen,
+--                                    permissions = {[name] = bool} or nil (unknown), userId}
+--   FOPlayers.PERMISSIONS          the game's farm permission names (savegame farms.xml), FOPlayers.hasOwnPermission(name)
+--   FOPlayers.getFarmStats(farmId) the game's farm statistics {[name] = {total, session}} (traveled km, worked ha, ...)
+--   FOPlayers.farmSnapshot(farmId) one farm's numbers now: {balance, loan, fields, areaHa, animals, machines,
+--                                   machineValue, workedHa, distance, playTime, missions} (reads THAT farm, server-safe)
+--   server log "farmStats"         the server writes farmSnapshot of every farm once per in-game day (Home > Statistics)
+-- Everything is read on the player's own PC (client or host); only the "farmStats" log comes from the server.
 --
 -- Session: the game has no history of who joined. FOPlayers.track() compares the user list with the last one it saw
 -- and writes the difference (joined / left / changed farm). It runs whenever the list is read (the top bar asks every
@@ -47,6 +55,20 @@
 --   vehicle.isPallet / vehicle.spec_pallet                      VS placement/PalletSpawner.lua:273 / PlaceableHusbandryPallets.lua:372
 --   vehicle.propertyState, VehiclePropertyState.SHOP_CONFIG     VS vehicles/Vehicle.lua:3952
 --   g_currentMission.vehicleSystem.vehicles (pairs)             VS vehicles/specializations/PowerConsumer.lua:479
+-- Roles, statistics (SG = seen in a real savegame file):
+--   farm.players {player}, farm.userIdToPlayer[userId]          userIdToPlayer VS events/PlayerPermissionsEvent.lua (sendEvent);
+--                                                               the list itself UNV (FS22 layout); SG farms.xml <players>
+--   player.userId / .lastNickname / .timeLastConnected / .isFarmManager (or .farmManager) / .permissions[name] (or
+--     player[name])                                             SG farms.xml <player lastNickname= farmManager= buyVehicle=..>;
+--                                                               the in-memory field names UNV (both spellings read)
+--   permission names buyVehicle ... manageContracting           SG farms.xml; Farm.PERMISSION.* VS (AnimalLoadingTrigger:276,
+--                                                               PlaceableVehicleBuyingStation.lua:124, HandToolChainsaw:683)
+--   g_currentMission:getHasPlayerPermission(name)               VS (the own player when no connection is given,
+--                                                               AIJobVehicle.lua:244); "farmManager" MOD (AdvancedFarmManager)
+--   farm.stats.statistics[name] = {total, session} (or a number) names SG farms.xml <statistics> (traveledDistance km,
+--                                                               workedHectares, workedTime / playTime minutes, ...);
+--                                                               the table layout UNV (FS22's FarmStats)
+--   placeable:getNumOfAnimals()                                 VS PlaceableHusbandryAnimals.lua:661
 
 FOPlayers = {}
 FOPlayers.TTL = 3000
@@ -465,6 +487,253 @@ function FOPlayers.update(dt)
         FOPlayers.tickTimer = FOPlayers.TRACK_INTERVAL
         FOPlayers.track()
     end
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- Roles and permissions
+---------------------------------------------------------------------------------------------------------------------
+
+-- the game's farm permissions, in the order the farm screen lists them (names as the savegame stores them)
+FOPlayers.PERMISSIONS = {"buyVehicle", "sellVehicle", "buyPlaceable", "sellPlaceable", "manageContracts",
+    "manageContracting", "tradeAnimals", "createFields", "landscaping", "hireAssistant", "resetVehicle",
+    "manageProductions", "cutTrees", "manageRights", "transferMoney", "updateFarm"}
+local PERMISSION_SET = {}
+for _, name in ipairs(FOPlayers.PERMISSIONS) do
+    PERMISSION_SET[name] = true
+end
+
+-- does the own player have a permission (the game's answer; nil when the game can't tell)
+function FOPlayers.hasOwnPermission(name)
+    local mission = g_currentMission
+    if mission == nil or mission.getHasPlayerPermission == nil or name == nil then
+        return nil
+    end
+    return mission:getHasPlayerPermission(name) == true
+end
+
+-- the game's list of a farm's players (also those offline); entries are tables
+local function farmPlayerList(farm)
+    local list = {}
+    if farm == nil then
+        return list
+    end
+    local seen = {}
+    if type(farm.players) == "table" then
+        for _, p in pairs(farm.players) do
+            if type(p) == "table" and not seen[p] then
+                seen[p] = true
+                table.insert(list, p)
+            end
+        end
+    end
+    if type(farm.userIdToPlayer) == "table" then
+        for _, p in pairs(farm.userIdToPlayer) do
+            if type(p) == "table" and not seen[p] then
+                seen[p] = true
+                table.insert(list, p)
+            end
+        end
+    end
+    return list
+end
+
+-- {[name] = bool} of a game player entry, or nil when it has none
+local function permissionsOf(p)
+    local source = type(p.permissions) == "table" and p.permissions or p
+    local out, any = {}, false
+    for _, name in ipairs(FOPlayers.PERMISSIONS) do
+        local v = source[name]
+        if type(v) == "boolean" then
+            out[name] = v
+            any = true
+        end
+    end
+    if type(p.permissions) == "table" then
+        for name, v in pairs(p.permissions) do
+            if type(name) == "string" and type(v) == "boolean" and not PERMISSION_SET[name] then
+                out[name] = v
+                any = true
+            end
+        end
+    end
+    return any and out or nil
+end
+
+local function ownPermissions()
+    if FOPlayers.hasOwnPermission(FOPlayers.PERMISSIONS[1]) == nil then
+        return nil
+    end
+    local out = {}
+    for _, name in ipairs(FOPlayers.PERMISSIONS) do
+        out[name] = FOPlayers.hasOwnPermission(name) == true
+    end
+    return out
+end
+
+function FOPlayers.getRoles()
+    return FOData.cached("players.roles", FOPlayers.TTL, function()
+        local list = {}
+        list.byKey = {}
+        local users = FOPlayers.getUsers()
+        local matched = {}
+        local function add(entry)
+            table.insert(list, entry)
+            list.byKey[entry.key] = entry
+        end
+        for _, info in ipairs(FOPlayers.getFarms()) do
+            for i, p in ipairs(farmPlayerList(info.farm)) do
+                local name = p.lastNickname or p.nickname or p.name
+                local user
+                for _, u in ipairs(users) do
+                    if not matched[u.key] and ((p.userId ~= nil and u.userId == p.userId) or (name ~= nil and u.name == name)) then
+                        user = u
+                    end
+                end
+                if user ~= nil then
+                    matched[user.key] = true
+                end
+                local entry = {key = "r" .. info.farmId .. "_" .. i, name = tostring(name or (user ~= nil and user.name) or T("ui_player")),
+                    farmId = info.farmId, farmName = info.name, color = info.color, userId = p.userId,
+                    isFarmManager = p.isFarmManager == true or p.farmManager == true,
+                    lastSeen = type(p.timeLastConnected) == "string" and p.timeLastConnected or nil,
+                    permissions = permissionsOf(p), online = user ~= nil, user = user}
+                if user ~= nil then
+                    entry.isAdmin, entry.isYou = user.isAdmin, user.isYou
+                    entry.isFarmManager = entry.isFarmManager or user.isFarmManager == true
+                    entry.userId = user.userId
+                end
+                if entry.isYou and entry.permissions == nil then
+                    entry.permissions = ownPermissions()
+                end
+                add(entry)
+            end
+        end
+        -- online players the farm lists don't have (spectators, or a game that keeps no list on this PC)
+        for _, u in ipairs(users) do
+            if not matched[u.key] then
+                local entry = {key = "o" .. tostring(u.userId), name = u.name, farmId = u.farmId, farmName = u.farmName,
+                    color = u.color, userId = u.userId, isFarmManager = u.isFarmManager == true, isAdmin = u.isAdmin,
+                    isYou = u.isYou, online = true, user = u}
+                if u.isYou then
+                    entry.permissions = ownPermissions()
+                    if not entry.isFarmManager and u.farmId > 0 then
+                        entry.isFarmManager = FOPlayers.hasOwnPermission("farmManager") == true
+                    end
+                end
+                add(entry)
+            end
+        end
+        return list
+    end)
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- Farm statistics and the daily server log
+---------------------------------------------------------------------------------------------------------------------
+
+-- the game's farm statistics FarmOps shows (savegame names; distances in km, times in minutes)
+FOPlayers.STATS = {"playTime", "traveledDistance", "tractorDistance", "truckDistance", "carDistance", "fuelUsage",
+    "seedUsage", "sprayUsage", "workedHectares", "cultivatedHectares", "plowedHectares", "sownHectares",
+    "sprayedHectares", "threshedHectares", "workedTime", "baleCount", "wrappedBales", "missionCount", "plantedTreeCount",
+    "cutTreeCount", "repairVehicleCount"}
+
+local function statValue(v)
+    if type(v) == "number" then
+        return {total = v}
+    elseif type(v) == "table" and tonumber(v.total) ~= nil then
+        return {total = tonumber(v.total), session = tonumber(v.session)}
+    end
+    return nil
+end
+
+-- {[name] = {total, session}} of the stats a farm has (only the ones the game gives); births = every breed*Count summed
+function FOPlayers.getFarmStats(farmId)
+    local farm = FarmOps.getFarm(farmId)
+    local stats = farm ~= nil and farm.stats or nil
+    local t = type(stats) == "table" and stats.statistics or nil
+    local out = {}
+    if type(t) ~= "table" then
+        return out
+    end
+    for _, name in ipairs(FOPlayers.STATS) do
+        out[name] = statValue(t[name])
+    end
+    local births, any = 0, false
+    for name, v in pairs(t) do
+        if type(name) == "string" and string.match(name, "^breed.+Count$") ~= nil then
+            local value = statValue(v)
+            if value ~= nil then
+                births = births + value.total
+                any = true
+            end
+        end
+    end
+    if any then
+        out.births = {total = births}
+    end
+    return out
+end
+
+-- one farm's numbers now; reads only THAT farm's data (the daily sampler runs on the server for every farm).
+-- Cached a few seconds per farm (goals and statistics ask often).
+function FOPlayers.farmSnapshot(farmId)
+    local farm = farmId ~= nil and FarmOps.getFarm(farmId) or nil
+    if farm == nil then
+        return nil
+    end
+    return FOData.cached("players.snapshot." .. tostring(farmId), FOPlayers.TTL, function()
+        return FOPlayers.readSnapshot(farmId, farm)
+    end)
+end
+
+function FOPlayers.readSnapshot(farmId, farm)
+    local s = {balance = FarmOps.getBalance(farmId), loan = tonumber(farm.loan) or 0, fields = 0, areaHa = 0, animals = 0,
+               machines = 0, machineValue = 0}
+    if FOFields ~= nil and FOFields.getAll ~= nil then
+        for _, field in ipairs(FOFields.getAll()) do
+            if field.ownerFarmId == farmId then
+                s.fields = s.fields + 1
+                s.areaHa = s.areaHa + (field.areaHa or 0)
+            end
+        end
+    end
+    for _, placeable in ipairs(FOData.getOwnPlaceablesWith("spec_husbandryAnimals", farmId)) do
+        if placeable.getNumOfAnimals ~= nil then
+            s.animals = s.animals + (tonumber(placeable:getNumOfAnimals()) or 0)
+        end
+    end
+    for _, vehicle in pairs(FOData.getVehicles()) do
+        if isMachine(vehicle) and vehicle:getOwnerFarmId() == farmId then
+            s.machines = s.machines + 1
+            if vehicle.getSellPrice ~= nil then
+                s.machineValue = s.machineValue + (tonumber(vehicle:getSellPrice()) or 0)
+            end
+        end
+    end
+    local stats = FOPlayers.getFarmStats(farmId)
+    s.workedHa = stats.workedHectares ~= nil and stats.workedHectares.total or nil
+    s.distance = stats.traveledDistance ~= nil and stats.traveledDistance.total or nil
+    s.playTime = stats.playTime ~= nil and stats.playTime.total or nil
+    s.missions = stats.missionCount ~= nil and stats.missionCount.total or nil
+    return s
+end
+
+FOPlayers.STATS_LOG = "farmStats"
+if FOServerLog ~= nil and FOServerLog.register ~= nil then
+    FOServerLog.register(FOPlayers.STATS_LOG, {max = 400})
+    FOServerLog.addDailySampler(FOPlayers.STATS_LOG, function(farmId)
+        local s = FOPlayers.farmSnapshot(farmId)
+        if s == nil then
+            return nil
+        end
+        local entry = {}
+        for key, value in pairs(s) do
+            if type(value) == "number" then
+                entry[key] = math.floor(value * 100 + 0.5) / 100
+            end
+        end
+        return entry
+    end)
 end
 
 -- no alerts: only a regular look at the user list while the window is closed (see the header)

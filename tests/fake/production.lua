@@ -1,4 +1,5 @@
--- Fake production points for the offline tests (loaded after tests/fakegame.lua).
+-- Fake production points for the offline tests (loaded after tests/fakegame.lua), and 30 days of counted
+-- production history (FOSnapshots, see the end).
 -- Farm 1: a grain mill (one recipe running, one off; flour is distributed), a bakery (two recipes on, sharing the
 -- throughput; bread waits for sugar), a sugar mill whose sugar storage is full. Farm 2: a sawmill that must NOT show.
 -- The fields and functions are the ones scripts/data/FOProduction.lua reads (see its header for the game sources).
@@ -202,4 +203,59 @@ function g_currentMission.productionChainManager:getProductionPointsForFarmId(fa
         end
     end
     return list
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- 30 days of production counts (FOSnapshots), made with the real counter and sampler: each past day is counted in four
+-- quarters with the recipes' status of that quarter (the bread waits for sugar on most days, the mill ran out of wheat
+-- now and then, the sugar mill's store was full only lately). Runs once the mod has loaded; uses fakeSnapshotDay from tests/fake/animals.lua.
+---------------------------------------------------------------------------------------------------------------------
+
+local function seedProductionHistory()
+    if FOSnapshots == nil or FOServerLog == nil or fakeSnapshotDay == nil or #FOServerLog.get(FOSnapshots.PRODUCTION, 1) > 0 then
+        return
+    end
+    local saved = {}
+    for _, pp in ipairs(fakeProductionPoints) do
+        for _, production in ipairs(pp.productions) do
+            saved[production] = production.status
+        end
+    end
+    local bread = bakery.productionsIdToObj["bread"]
+    local sugar = fakeProductionPoints[3].productionsIdToObj["sugar"]
+    local flour = fakeProductionPoints[1].productionsIdToObj["wheatFlour"]
+    local today = g_currentMission.environment.currentMonotonicDay
+    local n = FAKE_HISTORY_DAYS or 30
+    for k = 1, n do
+        local day = today - n - 1 + k
+        local back = n - k
+        local restore = fakeSnapshotDay(day)
+        FOSnapshots.acc = {}
+        for quarter = 0, 3 do
+            bread.status = ((back * 7 + quarter * 3) % 5 < 2) and STATUS.RUNNING or STATUS.MISSING_INPUTS
+            sugar.status = ((back < 6 and quarter >= 2) or (back % 9 == 4 and quarter == 1)) and STATUS.NO_OUTPUT_SPACE or STATUS.RUNNING
+            flour.status = (back % 7 == 3 and quarter <= 1) and STATUS.MISSING_INPUTS or STATUS.RUNNING
+            FOData.invalidate()
+            FOSnapshots.count((day - 1) * 1440 + quarter * 360, 360)
+        end
+        local entry = FOSnapshots.sampleProduction(1)
+        if entry ~= nil then
+            entry.day = day
+            FOServerLog.append(FOSnapshots.PRODUCTION, 1, entry)
+        end
+        restore()
+    end
+    FOSnapshots.acc = {}
+    for production, status in pairs(saved) do
+        production.status = status
+    end
+    FOData.invalidate()
+end
+
+local oldLoadFinished = Mission00.loadMission00Finished
+Mission00.loadMission00Finished = function(...)
+    seedProductionHistory()
+    if oldLoadFinished ~= nil then
+        return oldLoadFinished(...)
+    end
 end

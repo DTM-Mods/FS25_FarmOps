@@ -1,14 +1,23 @@
 -- FOFleet: the farm's own machines (vehicles and implements; no pallets, no big bags, no vehicles borrowed for a
 -- contract), the farm's running AI helpers, and the "machines" alert source (heavy damage, almost no fuel).
 --   FOFleet.getAll()          {{key, vehicle, name, image, category, damage, wear, fuel, value, ...}, ...} (shared interface)
+--   FOFleet.readFarm(farmId)  the same for any farm, not cached (the server's daily samplers)
 --   FOFleet.byKey(key)        one entry or nil
---   FOFleet.getHelpers()      the farm's running AI helper jobs {{key, job, helper, vehicle, entry, description, since}}
+--   FOFleet.getHelpers()      the farm's running AI helper jobs {{key, job, helper, vehicle, entry, description, since,
+--                             fieldId, fieldName, contract}}
 --   FOFleet.statusText(e) / FOFleet.statusColor(e) / FOFleet.levelRole(value, invert)
--- Entry fields: key, vehicle, name, image, category, categoryName, storeItem, damage, wear, dirt (0..1 or nil when the
--- machine has no such part), fuel (0..1 or nil), fuelLiters, fuelCapacity, isMotorized, hours, ageMonths, value, price,
--- upkeep (per day), leasePerDay, leasePerHour, dailyCost, repairPrice, repaintPrice, isLeased, isAI (= isAIActive),
--- isControlled, controller, rootVehicle, attachedTo (name of the machine it hangs on), rootKey, implements, status
--- ("helper" | "inUse" | "attached" | "leased" | "idle"), job, x, z.
+--   FOFleet.caps(e)           what a machine can do: {kinds, width, speed, powerHp, neededHp, isTractor, isCombine,
+--                             selfPropelled, fuelLph, estimated = {width, speed, power}}
+--   FOFleet.availability(e)   "free" | "attached" | "driven" | "helper" | "damaged"   (FOFleet.isFree(e))
+--   FOFleet.locate(e)         where it is: {kind = "field" | "workshop" | "building" | "farmland" | "open" | "unknown",
+--                             text, fieldId, distance (m from the player), direction ("N" ...)}
+--   FOFleet.matchJob(kind, areaHa, list)  the best own machine set for a kind of work: implement + tractor, width,
+--                             speed, rate (ha/h), hours, fuel, costs (see the job matcher section)
+-- Entry fields: key, uid (the game's unique id), farmId, vehicle, name, image, category, categoryName, storeItem, damage,
+-- wear, dirt (0..1 or nil when the machine has no such part), fuel (0..1 or nil), fuelLiters, fuelCapacity, isMotorized,
+-- hours, ageMonths, value, price, upkeep (per day), leasePerDay, leasePerHour, dailyCost, repairPrice, repaintPrice,
+-- isLeased, isAI (= isAIActive), isControlled, controller, rootVehicle, attachedTo (name of the machine it hangs on),
+-- rootKey, implements, status ("helper" | "inUse" | "attached" | "leased" | "idle"), job, x, z.
 --
 -- Game functions and fields used (line numbers of the stripped FS25 game source, gs/dataS/scripts/...):
 --   g_currentMission.vehicleSystem.vehicles (FOData.getVehicles)       vehicles/VehicleSystem.lua:22            verified
@@ -41,6 +50,28 @@
 --   EconomyManager.PER_DAY_LEASING_FACTOR / DEFAULT_RUNNING_LEASING_FACTOR  not in the game source; FS25_AdvancedFarmManager
 --                                                                        uses them                                unverified
 --   vehicle:getUniqueId() (server; nil on a client, then vehicle.id)     Vehicle.lua:4442; vehicle.id             id unverified
+--     (a client gets no unique id over the network, Vehicle:writeStream 1702; VehicleSystem:addVehicle 233 gives it a
+--     random one of its own: fine for row keys, not for the server's logs -> FOFleetLog maps them)      verified
+-- Capabilities, location and the job matcher (all read-only):
+--   vehicle.spec_workArea.workAreas[i].type, g_workAreaTypeManager:getWorkAreaTypeNameByIndex(i)
+--                                                                        WorkArea.lua:106-147, WorkAreaTypeManager.lua:64 verified
+--   work area names (CULTIVATOR, PLOW, SOWINGMACHINE, SPRAYER, WEEDER, ROLLER, MOWER, CUTTER, ...)  e.g. Plow.lua:40  verified
+--   vehicle:getAIWorkAreaWidth() (m)                                     WorkArea.lua:616                         verified
+--   vehicle:getFillUnitSupportsFillType(i, fillType), spec_fillUnit.fillUnits  FillUnit.lua:970               verified
+--   vehicle.speedLimit (km/h, the working speed of an implement)          Vehicle.lua:1049                         verified
+--   spec_motorized.motor.peakMotorPower (kW)                             VehicleMotor.lua:239-271                 verified
+--   storeItem.configurations.motor[id].power / storeItem.specs.power (hp)  Motorized.lua:3724-3748               verified
+--   storeItem.specs.neededPower.base (hp), specs.workingWidth (m); specs are only there once loaded:
+--     StoreItemUtil.loadSpecsFromXML(storeItem) (what the shop does)    StoreItemUtil.lua:215, PowerConsumer.lua:500 verified
+--   spec_powerConsumer.neededMaxPtoPower (kW at the PTO)                 PowerConsumer.lua:197                    verified
+--   spec_motorized.consumersByFillTypeName.DIESEL.usage (l/ms), missionInfo.fuelUsage 1-3  Motorized.lua:1930, 2183 verified
+--   g_currentMission.economyManager:getCostPerLiter(fillType)            Motorized.lua:2214                       verified
+--   helper wage 0.0005 per ms x EconomyManager.getCostMultiplier()       AIJobFieldWork.lua:282, AIJob.lua:171    verified
+--   spec_combine / spec_cutter / spec_attacherJoints / spec_attachable (tables of the specializations)          verified
+--   g_farmlandManager:getFarmlandIdAtWorldPosition(x, z)                 FarmlandManager.lua:421                  verified
+--   job.positionAngleParameter:getPosition() (field work start point)  AIJobFieldWork.lua:35, 140                verified
+-- The job matcher is an estimate: rate = width x working speed x efficiency (setting) / 10; attacher types and the
+-- crop of a header are not checked.
 
 FOFleet = {}
 FOFleet.TTL = 2000
@@ -144,8 +175,15 @@ local function isOwnMachine(vehicle, farmId)
     return true
 end
 
+FOFleet.isOwnMachine = isOwnMachine
+FOFleet.readFuel = readFuel
+FOFleet.fullName = fullName
+
 local function readVehicle(vehicle)
     local e = {key = FOFleet.vehicleKey(vehicle), vehicle = vehicle, name = fullName(vehicle)}
+    e.uid = vehicle.getUniqueId ~= nil and vehicle:getUniqueId() or nil
+    e.farmId = vehicle.getOwnerFarmId ~= nil and vehicle:getOwnerFarmId() or nil
+    e.configFileName = vehicle.configFileName
     local storeItem
     if vehicle.configFileName ~= nil and g_storeManager ~= nil and g_storeManager.getItemByXMLFilename ~= nil then
         storeItem = g_storeManager:getItemByXMLFilename(vehicle.configFileName)
@@ -238,31 +276,34 @@ local function readVehicle(vehicle)
     return e
 end
 
+-- every own machine of a farm (not cached; the window uses getAll), with each machine's implements linked
+function FOFleet.readFarm(farmId)
+    local list, byKey = {}, {}
+    if farmId == nil or farmId <= 0 then
+        return list, byKey
+    end
+    for _, vehicle in ipairs(FOData.getVehicles()) do
+        if isOwnMachine(vehicle, farmId) then
+            table.insert(list, readVehicle(vehicle))
+        end
+    end
+    for _, e in ipairs(list) do
+        byKey[e.key] = e
+        e.implements = {}
+    end
+    for _, e in ipairs(list) do
+        local root = e.rootKey ~= nil and byKey[e.rootKey] or nil
+        if root ~= nil then
+            table.insert(root.implements, e)
+        end
+    end
+    F.sortBy(list, function(e) return F.lower(e.category) .. "|" .. F.lower(e.name) end)
+    return list, byKey
+end
+
 function FOFleet.getAll()
     return FOData.cached("fleet.all", FOFleet.TTL, function()
-        local list = {}
-        local farmId = F.getFarmId()
-        if farmId == nil or farmId == 0 then
-            return list
-        end
-        for _, vehicle in ipairs(FOData.getVehicles()) do
-            if isOwnMachine(vehicle, farmId) then
-                table.insert(list, readVehicle(vehicle))
-            end
-        end
-        -- implements of each machine
-        local byKey = {}
-        for _, e in ipairs(list) do
-            byKey[e.key] = e
-            e.implements = {}
-        end
-        for _, e in ipairs(list) do
-            local root = e.rootKey ~= nil and byKey[e.rootKey] or nil
-            if root ~= nil then
-                table.insert(root.implements, e)
-            end
-        end
-        F.sortBy(list, function(e) return F.lower(e.category) .. "|" .. F.lower(e.name) end)
+        local list, byKey = FOFleet.readFarm(F.getFarmId())
         FOFleet.index = byKey
         return list
     end)
@@ -360,6 +401,44 @@ local function jobVehicle(job)
     return nil
 end
 
+-- the field a world position lies on (its farmland's field) or nil
+function FOFleet.fieldAt(x, z)
+    if x == nil or z == nil or g_farmlandManager == nil or g_farmlandManager.getFarmlandIdAtWorldPosition == nil then
+        return nil
+    end
+    local farmlandId = g_farmlandManager:getFarmlandIdAtWorldPosition(x, z)
+    if farmlandId == nil or farmlandId == 0 or FOFields == nil or FOFields.byFarmland == nil then
+        return nil, farmlandId
+    end
+    return FOFields.byFarmland(farmlandId), farmlandId
+end
+
+-- where a helper job works: its start point (field work) or the machine; fills h.fieldId, h.fieldName, h.contract
+function FOFleet.jobPlace(job, h)
+    local x, z
+    local p = job ~= nil and job.positionAngleParameter or nil
+    if p ~= nil and p.getPosition ~= nil then
+        x, z = p:getPosition()
+    end
+    if (x == nil or z == nil) and h.vehicle ~= nil and h.vehicle.rootNode ~= nil and getWorldTranslation ~= nil then
+        local wx, _, wz = getWorldTranslation(h.vehicle.rootNode)
+        x, z = wx, wz
+    end
+    local info = FOFleet.fieldAt(x, z)
+    if info ~= nil then
+        h.fieldId = info.id
+        h.fieldName = info.name
+        if FOContracts ~= nil and FOContracts.getActive ~= nil then
+            for _, c in ipairs(FOContracts.getActive()) do
+                if c.fieldId ~= nil and c.fieldId == info.id then
+                    h.contract = c
+                end
+            end
+        end
+    end
+    return h
+end
+
 function FOFleet.getHelpers()
     return FOData.cached("fleet.helpers", FOFleet.TTL, function()
         local list = {}
@@ -383,6 +462,7 @@ function FOFleet.getHelpers()
                 end
                 h.entry = h.vehicle ~= nil and FOFleet.byKey(FOFleet.vehicleKey(h.vehicle)) or nil
                 h.vehicleName = h.entry ~= nil and h.entry.name or fullName(h.vehicle)
+                FOFleet.jobPlace(job, h)
                 if FOFleet.helperSeen[h.key] == nil then
                     FOFleet.helperSeen[h.key] = F.formatClock(F.now())
                 end
@@ -420,6 +500,10 @@ FOData.registerAlertSource("machines", function()
                 title = T("mach_alertFuel", e.name),
                 text = T("mach_alertFuelText", F.formatPercent(e.fuel), F.formatVolume(e.fuelLiters or 0))})
         end
+    end
+    -- leased machines that cost leasing every day but were not used for a month (from the server's fleet log)
+    if FOFleetLog ~= nil and FOFleetLog.addIdleLeaseAlerts ~= nil then
+        FOFleetLog.addIdleLeaseAlerts(alerts)
     end
     return alerts
 end)
@@ -481,13 +565,19 @@ function FOFleet.getWorkshop(vehicle)
         local x, _, z = getWorldTranslation(root.rootNode)
         vx, vz = x, z
     end
-    for _, workshop in ipairs(FOFleet.getWorkshops()) do
-        local point = workshop.point
-        if point.determineCurrentVehicles ~= nil then
-            for _, v in ipairs(point:determineCurrentVehicles() or {}) do
-                if v == vehicle or v == root or v.rootVehicle == root then
-                    return workshop
-                end
+    -- the vehicles in each workshop, read once for every machine of a list (the window asks for many at once)
+    local inside = FOData.cached("machines.workshopVehicles", 1500, function()
+        local map = {}
+        for i, workshop in ipairs(FOFleet.getWorkshops()) do
+            local point = workshop.point
+            map[i] = point.determineCurrentVehicles ~= nil and (point:determineCurrentVehicles() or {}) or {}
+        end
+        return map
+    end)
+    for i, workshop in ipairs(FOFleet.getWorkshops()) do
+        for _, v in ipairs(inside[i] or {}) do
+            if v == vehicle or v == root or v.rootVehicle == root then
+                return workshop
             end
         end
         if workshop.x ~= nil and vx ~= nil and FarmOps.distance(vx, vz, workshop.x, workshop.z) <= FOFleet.WORKSHOP_RANGE then
@@ -505,4 +595,655 @@ function FOFleet.canService(vehicle)
     end
     local settings = FarmOps.settings or {}
     return settings.serviceAnywhere == true, nil
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- What a machine can do (read once per vehicle): kinds of field work, working width and speed, power
+---------------------------------------------------------------------------------------------------------------------
+
+-- kinds of field work (the first twelve are FOFields' work keys, so field jobs map straight onto them)
+FOFleet.KINDS = {"harvest", "mow", "topping", "clear", "sow", "weed", "fertilize", "lime", "cultivate", "roll", "plow",
+                 "stones", "tedder", "windrow", "bale"}
+FOFleet.KIND_ICON = {harvest = "wheat", mow = "leaf", topping = "leaf", clear = "refresh", sow = "plus", weed = "leaf",
+                     fertilize = "drop", lime = "drop", cultivate = "work", roll = "refresh", plow = "work",
+                     stones = "warn", tedder = "leaf", windrow = "leaf", bale = "bale"}
+-- the game's work area types (WorkAreaTypeManager names) and the kind of work they do
+FOFleet.AREA_KIND = {CULTIVATOR = "cultivate", PLOW = "plow", SOWINGMACHINE = "sow", WEEDER = "weed", ROLLER = "roll",
+                     STONEPICKER = "stones", MOWER = "mow", CUTTER = "harvest", FRUITPREPARER = "topping",
+                     MULCHER = "clear", TEDDER = "tedder", WINDROWER = "windrow", BALER = "bale", SPRAYER = "fertilize"}
+-- kinds that other types of machine can do too
+FOFleet.KIND_ALSO = {clear = {"cultivate", "plow"}, topping = {"clear"}}
+-- typical working speeds (km/h) and power needs (hp per metre of working width) when the machine does not tell
+FOFleet.KIND_SPEED = {harvest = 8, mow = 15, topping = 10, clear = 12, sow = 12, weed = 15, fertilize = 15, lime = 15,
+                      cultivate = 12, roll = 15, plow = 9, stones = 8, tedder = 15, windrow = 15, bale = 12}
+FOFleet.KIND_HP_PER_M = {harvest = 0, mow = 25, topping = 30, clear = 30, sow = 30, weed = 15, fertilize = 6, lime = 6,
+                         cultivate = 35, roll = 15, plow = 45, stones = 35, tedder = 10, windrow = 12, bale = 30}
+FOFleet.DEFAULT_WIDTH = 3
+FOFleet.KW_TO_HP = 1.36
+FOFleet.LOAD_FACTOR = 0.7          -- average engine load at field work (fuel estimate)
+FOFleet.HP_FUEL = 0.06             -- l/h per hp when the motor does not tell its consumption
+FOFleet.HELPER_PRICE_PER_MS = 0.0005
+FOFleet.capCache = setmetatable({}, {__mode = "k"})
+
+FOSettings.register({key = "machJobEfficiency", kind = "choice", default = 0.8, choices = {0.6, 0.7, 0.8, 0.9},
+    group = "machines", show = function(v) return string.format("%d %%", math.floor(v * 100 + 0.5)) end})
+
+function FOFleet.efficiency()
+    local v = FOSettings.get("machJobEfficiency")
+    return type(v) == "number" and v > 0 and v or 0.8
+end
+
+local function areaTypeName(index)
+    if index == nil or g_workAreaTypeManager == nil or g_workAreaTypeManager.getWorkAreaTypeNameByIndex == nil then
+        return nil
+    end
+    local name = g_workAreaTypeManager:getWorkAreaTypeNameByIndex(index)
+    return name ~= nil and string.upper(name) or nil
+end
+FOFleet.areaTypeName = areaTypeName
+
+-- the store item's spec values (workingWidth, neededPower, power); loaded once like the shop does
+local function storeSpecs(storeItem)
+    if storeItem == nil then
+        return {}
+    end
+    if storeItem.specs == nil and not storeItem.foSpecsTried and StoreItemUtil ~= nil and StoreItemUtil.loadSpecsFromXML ~= nil
+        and storeItem.xmlFilename ~= nil then
+        storeItem.foSpecsTried = true
+        StoreItemUtil.loadSpecsFromXML(storeItem)
+    end
+    return storeItem.specs or {}
+end
+FOFleet.storeSpecs = storeSpecs
+
+-- which fill types a sprayer / spreader takes: fertilize, lime and/or weed (herbicide)
+local SPRAY_KINDS = {FERTILIZER = "fertilize", LIQUIDFERTILIZER = "fertilize", MANURE = "fertilize", LIQUIDMANURE = "fertilize",
+                     DIGESTATE = "fertilize", LIME = "lime", HERBICIDE = "weed"}
+local function sprayerKinds(vehicle, kinds)
+    local spec = vehicle.spec_fillUnit
+    local any = false
+    if spec ~= nil and spec.fillUnits ~= nil and vehicle.getFillUnitSupportsFillType ~= nil then
+        for name, kind in pairs(SPRAY_KINDS) do
+            local fillType = fillTypeIndex(name)
+            if fillType ~= nil then
+                for i = 1, #spec.fillUnits do
+                    if vehicle:getFillUnitSupportsFillType(i, fillType) then
+                        kinds[kind] = true
+                        any = true
+                    end
+                end
+            end
+        end
+    end
+    if not any then
+        kinds.fertilize = true
+    end
+end
+
+local function motorPowerHp(vehicle, storeItem, specs)
+    local motor = vehicle.spec_motorized ~= nil and vehicle.spec_motorized.motor or nil
+    if motor ~= nil and type(motor.peakMotorPower) == "number" and motor.peakMotorPower > 0 then
+        return motor.peakMotorPower * FOFleet.KW_TO_HP
+    end
+    local configs = storeItem ~= nil and storeItem.configurations or nil
+    local id = vehicle.configurations ~= nil and vehicle.configurations.motor or nil
+    if configs ~= nil and configs.motor ~= nil and id ~= nil and configs.motor[id] ~= nil and configs.motor[id].power ~= nil then
+        return configs.motor[id].power
+    end
+    return tonumber(specs.power)
+end
+
+local function neededPowerHp(vehicle, specs)
+    local needed = specs.neededPower
+    if type(needed) == "table" then
+        local id = vehicle.configurations ~= nil and vehicle.configurations.powerConsumer or nil
+        if id ~= nil and needed.config ~= nil and tonumber(needed.config[id]) ~= nil then
+            return tonumber(needed.config[id])
+        end
+        if tonumber(needed.base) ~= nil then
+            return tonumber(needed.base)
+        end
+    elseif tonumber(needed) ~= nil then
+        return tonumber(needed)
+    end
+    local pc = vehicle.spec_powerConsumer
+    if pc ~= nil and type(pc.neededMaxPtoPower) == "number" and pc.neededMaxPtoPower > 0 then
+        return pc.neededMaxPtoPower * FOFleet.KW_TO_HP
+    end
+    return nil
+end
+
+local function fuelUsageFactor()
+    local info = g_currentMission ~= nil and g_currentMission.missionInfo or nil
+    local level = info ~= nil and info.fuelUsage or 2
+    if level == 1 then
+        return 1.0
+    elseif level == 3 then
+        return 2.5
+    end
+    return 1.5
+end
+
+-- liters per operating hour at field work (estimate from the motor's consumers)
+local function fuelPerHour(vehicle, powerHp)
+    local spec = vehicle.spec_motorized
+    if spec == nil then
+        return nil
+    end
+    local consumers = spec.consumersByFillTypeName
+    local consumer = consumers ~= nil and (consumers.DIESEL or consumers.ELECTRICCHARGE or consumers.METHANE) or nil
+    if consumer ~= nil and consumer.permanentConsumption ~= false and type(consumer.usage) == "number" and consumer.usage > 0 then
+        return consumer.usage * 3600000 * fuelUsageFactor() * FOFleet.LOAD_FACTOR
+    end
+    if powerHp ~= nil then
+        return powerHp * FOFleet.HP_FUEL * fuelUsageFactor()
+    end
+    return nil
+end
+
+local function isTractorCategory(categoryName)
+    if categoryName == nil or categoryName == "?" then
+        return true
+    end
+    return string.find(string.upper(categoryName), "TRACTOR", 1, true) ~= nil
+end
+
+local function readCaps(e)
+    local vehicle = e.vehicle
+    local c = {kinds = {}}
+    local specs = storeSpecs(e.storeItem)
+    local wa = vehicle.spec_workArea
+    if wa ~= nil and wa.workAreas ~= nil then
+        for _, area in pairs(wa.workAreas) do
+            local name = areaTypeName(area.type)
+            if name == "SPRAYER" then
+                sprayerKinds(vehicle, c.kinds)
+            elseif name ~= nil and FOFleet.AREA_KIND[name] ~= nil then
+                c.kinds[FOFleet.AREA_KIND[name]] = true
+            end
+        end
+    end
+    if vehicle.spec_cutter ~= nil then
+        c.kinds.harvest = true
+    end
+    c.isCombine = vehicle.spec_combine ~= nil
+    c.isCutter = vehicle.spec_cutter ~= nil and not c.isCombine
+    c.hasWork = next(c.kinds) ~= nil
+    -- working width
+    local width
+    if wa ~= nil and vehicle.getAIWorkAreaWidth ~= nil then
+        width = vehicle:getAIWorkAreaWidth()
+    end
+    if (width == nil or width <= 0) and tonumber(specs.workingWidth) ~= nil then
+        width = tonumber(specs.workingWidth)
+    end
+    if width ~= nil and width > 0 then
+        c.width = width
+    end
+    -- working speed (an implement's speed limit is its working speed)
+    local speed = tonumber(vehicle.speedLimit)
+    if speed ~= nil and speed > 0 and speed <= 50 then
+        c.speed = speed
+    end
+    -- power
+    if e.isMotorized then
+        c.powerHp = motorPowerHp(vehicle, e.storeItem, specs)
+        c.fuelLph = fuelPerHour(vehicle, c.powerHp)
+        c.selfPropelled = c.hasWork or c.isCombine
+        c.isTractor = not c.selfPropelled and vehicle.spec_attacherJoints ~= nil and isTractorCategory(e.categoryName)
+    else
+        c.neededHp = neededPowerHp(vehicle, specs)
+    end
+    return c
+end
+
+function FOFleet.caps(e)
+    if e == nil or e.vehicle == nil then
+        return {kinds = {}}
+    end
+    local c = FOFleet.capCache[e.vehicle]
+    if c == nil then
+        c = readCaps(e)
+        FOFleet.capCache[e.vehicle] = c
+    end
+    return c
+end
+
+-- can this machine do this kind of work (itself, or as one of the machine types that also do it)?
+function FOFleet.canDo(e, kind)
+    local c = FOFleet.caps(e)
+    if c.kinds[kind] then
+        return true
+    end
+    for _, other in ipairs(FOFleet.KIND_ALSO[kind] or {}) do
+        if c.kinds[other] then
+            return true
+        end
+    end
+    return false
+end
+
+-- "Tractor 305 hp" / "Plow · 3.0 m" / "Combine" / "Other"
+function FOFleet.roleText(e)
+    local c = FOFleet.caps(e)
+    if c.isCombine then
+        return T("mach_role_combine")
+    elseif c.isTractor then
+        return c.powerHp ~= nil and T("mach_role_tractorHp", math.floor(c.powerHp + 0.5)) or T("mach_role_tractor")
+    end
+    local kinds = {}
+    for _, kind in ipairs(FOFleet.KINDS) do
+        if c.kinds[kind] then
+            table.insert(kinds, T("mach_kind_" .. kind))
+        end
+    end
+    local text = #kinds > 0 and table.concat(kinds, ", ") or (e.isMotorized and T("mach_role_vehicle") or T("mach_role_other"))
+    if c.width ~= nil and #kinds > 0 then
+        text = text .. "  ·  " .. string.format("%.1f m", c.width)
+    end
+    return text
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- Availability: free, hitched to a free machine, driven, with a helper, too damaged
+---------------------------------------------------------------------------------------------------------------------
+
+function FOFleet.availability(e)
+    if e.isAI then
+        return "helper"
+    elseif e.isControlled or e.rootControlled then
+        return "driven"
+    elseif e.damage ~= nil and e.damage >= FOFleet.ALERT_DAMAGE then
+        return "damaged"
+    elseif e.attachedTo ~= nil then
+        return "attached"
+    end
+    return "free"
+end
+
+function FOFleet.isFree(e)
+    local a = FOFleet.availability(e)
+    return a == "free" or a == "attached"
+end
+
+local AVAIL_COLOR = {free = "good", attached = "info", driven = "accent", helper = "violet", damaged = "bad"}
+function FOFleet.availabilityColor(a)
+    return AVAIL_COLOR[a] or "dim"
+end
+
+-- the helpers of the farm by machine key (the machine and its implements)
+function FOFleet.helpersByMachine()
+    local byKey = {}
+    for _, h in ipairs(FOFleet.getHelpers()) do
+        if h.entry ~= nil then
+            byKey[h.entry.key] = h
+            for _, child in ipairs(h.entry.implements or {}) do
+                byKey[child.key] = h
+            end
+        end
+    end
+    return byKey
+end
+
+-- what the machine is doing right now ("tasks"): helper job, who drives it, which machine it hangs on
+function FOFleet.taskText(e, helpersByKey)
+    local h = helpersByKey ~= nil and (helpersByKey[e.key] or (e.rootKey ~= nil and helpersByKey[e.rootKey])) or nil
+    if h ~= nil then
+        local text = h.helper .. ": " .. h.description
+        if h.fieldName ~= nil then
+            text = text .. "  ·  " .. T("ui_field", tostring(h.fieldName))
+        end
+        if h.contract ~= nil then
+            text = text .. "  ·  " .. tostring(h.contract.title)
+        end
+        return text, "violet"
+    end
+    if e.isAI then
+        return T("mach_status_helper"), "violet"
+    elseif (e.isControlled or e.rootControlled) and e.controller ~= nil and e.controller ~= "" then
+        return T("mach_inUseBy", e.controller), "accent"
+    elseif e.isControlled or e.rootControlled then
+        return T("mach_status_inUse"), "accent"
+    elseif e.attachedTo ~= nil then
+        return T("mach_status_attached", e.attachedTo), "info"
+    end
+    return "-", "faint"
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- Location: on which field, at which building, how far from the player
+---------------------------------------------------------------------------------------------------------------------
+
+FOFleet.BUILDING_RANGE = 60
+local DIRECTIONS = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"}
+
+-- compass direction from (x1, z1) to (x2, z2); north is -z on the game's maps
+function FOFleet.direction(x1, z1, x2, z2)
+    if x1 == nil or x2 == nil or z1 == nil or z2 == nil then
+        return nil
+    end
+    local dx, dz = x2 - x1, z2 - z1
+    if math.abs(dx) < 1 and math.abs(dz) < 1 then
+        return nil
+    end
+    local angle = math.deg(math.atan2(dx, -dz))
+    if angle < 0 then
+        angle = angle + 360
+    end
+    return DIRECTIONS[math.floor((angle + 22.5) / 45) % 8 + 1]
+end
+
+local function nearestBuilding(x, z, farmId)
+    local best, bestDist
+    for _, placeable in ipairs(FOData.getPlaceables()) do
+        local owner = placeable.getOwnerFarmId ~= nil and placeable:getOwnerFarmId() or nil
+        if owner == farmId then
+            local px, pz = FOData.getPlaceablePosition(placeable)
+            local d = F.distance(x, z, px, pz)
+            if d ~= nil and d <= FOFleet.BUILDING_RANGE and (bestDist == nil or d < bestDist) then
+                best, bestDist = placeable, d
+            end
+        end
+    end
+    return best
+end
+
+-- where a machine is (an implement: where its tractor is); px, pz = from where to measure (default: the player)
+function FOFleet.locate(e, px, pz)
+    local x, z = e.x, e.z
+    local root = e.rootKey ~= nil and FOFleet.byKey(e.rootKey) or nil
+    if root ~= nil and root.x ~= nil then
+        x, z = root.x, root.z
+    end
+    local place = {kind = "unknown", text = T("mach_place_unknown")}
+    if x == nil or z == nil then
+        return place
+    end
+    place.x, place.z = x, z
+    local info, farmlandId = FOFleet.fieldAt(x, z)
+    local onField = false
+    if info ~= nil and FOFields ~= nil and FOFields.readGround ~= nil then
+        local point = FOFields.readGround(x, z, {})
+        onField = point.groundType ~= nil and not (FieldGroundType ~= nil and point.groundType == FieldGroundType.NONE)
+    end
+    local workshop = FOFleet.getWorkshop(e.vehicle)
+    if onField then
+        place.kind, place.fieldId = "field", info.id
+        place.text = T("mach_place_field", tostring(info.name))
+    elseif workshop ~= nil then
+        place.kind, place.text = "workshop", T("mach_place_at", tostring(workshop.name))
+    else
+        local building = nearestBuilding(x, z, e.farmId or F.getFarmId())
+        if building ~= nil then
+            place.kind, place.text = "building", T("mach_place_at", FOData.getPlaceableName(building))
+        elseif info ~= nil then
+            place.kind, place.fieldId = "farmland", info.id
+            place.text = T("mach_place_near", tostring(info.name))
+        elseif farmlandId ~= nil and farmlandId > 0 then
+            place.kind, place.text = "farmland", T("mach_place_farmland", tostring(farmlandId))
+        else
+            place.kind, place.text = "open", T("mach_place_open")
+        end
+    end
+    local fromX, fromZ = px, pz
+    if fromX == nil then
+        fromX, fromZ = F.getPlayerPosition()
+    end
+    place.distance = F.distance(fromX, fromZ, x, z)
+    place.direction = FOFleet.direction(fromX, fromZ, x, z)
+    return place
+end
+
+-- the machine's map marker (its own or its tractor's): for "set as map target"
+function FOFleet.getHotspot(e)
+    for _, v in ipairs({e.vehicle, e.rootVehicle or false}) do
+        if v and v.getMapHotspot ~= nil then
+            local hotspot = v:getMapHotspot()
+            if hotspot ~= nil then
+                return hotspot
+            end
+        end
+    end
+    return nil
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- Job matcher: the best own machine set for a kind of work and an area, with hours, fuel and costs
+---------------------------------------------------------------------------------------------------------------------
+
+function FOFleet.dieselPrice()
+    local diesel = fillTypeIndex("DIESEL")
+    local economy = g_currentMission ~= nil and g_currentMission.economyManager or nil
+    if diesel ~= nil and economy ~= nil and economy.getCostPerLiter ~= nil then
+        local price = economy:getCostPerLiter(diesel)
+        if type(price) == "number" and price > 0 then
+            return price
+        end
+    end
+    if diesel ~= nil and g_fillTypeManager ~= nil and g_fillTypeManager.getFillTypeByIndex ~= nil then
+        local ft = g_fillTypeManager:getFillTypeByIndex(diesel)
+        if ft ~= nil and type(ft.pricePerLiter) == "number" and ft.pricePerLiter > 0 then
+            return ft.pricePerLiter
+        end
+    end
+    return 1.5
+end
+
+-- what a helper costs per operating hour (the game's field work rate)
+function FOFleet.helperWagePerHour()
+    local multiplier = 1
+    if EconomyManager ~= nil and EconomyManager.getCostMultiplier ~= nil then
+        multiplier = EconomyManager.getCostMultiplier() or 1
+    end
+    return FOFleet.HELPER_PRICE_PER_MS * 3600000 * multiplier
+end
+
+function FOFleet.byKeyIn(list, key)
+    for _, e in ipairs(list) do
+        if e.key == key then
+            return e
+        end
+    end
+    return nil
+end
+
+-- the powered machine of a set: its fuel per hour (measured by the fleet log when it can, else estimated)
+local function setFuelPerHour(powered)
+    if powered == nil then
+        return nil, true
+    end
+    if FOFleetLog ~= nil and FOFleetLog.fuelPerHour ~= nil then
+        local measured = FOFleetLog.fuelPerHour(powered)
+        if measured ~= nil then
+            return measured, false
+        end
+    end
+    return FOFleet.caps(powered).fuelLph, true
+end
+
+local function needOf(kind, c)
+    if c.neededHp ~= nil then
+        return c.neededHp, false
+    end
+    return (c.width or FOFleet.DEFAULT_WIDTH) * (FOFleet.KIND_HP_PER_M[kind] or 25), true
+end
+
+local function powerOf(e)
+    return FOFleet.caps(e).powerHp or 0
+end
+
+-- the tractor for an implement: its own one when free and strong enough, else the smallest free one that is strong
+-- enough, else the strongest free one (too weak), else a busy one
+local function pickTractor(implement, need, list)
+    local own = implement.rootKey ~= nil and FOFleet.byKeyIn(list, implement.rootKey) or nil
+    if own ~= nil and FOFleet.caps(own).isTractor and FOFleet.isFree(own) and powerOf(own) >= need then
+        return own, false
+    end
+    -- an implement that works right now stays with its machine
+    local a = FOFleet.availability(implement)
+    if own ~= nil and (a == "driven" or a == "helper") then
+        return own, powerOf(own) > 0 and powerOf(own) < need
+    end
+    local best, strongest, busy
+    for _, e in ipairs(list) do
+        if FOFleet.caps(e).isTractor and e.rootKey == nil then
+            local p = powerOf(e)
+            if FOFleet.isFree(e) then
+                if p >= need and (best == nil or p < powerOf(best)) then
+                    best = e
+                end
+                if strongest == nil or p > powerOf(strongest) then
+                    strongest = e
+                end
+            elseif p >= need and (busy == nil or p < powerOf(busy)) then
+                busy = e
+            end
+        end
+    end
+    if best ~= nil then
+        return best, false
+    elseif strongest ~= nil then
+        return strongest, true
+    end
+    return busy, false
+end
+
+local function pickCombine(cutter, list)
+    local own = cutter.rootKey ~= nil and FOFleet.byKeyIn(list, cutter.rootKey) or nil
+    if own ~= nil and FOFleet.caps(own).isCombine then
+        return own
+    end
+    local free, busy
+    for _, e in ipairs(list) do
+        local c = FOFleet.caps(e)
+        if c.isCombine and not c.kinds.harvest then
+            if FOFleet.isFree(e) then
+                free = free or e
+            else
+                busy = busy or e
+            end
+        end
+    end
+    return free or busy
+end
+
+-- one machine set: an implement (+ tractor or combine) or a self-propelled machine
+local function buildSet(kind, areaHa, machine, list)
+    local c = FOFleet.caps(machine)
+    local set = {kind = kind, implement = machine, estimated = false}
+    local powered = machine
+    if c.isCutter then
+        set.tractor = pickCombine(machine, list)
+        powered = set.tractor
+        if set.tractor == nil then
+            set.reason = "noCombine"
+        end
+    elseif not machine.isMotorized then
+        local need, guessed = needOf(kind, c)
+        set.needHp = need
+        set.estimated = guessed
+        set.tractor, set.weak = pickTractor(machine, need, list)
+        powered = set.tractor
+        if set.tractor == nil then
+            set.reason = "noTractor"
+        end
+    end
+    set.width = c.width or FOFleet.DEFAULT_WIDTH
+    set.speed = c.speed or FOFleet.KIND_SPEED[kind] or 10
+    if powered ~= nil and powered ~= machine then
+        local pc = FOFleet.caps(powered)
+        if pc.speed ~= nil and pc.speed < set.speed then
+            set.speed = pc.speed
+        end
+    end
+    set.estimated = set.estimated or c.width == nil or c.speed == nil
+    set.rate = set.width * set.speed * FOFleet.efficiency() / 10
+    set.ok = set.reason == nil
+    local function busy(e)
+        local a = e ~= nil and FOFleet.availability(e) or nil
+        return a == "driven" or a == "helper"
+    end
+    set.busy = busy(machine) or busy(set.tractor)
+    set.damaged = (machine.damage or 0) >= FOFleet.ALERT_DAMAGE
+        or (set.tractor ~= nil and (set.tractor.damage or 0) >= FOFleet.ALERT_DAMAGE)
+    set.free = set.ok and not set.busy and not set.damaged
+    set.powered = powered
+    if areaHa ~= nil and areaHa > 0 and set.rate > 0 then
+        set.areaHa = areaHa
+        set.hours = areaHa / set.rate
+    end
+    local lph, guessedFuel = setFuelPerHour(powered)
+    set.fuelPerHour = lph
+    set.fuelEstimated = guessedFuel
+    if set.hours ~= nil and lph ~= nil then
+        set.fuelLiters = set.hours * lph
+        set.fuelCost = set.fuelLiters * FOFleet.dieselPrice()
+    end
+    if set.hours ~= nil then
+        set.wage = set.hours * FOFleet.helperWagePerHour()
+    end
+    local names = {}
+    if set.tractor ~= nil and set.tractor ~= machine then
+        table.insert(names, set.tractor.name)
+    end
+    table.insert(names, machine.name)
+    set.names = table.concat(names, " + ")
+    return set
+end
+
+-- order of sets: ready and strong enough, free but weak, busy, missing a machine; then the fastest
+local function setScore(set)
+    local score = 0
+    if not set.ok then
+        score = 40000
+    elseif set.busy then
+        score = 30000
+    elseif set.damaged then
+        score = 20000
+    elseif set.weak then
+        score = 10000
+    end
+    return score + (set.rate > 0 and 1000 / set.rate or 999)
+end
+
+-- the best set for a kind of work over an area (ha, may be nil). Returns the best set ({ok = false, reason} when the
+-- farm has nothing for it), with .sets (every set, best first), .count and .freeCount
+function FOFleet.matchJob(kind, areaHa, list)
+    list = list or FOFleet.getAll()
+    local sets = {}
+    for _, e in ipairs(list) do
+        if FOFleet.canDo(e, kind) then
+            table.insert(sets, buildSet(kind, areaHa, e, list))
+        end
+    end
+    if #sets == 0 then
+        return {ok = false, reason = "noImplement", kind = kind, sets = sets, count = 0, freeCount = 0}
+    end
+    F.sortBy(sets, setScore)
+    local best = sets[1]
+    best.sets = sets
+    best.count = #sets
+    best.freeCount = 0
+    for _, set in ipairs(sets) do
+        if set.free and not set.weak then
+            best.freeCount = best.freeCount + 1
+        end
+    end
+    return best
+end
+
+-- the state of a set as a short text and a colour ("Ready", "In use", "Tractor too weak", "No tractor", ...)
+function FOFleet.setProblem(set)
+    if set == nil then
+        return T("mach_job_noImplement"), "bad"
+    elseif not set.ok then
+        return T("mach_job_" .. tostring(set.reason or "noImplement")), "bad"
+    elseif set.busy then
+        return T("mach_job_busy"), "warn"
+    elseif set.damaged then
+        return T("mach_job_damaged"), "warn"
+    elseif set.weak then
+        return T("mach_job_weak"), "warn"
+    end
+    return T("mach_job_ready"), "good"
 end

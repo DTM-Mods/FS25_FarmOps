@@ -1,11 +1,14 @@
 -- FOAnimals: the farm's animal buildings (husbandries): their animals, food, water, straw and products, the feed the
--- farm needs per month, and the animal alerts.
+-- farm needs per month, what holds their productivity back, the feed plan, and the animal alerts.
+-- Every reader takes an optional farmId (default: the player's farm); the server's daily snapshots pass each farm.
 --
---   FOAnimals.getBarns()      every own husbandry (cached 3 s): see readBarn below for the fields
---   FOAnimals.getHerds()      every animal group (cluster) of every own husbandry
---   FOAnimals.getProducts()   every product store of every own husbandry (milk, pallets, manure, slurry)
---   FOAnimals.getDemand()     {{fillTypeIndex = i or nil, title, litersPerMonth, fillTypes}, ...} (shared interface)
---   FOAnimals.getBarn(key) / getHerd(key) / getProduct(key)
+--   FOAnimals.getBarns(farmId)      every own husbandry (cached 3 s per farm): see readBarn below for the fields
+--   FOAnimals.getHerds(farmId)      every animal group (cluster) of every own husbandry
+--   FOAnimals.getProducts(farmId)   every product store of every own husbandry (milk, pallets, manure, slurry)
+--   FOAnimals.getDemand(farmId)     {{fillTypeIndex = i or nil, title, litersPerMonth, fillTypes}, ...} (shared interface)
+--   FOAnimals.getBarn(key, farmId) / getHerd(key, farmId) / getProduct(key, farmId)
+--   FOAnimals.getFeedPlan(farmId)   per building: how long each food group lasts with the farm's stock, mixed rations
+--   barn.limits                     what holds the productivity back (food groups, water, straw, full stores, health)
 --
 -- Rates: every husbandry uses its litersPerHour * environment.timeAdjustment per in-game hour (the game's own update,
 -- PlaceableHusbandryFood.lua:374, Water :146, Straw :140, Milk :185, Pallets :561, LiquidManure :75). Here:
@@ -57,9 +60,18 @@
 --   placeable:getConditionInfos() {title, value, ratio, valueText, invertedBar, disabled}   VS Water :211, Straw :218, Milk :260,
 --                                                                                   Pallets :520, LM :122, Animals :986, AnimalWorker :277
 --   environment.timeAdjustment                                                      VS (used by every husbandry, see above)
+--   animalFoodSystem:getRecipeByFillTypeIndex(ft).ingredients {name, minPercentage, maxPercentage, ratio, fillTypes}
+--                                                                                   VS MixerWagon.lua:147-160 (shares 0..1: :552)
+--   animalFoodSystem:getMixtureByFillType(ft).ingredients {weight, fillTypes}       VS PlaceableHusbandryFood.lua:546-553
+--   spec_husbandry.productionThreshold / productionChangePerHourIncrease            VS PlaceableHusbandry.lua:160-162, :452-475
 -- Game behaviour relied on (VS): a full milk tank stops milk (Milk :195-210); no straw: productivity x0.9, full manure or
--- slurry store x0.75 (Straw :158-175, LM :85-97); births = one young per grown animal when the progress reaches 100 %,
--- capped by the free places of the building (PlaceableHusbandryAnimals.lua:611-645).
+-- slurry store x0.75 (Straw :158-175, LM :85-97); manual water short: x the share of the hour's water there was
+-- (Water :141-158); the productivity climbs towards the production factor by up to 10 % an hour (Husbandry :452-475);
+-- births = one young per grown animal when the progress reaches 100 %, capped by the free places of the building
+-- (PlaceableHusbandryAnimals.lua:611-645).
+-- UNVERIFIED (the game's AnimalFoodSystem:consumeFood is not in the stripped source; FS22 behaviour): serial feeding
+-- eats the first food group in the list that has food and gives that group's production weight; parallel feeding eats
+-- every group by its eat weight and gives the sum of the weights of the groups that have food.
 
 FOAnimals = {}
 FOAnimals.CACHE_TTL = 3000
@@ -67,6 +79,8 @@ FOAnimals.FOOD_WARN_DAYS = 2
 FOAnimals.FOOD_CRITICAL_DAYS = 0.5
 FOAnimals.TANK_WARN = 0.9
 FOAnimals.HEALTH_WARN = 0.5
+-- the feed plan balances a parallel ration for at most this many days
+FOAnimals.PLAN_DAYS = 30
 -- animal types with their own name text (anim_type_<name>); other (mod) types use the game's name
 FOAnimals.KNOWN_TYPES = {COW = true, PIG = true, SHEEP = true, CHICKEN = true, HORSE = true}
 -- the game shows no productivity for these (PlaceableHusbandryAnimals.lua:991)
@@ -259,6 +273,34 @@ local function subTypeTitle(subType, visual)
     return "?"
 end
 
+-- the title of an animal kind from its subtype name (the snapshots keep names), e.g. "COW_HOLSTEIN" -> "Holstein"
+FOAnimals.subTypeTitles = nil
+function FOAnimals.subTypeTitleByName(name)
+    name = tostring(name)
+    -- built once; built again once when a name is not known (another savegame with other animals)
+    if FOAnimals.subTypeTitles ~= nil and FOAnimals.subTypeTitles[name] == nil and not FOAnimals.subTypeTitlesRetried then
+        FOAnimals.subTypeTitles = nil
+        FOAnimals.subTypeTitlesRetried = true
+    end
+    if FOAnimals.subTypeTitles == nil then
+        local titles = {}
+        local system = animalSystem()
+        if system ~= nil and system.getSubTypeByIndex ~= nil then
+            for i = 1, 500 do
+                local subType = system:getSubTypeByIndex(i)
+                if subType == nil then
+                    break
+                end
+                if subType.name ~= nil then
+                    titles[tostring(subType.name)] = subTypeTitle(subType, nil)
+                end
+            end
+        end
+        FOAnimals.subTypeTitles = titles
+    end
+    return FOAnimals.subTypeTitles[name] or prettyName(name)
+end
+
 local function readHerd(barn, cluster, index)
     local subTypeIndex = cluster.subTypeIndex or call(cluster, "getSubTypeIndex")
     local subType = getSubType(subTypeIndex)
@@ -360,10 +402,14 @@ local function isParallel(animalFood)
     return false
 end
 
+local function foodSystem()
+    local m = mission()
+    return m ~= nil and m.animalFoodSystem or nil
+end
+
 local function readFoodGroups(placeable, typeIndex, spec, total)
     local groups = {}
-    local m = mission()
-    local system = m ~= nil and m.animalFoodSystem or nil
+    local system = foodSystem()
     local animalFood = nil
     if system ~= nil and system.getAnimalFood ~= nil and typeIndex ~= nil then
         animalFood = system:getAnimalFood(typeIndex)
@@ -595,6 +641,153 @@ local function readConditions(placeable)
 end
 
 ---------------------------------------------------------------------------------------------------------------------
+-- Productivity: what holds it back (the game's own rules, see the header) and what 100 % would bring
+---------------------------------------------------------------------------------------------------------------------
+
+local function productOfKind(barn, kind)
+    for _, product in ipairs(barn.products) do
+        if product.kind == kind then
+            return product
+        end
+    end
+    return nil
+end
+
+-- the food factor from the food groups in the trough: {factor, best, eating = group, missing = {group}, parallel}
+local function foodFactor(food)
+    local result = {factor = 1, best = 1, missing = {}, parallel = false}
+    if food == nil then
+        return result
+    end
+    local groups = food.groups
+    if #groups == 0 or groups[1].weight == nil then
+        -- no group weights known: only "something / nothing in the trough"
+        result.factor = food.level > 0.5 and 1 or 0
+        return result
+    end
+    result.parallel = groups.parallel == true
+    if result.parallel then
+        local sum, have = 0, 0
+        for _, group in ipairs(groups) do
+            local weight = math.max(group.weight or 0, 0)
+            sum = sum + weight
+            if group.level > 0.5 then
+                have = have + weight
+            else
+                table.insert(result.missing, group)
+            end
+        end
+        result.best = F.clamp(sum, 0, 1)
+        result.factor = F.clamp(have, 0, 1)
+        return result
+    end
+    local best = 0
+    for _, group in ipairs(groups) do
+        best = math.max(best, group.weight or 0)
+    end
+    result.best = F.clamp(best, 0, 1)
+    result.factor = 0
+    for _, group in ipairs(groups) do
+        if group.level > 0.5 then
+            result.eating = group
+            result.factor = F.clamp(group.weight or 0, 0, 1)
+            break
+        end
+        table.insert(result.missing, group)
+    end
+    return result
+end
+
+-- limits = {list = {{kind, factor, loss}}, target (the production factor it moves to), current, rising, hoursToFull,
+--           food = foodFactor result, health, clean, extra = {{product, perDay, perMonth, value}}, extraValue}
+local function analyseLimits(barn, placeable)
+    local limits = {list = {}, current = barn.rawProductivity}
+    local function add(kind, factor, data)
+        local entry = data or {}
+        entry.kind, entry.factor, entry.loss = kind, factor, 1 - factor
+        table.insert(limits.list, entry)
+    end
+    local food = foodFactor(barn.food)
+    limits.food = food
+    if barn.food ~= nil then
+        add("food", food.factor, {best = food.best})
+    end
+    local water = barn.water
+    if water ~= nil and not water.automatic and water.perDay > 0 then
+        local perHour = water.perDay / 24
+        add("water", perHour > 0 and F.clamp((water.level or 0) / perHour, 0, 1) or 1)
+    end
+    local straw = barn.straw
+    if straw ~= nil then
+        if straw.level > 0 then
+            local manure = productOfKind(barn, "manure")
+            if manure ~= nil and manure.capacity > 0 and manure.free <= 0 then
+                add("manureFull", 0.75)
+            else
+                add("straw", 1)
+            end
+        elseif straw.needed then
+            add("straw", 0.9)
+        end
+    end
+    local slurry = productOfKind(barn, "liquidManure")
+    if slurry ~= nil and slurry.capacity > 0 then
+        add("slurryFull", slurry.free <= 0 and 0.75 or 1)
+    end
+    local milk = productOfKind(barn, "milk")
+    if milk ~= nil and milk.capacity > 0 then
+        add("milkFull", milk.free <= 0 and 0 or 1)
+    end
+    local target = 1
+    for _, entry in ipairs(limits.list) do
+        target = target * entry.factor
+    end
+    limits.target = F.clamp(target, 0, 1)
+    FarmOps.sortBy(limits.list, function(e) return -e.loss end)
+    -- health and cleanliness: shown, they don't change the products (the game uses them for breeding and value)
+    limits.health = barn.health
+    local dirtSum, dirtCount = 0, 0
+    for _, herd in ipairs(barn.herds) do
+        if herd.dirt ~= nil then
+            dirtSum = dirtSum + herd.dirt * herd.count
+            dirtCount = dirtCount + herd.count
+        end
+    end
+    if dirtCount > 0 then
+        limits.clean = F.clamp(1 - dirtSum / dirtCount, 0, 1)
+    end
+    -- the productivity climbs towards the target: up to 10 % an hour (the building's own rate when it has one)
+    local husbandry = placeable.spec_husbandry
+    local threshold = husbandry ~= nil and number(husbandry.productionThreshold) or nil
+    local increase = husbandry ~= nil and number(husbandry.productionChangePerHourIncrease) or nil
+    threshold, increase = threshold or 0.25, increase or 0.1
+    local current = barn.rawProductivity
+    if current ~= nil and limits.target > current + 0.005 and limits.target > threshold then
+        limits.rising = true
+        local perHour = increase * (limits.target - threshold) / (1 - threshold)
+        if perHour > 0 then
+            limits.hoursToTarget = (limits.target - current) / perHour
+        end
+    elseif current ~= nil and limits.target < current - 0.005 then
+        limits.falling = true
+    end
+    -- what full productivity would add (milk and pallet goods follow the productivity)
+    limits.extra, limits.extraValue = {}, 0
+    local days = daysPerPeriod()
+    for _, product in ipairs(barn.products) do
+        if (product.kind == "milk" or product.kind == "pallets") and product.perDayFull > product.perDay + 0.01 then
+            local perDayMore = product.perDayFull - product.perDay
+            local price = FOProduction ~= nil and FOProduction.unitPrice ~= nil and FOProduction.unitPrice(product.fillTypeIndex) or 0
+            local entry = {product = product, perDay = perDayMore, perMonth = perDayMore * days, value = perDayMore * days * price}
+            limits.extraValue = limits.extraValue + entry.value
+            table.insert(limits.extra, entry)
+        end
+    end
+    limits.main = limits.list[1] ~= nil and limits.list[1].loss > 0.001 and limits.list[1] or nil
+    return limits
+end
+
+---------------------------------------------------------------------------------------------------------------------
 -- What needs doing (notes of the details, and the alerts)
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -739,17 +932,28 @@ local function readBarn(placeable)
     barn.straw = readStraw(placeable, barn)
     readProducts(placeable, barn)
     barn.conditions = readConditions(placeable)
+    barn.limits = analyseLimits(barn, placeable)
     barn.issues = findIssues(barn)
     barn.worst = barn.issues[1] ~= nil and barn.issues[1].severity or 0
     return barn
 end
 
-function FOAnimals.getBarns()
-    return FOData.cached("animals.barns", FOAnimals.CACHE_TTL, function()
+-- the farm to read: the given one, else the player's
+local function farmOf(farmId)
+    if farmId == nil then
+        return F.getFarmId()
+    end
+    return farmId
+end
+
+function FOAnimals.getBarns(farmId)
+    farmId = farmOf(farmId)
+    return FOData.cached("animals.barns." .. tostring(farmId), FOAnimals.CACHE_TTL, function()
         local list = {}
         list.byKey, list.herdByKey, list.productByKey = {}, {}, {}
         list.herds, list.products = {}, {}
-        for _, placeable in ipairs(FOData.getOwnPlaceablesWith("spec_husbandryAnimals")) do
+        list.farmId = farmId
+        for _, placeable in ipairs(FOData.getOwnPlaceablesWith("spec_husbandryAnimals", farmId)) do
             local barn = readBarn(placeable)
             table.insert(list, barn)
             list.byKey[barn.key] = barn
@@ -767,24 +971,24 @@ function FOAnimals.getBarns()
     end)
 end
 
-function FOAnimals.getHerds()
-    return FOAnimals.getBarns().herds
+function FOAnimals.getHerds(farmId)
+    return FOAnimals.getBarns(farmId).herds
 end
 
-function FOAnimals.getProducts()
-    return FOAnimals.getBarns().products
+function FOAnimals.getProducts(farmId)
+    return FOAnimals.getBarns(farmId).products
 end
 
-function FOAnimals.getBarn(key)
-    return FOAnimals.getBarns().byKey[key]
+function FOAnimals.getBarn(key, farmId)
+    return FOAnimals.getBarns(farmId).byKey[key]
 end
 
-function FOAnimals.getHerd(key)
-    return FOAnimals.getBarns().herdByKey[key]
+function FOAnimals.getHerd(key, farmId)
+    return FOAnimals.getBarns(farmId).herdByKey[key]
 end
 
-function FOAnimals.getProduct(key)
-    return FOAnimals.getBarns().productByKey[key]
+function FOAnimals.getProduct(key, farmId)
+    return FOAnimals.getBarns(farmId).productByKey[key]
 end
 
 ---------------------------------------------------------------------------------------------------------------------
@@ -823,8 +1027,9 @@ end
 -- {{fillTypeIndex = i or nil, title, litersPerMonth, fillTypes = {...}}, ...}: food (per food group: a group of one fill
 -- type gives its index, a group of several gives nil and its title), straw, and the water the farm has to bring itself
 -- (buildings with automatic water are left out: nothing to produce or haul)
-function FOAnimals.getDemand()
-    return FOData.cached("animals.demand", FOAnimals.CACHE_TTL, function()
+function FOAnimals.getDemand(farmId)
+    farmId = farmOf(farmId)
+    return FOData.cached("animals.demand." .. tostring(farmId), FOAnimals.CACHE_TTL, function()
         local list, byKey = {}, {}
         local function add(fillTypeIndex, title, liters, fillTypes)
             if liters == nil or liters <= 0 then
@@ -840,7 +1045,7 @@ function FOAnimals.getDemand()
             end
             entry.litersPerMonth = entry.litersPerMonth + liters
         end
-        for _, barn in ipairs(FOAnimals.getBarns()) do
+        for _, barn in ipairs(FOAnimals.getBarns(farmId)) do
             local food = barn.food
             if food ~= nil and food.perMonth > 0 then
                 local groups = food.groups
@@ -870,6 +1075,353 @@ function FOAnimals.getDemand()
         F.sortBy(list, function(d) return -d.litersPerMonth end)
         return list
     end)
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- Feed plan: how long the food groups last with what the farm has in store, and mixed rations (TMR) to mix
+---------------------------------------------------------------------------------------------------------------------
+
+-- a mixed ration the farm can mix in a mixer wagon (the game's recipe), or nil
+function FOAnimals.getRecipe(fillTypeIndex)
+    local system = foodSystem()
+    if system == nil or system.getRecipeByFillTypeIndex == nil or fillTypeIndex == nil then
+        return nil
+    end
+    local recipe = system:getRecipeByFillTypeIndex(fillTypeIndex)
+    if type(recipe) ~= "table" or type(recipe.ingredients) ~= "table" then
+        return nil
+    end
+    return recipe
+end
+
+local function share01(value)
+    value = number(value)
+    if value == nil then
+        return nil
+    end
+    if value > 1 then
+        value = value / 100
+    end
+    return F.clamp(value, 0, 1)
+end
+
+-- the most of a mixed ration the stock allows: every ingredient between its min and max share and not more than the
+-- stock. ingredients = {{min, max, ratio, stock}}; returns liters, amounts = {[i] = liters}
+function FOAnimals.solveMix(ingredients)
+    local hi, sumMax, sumStock = nil, 0, 0
+    for _, ing in ipairs(ingredients) do
+        sumMax = sumMax + ing.max
+        sumStock = sumStock + math.max(ing.stock, 0)
+        if ing.min > 0 then
+            local cap = math.max(ing.stock, 0) / ing.min
+            hi = hi == nil and cap or math.min(hi, cap)
+        end
+    end
+    if #ingredients == 0 or sumMax < 0.999 then
+        return 0, {}
+    end
+    hi = hi or sumStock
+    local function feasible(m)
+        local sum = 0
+        for _, ing in ipairs(ingredients) do
+            sum = sum + math.min(math.max(ing.stock, 0), ing.max * m)
+        end
+        return sum >= m - 0.01
+    end
+    local best = 0
+    if feasible(hi) then
+        best = hi
+    else
+        local lo, top = 0, hi
+        for _ = 1, 40 do
+            local mid = (lo + top) / 2
+            if feasible(mid) then
+                lo = mid
+            else
+                top = mid
+            end
+        end
+        best = lo
+    end
+    -- every ingredient at its minimum, the rest spread by the recipe's own ratio (capped by max share and stock)
+    local amounts, used = {}, 0
+    for i, ing in ipairs(ingredients) do
+        amounts[i] = ing.min * best
+        used = used + amounts[i]
+    end
+    local rest = best - used
+    for _ = 1, 4 do
+        if rest <= 0.01 then
+            break
+        end
+        local weights = 0
+        for i, ing in ipairs(ingredients) do
+            if math.min(ing.max * best, ing.stock) - amounts[i] > 0.01 then
+                weights = weights + math.max(ing.ratio or 0, 0.01)
+            end
+        end
+        if weights <= 0 then
+            break
+        end
+        local given = 0
+        for i, ing in ipairs(ingredients) do
+            local room = math.min(ing.max * best, ing.stock) - amounts[i]
+            if room > 0.01 then
+                local add = math.min(room, rest * math.max(ing.ratio or 0, 0.01) / weights)
+                amounts[i] = amounts[i] + add
+                given = given + add
+            end
+        end
+        rest = rest - given
+    end
+    return best, amounts
+end
+
+local function stockOf(totals, fillTypes)
+    local sum = 0
+    for _, fillTypeIndex in ipairs(fillTypes or {}) do
+        sum = sum + number(totals[fillTypeIndex], 0)
+    end
+    return sum
+end
+
+-- the farm's daily use of some fill types by every building (food groups as getDemand spreads them)
+local function farmUsePerDay(demand, fillTypes)
+    local set = {}
+    for _, fillTypeIndex in ipairs(fillTypes) do
+        set[fillTypeIndex] = true
+    end
+    local sum = 0
+    for _, entry in ipairs(demand) do
+        for _, fillTypeIndex in ipairs(entry.fillTypes or {}) do
+            if set[fillTypeIndex] then
+                sum = sum + entry.litersPerMonth / daysPerPeriod()
+                break
+            end
+        end
+    end
+    return sum
+end
+
+-- one building's plan: groups = {{group, share (of the daily food), perDay, trough, stock, days, daysFarm, users}},
+-- total (days of all food together), weakest (parallel: the group that runs out first), mixes = {{recipe ...}}
+local function planBarn(barn, totals, demand, troughs)
+    local food = barn.food
+    if food == nil then
+        return nil
+    end
+    local plan = {barn = barn, groups = {}, mixes = {}, perDay = food.perDay}
+    local groups = food.groups
+    local parallel = groups.parallel == true
+    local eatSum = 0
+    for _, group in ipairs(groups) do
+        eatSum = eatSum + math.max(group.eatWeight or 0, 0)
+    end
+    local eating = barn.limits ~= nil and barn.limits.food ~= nil and barn.limits.food.eating or nil
+    local allStock = food.level
+    for _, group in ipairs(groups) do
+        local share = 1
+        if parallel and eatSum > 0 then
+            share = math.max(group.eatWeight or 0, 0) / eatSum
+        end
+        local entry = {group = group, share = share, perDay = food.perDay * share, trough = group.level,
+                       stock = stockOf(totals, group.fillTypes), eating = group == eating}
+        allStock = allStock + entry.stock
+        if entry.perDay > 0 then
+            entry.days = (entry.trough + entry.stock) / entry.perDay
+        end
+        -- other buildings eat the same goods: the farm's stock lasts for all of them together
+        local farmUse = farmUsePerDay(demand, group.fillTypes)
+        if farmUse > entry.perDay + 0.01 then
+            entry.shared = true
+            entry.daysFarm = (troughs.sum(group.fillTypes) + entry.stock) / farmUse
+        end
+        table.insert(plan.groups, entry)
+        if parallel and entry.days ~= nil and (plan.weakest == nil or entry.days < plan.weakest.days) then
+            plan.weakest = entry
+        end
+    end
+    if food.perDay > 0 then
+        plan.total = allStock / food.perDay
+        if parallel and plan.weakest ~= nil then
+            -- a parallel ration is only complete while every group has food
+            plan.total = plan.weakest.days
+        end
+    end
+    -- parallel rations: what to add so every group lasts as long as the best stocked one (at most PLAN_DAYS)
+    if parallel and food.perDay > 0 then
+        local most = 0
+        for _, entry in ipairs(plan.groups) do
+            most = math.max(most, entry.days or 0)
+        end
+        plan.balanceDays = math.min(most, FOAnimals.PLAN_DAYS)
+        for _, entry in ipairs(plan.groups) do
+            entry.toBalance = math.max(plan.balanceDays * entry.perDay - (entry.trough + entry.stock), 0)
+        end
+    end
+    -- mixed rations: every food group fill type that is a mixer wagon recipe
+    local seen = {}
+    for _, entry in ipairs(plan.groups) do
+        for _, fillTypeIndex in ipairs(entry.group.fillTypes or {}) do
+            local recipe = not seen[fillTypeIndex] and FOAnimals.getRecipe(fillTypeIndex) or nil
+            seen[fillTypeIndex] = true
+            if recipe ~= nil then
+                local ingredients = {}
+                for _, ing in ipairs(recipe.ingredients) do
+                    local fillTypes = items(ing.fillTypes)
+                    local min, max = share01(ing.minPercentage) or 0, share01(ing.maxPercentage) or 1
+                    local mixRatio = share01(ing.ratio)
+                    if mixRatio == nil or mixRatio < min or mixRatio > max then
+                        mixRatio = (min + max) / 2
+                    end
+                    local title = #fillTypes > 0 and F.getFillTypeTitle(fillTypes[1]) or tostring(ing.name or "?")
+                    table.insert(ingredients, {title = title, name = ing.name, fillTypes = fillTypes, min = min, max = max,
+                                               ratio = mixRatio, stock = stockOf(totals, fillTypes)})
+                end
+                local liters, amounts = FOAnimals.solveMix(ingredients)
+                local mix = {fillTypeIndex = fillTypeIndex, title = F.getFillTypeTitle(fillTypeIndex), liters = liters,
+                             ingredients = ingredients, amounts = amounts, inStock = number(totals[fillTypeIndex], 0),
+                             trough = number(food.fillLevels[fillTypeIndex], 0)}
+                local use = farmUsePerDay(demand, {fillTypeIndex})
+                if use <= 0 and entry.perDay > 0 then
+                    use = entry.perDay
+                end
+                mix.perDay = use
+                if use > 0 then
+                    mix.days = (mix.liters + mix.inStock + mix.trough) / use
+                end
+                -- the ingredient that limits the mix: all of it goes in (or there is none while the recipe needs it)
+                for i, ing in ipairs(ingredients) do
+                    ing.amount = amounts[i] or 0
+                    local usedUp = ing.stock > 0.5 and ing.amount >= ing.stock - 1
+                    if mix.short == nil and ((ing.min > 0 and ing.stock <= 0.5) or (usedUp and ing.amount < ing.max * liters - 1)) then
+                        mix.short = ing
+                    end
+                end
+                table.insert(plan.mixes, mix)
+            end
+        end
+    end
+    return plan
+end
+
+-- every building's feed plan (the farm's stock: FOStorage.getTotals; troughs: every building's food)
+function FOAnimals.getFeedPlan(farmId)
+    farmId = farmOf(farmId)
+    return FOData.cached("animals.feedplan." .. tostring(farmId), FOAnimals.CACHE_TTL, function()
+        local list = {byKey = {}}
+        local totals = FOStorage ~= nil and FOStorage.getTotals ~= nil and FOStorage.getTotals(farmId) or {}
+        local demand = FOAnimals.getDemand(farmId)
+        local barns = FOAnimals.getBarns(farmId)
+        local troughs = {}
+        function troughs.sum(fillTypes)
+            local sum = 0
+            for _, barn in ipairs(barns) do
+                if barn.food ~= nil then
+                    for _, fillTypeIndex in ipairs(fillTypes or {}) do
+                        sum = sum + number(barn.food.fillLevels[fillTypeIndex], 0)
+                    end
+                end
+            end
+            return sum
+        end
+        for _, barn in ipairs(barns) do
+            local plan = planBarn(barn, totals, demand, troughs)
+            if plan ~= nil then
+                plan.key = barn.key
+                table.insert(list, plan)
+                list.byKey[barn.key] = plan
+            end
+        end
+        return list
+    end)
+end
+
+-- what the animals use per day right now (the stock-out forecast): like getDemand, but serial feeding counts the group
+-- the animals eat now (the first with food in the trough), else the best group the farm has in store.
+-- {{key, fillTypes, title, perDay, users = {building names}}, ...}
+function FOAnimals.getUse(farmId)
+    farmId = farmOf(farmId)
+    return FOData.cached("animals.use." .. tostring(farmId), FOAnimals.CACHE_TTL, function()
+        local list, byKey, seen = {}, {}, {}
+        local totals = FOStorage ~= nil and FOStorage.getTotals ~= nil and FOStorage.getTotals(farmId) or {}
+        local function add(fillTypes, title, liters, barn)
+            if liters == nil or liters <= 0 or fillTypes == nil or #fillTypes == 0 then
+                return
+            end
+            local sorted = {}
+            for _, fillTypeIndex in ipairs(fillTypes) do
+                table.insert(sorted, fillTypeIndex)
+            end
+            table.sort(sorted)
+            local key = table.concat(sorted, "+")
+            local entry = byKey[key]
+            if entry == nil then
+                entry = {key = key, fillTypes = sorted, title = title, perDay = 0, users = {}}
+                byKey[key] = entry
+                seen[key] = {}
+                table.insert(list, entry)
+            end
+            entry.perDay = entry.perDay + liters
+            if not seen[key][barn.name] then
+                seen[key][barn.name] = true
+                table.insert(entry.users, barn.name)
+            end
+        end
+        local function groupTitle(group, barn)
+            if group.fillTypeIndex ~= nil then
+                return F.getFillTypeTitle(group.fillTypeIndex)
+            end
+            return T("anim_demandGroup", group.title, barn.typeTitle)
+        end
+        for _, barn in ipairs(FOAnimals.getBarns(farmId)) do
+            local food = barn.food
+            if food ~= nil and food.perDay > 0 and #food.groups > 0 then
+                local groups = food.groups
+                if groups.parallel then
+                    local shares = demandShares(groups)
+                    for i, group in ipairs(groups) do
+                        add(group.fillTypes, groupTitle(group, barn), food.perDay * (shares[i] or 0), barn)
+                    end
+                else
+                    local eating = barn.limits ~= nil and barn.limits.food ~= nil and barn.limits.food.eating or nil
+                    if eating == nil then
+                        for _, group in ipairs(groups) do
+                            if stockOf(totals, group.fillTypes) > 0.5 then
+                                eating = group
+                                break
+                            end
+                        end
+                    end
+                    eating = eating or groups[1]
+                    add(eating.fillTypes, groupTitle(eating, barn), food.perDay, barn)
+                end
+            end
+            if barn.straw ~= nil and barn.straw.needed and barn.straw.fillTypeIndex ~= nil then
+                add({barn.straw.fillTypeIndex}, F.getFillTypeTitle(barn.straw.fillTypeIndex), barn.straw.perDay, barn)
+            end
+            if barn.water ~= nil and not barn.water.automatic and barn.water.fillTypeIndex ~= nil then
+                add({barn.water.fillTypeIndex}, F.getFillTypeTitle(barn.water.fillTypeIndex), barn.water.perDay, barn)
+            end
+        end
+        return list
+    end)
+end
+
+-- the food in every trough, per fill type (the stock-out forecast counts it as stock)
+function FOAnimals.getTroughLevels(farmId)
+    local levels = {}
+    for _, barn in ipairs(FOAnimals.getBarns(farmId)) do
+        if barn.food ~= nil then
+            for fillTypeIndex, liters in pairs(barn.food.fillLevels) do
+                local n = number(liters, 0)
+                if n > 0 then
+                    levels[fillTypeIndex] = (levels[fillTypeIndex] or 0) + n
+                end
+            end
+        end
+    end
+    return levels
 end
 
 ---------------------------------------------------------------------------------------------------------------------

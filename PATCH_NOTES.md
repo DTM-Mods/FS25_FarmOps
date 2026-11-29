@@ -4,6 +4,46 @@
 
 # Patch notes
 
+## 1.1.0.0
+
+The big feature round: 39 new tabs, 105 in all.
+
+- Home: Statistics (the farm now and N days ago, the game's farm statistics), Goals (shared by the farm, progress from
+  live data), Search (one box over fields, machines, goods, buildings, contracts, players, crops, reminders, tasks).
+- Map: Areas (merge fields, cut out areas, draw your own fields, notes and labels) and Objects (buildings, selling
+  points, productions, animal buildings; set the GPS target). The legend has two more pages: overlay switches (borders,
+  numbers, ownership, machines, pins, needs attention, active work, measure tool) and a field filter. Precision Farming
+  layers (pH, nitrogen, soil type, yield potential, samples) and ordering soil sampling.
+- Calendar: Year (the next 12 months: sowings, harvests, contracts ending, births, best month to sell), Reminders
+  (shared, once or every year), Weather (forecast, spraying and harvest windows, alert when rain comes while fields are
+  ready).
+- Fields: Analysis (what each harvest brought per hectare against the crop's base yield, best and worst field).
+- Field work: Treatment plan (shared: planned / done / skipped, who and in which month), Done work, Rules (your own
+  thresholds for which jobs show), Inputs (seed, fertilizer, lime and herbicide needed against stock, cost of the rest);
+  the work time of each job with the farm's own machines.
+- Crop plan: Calendar, Why (the rotation verdict and the suggestion step by step), Settings (years to plan, rotation
+  strictness, catch crops, crops the farm leaves out).
+- Animals: Productivity (what holds it back, what 100 % would add), History (daily snapshots), Feed planner (how long
+  each food group lasts, mixed rations from the stock).
+- Production: Chains (where every input comes from on the farm, inputs nothing makes), Analysis (made, used, profit
+  per day).
+- Storage: Tanks, History (stock per good per day), Forecast (when production inputs and feed run out, alert).
+- Machines: Availability (which machines are free; the best machine set for each kind of field work and the hours the
+  waiting jobs need), Location (by place, distance and direction, GPS target, get in), History (hours, repairs, value).
+- Contracts: Best per hour (contracts by expected profit per hour), Board (contracts per farm; admins set the limit and
+  ask for a new contract).
+- Economy: History (month by month), Profitability (per area: fields, animals, productions, contracts, machines),
+  Budget (monthly limits per cost category, alerts at 80 % and 100 %), a 12-month cash-flow forecast on the overview.
+- Market: Sell advisor (best place now, best month, the gain from waiting), Comparison (several goods side by side).
+- Multiplayer: Roles (every member and their farm permissions), Admin (what the server runs, for admins).
+- Settings: Game (the savegame's game settings), Integrations (known mods and DLCs), Modules (every module's settings),
+  FarmOps's own language.
+- HUD: what the machine you drive is doing (spraying at which rate, harvesting into which tank) and the nearest field
+  job with its distance and direction.
+- Server logs: the server records money, harvests, machines, animals, productions and stock for each farm and sends
+  them to the farm's players (`farmOpsLogs.xml` in the savegame).
+- The window refreshes the summary tiles, charts and details without losing the list position.
+
 ## 1.0.0.0
 
 First version.

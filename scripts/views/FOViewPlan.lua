@@ -1,32 +1,133 @@
 -- FOViewPlan: the Crop plan module. The plan belongs to the farm (FOShared: saved by the server, every player of
 -- the farm sees and edits the same plan).
---   plan      five years per field; pick a year (Extra 2) and change its crop with Previous / Next / Clear
---   rotation  each field's sequence of crops with rotation advice (FOCrops.rotationScore, FarmOps's own rules)
+--   plan      up to five years per field; pick a year (Extra 2) and change its crop with Previous / Next / Clear
+--   rotation  each field's sequence of crops with rotation advice (FOCrops.rotationCheck: FarmOps's own rules, with
+--             the player's strictness and catch crops between main crops)
 --   demand    what the farm's animals and productions use per year against stock and the planned harvest
 --   forecast  this year's expected harvest and income per field (base yield x field factor x best price)
---   suggest   a crop suggestion for each field's next unplanned year (value per ha, fits the rotation)
+--   suggest   a crop suggestion for each field's next unplanned year (value per ha, fits the rotation; crops the farm
+--             left out are not suggested; a catch crop for the gap after the harvest when the setting wants them)
+--   calendar  the plan per field as a 12-month strip for the selected year: sowing and harvest months of the planned
+--             crop, the harvest of what grows now, the catch crop window
+--   why       for each field and the selected year: why the rotation verdict and the suggestion, step by step
+--   settings  the module's settings (group "plan": years to plan, rotation strictness, prefer catch crops) and the crops
+--             the farm leaves out of suggestions (FOShared kind "planSkip", shared by the farm)
 
 local T = function(key, ...) return FarmOps.text(key, ...) end
 local F = FarmOps
 
 FOViewPlan = {}
-local YEARS = FOShared.PLAN_YEARS
+
+FOViewPlan.SETTING_KEYS = {"planYears", "planRotation", "planCatchCrops"}
+if FOSettings ~= nil and FOSettings.register ~= nil then
+    FOSettings.register({key = "planYears", kind = "choice", default = 5, choices = {2, 3, 4, 5}, group = "plan",
+        show = function(v) return T("pln_yearsN", v) end})
+    FOSettings.register({key = "planRotation", kind = "choice", default = "normal", choices = FOCrops.STRICTNESS, group = "plan",
+        show = function(v) return T("pln_strict_" .. tostring(v)) end})
+    FOSettings.register({key = "planCatchCrops", kind = "bool", default = false, group = "plan"})
+end
+
+local function setting(key)
+    local value = FOSettings ~= nil and FOSettings.get ~= nil and FOSettings.get(key) or nil
+    if value == nil and FOSettings ~= nil and FOSettings.byKey ~= nil and FOSettings.byKey[key] ~= nil then
+        value = FOSettings.byKey[key].default
+    end
+    return value
+end
+
+-- the number of years the plan shows (setting, at most what the shared plan keeps)
+local function planYears()
+    return math.max(1, math.min(FOShared.PLAN_YEARS, tonumber(setting("planYears")) or FOShared.PLAN_YEARS))
+end
+
+local function strictness()
+    return setting("planRotation") or "normal"
+end
+
+local function preferCatch()
+    return setting("planCatchCrops") == true
+end
 
 local function plannedCrop(fieldId, year)
     local name = FOShared.getPlannedCrop(fieldId, year)
     return name ~= nil and FOCrops.byName(name) or nil
 end
 
--- the crop before `year` on a field: the plan of the year before, else what grows now
-local function previousCrop(info, year)
+-- the crop harvested last on a field (before the year `beforeYear` when given)
+local function lastHarvested(info, beforeYear)
+    for _, e in ipairs(FOHistory.getFieldEvents(info.id)) do
+        if e.kind == "harvested" and e.crop ~= nil and (beforeYear == nil or (e.year or 0) < beforeYear) then
+            return FOCrops.byName(e.crop)
+        end
+    end
+    -- the server's harvest log knows it too
+    for _, season in ipairs(FOHarvestLog ~= nil and FOHarvestLog.getSeasons(info.id) or {}) do
+        if season.crop ~= nil and (beforeYear == nil or season.year < beforeYear) then
+            return season.crop
+        end
+    end
+    return nil
+end
+
+-- a crop is in the ground this year (growing or ready, not harvested or withered)
+local function growsNow(info)
+    return info.crop ~= nil and info.growthKind ~= "harvested" and info.growthKind ~= "withered" and info.growthKind ~= "empty"
+end
+
+-- the crop before `year` on a field (the plan of the year before, else what grows now) and where it comes from
+local function previousOf(info, year)
     local now = F.now()
     if year > now.year then
         local p = plannedCrop(info.id, year - 1)
         if p ~= nil then
-            return p
+            return p, "plan", year - 1
         end
     end
-    return info.crop
+    if year == now.year and growsNow(info) then
+        local planned = plannedCrop(info.id, year)
+        if planned == nil or planned.index == info.crop.index then
+            -- this year's crop grows already: the one before it is the last harvest
+            local last = lastHarvested(info, now.year)
+            if last ~= nil then
+                return last, "last", now.year - 1
+            end
+            return nil, nil, nil
+        end
+    end
+    if info.crop ~= nil then
+        return info.crop, "now", now.year
+    end
+    local last = lastHarvested(info)
+    if last ~= nil then
+        return last, "last", now.year
+    end
+    return nil, nil, nil
+end
+
+-- the rotation verdict of `crop` in `year`: a planned catch crop in between, or (setting) a catch crop that fits the
+-- gap after the harvest. Returns the FOCrops.rotationCheck result (+ .catchSuggested, .sowPeriod, .source)
+function FOViewPlan.verdict(info, year, crop)
+    local previous, source, prevYear = previousOf(info, year)
+    local earlier = nil
+    if previous ~= nil and previous.isCatchCrop and prevYear ~= nil then
+        earlier = previousOf(info, prevYear)
+        if earlier == previous then
+            earlier = nil
+        end
+    end
+    local result
+    local catch, sowPeriod = nil, nil
+    if preferCatch() and previous ~= nil and not previous.isCatchCrop and crop ~= nil and not crop.isCatchCrop then
+        catch, sowPeriod = FOCrops.catchCropFor(previous, crop)
+    end
+    if catch ~= nil then
+        result = FOCrops.rotationCheck(catch, crop, strictness(), previous)
+        result.catchSuggested, result.sowPeriod = catch, sowPeriod
+    else
+        result = FOCrops.rotationCheck(previous, crop, strictness(), earlier)
+    end
+    result.previous, result.source = previous, source
+    return result
 end
 
 local function scoreBadge(score)
@@ -63,6 +164,27 @@ local function stepCrop(current, step)
     return list[index]
 end
 
+local function cropIcon(crop, fallback)
+    return crop ~= nil and crop.icon ~= nil and {file = crop.icon, cell = fallback or "field"} or (fallback or "field")
+end
+
+-- the selected year of a tab (Extra 2 cycles through the years of the plan)
+local function selectedYear(state)
+    local years = planYears()
+    state.yearIndex = state.yearIndex or 1
+    if state.yearIndex > years then
+        state.yearIndex = 1
+    end
+    return F.now().year + state.yearIndex - 1
+end
+
+local function yearAction(state, year)
+    return {text = T("pln_yearButton", year), run = function(c)
+        c.state.yearIndex = c.state.yearIndex % planYears() + 1
+        return true
+    end}
+end
+
 ---------------------------------------------------------------------------------------------------------------------
 -- plan
 ---------------------------------------------------------------------------------------------------------------------
@@ -70,14 +192,14 @@ end
 local function buildPlan(ctx)
     local now = F.now()
     local state = ctx.state
-    state.yearIndex = state.yearIndex or 1
-    local selectedYear = now.year + state.yearIndex - 1
+    local years = planYears()
+    local selected = selectedYear(state)
     local columns = {
         {key = "field", title = T("fld_colField"), w = 80},
         {key = "area", title = T("fld_colArea"), w = 80, align = "right"},
-        {key = "now", title = T("cal_colNow"), w = 120},
+        {key = "now", title = T("pln_colNow"), w = 120},
     }
-    for i = 1, YEARS do
+    for i = 1, years do
         local year = now.year + i - 1
         local title = T("ui_yearShort", year)
         if i == state.yearIndex then
@@ -93,39 +215,38 @@ local function buildPlan(ctx)
             area = F.formatArea(info.areaHa, 1),
             now = info.crop ~= nil and info.crop.title or {text = "-", color = "faint"},
         }
-        local previous = info.crop
-        for i = 1, YEARS do
+        for i = 1, years do
             local year = now.year + i - 1
             local crop = plannedCrop(info.id, year)
             if crop ~= nil then
-                local score = FOCrops.rotationScore(previous, crop)
+                local score = FOViewPlan.verdict(info, year, crop).score
                 local color = score <= -2 and "bad" or (score < 0 and "warn" or "text")
                 if i == state.yearIndex then
                     color = score <= -2 and "bad" or (score < 0 and "warn" or "accent")
                 end
                 cells["y" .. i] = {text = crop.title, color = color}
-                previous = crop
             else
                 cells["y" .. i] = {text = "-", color = i == state.yearIndex and "dim" or "faint"}
             end
         end
-        if plannedCrop(info.id, selectedYear) ~= nil then
+        if plannedCrop(info.id, selected) ~= nil then
             planned = planned + 1
             area = area + info.areaHa
         else
             unplanned = unplanned + 1
         end
-        table.insert(rows, {key = info.id, icon = info.crop ~= nil and info.crop.icon ~= nil and {file = info.crop.icon, cell = "field"} or "field",
-                            cells = cells, sort = {field = info.number, area = info.areaHa}})
+        table.insert(rows, {key = info.id, icon = cropIcon(info.crop), cells = cells, sort = {field = info.number, area = info.areaHa}})
     end
     return {
         live = false,
         kpis = {
-            {label = T("pln_kpiYear"), value = T("ui_year", selectedYear), sub = T("pln_kpiYearSub"), icon = "calendar"},
+            {label = T("pln_kpiYear"), value = T("ui_year", selected), sub = T("pln_kpiYearSub"), icon = "calendar"},
             {label = T("pln_kpiPlanned"), value = tostring(planned), sub = F.formatArea(area, 1), color = "good", icon = "check",
              progress = (planned + unplanned) > 0 and planned / (planned + unplanned) or 0},
             {label = T("pln_kpiOpen"), value = tostring(unplanned), sub = T("pln_kpiOpenSub"),
              color = unplanned > 0 and "warn" or "good", icon = "plan"},
+            {label = T("pln_kpiStrictness"), value = T("pln_strict_" .. strictness()), sub = T("pln_kpiStrictnessSub"), color = "info",
+             icon = "gear"},
         },
         columns = columns,
         rows = rows,
@@ -137,51 +258,48 @@ local function buildPlan(ctx)
                 return nil
             end
             local lines = {}
-            local previous = info.crop
-            table.insert(lines, {label = T("cal_colNow"), value = info.crop ~= nil and info.crop.title or "-", header = false})
-            for i = 1, YEARS do
+            table.insert(lines, {label = T("pln_colNow"), value = info.crop ~= nil and info.crop.title or "-"})
+            for i = 1, years do
                 local year = now.year + i - 1
                 local crop = plannedCrop(info.id, year)
                 local label = T("ui_year", year) .. (i == state.yearIndex and "  «" or "")
                 if crop ~= nil then
-                    local score, reason = FOCrops.rotationScore(previous, crop)
-                    table.insert(lines, {label = label, value = crop.title .. "  ·  " .. scoreBadge(score).text,
-                                         color = i == state.yearIndex and "accent" or scoreBadge(score).color})
-                    previous = crop
+                    local badge = scoreBadge(FOViewPlan.verdict(info, year, crop).score)
+                    table.insert(lines, {label = label, value = crop.title .. "  ·  " .. badge.text,
+                                         color = i == state.yearIndex and "accent" or badge.color})
                 else
-                    table.insert(lines, {label = label, value = T("cal_unplanned"), color = "faint"})
+                    table.insert(lines, {label = label, value = T("pln_unplanned"), color = "faint"})
                 end
             end
-            local selected = plannedCrop(info.id, selectedYear)
+            local current = plannedCrop(info.id, selected)
             local notes
-            if selected ~= nil then
-                local liters = FOCrops.expectedLiters(selected, info.areaHa, info.yieldFactor or 1)
+            if current ~= nil then
+                local liters = FOCrops.expectedLiters(current, info.areaHa, info.yieldFactor or 1)
                 table.insert(lines, {label = T("pln_expectedYield"), value = F.formatVolumeShort(liters)})
-                table.insert(lines, {label = T("pln_expectedValue"), value = F.formatMoney(liters * FOCrops.bestPrice(selected)), color = "accent"})
-                table.insert(lines, {label = T("cal_sowMonths"), value = FOCrops.rangeText(selected.sow), color = "good"})
-                local _, reason = FOCrops.rotationScore(previousCrop(info, selectedYear), selected)
-                notes = T(reason)
+                table.insert(lines, {label = T("pln_expectedValue"), value = F.formatMoney(liters * FOCrops.bestPrice(current)), color = "accent"})
+                table.insert(lines, {label = T("pln_sowMonths"), value = FOCrops.rangeText(current.sow), color = "good"})
+                local v = FOViewPlan.verdict(info, selected, current)
+                notes = T(v.reason)
+                if v.catchSuggested ~= nil then
+                    notes = notes .. "\n" .. T("pln_catchTip", v.catchSuggested.title, F.periodName(v.sowPeriod or 1))
+                end
             else
                 notes = T("pln_howTo")
             end
-            local current = plannedCrop(info.id, selectedYear)
             return {
-                title = FOFields.displayName(info) .. "  ·  " .. T("ui_year", selectedYear),
+                title = FOFields.displayName(info) .. "  ·  " .. T("ui_year", selected),
                 sub = F.formatArea(info.areaHa) .. "  ·  " .. (info.crop ~= nil and info.crop.title or T("growth_empty")),
                 image = current ~= nil and current.icon or nil, icon = "plan",
-                badge = current ~= nil and {text = current.title, color = "accent"} or {text = T("cal_unplanned"), color = "faint"},
+                badge = current ~= nil and {text = current.title, color = "accent"} or {text = T("pln_unplanned"), color = "faint"},
                 lines = lines, notes = notes,
                 actions = {
-                    {text = T("pln_prevCrop"), run = function(_, c2) return setPlan(c2, info, selectedYear, stepCrop(current, -1)) end},
-                    {text = T("pln_nextCrop"), run = function(_, c2) return setPlan(c2, info, selectedYear, stepCrop(current, 1)) end},
-                    {text = T("pln_clear"), enabled = current ~= nil, run = function(_, c2) return setPlan(c2, info, selectedYear, nil) end},
+                    {text = T("pln_prevCrop"), run = function(_, c2) return setPlan(c2, info, selected, stepCrop(current, -1)) end},
+                    {text = T("pln_nextCrop"), run = function(_, c2) return setPlan(c2, info, selected, stepCrop(current, 1)) end},
+                    {text = T("pln_clear"), enabled = current ~= nil, run = function(_, c2) return setPlan(c2, info, selected, nil) end},
                 },
             }
         end,
-        tabAction = {text = T("pln_yearButton", selectedYear), run = function(c)
-            c.state.yearIndex = c.state.yearIndex % YEARS + 1
-            return true
-        end},
+        tabAction = yearAction(state, selected),
     }
 end
 
@@ -189,51 +307,51 @@ end
 -- rotation
 ---------------------------------------------------------------------------------------------------------------------
 
-local function lastHarvested(info)
-    for _, e in ipairs(FOHistory.getFieldEvents(info.id)) do
-        if e.kind == "harvested" and e.crop ~= nil then
-            return FOCrops.byName(e.crop)
-        end
-    end
-    return nil
-end
-
 local function buildRotation(ctx)
     local now = F.now()
     local rows = {}
-    local poor, good = 0, 0
+    local poor, good, catches = 0, 0, 0
     for _, info in ipairs(FOFields.getOwn()) do
         local before = lastHarvested(info)
         local current = info.crop or before
         local nextYear = info.crop ~= nil and now.year + 1 or now.year
         local nextCrop = plannedCrop(info.id, nextYear)
-        local score, reason = FOCrops.rotationScore(current, nextCrop)
+        local v = FOViewPlan.verdict(info, nextYear, nextCrop)
         if nextCrop ~= nil then
-            if score < 0 then poor = poor + 1 elseif score > 0 then good = good + 1 end
+            if v.score < 0 then poor = poor + 1 elseif v.score > 0 then good = good + 1 end
+        end
+        if v.catchSuggested ~= nil then
+            catches = catches + 1
         end
         local after = nextCrop ~= nil and plannedCrop(info.id, nextYear + 1) or nil
         local seq = {}
         if before ~= nil and before ~= current then table.insert(seq, before.title) end
         if current ~= nil then table.insert(seq, current.title) end
+        local thisYear = info.crop ~= nil and plannedCrop(info.id, now.year) or nil
+        if thisYear ~= nil and thisYear.index ~= info.crop.index then table.insert(seq, thisYear.title) end
+        if v.catchSuggested ~= nil then table.insert(seq, "(" .. v.catchSuggested.title .. ")") end
         if nextCrop ~= nil then table.insert(seq, nextCrop.title) end
         if after ~= nil then table.insert(seq, after.title) end
+        local advice = nextCrop ~= nil and T(v.reason) or T("pln_planToRate")
         table.insert(rows, {
             key = info.id,
             icon = "plan",
             cells = {
                 field = FOFields.displayName(info),
                 sequence = #seq > 0 and table.concat(seq, "  »  ") or {text = "-", color = "faint"},
-                score = nextCrop ~= nil and scoreBadge(score) or {text = T("cal_unplanned"), color = "faint"},
-                advice = {text = nextCrop ~= nil and T(reason) or T("pln_planToRate"), color = "dim"},
+                score = nextCrop ~= nil and scoreBadge(v.score) or {text = T("pln_unplanned"), color = "faint"},
+                advice = {text = advice, color = "dim"},
             },
-            sort = {field = info.number, score = nextCrop ~= nil and score or 9},
+            sort = {field = info.number, score = nextCrop ~= nil and v.score or 9},
         })
     end
     return {
         kpis = {
             {label = T("pln_kpiGood"), value = tostring(good), sub = T("pln_kpiGoodSub"), color = "good", icon = "check"},
             {label = T("pln_kpiPoor"), value = tostring(poor), sub = T("pln_kpiPoorSub"), color = poor > 0 and "warn" or "good", icon = "warn"},
-            {label = T("pln_kpiRules"), value = T("pln_kpiRulesValue"), sub = T("pln_kpiRulesSub"), color = "info", icon = "info"},
+            {label = T("pln_kpiCatch"), value = tostring(catches), sub = preferCatch() and T("pln_kpiCatchSub") or T("pln_kpiCatchOff"),
+             color = preferCatch() and "lime" or "faint", icon = "leaf"},
+            {label = T("pln_kpiRules"), value = T("pln_strict_" .. strictness()), sub = T("pln_kpiRulesSub"), color = "info", icon = "info"},
         },
         columns = {
             {key = "field", title = T("fld_colField"), w = 80},
@@ -249,7 +367,10 @@ local function buildRotation(ctx)
             local detail = FOFields.detail(info, c)
             if detail ~= nil then
                 detail.notes = T("pln_rotationNote")
-                detail.actions = {{text = T("pln_editPlan"), run = function(_, c2) c2.open("plan", "plan", info.id) end}}
+                detail.actions = {
+                    {text = T("pln_editPlan"), run = function(_, c2) c2.open("plan", "plan", info.id) end},
+                    {text = T("tab_plan_why"), run = function(_, c2) c2.open("plan", "why", info.id) end},
+                }
             end
             return detail
         end,
@@ -419,7 +540,7 @@ local function buildForecast(ctx)
             byCrop[crop.title] = (byCrop[crop.title] or 0) + value
             table.insert(rows, {
                 key = info.id,
-                icon = crop.icon ~= nil and {file = crop.icon, cell = "field"} or "field",
+                icon = cropIcon(crop),
                 cells = {
                     field = FOFields.displayName(info),
                     crop = {text = crop.title, color = source == "plan" and "good" or "text"},
@@ -473,29 +594,48 @@ end
 -- suggest
 ---------------------------------------------------------------------------------------------------------------------
 
--- the best crop for a field in a year: value per ha, with the rotation as a tie breaker
+-- strictness: which rotation scores a suggestion may have, and how much the rotation weighs against the value
+local STRICT = {relaxed = {min = -2, weight = 0.04}, normal = {min = -1, weight = 0.08}, strict = {min = 0, weight = 0.15}}
+
+-- the best crop for a field in a year: value per ha, with the rotation as a tie breaker. Returns the crop, its value
+-- per ha and every candidate {crop, value, score, verdict, reason ("ok" | "skipped" | "rotation" | "noYield")}
 function FOViewPlan.suggest(info, year)
-    local previous = previousCrop(info, year)
+    local rule = STRICT[strictness()] or STRICT.normal
     local best, bestScore, bestValue = nil, nil, 0
+    local candidates = {}
     for _, crop in ipairs(FOCrops.getPlantable()) do
-        if crop.literPerSqm > 0 and not crop.isCatchCrop then
-            local rotation = FOCrops.rotationScore(previous, crop)
-            if rotation > -2 then
-                local value = FOCrops.expectedLiters(crop, 1, info.yieldFactor or 1) * FOCrops.bestPrice(crop)
-                local score = value * (1 + 0.08 * rotation)
-                if bestScore == nil or score > bestScore then
-                    best, bestScore, bestValue = crop, score, value
+        if not crop.isCatchCrop then
+            local c = {crop = crop, value = 0, score = 0}
+            if crop.literPerSqm <= 0 then
+                c.reason = "noYield"
+            elseif FOCrops.isSkipped(crop) then
+                c.reason = "skipped"
+            else
+                local v = FOViewPlan.verdict(info, year, crop)
+                c.verdict, c.score = v, v.score
+                c.value = FOCrops.expectedLiters(crop, 1, info.yieldFactor or 1) * FOCrops.bestPrice(crop)
+                if v.score < rule.min then
+                    c.reason = "rotation"
+                else
+                    c.reason = "ok"
+                    local score = c.value * (1 + rule.weight * v.score)
+                    c.weighted = score
+                    if bestScore == nil or score > bestScore then
+                        best, bestScore, bestValue = crop, score, c.value
+                    end
                 end
             end
+            table.insert(candidates, c)
         end
     end
-    return best, bestValue
+    FarmOps.sortBy(candidates, function(c) return -(c.weighted or -1) end)
+    return best, bestValue, candidates
 end
 
 local function nextOpenYear(info)
     local now = F.now()
     local first = info.crop ~= nil and info.growthKind ~= "harvested" and now.year + 1 or now.year
-    for year = first, now.year + YEARS - 1 do
+    for year = first, now.year + planYears() - 1 do
         if plannedCrop(info.id, year) == nil then
             return year
         end
@@ -506,26 +646,33 @@ end
 local function buildSuggest(ctx)
     local rows = {}
     local suggestions = {}
+    local skipped = 0
+    for _, crop in ipairs(FOCrops.getPlantable()) do
+        if FOCrops.isSkipped(crop) then
+            skipped = skipped + 1
+        end
+    end
     for _, info in ipairs(FOFields.getOwn()) do
         local year = nextOpenYear(info)
         if year ~= nil then
             local crop, perHa = FOViewPlan.suggest(info, year)
             if crop ~= nil then
-                local score, reason = FOCrops.rotationScore(previousCrop(info, year), crop)
-                local s = {info = info, year = year, crop = crop, perHa = perHa, score = score, reason = reason}
+                local v = FOViewPlan.verdict(info, year, crop)
+                local s = {info = info, year = year, crop = crop, perHa = perHa, score = v.score, reason = v.reason, verdict = v}
                 suggestions[info.id] = s
                 table.insert(rows, {
                     key = info.id,
-                    icon = crop.icon ~= nil and {file = crop.icon, cell = "leaf"} or "leaf",
+                    icon = cropIcon(crop, "leaf"),
                     cells = {
                         field = FOFields.displayName(info),
                         year = T("ui_yearShort", year),
                         crop = {text = crop.title, color = "good"},
+                        catch = v.catchSuggested ~= nil and {text = v.catchSuggested.title, color = "lime"} or {text = "-", color = "faint"},
                         perHa = F.formatMoney(perHa),
                         total = {text = F.formatMoney(perHa * info.areaHa), color = "accent"},
-                        rotation = scoreBadge(score),
+                        rotation = scoreBadge(v.score),
                     },
-                    sort = {field = info.number, perHa = perHa, total = perHa * info.areaHa, year = year},
+                    sort = {field = info.number, perHa = perHa, total = perHa * info.areaHa, year = year, rotation = v.score},
                 })
             end
         end
@@ -538,13 +685,18 @@ local function buildSuggest(ctx)
         kpis = {
             {label = T("pln_kpiSuggestions"), value = tostring(#rows), sub = T("pln_kpiSuggestionsSub"), icon = "star"},
             {label = T("pln_kpiHow"), value = T("pln_kpiHowValue"), sub = T("pln_kpiHowSub"), color = "info", icon = "info"},
+            {label = T("pln_kpiSkipped"), value = tostring(skipped), sub = T("pln_kpiSkippedSub"), color = skipped > 0 and "warn" or "faint",
+             icon = "cross"},
+            {label = T("pln_kpiStrictness"), value = T("pln_strict_" .. strictness()), sub = T("pln_kpiStrictnessSub"), color = "info",
+             icon = "gear"},
         },
         columns = {
             {key = "field", title = T("fld_colField"), w = 80},
-            {key = "year", title = T("pln_colYear"), w = 70},
-            {key = "crop", title = T("pln_colSuggestion"), w = 160},
-            {key = "perHa", title = T("cal_colValuePerHa"), w = 130, align = "right"},
-            {key = "total", title = T("pln_colValue"), w = 140, align = "right"},
+            {key = "year", title = T("pln_colYear"), w = 60},
+            {key = "crop", title = T("pln_colSuggestion"), w = 150},
+            {key = "catch", title = T("pln_colCatch"), w = 140},
+            {key = "perHa", title = T("pln_colValuePerHa"), w = 120, align = "right"},
+            {key = "total", title = T("pln_colValue"), w = 120, align = "right"},
             {key = "rotation", title = T("pln_colRotation"), kind = "badge"},
         },
         rows = rows,
@@ -555,13 +707,19 @@ local function buildSuggest(ctx)
             if s == nil then
                 return nil
             end
-            local detail = FOCrops.detail(s.crop)
+            local detail = FOCrops.detail ~= nil and FOCrops.detail(s.crop) or {lines = {}}
             detail.title = FOFields.displayName(s.info) .. "  ·  " .. T("ui_year", s.year)
             detail.sub = T("pln_suggestSub", s.crop.title)
             detail.badge = scoreBadge(s.score)
-            detail.notes = T(s.reason) .. "\n" .. T("pln_suggestNote")
+            local notes = T(s.reason)
+            if s.verdict.catchSuggested ~= nil then
+                notes = notes .. "\n" .. T("pln_catchTip", s.verdict.catchSuggested.title, F.periodName(s.verdict.sowPeriod or 1))
+            end
+            detail.notes = notes .. "\n" .. T("pln_suggestNote")
+            detail.chart = nil
             detail.actions = {
                 {text = T("pln_apply"), run = function(_, c2) return apply(c2, s) end},
+                {text = T("tab_plan_why"), run = function(_, c2) c2.open("plan", "why", s.info.id) end},
                 {text = T("pln_editPlan"), run = function(_, c2) c2.open("plan", "plan", s.info.id) end},
             }
             return detail
@@ -578,6 +736,398 @@ local function buildSuggest(ctx)
     }
 end
 
+---------------------------------------------------------------------------------------------------------------------
+-- calendar (the plan per field as a 12-month strip)
+---------------------------------------------------------------------------------------------------------------------
+
+-- a 12-month strip (March .. February): S sow the planned crop, H its harvest, N harvest of what grows now, C catch crop
+local function planStrip(info, year, crop, catch)
+    local now = F.now()
+    local months = {}
+    local harvest = crop ~= nil and FOCrops.getHarvest(crop) or nil
+    local growing = (year == now.year and info.crop ~= nil and info.growthKind ~= "harvested" and info.growthKind ~= "withered")
+        and FOCrops.getHarvest(info.crop) or nil
+    for p = 1, 12 do
+        local cell
+        local s = crop ~= nil and crop.sow[p]
+        local h = harvest ~= nil and harvest[p]
+        if s and h then
+            cell = {color = "info", text = "S H", alpha = 0.9}
+        elseif s then
+            cell = {color = "good", text = "S", alpha = 0.85}
+        elseif h then
+            cell = {color = "accent", text = "H", alpha = 0.6}
+        elseif growing ~= nil and growing[p] then
+            cell = {color = "warn", text = "N", alpha = 0.8}
+        elseif catch ~= nil and catch.sow[p] then
+            cell = {color = "lime", text = "C", alpha = 0.7}
+        end
+        local initial = string.sub(F.periodName(p, true), 1, 1)
+        if cell == nil then
+            cell = {color = "line", alpha = 0.45, text = initial, textColor = "faint"}
+            if year == now.year and p == now.period then
+                cell = {color = "text", alpha = 0.25, text = initial, textColor = "text"}
+            end
+        elseif year == now.year and p == now.period then
+            cell = {color = cell.color, alpha = 1, text = cell.text}
+        end
+        months[p] = cell
+    end
+    return months
+end
+
+local function buildCalendar(ctx)
+    local state = ctx.state
+    local year = selectedYear(state)
+    local rows, byKey = {}, {}
+    local planned, sowNow, catches = 0, 0, 0
+    local now = F.now()
+    for _, info in ipairs(FOFields.getOwn()) do
+        local crop = plannedCrop(info.id, year)
+        local v = crop ~= nil and FOViewPlan.verdict(info, year, crop) or nil
+        local catch = v ~= nil and v.catchSuggested or nil
+        if crop ~= nil then
+            planned = planned + 1
+            if year == now.year and crop.sow[now.period] then
+                sowNow = sowNow + 1
+            end
+        end
+        if catch ~= nil then
+            catches = catches + 1
+        end
+        byKey[info.id] = {info = info, crop = crop, verdict = v, catch = catch}
+        local harvest = crop ~= nil and FOCrops.getHarvest(crop) or nil
+        table.insert(rows, {
+            key = info.id,
+            icon = cropIcon(crop or info.crop),
+            dim = crop == nil,
+            cells = {
+                field = FOFields.displayName(info),
+                crop = crop ~= nil and {text = crop.title, color = "good"} or {text = T("pln_unplanned"), color = "faint"},
+                months = planStrip(info, year, crop, catch),
+                harvest = harvest ~= nil and {text = FOCrops.rangeText(harvest), color = "accent"} or {text = "-", color = "faint"},
+            },
+            sort = {field = info.number, crop = crop ~= nil and F.lower(crop.title) or "~",
+                    harvest = harvest ~= nil and (FOCrops.monthsUntil(harvest, 1) or 99) or 99},
+        })
+    end
+    return {
+        kpis = {
+            {label = T("pln_kpiYear"), value = T("ui_year", year), sub = T("pln_kpiYearSub"), icon = "calendar"},
+            {label = T("pln_kpiPlanned"), value = tostring(planned), sub = T("pln_kpiOf", #rows), color = "good", icon = "check",
+             progress = #rows > 0 and planned / #rows or 0},
+            {label = T("pln_kpiSowNow"), value = tostring(sowNow), sub = T("pln_kpiSowNowSub"), color = "good", icon = "plus"},
+            {label = T("pln_kpiCatch"), value = tostring(catches), sub = preferCatch() and T("pln_kpiCatchSub") or T("pln_kpiCatchOff"),
+             color = preferCatch() and "lime" or "faint", icon = "leaf"},
+        },
+        columns = {
+            {key = "field", title = T("fld_colField"), w = 80},
+            {key = "crop", title = T("pln_colPlanned"), w = 140},
+            {key = "months", title = T("pln_colMonths", F.periodName(1, true), F.periodName(12, true)), w = 420, kind = "months",
+             sort = false},
+            {key = "harvest", title = T("pln_colHarvestMonths")},
+        },
+        rows = rows,
+        sort = {key = "field"},
+        empty = T("fld_noFields"),
+        summary = {title = T("tab_plan_calendar"), icon = "calendar", notes = T("pln_calendarNote")},
+        detail = function(row, c)
+            local item = byKey[row.key]
+            if item == nil then
+                return nil
+            end
+            local info, crop = item.info, item.crop
+            local lines = {
+                {label = T("pln_colNow"), value = info.crop ~= nil and (info.crop.title .. "  ·  " .. (info.growthText or "")) or T("growth_empty")},
+            }
+            if info.crop ~= nil and year == now.year then
+                local h = FOCrops.getHarvest(info.crop)
+                table.insert(lines, {label = T("pln_harvestNow"), value = h ~= nil and FOCrops.rangeText(h) or T("ui_unknown"), color = "warn"})
+            end
+            if crop ~= nil then
+                local h = FOCrops.getHarvest(crop)
+                table.insert(lines, {label = T("pln_colPlanned"), value = crop.title, color = "good"})
+                table.insert(lines, {label = T("pln_sowMonths"), value = FOCrops.rangeText(crop.sow), color = "good"})
+                table.insert(lines, {label = T("pln_colHarvestMonths"), value = h ~= nil and FOCrops.rangeText(h) or T("ui_unknown"), color = "accent"})
+                local first = FOCrops.monthsUntil(crop.sow, now.period)
+                if year == now.year and first ~= nil then
+                    table.insert(lines, {label = T("pln_nextSowing"), value = first == 0 and T("ui_thisMonth") or T("ui_inMonths", first)})
+                end
+                table.insert(lines, {label = T("pln_colRotation"), value = scoreBadge(item.verdict.score).text .. "  ·  " .. T(item.verdict.reason),
+                                     color = scoreBadge(item.verdict.score).color})
+            end
+            if item.catch ~= nil then
+                table.insert(lines, {label = T("pln_colCatch"), value = item.catch.title .. "  ·  " .. FOCrops.rangeText(item.catch.sow), color = "lime"})
+            end
+            return {
+                title = FOFields.displayName(info) .. "  ·  " .. T("ui_year", year),
+                sub = F.formatArea(info.areaHa),
+                icon = "calendar",
+                image = crop ~= nil and crop.icon or nil,
+                badge = crop ~= nil and {text = crop.title, color = "good"} or {text = T("pln_unplanned"), color = "faint"},
+                lines = lines,
+                notes = T("pln_calendarNote"),
+                actions = {
+                    {text = T("pln_editPlan"), run = function(_, c2) c2.open("plan", "plan", info.id) end},
+                    {text = T("tab_plan_why"), run = function(_, c2) c2.open("plan", "why", info.id) end},
+                },
+            }
+        end,
+        tabAction = yearAction(state, year),
+    }
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- why (the verdict and the suggestion, step by step)
+---------------------------------------------------------------------------------------------------------------------
+
+local function stepText(step)
+    return T(step.key, unpack(step.args or {}))
+end
+
+local function sourceText(source)
+    if source == nil then
+        return ""
+    end
+    return "  (" .. T("pln_source_" .. source) .. ")"
+end
+
+local function whyDetail(info, year)
+    local growing = year == F.now().year and growsNow(info)
+    local crop = plannedCrop(info.id, year) or (growing and info.crop or nil)
+    local best, bestValue, candidates = nil, 0, {}
+    if not growing then
+        best, bestValue, candidates = FOViewPlan.suggest(info, year)
+    end
+    local target = crop or best
+    local v = FOViewPlan.verdict(info, year, target)
+    local lines = {}
+    table.insert(lines, {label = T("pln_whyBefore"), value = (v.previous ~= nil and v.previous.title or T("ui_unknown")) .. sourceText(v.source)})
+    if v.catch ~= nil then
+        table.insert(lines, {label = T("pln_colCatch"), value = v.catch.title .. (v.catchSuggested ~= nil and ("  ·  " .. T("pln_whySuggested")) or ""),
+                             color = "lime"})
+    end
+    local targetLabel = crop ~= nil and T("pln_colPlanned") or T("pln_colSuggestion")
+    if growing and plannedCrop(info.id, year) == nil then
+        targetLabel = T("pln_colNow")
+    end
+    table.insert(lines, {label = targetLabel, value = target ~= nil and target.title or "-", color = crop ~= nil and "accent" or "good"})
+    if target ~= nil then
+        table.insert(lines, {label = T("pln_whyRule"), value = T(v.reason)})
+        table.insert(lines, {label = T("pln_whyStrictness"), value = T("pln_strict_" .. strictness())})
+        table.insert(lines, {label = T("pln_whyVerdict"), value = scoreBadge(v.score).text, color = scoreBadge(v.score).color})
+    end
+    if #candidates > 0 then
+        table.insert(lines, {label = T("pln_whyRanking"), value = T("pln_whyRankingSub"), header = true})
+    end
+    local shown, left = 0, {}
+    for _, c in ipairs(candidates) do
+        if c.reason == "ok" and shown < 3 then
+            shown = shown + 1
+            table.insert(lines, {label = shown .. ". " .. c.crop.title,
+                value = T("ui_perHa", F.formatMoney(c.value)) .. "  ·  " .. scoreBadge(c.score).text,
+                color = (best ~= nil and c.crop.index == best.index) and "good" or "text"})
+        elseif c.reason == "skipped" or c.reason == "rotation" then
+            table.insert(left, c)
+        end
+    end
+    local skippedNames, rotationNames = {}, {}
+    for _, c in ipairs(left) do
+        if c.reason == "skipped" then
+            table.insert(skippedNames, c.crop.title)
+        else
+            table.insert(rotationNames, c.crop.title)
+        end
+    end
+    if #skippedNames > 0 and #lines < 13 then
+        table.insert(lines, {label = T("pln_whyLeftOut"), value = table.concat(skippedNames, ", "), color = "dim"})
+    end
+    if #rotationNames > 0 and #lines < 13 then
+        table.insert(lines, {label = T("pln_whyRotationOut"), value = table.concat(rotationNames, ", "), color = "dim"})
+    end
+    while #lines > 13 do
+        table.remove(lines)
+    end
+    -- the same in plain words
+    local words = {}
+    for _, step in ipairs(v.steps or {}) do
+        table.insert(words, stepText(step))
+    end
+    if target ~= nil then
+        table.insert(words, T("pln_stepVerdict", scoreBadge(v.score).text))
+    end
+    if best ~= nil then
+        if crop ~= nil and crop.index ~= best.index then
+            table.insert(words, T("pln_stepBetter", best.title, F.formatMoney(bestValue)))
+        elseif crop == nil then
+            table.insert(words, T("pln_stepSuggest", best.title, F.formatMoney(bestValue)))
+        end
+    end
+    if growing then
+        table.insert(words, T("pln_stepGrowing", info.crop.title))
+    end
+    if v.catchSuggested ~= nil then
+        table.insert(words, T("pln_catchTip", v.catchSuggested.title, F.periodName(v.sowPeriod or 1)))
+    end
+    return {
+        title = FOFields.displayName(info) .. "  ·  " .. T("ui_year", year),
+        sub = T("pln_whySub"),
+        icon = "info",
+        image = target ~= nil and target.icon or nil,
+        badge = target ~= nil and scoreBadge(v.score) or {text = T("pln_unplanned"), color = "faint"},
+        lines = lines,
+        notes = table.concat(words, " "),
+        actions = {
+            {text = T("pln_apply"), enabled = best ~= nil and (crop == nil or crop.index ~= best.index), run = function(_, c)
+                return setPlan(c, info, year, best)
+            end},
+            {text = T("pln_editPlan"), run = function(_, c) c.open("plan", "plan", info.id) end},
+            {text = T("tab_plan_settings"), run = function(_, c) c.open("plan", "settings") end},
+        },
+    }
+end
+
+local function buildWhy(ctx)
+    local state = ctx.state
+    local year = selectedYear(state)
+    local rows = {}
+    local poor, differ = 0, 0
+    for _, info in ipairs(FOFields.getOwn()) do
+        local growing = year == F.now().year and growsNow(info)
+        local crop = plannedCrop(info.id, year) or (growing and info.crop or nil)
+        local best = nil
+        if not growing then
+            best = FOViewPlan.suggest(info, year)
+        end
+        local v = FOViewPlan.verdict(info, year, crop or best)
+        if crop ~= nil and v.score < 0 then
+            poor = poor + 1
+        end
+        if crop ~= nil and best ~= nil and crop.index ~= best.index then
+            differ = differ + 1
+        end
+        table.insert(rows, {
+            key = info.id,
+            icon = "info",
+            iconColor = crop ~= nil and scoreBadge(v.score).color or "faint",
+            cells = {
+                field = FOFields.displayName(info),
+                before = v.previous ~= nil and v.previous.title or {text = "-", color = "faint"},
+                planned = crop ~= nil and {text = crop.title, color = "accent"} or {text = "-", color = "faint"},
+                verdict = (crop or best) ~= nil and scoreBadge(v.score) or {text = "-", color = "faint"},
+                best = best ~= nil and {text = best.title, color = (crop ~= nil and crop.index == best.index) and "good" or "text"}
+                    or {text = "-", color = "faint"},
+                reason = {text = (crop or best) ~= nil and T(v.reason) or T("pln_planToRate"), color = "dim"},
+            },
+            sort = {field = info.number, verdict = (crop or best) ~= nil and v.score or 9},
+        })
+    end
+    return {
+        live = false,
+        kpis = {
+            {label = T("pln_kpiYear"), value = T("ui_year", year), sub = T("pln_kpiYearSub"), icon = "calendar"},
+            {label = T("pln_kpiPoor"), value = tostring(poor), sub = T("pln_kpiPoorSub"), color = poor > 0 and "warn" or "good", icon = "warn"},
+            {label = T("pln_kpiDiffer"), value = tostring(differ), sub = T("pln_kpiDifferSub"), color = differ > 0 and "info" or "faint",
+             icon = "star"},
+            {label = T("pln_kpiStrictness"), value = T("pln_strict_" .. strictness()), sub = T("pln_kpiStrictnessSub"), color = "info",
+             icon = "gear"},
+        },
+        columns = {
+            {key = "field", title = T("fld_colField"), w = 80},
+            {key = "before", title = T("pln_whyBefore"), w = 130},
+            {key = "planned", title = T("pln_colPlanned"), w = 130},
+            {key = "verdict", title = T("pln_whyVerdict"), w = 100, kind = "badge"},
+            {key = "best", title = T("pln_colSuggestion"), w = 140},
+            {key = "reason", title = T("pln_whyRule")},
+        },
+        rows = rows,
+        sort = {key = "field"},
+        empty = T("fld_noFields"),
+        summary = {title = T("tab_plan_why"), icon = "info", notes = T("pln_whyNote")},
+        detail = function(row) local info = FOFields.byId(row.key) return info ~= nil and whyDetail(info, year) or nil end,
+        tabAction = yearAction(state, year),
+    }
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- settings (the module's settings and the crops the farm leaves out)
+---------------------------------------------------------------------------------------------------------------------
+
+local function buildSettings(ctx)
+    local rows = FOViewWork ~= nil and FOViewWork.settingRows ~= nil and FOViewWork.settingRows(FOViewPlan.SETTING_KEYS) or {}
+    local base = #rows
+    local skipped = 0
+    for i, crop in ipairs(FOCrops.getPlantable()) do
+        if not crop.isCatchCrop then
+            local off = FOCrops.isSkipped(crop)
+            if off then
+                skipped = skipped + 1
+            end
+            table.insert(rows, {
+                key = "c_" .. crop.name,
+                icon = cropIcon(crop, "leaf"),
+                dim = off,
+                cells = {
+                    name = T("pln_suggestCrop", crop.title),
+                    value = off and {text = T("pln_leftOut"), color = "warn"} or {text = T("pln_suggested"), color = "good"},
+                    state = {text = T("pln_farmSetting"), color = "info"},
+                },
+                sort = {name = base + i, value = off and 0 or 1, state = 2},
+            })
+        end
+    end
+    return {
+        live = false,
+        kpis = {
+            {label = T("set_planYears"), value = T("pln_yearsN", planYears()), sub = T("pln_kpiYearsSub"), icon = "calendar"},
+            {label = T("set_planRotation"), value = T("pln_strict_" .. strictness()), sub = T("pln_kpiStrictnessSub"), color = "info",
+             icon = "gear"},
+            {label = T("set_planCatchCrops"), value = preferCatch() and T("ui_on") or T("ui_off"), sub = T("pln_kpiCatchSetSub"),
+             color = preferCatch() and "lime" or "faint", icon = "leaf"},
+            {label = T("pln_kpiSkipped"), value = tostring(skipped), sub = T("pln_kpiSkippedSub"), color = skipped > 0 and "warn" or "faint",
+             icon = "cross"},
+        },
+        columns = FOViewWork ~= nil and FOViewWork.SETTING_COLUMNS ~= nil and FOViewWork.SETTING_COLUMNS() or {},
+        rows = rows,
+        sort = {key = "name"},
+        empty = T("pln_noSettings"),
+        summary = {title = T("tab_plan_settings"), icon = "gear", notes = T("pln_settingsNote")},
+        detail = function(row)
+            if string.sub(row.key, 1, 2) == "s_" then
+                return FOViewWork.settingDetail(string.sub(row.key, 3), T("pln_settingsSub"))
+            end
+            local crop = FOCrops.byName(string.sub(row.key, 3))
+            if crop == nil then
+                return nil
+            end
+            local off = FOCrops.isSkipped(crop)
+            local entry = FOShared.get(FOCrops.SKIP_KIND, crop.name)
+            local lines = {
+                {label = T("pln_colSuggestion"), value = off and T("pln_leftOut") or T("pln_suggested"), color = off and "warn" or "good"},
+                {label = T("pln_group"), value = T("pln_group_" .. (crop.group or "other"))},
+                {label = T("pln_colValuePerHa"), value = F.formatMoney(FOCrops.expectedLiters(crop, 1, 1) * FOCrops.bestPrice(crop))},
+                {label = T("pln_sowMonths"), value = FOCrops.rangeText(crop.sow), color = "good"},
+            }
+            if off and entry ~= nil and entry.by ~= nil then
+                table.insert(lines, {label = T("pln_leftOutBy"), value = tostring(entry.by), color = "dim"})
+            end
+            return {
+                title = crop.title, sub = T("pln_cropSettingSub"), image = crop.icon, icon = "leaf",
+                badge = off and {text = T("pln_leftOut"), color = "warn"} or {text = T("pln_suggested"), color = "good"},
+                lines = lines, notes = T("pln_skipNote"),
+                actions = {{text = off and T("pln_suggestAgain") or T("pln_leaveOut"), run = function(_, c)
+                    if not FOCrops.setSkipped(crop, not off) then
+                        c.toast(T("ui_notAllowed"), "bad")
+                    elseif F.isMultiplayer() and not F.isServer() then
+                        c.toast(T("ui_sent"), "good")
+                    end
+                    return true
+                end}},
+            }
+        end,
+    }
+end
+
 FarmOps.registerModule({
     id = "plan",
     tabs = {
@@ -586,5 +1136,8 @@ FarmOps.registerModule({
         {id = "demand", build = buildDemand},
         {id = "forecast", build = buildForecast},
         {id = "suggest", build = buildSuggest},
+        {id = "calendar", build = buildCalendar},
+        {id = "why", build = buildWhy},
+        {id = "settings", build = buildSettings},
     },
 })

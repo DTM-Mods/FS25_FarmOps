@@ -2,17 +2,20 @@
 -- Farm 1: a grain silo almost full (96 %), a small silo, a silo extension, a shared map silo with one storage per farm,
 -- an animal building's storage, an object storage (bales and pallets put away), three bunker silos (one fermented and
 -- ready, one fermenting, one filling), pallets, a big bag and bales (some fermenting, one hidden inside a storage).
--- Farm 2: a silo, a pallet and a bale that must NOT show.
+-- Farm 2: a silo, a pallet and a bale that must NOT show. Liquids: a diesel tank, IBC pallets; 30 days of snapshot
+-- history (FOSnapshots, see the end).
 -- The fields and functions are the ones scripts/data/FOStorage.lua reads (see its header for the game sources).
 
 local function ft(name)
     return g_fillTypeManager:getFillTypeIndexByName(name)
 end
 
--- chaff for the bunker silos (the shared fake has no chaff)
-if g_fillTypeManager:getFillTypeByName("CHAFF") == nil then
-    table.insert(fillTypes, {index = #fillTypes + 1, name = "CHAFF", title = "Chaff", pricePerLiter = 0.3,
-                             hudOverlayFilename = "hud/fillTypes/chaff.dds", massPerLiter = 0.0004})
+-- chaff for the bunker silos, liquid fertilizer and herbicide for the tanks (the shared fake has none of them)
+for _, def in ipairs({{"CHAFF", "Chaff", 0.3}, {"LIQUIDFERTILIZER", "Liquid Fertilizer", 1.6}, {"HERBICIDE", "Herbicide", 1.9}}) do
+    if g_fillTypeManager:getFillTypeByName(def[1]) == nil then
+        table.insert(fillTypes, {index = #fillTypes + 1, name = def[1], title = def[2], pricePerLiter = def[3],
+                                 hudOverlayFilename = "hud/fillTypes/" .. string.lower(def[1]) .. ".dds", massPerLiter = 0.001})
+    end
 end
 
 BunkerSilo = BunkerSilo or {}
@@ -144,3 +147,60 @@ newBale("SILAGE", 1, 3800, true, true, false)
 newBale("HAY", 1, 3600, true)
 newBale("STRAW", 2, 4000, false)                -- farm 2: must not show
 newBale("SILAGE", 1, 3800, true, true, true, 0.2, true)   -- kept hidden inside an object storage: counted in the shed
+
+-- liquids: a diesel tank (a silo for one liquid) and IBC tanks of liquid fertilizer and herbicide on pallets
+newPlaceable("fake_dieseltank", "Diesel Tank", 1, -350, 260).spec_silo = {storages = {
+    newStorage({DIESEL = 4200}, {DIESEL = 10000}, nil, 1)}}
+newPallet("LIQUIDFERTILIZER", 1, 1000)
+newPallet("LIQUIDFERTILIZER", 1, 750)
+newPallet("HERBICIDE", 1, 400)
+
+---------------------------------------------------------------------------------------------------------------------
+-- 30 days of storage snapshots (FOSnapshots), made with the real sampler: the grain silo filled up with wheat over the
+-- month, barley was sold off, canola came in with the harvest ten days ago. Runs once the mod has loaded; uses
+-- fakeSnapshotDay from tests/fake/animals.lua.
+---------------------------------------------------------------------------------------------------------------------
+
+local function seedStorageHistory()
+    if FOSnapshots == nil or FOServerLog == nil or fakeSnapshotDay == nil or #FOServerLog.get(FOSnapshots.STORAGE, 1) > 0 then
+        return
+    end
+    local silo
+    for _, p in ipairs(g_currentMission.placeableSystem.placeables) do
+        if p.uniqueId == "fake_silo1" then
+            silo = p.spec_silo.storages[1]
+        end
+    end
+    if silo == nil then
+        return
+    end
+    local wheat, barley, canola = ft("WHEAT"), ft("BARLEY"), ft("CANOLA")
+    local saved = {silo.fillLevels[wheat], silo.fillLevels[barley], silo.fillLevels[canola]}
+    local today = g_currentMission.environment.currentMonotonicDay
+    local n = FAKE_HISTORY_DAYS or 30
+    for k = 1, n do
+        local day = today - n - 1 + k
+        local back = n - k
+        local restore = fakeSnapshotDay(day)
+        silo.fillLevels[wheat] = math.max(saved[1] - back * 2500, 0)
+        silo.fillLevels[barley] = saved[2] + back * 1800
+        silo.fillLevels[canola] = back < 10 and saved[3] or 0
+        FOData.invalidate()
+        local entry = FOSnapshots.sampleStorage(1)
+        if entry ~= nil then
+            entry.day = day
+            FOServerLog.append(FOSnapshots.STORAGE, 1, entry)
+        end
+        restore()
+    end
+    silo.fillLevels[wheat], silo.fillLevels[barley], silo.fillLevels[canola] = saved[1], saved[2], saved[3]
+    FOData.invalidate()
+end
+
+local oldLoadFinished = Mission00.loadMission00Finished
+Mission00.loadMission00Finished = function(...)
+    seedStorageHistory()
+    if oldLoadFinished ~= nil then
+        return oldLoadFinished(...)
+    end
+end

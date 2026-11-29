@@ -1,11 +1,12 @@
 -- FOProduction: the farm's own production points (factories, greenhouses, mills, ...): their recipes, stock, what
 -- they cost and earn. Read-only, except setRecipeEnabled / setOutputMode (the game's own functions and events).
---   FOProduction.collect()            everything below in one cached pass
---   FOProduction.getPlants()          {plant, ...}  plant = {key, name, pp, placeable, image, recipes, stock, status, ...}
---   FOProduction.getRecipes()         {recipe, ...} recipe = {key, plant, name, enabled, status, inputs, outputs, ...}
+-- The readers take an optional farmId (default: the player's farm); the server's daily snapshots pass each farm.
+--   FOProduction.collect(farmId)      everything below in one cached pass (per farm)
+--   FOProduction.getPlants(farmId)    {plant, ...}  plant = {key, name, pp, placeable, image, recipes, stock, status, ...}
+--   FOProduction.getRecipes(farmId)   {recipe, ...} recipe = {key, plant, name, enabled, status, inputs, outputs, ...}
 --   FOProduction.plantByKey(key), recipeByKey(key), stockByKey(key), plantKeyOf(placeable) (stock rows: "<key>/<ft>")
 --   FOProduction.canChange(plant), setRecipeEnabled(recipe, on), setOutputMode(plant, ft, "keep"|"sell"|"deliver")
---   FOProduction.getDemand()         shared interface: {{fillTypeIndex, title, litersPerMonth}, ...} inputs of the
+--   FOProduction.getDemand(farmId)   shared interface: {{fillTypeIndex, title, litersPerMonth}, ...} inputs of the
 --                                      enabled recipes per in-game month
 --   FOProduction.unitPrice(ft)        price per liter: FOMarket's best price, else the game's base price
 -- Alert source "production": an enabled recipe waiting for inputs; an output storage that is full.
@@ -470,13 +471,20 @@ local function ownProductionPoints(farmId)
     return list
 end
 
-function FOProduction.collect()
-    return FOData.cached(FOProduction.CACHE, FOProduction.TTL, function()
-        local data = {plants = {}, recipes = {}, plantByKey = {}, recipeByKey = {}, stockByKey = {}}
-        if not F.hasFarm() then
+-- the cache entry of a farm's productions
+function FOProduction.cacheName(farmId)
+    return FOProduction.CACHE .. "." .. tostring(farmId or F.getFarmId())
+end
+
+function FOProduction.collect(farmId)
+    local own = farmId == nil
+    farmId = farmId or F.getFarmId()
+    return FOData.cached(FOProduction.cacheName(farmId), FOProduction.TTL, function()
+        local data = {plants = {}, recipes = {}, plantByKey = {}, recipeByKey = {}, stockByKey = {}, farmId = farmId}
+        if (own and not F.hasFarm()) or farmId == nil or farmId <= 0 then
             return data
         end
-        for _, pp in ipairs(ownProductionPoints(F.getFarmId())) do
+        for _, pp in ipairs(ownProductionPoints(farmId)) do
             local plant = readPlant(pp)
             if data.plantByKey[plant.key] == nil then
                 table.insert(data.plants, plant)
@@ -497,12 +505,12 @@ function FOProduction.collect()
     end)
 end
 
-function FOProduction.getPlants()
-    return FOProduction.collect().plants
+function FOProduction.getPlants(farmId)
+    return FOProduction.collect(farmId).plants
 end
 
-function FOProduction.getRecipes()
-    return FOProduction.collect().recipes
+function FOProduction.getRecipes(farmId)
+    return FOProduction.collect(farmId).recipes
 end
 
 function FOProduction.plantByKey(key)
@@ -518,9 +526,9 @@ function FOProduction.stockByKey(key)
 end
 
 -- shared interface: what the enabled recipes use per in-game month, one entry per fill type
-function FOProduction.getDemand()
+function FOProduction.getDemand(farmId)
     local byFillType, list = {}, {}
-    for _, recipe in ipairs(FOProduction.getRecipes()) do
+    for _, recipe in ipairs(FOProduction.getRecipes(farmId)) do
         if recipe.enabled then
             for _, input in ipairs(recipe.inputs) do
                 local entry = byFillType[input.fillTypeIndex]
@@ -571,7 +579,7 @@ function FOProduction.setRecipeEnabled(recipe, on)
     else
         return false
     end
-    FOData.invalidate(FOProduction.CACHE)
+    FOData.invalidate(FOProduction.cacheName())
     return true
 end
 
@@ -608,7 +616,7 @@ function FOProduction.setOutputMode(plant, fillTypeIndex, mode)
     else
         pp:setOutputDistributionMode(fillTypeIndex, value)
     end
-    FOData.invalidate(FOProduction.CACHE)
+    FOData.invalidate(FOProduction.cacheName())
     return true
 end
 

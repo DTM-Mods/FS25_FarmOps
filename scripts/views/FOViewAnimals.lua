@@ -5,7 +5,13 @@
 --   feed       food, water and straw of each building in days, what they use per day and month, the food groups
 --   products   milk, pallets (eggs, wool, ...), manure and slurry: level against storage, made per day, value
 --   breeding   groups that can have young: progress, next births, whether age, health and free places allow it
--- Data: FOAnimals (scripts/data/FOAnimals.lua); prices from FOMarket when that module is there.
+--   productivity  each building's productivity, where it is heading, what holds it back (food groups, water, straw,
+--              full stores; health and cleanliness shown) and what 100 % would add per month
+--   history    the server's daily snapshots (FOSnapshots): head count, births, losses, health, food per day for the farm
+--              or one building; table or chart (tab button)
+--   planner    feed plan: how long each food group lasts with the farm's stock, mixed rations (TMR) to mix from the
+--              stock with their days of supply, what to add to balance a parallel ration
+-- Data: FOAnimals (scripts/data/FOAnimals.lua), FOSnapshots; prices from FOMarket when that module is there.
 
 local T = function(key, ...) return FarmOps.text(key, ...) end
 local F = FarmOps
@@ -974,6 +980,711 @@ local function buildBreeding(ctx)
     }
 end
 
+---------------------------------------------------------------------------------------------------------------------
+-- productivity
+---------------------------------------------------------------------------------------------------------------------
+
+local LIMIT_COLOR = {food = "warn", water = "bad", straw = "warn", manureFull = "warn", slurryFull = "warn", milkFull = "bad"}
+
+-- one limit as text: "Eating: Hay and silage (80 %)", "No straw (-10 %)" ...
+local function limitText(barn, limit)
+    local kind = limit.kind
+    if kind == "food" then
+        local food = barn.limits.food
+        if limit.factor <= 0.001 then
+            return T("anim_limitNoFood")
+        elseif food.parallel then
+            return T("anim_limitFoodMissing", #food.missing)
+        elseif food.eating ~= nil then
+            return T("anim_limitFoodGroup", food.eating.title, F.formatPercent(limit.factor))
+        end
+        return T("anim_limitFood", F.formatPercent(limit.factor))
+    elseif kind == "water" then
+        if limit.factor <= 0.001 then
+            return T("anim_limitNoWater")
+        end
+        return T("anim_limitWater", F.formatPercent(limit.factor))
+    end
+    return T("anim_limit_" .. kind)
+end
+
+local function limitBadge(barn)
+    local limits = barn.limits
+    if barn.count == 0 then
+        return {text = T("anim_limitEmpty"), color = "faint"}
+    elseif limits.main ~= nil then
+        return {text = limitText(barn, limits.main), color = LIMIT_COLOR[limits.main.kind] or "warn"}
+    elseif limits.rising then
+        if limits.hoursToTarget ~= nil then
+            return {text = T("anim_limitRising", F.formatHours(limits.hoursToTarget)), color = "info"}
+        end
+        return {text = T("anim_limitRisingShort"), color = "info"}
+    end
+    return {text = T("anim_limitNone"), color = "good"}
+end
+
+local function shownProductivity(barn)
+    if FOAnimals.NO_PRODUCTIVITY[barn.typeName or ""] then
+        return nil
+    end
+    return barn.productivity or barn.rawProductivity
+end
+
+local function productivityDetail(barn)
+    if barn == nil then
+        return nil
+    end
+    local limits = barn.limits
+    local lines = {}
+    local add, header = lineAdder(lines), headerAdder(lines)
+    local prod = shownProductivity(barn)
+    if prod ~= nil then
+        add(T("anim_productivity"), F.formatPercent(prod), F.levelColor(prod), prod, F.levelColor(prod))
+    else
+        add(T("anim_productivity"), T("anim_prodNotShown"), "faint")
+    end
+    local targetText = F.formatPercent(limits.target)
+    if limits.rising and limits.hoursToTarget ~= nil then
+        targetText = targetText .. "  ·  " .. T("anim_inHours", F.formatHours(limits.hoursToTarget))
+    end
+    add(T("anim_target"), targetText, F.levelColor(limits.target))
+    header(T("anim_whatLimits"))
+    for _, limit in ipairs(limits.list) do
+        local color = limit.loss > 0.001 and (LIMIT_COLOR[limit.kind] or "warn") or "good"
+        local value = limit.loss > 0.001 and limitText(barn, limit) or T("anim_limitOk")
+        add(T("anim_lim_" .. limit.kind), value, color)
+    end
+    local food = limits.food
+    if food ~= nil and food.parallel and #food.missing > 0 then
+        local names = {}
+        for _, group in ipairs(food.missing) do
+            table.insert(names, group.title)
+        end
+        add(T("anim_missingGroups"), table.concat(names, ", "), "warn")
+    elseif food ~= nil and food.eating ~= nil and (food.eating.weight or 0) < food.best - 0.001 then
+        local best
+        for _, group in ipairs(barn.food.groups) do
+            if (group.weight or 0) >= food.best - 0.001 then
+                best = group
+                break
+            end
+        end
+        if best ~= nil then
+            add(T("anim_betterFood"), T("anim_groupWeight", best.title, F.formatPercent(best.weight or 0)), "info")
+        end
+    end
+    if limits.health ~= nil then
+        add(T("anim_health"), F.formatPercent(limits.health), F.levelColor(limits.health), limits.health, F.levelColor(limits.health))
+    end
+    if limits.clean ~= nil then
+        add(T("anim_clean"), F.formatPercent(limits.clean), F.levelColor(limits.clean), limits.clean, "info")
+    end
+    if #limits.extra > 0 then
+        header(T("anim_atFull"))
+        for _, extra in ipairs(limits.extra) do
+            local value = T("anim_morePerMonth", F.formatVolume(extra.perMonth))
+            if extra.value > 0.5 then
+                value = value .. "  ·  " .. F.formatMoney(extra.value)
+            end
+            add(extra.product.title, value, "good")
+        end
+    end
+    local notes = {T("anim_prodNote")}
+    if FOAnimals.NO_PRODUCTIVITY[barn.typeName or ""] then
+        table.insert(notes, T("anim_prodNoteNoShow"))
+    end
+    return {
+        title = barn.name,
+        sub = barn.typeTitle .. "  ·  " .. T("anim_placesUsed", barn.count, barn.capacity),
+        image = barn.image,
+        icon = "star",
+        badge = limitBadge(barn),
+        lines = lines,
+        notes = table.concat(notes, "\n"),
+        actions = {openAction(T("anim_actFeed"), "animals", "feed", barn.key),
+                   openAction(T("anim_actPlanner"), "animals", "planner", barn.key),
+                   openAction(T("anim_actBuilding"), "animals", "barns", barn.key)},
+    }
+end
+
+local function buildProductivity(ctx)
+    local barns = FOAnimals.getBarns()
+    local filter = initFilter(ctx, BARN_FILTERS)
+    local rows = {}
+    local prodSum, prodCount, atFull, producing, held, extraValue = 0, 0, 0, 0, 0, 0
+    local reasons = {}
+    for _, barn in ipairs(barns) do
+        local limits = barn.limits
+        local prod = shownProductivity(barn)
+        if prod ~= nil and barn.count > 0 then
+            producing = producing + 1
+            prodSum = prodSum + prod * barn.count
+            prodCount = prodCount + barn.count
+            if prod >= 0.99 then
+                atFull = atFull + 1
+            end
+        end
+        if barn.count > 0 and limits.main ~= nil then
+            held = held + 1
+            reasons[limits.main.kind] = (reasons[limits.main.kind] or 0) + 1
+        end
+        extraValue = extraValue + limits.extraValue
+        local more = 0
+        for _, extra in ipairs(limits.extra) do
+            more = more + extra.perMonth
+        end
+        if filter == "all" or (barn.count > 0 and limits.main ~= nil) then
+            table.insert(rows, {
+                key = barn.key,
+                icon = pictureIcon(barn.image, "animal"),
+                cells = {
+                    name = barn.name,
+                    type = barn.typeTitle,
+                    prod = prod ~= nil and {value = prod, text = F.formatPercent(prod), color = F.levelColor(prod)}
+                        or {value = 0, text = "-", color = "faint"},
+                    target = {text = F.formatPercent(limits.target), color = F.levelColor(limits.target)},
+                    limit = limitBadge(barn),
+                    extra = more > 0.5 and T("anim_morePerMonthShort", F.formatVolumeShort(more)) or dash(),
+                    value = limits.extraValue > 0.5 and F.formatMoney(limits.extraValue) or dash(),
+                },
+                sort = {name = F.lower(barn.name), type = barn.typeTitle, prod = prod or -1, target = limits.target,
+                        limit = limits.main ~= nil and limits.main.loss or -1, extra = more, value = limits.extraValue},
+            })
+        end
+    end
+    local top, topCount = nil, 0
+    for kind, n in pairs(reasons) do
+        if n > topCount or (n == topCount and top ~= nil and kind < top) then
+            top, topCount = kind, n
+        end
+    end
+    local avg = prodCount > 0 and prodSum / prodCount or nil
+    return {
+        kpis = {
+            {label = T("anim_kpiProductivity"), value = avg ~= nil and F.formatPercent(avg) or "-", sub = T("anim_kpiProductivitySub"),
+             icon = "star", color = avg ~= nil and F.levelColor(avg) or "faint", progress = avg or 0},
+            {label = T("anim_kpiAtFull"), value = string.format("%d / %d", atFull, producing), sub = T("anim_kpiAtFullSub"),
+             icon = "check", color = atFull == producing and "good" or "info"},
+            {label = T("anim_kpiHeld"), value = tostring(held), sub = T("anim_kpiHeldSub"), icon = held > 0 and "warn" or "check",
+             color = held > 0 and "warn" or "good"},
+            {label = T("anim_kpiExtra"), value = extraValue > 0.5 and F.formatMoney(extraValue, true) or "-",
+             sub = T("anim_kpiExtraSub"), icon = "coins", color = extraValue > 0.5 and "accent" or "faint"},
+            {label = T("anim_kpiReason"), value = top ~= nil and T("anim_lim_" .. top) or "-",
+             sub = top ~= nil and T("anim_kpiReasonSub", topCount) or T("anim_kpiReasonNone"), icon = "info",
+             color = top ~= nil and (LIMIT_COLOR[top] or "warn") or "good"},
+        },
+        columns = {
+            {key = "name", title = T("anim_colBuilding")},
+            {key = "type", title = T("anim_colType"), w = 100},
+            {key = "prod", title = T("anim_colProdNow"), w = 140, kind = "bar"},
+            {key = "target", title = T("anim_colTarget"), w = 80, align = "right"},
+            {key = "limit", title = T("anim_colLimit"), w = 200, kind = "badge"},
+            {key = "extra", title = T("anim_colExtra"), w = 120, align = "right"},
+            {key = "value", title = T("anim_colExtraValue"), w = 100, align = "right"},
+        },
+        rows = rows,
+        sort = {key = "limit", desc = true},
+        empty = #barns == 0 and T("anim_noBarns") or T("anim_noMatch"),
+        summary = #barns == 0 and noBarnsSummary() or nil,
+        detail = function(row) return productivityDetail(FOAnimals.getBarn(row.key)) end,
+        tabAction = filterAction(BARN_FILTERS, ctx.state),
+    }
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- history (the server's daily snapshots, FOSnapshots)
+---------------------------------------------------------------------------------------------------------------------
+
+local HISTORY_MODES = {"table", "count", "health", "food"}
+
+-- every building in the history (its newest name), by name
+local function historyScopes(snaps)
+    local list, seen = {}, {}
+    for i = #snaps, 1, -1 do
+        for _, barn in ipairs(snaps[i].barns) do
+            if not seen[barn.key] then
+                seen[barn.key] = true
+                table.insert(list, {key = barn.key, name = barn.name})
+            end
+        end
+    end
+    F.sortBy(list, function(s) return F.lower(s.name) end)
+    return list
+end
+
+-- one day for the farm (scope nil) or one building: count, births, health, lowest food days, productivity, kinds
+local function historyPoint(snap, scope)
+    local point = {snap = snap, count = 0, births = 0, kinds = {}, barns = {}}
+    local healthSum, prodSum, prodCount = 0, 0, 0
+    for _, barn in ipairs(snap.barns) do
+        if scope == nil or barn.key == scope then
+            table.insert(point.barns, barn)
+            point.count = point.count + barn.count
+            point.births = point.births + (barn.births or 0)
+            healthSum = healthSum + (barn.health or 0) * barn.count
+            if barn.productivity ~= nil and barn.count > 0 then
+                prodSum = prodSum + barn.productivity * barn.count
+                prodCount = prodCount + barn.count
+            end
+            if barn.food ~= nil and barn.count > 0 and (point.food == nil or barn.food < point.food) then
+                point.food = barn.food
+            end
+            for _, kind in ipairs(barn.kinds) do
+                local key = barn.key .. "/" .. tostring(kind.name)
+                point.kinds[key] = (point.kinds[key] or 0) + kind.count
+            end
+        end
+    end
+    point.health = point.count > 0 and healthSum / point.count or nil
+    point.productivity = prodCount > 0 and prodSum / prodCount or nil
+    return point
+end
+
+-- against the day before: gained (births are counted by the game, the rest was bought or moved in) and lost (sold,
+-- died or moved out), per building and kind
+local function comparePoints(point, previous)
+    point.gained, point.lost, point.change = 0, 0, nil
+    if previous == nil then
+        return
+    end
+    local keys = {}
+    for key in pairs(point.kinds) do
+        keys[key] = true
+    end
+    for key in pairs(previous.kinds) do
+        keys[key] = true
+    end
+    for key in pairs(keys) do
+        local delta = (point.kinds[key] or 0) - (previous.kinds[key] or 0)
+        if delta > 0 then
+            point.gained = point.gained + delta
+        else
+            point.lost = point.lost - delta
+        end
+    end
+    point.bought = math.max(point.gained - point.births, 0)
+    point.change = point.count - previous.count
+end
+
+local function signed(n)
+    if n == nil then
+        return dash()
+    elseif n > 0 then
+        return {text = "+" .. F.formatNumber(n), color = "good"}
+    elseif n < 0 then
+        return {text = "-" .. F.formatNumber(-n), color = "bad"}
+    end
+    return {text = "0", color = "dim"}
+end
+
+local function historyPoints(snaps, scope)
+    local points, previous = {}, nil
+    for _, snap in ipairs(snaps) do
+        local point = historyPoint(snap, scope)
+        comparePoints(point, previous)
+        table.insert(points, point)
+        previous = point
+    end
+    return points
+end
+
+local function scopeName(scopes, scope)
+    for _, s in ipairs(scopes) do
+        if s.key == scope then
+            return s.name
+        end
+    end
+    return T("anim_wholeFarm")
+end
+
+local function nextScope(scopes, scope)
+    if scope == nil then
+        return scopes[1] ~= nil and scopes[1].key or nil
+    end
+    for i, s in ipairs(scopes) do
+        if s.key == scope then
+            return scopes[i + 1] ~= nil and scopes[i + 1].key or nil
+        end
+    end
+    return nil
+end
+
+local function historyDetail(point, scopes, scope)
+    if point == nil then
+        return nil
+    end
+    local snap = point.snap
+    local lines = {}
+    local add, header = lineAdder(lines), headerAdder(lines)
+    add(T("anim_animals"), F.formatNumber(point.count))
+    if point.change ~= nil then
+        local c = signed(point.change)
+        add(T("anim_histChange"), c.text, c.color)
+        add(T("anim_histBirths"), "+" .. F.formatNumber(point.births), point.births > 0 and "violet" or "dim")
+        add(T("anim_histBought"), "+" .. F.formatNumber(point.bought or 0), "dim")
+        add(T("anim_histLost"), "-" .. F.formatNumber(point.lost or 0), (point.lost or 0) > 0 and "bad" or "dim")
+    end
+    if point.health ~= nil then
+        add(T("anim_health"), F.formatPercent(point.health), F.levelColor(point.health), point.health, F.levelColor(point.health))
+    end
+    if point.food ~= nil then
+        add(T("anim_histFood"), FOAnimals.daysText(point.food), FOAnimals.daysColor(point.food))
+    end
+    if point.productivity ~= nil then
+        add(T("anim_productivity"), F.formatPercent(point.productivity), F.levelColor(point.productivity))
+    end
+    if scope == nil then
+        header(T("anim_histBuildings"))
+        for _, barn in ipairs(point.barns) do
+            add(barn.name, T("anim_histBarnLine", F.formatNumber(barn.count), barn.health ~= nil and F.formatPercent(barn.health) or "-"))
+        end
+    elseif point.barns[1] ~= nil then
+        header(T("anim_histKinds"))
+        for _, kind in ipairs(point.barns[1].kinds) do
+            local value = T("anim_histBarnLine", F.formatNumber(kind.count), kind.health ~= nil and F.formatPercent(kind.health) or "-")
+            if (kind.births or 0) > 0 then
+                value = value .. "  ·  +" .. F.formatNumber(kind.births)
+            end
+            add(FOAnimals.subTypeTitleByName(kind.name), value)
+        end
+    end
+    local following = nextScope(scopes, scope)
+    return {
+        title = FOSnapshots.dayLabel(snap),
+        sub = scopeName(scopes, scope),
+        icon = "calendar",
+        lines = lines,
+        notes = T("anim_histNote"),
+        actions = {
+            {text = T("anim_histShow", scopeName(scopes, following)), run = function(_, c)
+                c.state.scope = following
+                return true
+            end},
+            {text = T("anim_histChart"), run = function(_, c)
+                c.state.mode = 2
+                return true
+            end},
+        },
+    }
+end
+
+local function historyChart(points, mode, scopeTitle)
+    local bars = {}
+    for _, point in ipairs(FOSnapshots.last(points, 24)) do
+        local bar = {label = FOSnapshots.chartLabel(point.snap)}
+        if mode == "health" then
+            bar.value = (point.health or 0) * 100
+            bar.text = point.health ~= nil and F.formatNumber(point.health * 100, 0) or "-"
+            bar.color = point.health ~= nil and F.levelColor(point.health) or "faint"
+        elseif mode == "food" then
+            bar.value = math.min(point.food or 0, 99)
+            bar.text = point.food ~= nil and F.formatNumber(point.food, point.food < 10 and 1 or 0) or "-"
+            bar.color = FOAnimals.daysColor(point.food)
+        else
+            bar.value = point.count
+            bar.value2 = point.births
+            bar.text = F.formatNumber(point.count)
+            bar.color = "accent"
+            bar.color2 = "violet"
+        end
+        table.insert(bars, bar)
+    end
+    local format
+    if mode == "health" then
+        format = function(v) return F.formatNumber(v, 0) .. " %" end
+    elseif mode == "food" then
+        format = function(v) return T("anim_daysShort", F.formatNumber(v, 0)) end
+    else
+        format = function(v) return F.formatNumber(v, 0) end
+    end
+    return {title = T("anim_histChartTitle_" .. mode, scopeTitle), legend = T("anim_histLegend_" .. mode), bars = bars, format = format}
+end
+
+local function buildHistory(ctx)
+    local snaps = FOSnapshots.getAnimals()
+    local scopes = historyScopes(snaps)
+    local scope = ctx.state.scope
+    if scope ~= nil and scopeName(scopes, scope) == T("anim_wholeFarm") then
+        scope = nil
+        ctx.state.scope = nil
+    end
+    ctx.state.mode = ctx.state.mode or 1
+    if HISTORY_MODES[ctx.state.mode] == nil then
+        ctx.state.mode = 1
+    end
+    local mode = HISTORY_MODES[ctx.state.mode]
+    local points = historyPoints(snaps, scope)
+    local rows, byKey = {}, {}
+    local births, lost, bought = 0, 0, 0
+    for i = #points, 1, -1 do
+        local point = points[i]
+        local key = "d" .. tostring(point.snap.seq or i)
+        byKey[key] = point
+        births = births + point.births
+        lost = lost + (point.lost or 0)
+        bought = bought + (point.bought or 0)
+        table.insert(rows, {
+            key = key,
+            icon = "calendar",
+            cells = {
+                day = FOSnapshots.dayLabel(point.snap),
+                animals = F.formatNumber(point.count),
+                change = signed(point.change),
+                births = point.births > 0 and {text = "+" .. F.formatNumber(point.births), color = "violet"} or dash(),
+                lost = (point.lost or 0) > 0 and {text = "-" .. F.formatNumber(point.lost), color = "bad"} or dash(),
+                health = point.health ~= nil and {value = point.health, text = F.formatPercent(point.health), color = F.levelColor(point.health)}
+                    or {value = 0, text = "-", color = "faint"},
+                food = point.food ~= nil and {text = FOAnimals.daysText(point.food, true), color = FOAnimals.daysColor(point.food)} or dash(),
+                prod = percentCell(point.productivity),
+            },
+            sort = {day = point.snap.day, animals = point.count, change = point.change or 0, births = point.births,
+                    lost = point.lost or 0, health = point.health or -1, food = point.food or 9999, prod = point.productivity or -1},
+        })
+    end
+    local first, last = points[1], points[#points]
+    local change = first ~= nil and last ~= nil and (last.count - first.count) or nil
+    local healthChange = first ~= nil and last ~= nil and first.health ~= nil and last.health ~= nil and (last.health - first.health) or nil
+    local scopeTitle = scopeName(scopes, scope)
+    local view = {
+        kpis = {
+            {label = T("anim_kpiHistDays"), value = tostring(#points), sub = scopeTitle, icon = "calendar", color = "accent"},
+            {label = T("anim_kpiHistChange"), value = change ~= nil and signed(change).text or "-",
+             sub = first ~= nil and T("anim_kpiHistSince", FOSnapshots.dayLabel(first.snap)) or T("anim_kpiHistNone"),
+             icon = (change or 0) >= 0 and "up" or "down", color = change ~= nil and signed(change).color or "faint"},
+            {label = T("anim_kpiHistBirths"), value = "+" .. F.formatNumber(births), sub = T("anim_kpiHistBought", bought), icon = "plus",
+             color = births > 0 and "violet" or "faint"},
+            {label = T("anim_kpiHistLost"), value = "-" .. F.formatNumber(lost), sub = T("anim_kpiHistLostSub"), icon = "minus",
+             color = lost > 0 and "warn" or "good"},
+            {label = T("anim_kpiHealth"), value = last ~= nil and last.health ~= nil and F.formatPercent(last.health) or "-",
+             sub = healthChange ~= nil and T("anim_kpiHistHealthSub", (healthChange >= 0 and "+" or "-") .. F.formatPercent(math.abs(healthChange)))
+                 or T("anim_kpiHealthSub"),
+             icon = "heart", color = last ~= nil and last.health ~= nil and F.levelColor(last.health) or "faint", progress = last ~= nil and last.health or 0},
+        },
+        columns = {
+            {key = "day", title = T("anim_colDay")},
+            {key = "animals", title = T("anim_colAnimals"), w = 80, align = "right"},
+            {key = "change", title = T("anim_colChange"), w = 80, align = "right"},
+            {key = "births", title = T("anim_colBirths"), w = 70, align = "right"},
+            {key = "lost", title = T("anim_colLost"), w = 90, align = "right"},
+            {key = "health", title = T("anim_colHealth"), w = 140, kind = "bar"},
+            {key = "food", title = T("anim_colFoodLowest"), w = 110, align = "right"},
+            {key = "prod", title = T("anim_colProd"), w = 80, align = "right"},
+        },
+        rows = rows,
+        sort = {key = "day", desc = true},
+        empty = T("anim_histEmpty"),
+        summary = #points == 0 and {title = T("tab_animals_history"), sub = T("anim_histEmptyTitle"), icon = "calendar",
+                                    notes = T("anim_histEmpty")} or nil,
+        detail = function(row) return historyDetail(byKey[row.key], scopes, scope) end,
+    }
+    if mode ~= "table" and #points > 0 then
+        view.main = "chart"
+        view.chart = historyChart(points, mode, scopeTitle)
+        view.detail = nil
+        view.summary = {title = T("tab_animals_history"), sub = scopeTitle, icon = "calendar", notes = T("anim_histChartNote")}
+    end
+    view.tabAction = {text = T("anim_histView", T("anim_histMode_" .. mode)), run = function(c)
+        c.state.mode = (c.state.mode or 1) % #HISTORY_MODES + 1
+        return true
+    end}
+    return view
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- planner (feed plan: the farm's stock per food group, mixed rations)
+---------------------------------------------------------------------------------------------------------------------
+
+local PLAN_SHORT_DAYS = 3
+local PLAN_OK_DAYS = 14
+
+local function planState(days)
+    if days == nil then
+        return {text = T("anim_planNoUse"), color = "faint"}
+    elseif days < PLAN_SHORT_DAYS then
+        return {text = T("anim_planShort"), color = "bad"}
+    elseif days < PLAN_OK_DAYS then
+        return {text = T("anim_planSoon"), color = "warn"}
+    end
+    return {text = T("anim_planOk"), color = "good"}
+end
+
+local function eatsText(plan)
+    local barn = plan.barn
+    local food = barn.limits ~= nil and barn.limits.food or nil
+    if barn.food == nil or barn.food.perDay <= 0 then
+        return dash()
+    elseif food ~= nil and food.parallel then
+        local have = #plan.groups - #food.missing
+        return {text = T("anim_planGroupsOf", have, #plan.groups), color = #food.missing > 0 and "warn" or "text"}
+    elseif food ~= nil and food.eating ~= nil then
+        return food.eating.title
+    end
+    return {text = T("anim_limitNoFood"), color = "bad"}
+end
+
+-- serial feeding: the days of the group eaten now; parallel: the weakest group
+local function keyGroup(plan)
+    if plan.weakest ~= nil then
+        return plan.weakest
+    end
+    for _, entry in ipairs(plan.groups) do
+        if entry.eating then
+            return entry
+        end
+    end
+    return plan.groups[1]
+end
+
+local function mixText(plan)
+    local mix = plan.mixes[1]
+    if mix == nil then
+        return dash()
+    elseif mix.liters < 1 then
+        return {text = T("anim_planNoMix"), color = "warn"}
+    end
+    return {text = T("anim_planMix", F.formatVolumeShort(mix.liters), mix.days ~= nil and FOAnimals.daysText(mix.days, true) or "-"),
+            color = "accent"}
+end
+
+local function plannerDetail(plan)
+    if plan == nil then
+        return nil
+    end
+    local barn = plan.barn
+    local lines = {}
+    local add, header = lineAdder(lines), headerAdder(lines)
+    add(T("anim_usedPerDay"), F.formatVolume(plan.perDay))
+    add(T("anim_planAll"), FOAnimals.daysText(plan.total), FOAnimals.daysColor(plan.total))
+    header(T("anim_planGroups"))
+    for _, entry in ipairs(plan.groups) do
+        local value = T("anim_planGroupLine", F.formatVolumeShort(entry.trough), F.formatVolumeShort(entry.stock),
+            FOAnimals.daysText(entry.days, true))
+        if entry.shared and entry.daysFarm ~= nil then
+            value = value .. "  ·  " .. T("anim_planShared", FOAnimals.daysText(entry.daysFarm, true))
+        end
+        local label = entry.group.title
+        if entry.eating then
+            label = T("anim_planEating", label)
+        end
+        add(label, value, entry.days ~= nil and FOAnimals.daysColor(entry.days) or "faint")
+    end
+    if plan.balanceDays ~= nil and plan.balanceDays > 0 then
+        local any = false
+        for _, entry in ipairs(plan.groups) do
+            if entry.toBalance > 0.5 then
+                if not any then
+                    header(T("anim_planBalance", FOAnimals.daysText(plan.balanceDays, true)))
+                    any = true
+                end
+                add(entry.group.title, "+" .. F.formatVolume(entry.toBalance), "info")
+            end
+        end
+    end
+    local mix = plan.mixes[1]
+    if mix ~= nil then
+        header(T("anim_planMixFor", mix.title))
+        for _, ing in ipairs(mix.ingredients) do
+            local share = mix.liters > 0 and (ing.amount or 0) / mix.liters or 0
+            add(ing.title, T("anim_planIngredient", F.formatVolume(ing.amount or 0), F.formatPercent(share),
+                F.formatPercent(ing.min), F.formatPercent(ing.max)), ing == mix.short and "warn" or "text")
+        end
+        add(T("anim_planMakes"), T("anim_planMakesLine", F.formatVolume(mix.liters), FOAnimals.daysText(mix.days)), "accent")
+    end
+    local notes = {plan.weakest ~= nil and T("anim_planNoteParallel") or T("anim_planNoteSerial")}
+    if mix ~= nil then
+        table.insert(notes, mix.short ~= nil and T("anim_planNoteShort", mix.short.title) or T("anim_planNoteMix"))
+    end
+    return {
+        title = barn.name,
+        sub = barn.typeTitle .. "  ·  " .. T("anim_placesUsed", barn.count, barn.capacity),
+        image = barn.image,
+        icon = "wheat",
+        badge = planState(plan.total),
+        lines = lines,
+        notes = table.concat(notes, "\n"),
+        actions = {openAction(T("anim_actFeed"), "animals", "feed", barn.key),
+                   openAction(T("anim_actStorage"), "storage", "goods"),
+                   openAction(T("anim_actForecast"), "storage", "forecast")},
+    }
+end
+
+local function buildPlanner(ctx)
+    local plans = FOAnimals.getFeedPlan()
+    local rows = {}
+    local shortest, short, outGroups = nil, 0, 0
+    local mixable = {}      -- per ration: buildings share the farm's stock, so the most any of them can mix
+    for _, plan in ipairs(plans) do
+        local barn = plan.barn
+        local group = keyGroup(plan)
+        if plan.total ~= nil then
+            if shortest == nil or plan.total < shortest.total then
+                shortest = plan
+            end
+            if plan.total < PLAN_SHORT_DAYS then
+                short = short + 1
+            end
+        end
+        for _, entry in ipairs(plan.groups) do
+            if entry.trough + entry.stock < 1 then
+                outGroups = outGroups + 1
+            end
+        end
+        for _, mix in ipairs(plan.mixes) do
+            mixable[mix.fillTypeIndex] = math.max(mixable[mix.fillTypeIndex] or 0, mix.liters)
+        end
+        local trough = barn.food ~= nil and barn.food.days or nil
+        table.insert(rows, {
+            key = barn.key,
+            icon = pictureIcon(barn.image, "animal"),
+            cells = {
+                name = barn.name,
+                eats = eatsText(plan),
+                trough = trough ~= nil and {text = FOAnimals.daysText(trough, true), color = FOAnimals.daysColor(trough)} or dash(),
+                total = plan.total ~= nil and {value = F.clamp(plan.total / 30, 0, 1), text = FOAnimals.daysText(plan.total, true),
+                                               color = FOAnimals.daysColor(plan.total)} or {value = 0, text = "-", color = "faint"},
+                group = group ~= nil and group.days ~= nil and (group.group.title .. "  " .. FOAnimals.daysText(group.days, true)) or dash(),
+                mix = mixText(plan),
+                state = planState(plan.total),
+            },
+            sort = {name = F.lower(barn.name), trough = trough or 9999, total = plan.total or 9999,
+                    group = group ~= nil and group.days or 9999, mix = plan.mixes[1] ~= nil and plan.mixes[1].liters or -1,
+                    state = plan.total or 9999},
+        })
+    end
+    local mixTotal = 0
+    for _, liters in pairs(mixable) do
+        mixTotal = mixTotal + liters
+    end
+    return {
+        kpis = {
+            {label = T("anim_kpiPlanShortest"), value = shortest ~= nil and FOAnimals.daysText(shortest.total) or "-",
+             sub = shortest ~= nil and shortest.barn.name or T("anim_kpiNoFoodUse"), icon = "clock",
+             color = shortest ~= nil and FOAnimals.daysColor(shortest.total) or "faint"},
+            {label = T("anim_kpiPlanShort"), value = tostring(short), sub = T("anim_kpiPlanShortSub", PLAN_SHORT_DAYS),
+             icon = short > 0 and "warn" or "check", color = short > 0 and "bad" or "good"},
+            {label = T("anim_kpiPlanOut"), value = tostring(outGroups), sub = T("anim_kpiPlanOutSub"), icon = "wheat",
+             color = outGroups > 0 and "warn" or "good"},
+            {label = T("anim_kpiPlanMix"), value = mixTotal > 0.5 and F.formatVolumeShort(mixTotal) or "-", sub = T("anim_kpiPlanMixSub"),
+             icon = "refresh", color = mixTotal > 0.5 and "accent" or "faint"},
+            {label = T("anim_kpiPlanBuildings"), value = tostring(#plans), sub = T("anim_kpiPlanBuildingsSub"), icon = "animal"},
+        },
+        columns = {
+            {key = "name", title = T("anim_colBuilding")},
+            {key = "eats", title = T("anim_colEats"), w = 150},
+            {key = "trough", title = T("anim_colTroughDays"), w = 80, align = "right"},
+            {key = "total", title = T("anim_colWithStock"), w = 140, kind = "bar"},
+            {key = "group", title = T("anim_colKeyGroup"), w = 160},
+            {key = "mix", title = T("anim_colMix"), w = 140},
+            {key = "state", title = T("anim_colState"), w = 100, kind = "badge"},
+        },
+        rows = rows,
+        sort = {key = "total"},
+        empty = T("anim_noBarns"),
+        summary = #plans == 0 and noBarnsSummary() or nil,
+        detail = function(row) return plannerDetail(FOAnimals.getFeedPlan().byKey[row.key]) end,
+    }
+end
+
 FarmOps.registerModule({
     id = "animals",
     tabs = {
@@ -982,5 +1693,8 @@ FarmOps.registerModule({
         {id = "feed", build = buildFeed},
         {id = "products", build = buildProducts},
         {id = "breeding", build = buildBreeding},
+        {id = "productivity", build = buildProductivity},
+        {id = "history", build = buildHistory},
+        {id = "planner", build = buildPlanner},
     },
 })

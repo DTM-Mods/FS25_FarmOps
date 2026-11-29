@@ -1,18 +1,129 @@
 -- FOViewSettings: the Settings module (this player's own settings, FOSettings; nothing goes over the network).
---   look    theme, accent colour, remember the last tab, refresh interval
---   hud     the small HUD: on/off, corner, size, what it shows
---   notify  pop-up notifications: the main switch and one per category
---   menu    which modules the side menu shows (Home and Settings always stay)
---   data    Precision Farming and debug settings, plus what FarmOps sees (version, savegame, counts); clear the
---           notification centre
--- One row per entry of FOSettings.DEFS with that group; Next / Previous (Toggle for on/off) step through its choices.
--- Works without a farm (module flag noFarmNeeded).
+--   look          theme, accent colour, remember the last tab, refresh interval, FarmOps's language
+--   hud           the small HUD: on/off, corner, size, what it shows
+--   notify        pop-up notifications: the main switch and one per category
+--   menu          which modules the side menu shows (Home and Settings always stay)
+--   data          Precision Farming and debug settings, plus what FarmOps sees (version, savegame, counts); clear the
+--                 notification centre
+--   game          the savegame's own game settings, read-only (difficulty, growth, plowing / lime / weeds / stones, fuel,
+--                 what helpers buy, time scale, ...)
+--   integrations  which known mods / DLCs and which map are active (FOIntegrations) and what FarmOps does with each
+--   modules       every setting other modules registered (FOSettings.register with group = a module id), grouped under
+--                 the module's title
+-- One row per entry of FOSettings.DEFS with that group; Next / Previous (Toggle for on/off) step through its choices;
+-- a def's onChange(value) runs after a change made here. Works without a farm (module flag noFarmNeeded).
+--
+-- Language: "game" (the game's language, default) or a language FarmOps has a file for (translations/translation_<code>.xml
+-- in the mod folder, read with XMLFile.load into FarmOps.languageTexts); applied when the settings load and on change.
+-- Game API (VS = game source, SG = seen in a real savegame, MOD = other mods, UNV = unverified):
+--   XMLFile.load(name, path), xml:getString(key), xml:delete(), fileExists(path)   VS (FruitTypeDesc.lua:226 per API notes)
+--   missionInfo.economicDifficulty (1..3) VS AbstractMission.lua:643; growthMode (1 = seasonal) VS SowingMachine.lua:861,
+--     MOD CropIsReadyAlert; plowingRequiredEnabled VS FieldManager.lua:255; limeRequired, stonesEnabled, weedsEnabled,
+--     fruitDestruction (Wheels.lua:860), fuelUsage 1..3 VS Motorized.lua:2183, dirtInterval 1..4 VS Washable.lua:712,
+--     helperBuyFuel VS Motorized.lua:2212, helperBuySeeds / helperBuyFertilizer VS Sprayer.lua:478, helperSlurrySource /
+--     helperManureSource (1 = off, more = the helper refills) VS Sprayer.lua:478; isSnowEnabled, trafficEnabled,
+--     stopAndGoBraking, trailerFillLimit, automaticMotorStartEnabled, plannedDaysPerPeriod, timeScale SG careerSavegame.xml
+--   g_currentMission:getEffectiveTimeScale() VS BaleManager.lua:276; environment.daysPerPeriod VS BunkerSilo.lua:307
+--   On a multiplayer client these are the values the server sent (the game syncs its savegame settings: UNV).
 
 local T = function(key, ...) return FarmOps.text(key, ...) end
 local F = FarmOps
 
-local GROUP_ICON = {look = "eye", hud = "info", notify = "bell", menu = "home", data = "box"}
+local GROUP_ICON = {look = "eye", hud = "info", notify = "bell", menu = "home", data = "box", game = "gear", integrations = "link",
+                    modules = "plan"}
+local OWN_GROUPS = {look = true, hud = true, notify = true, menu = true, data = true, game = true, integrations = true, modules = true}
 local FIXED_MODULES = {home = true, settings = true}
+
+local function shorten(text, max)
+    text = tostring(text or "")
+    local length = utf8Strlen ~= nil and utf8Strlen(text) or string.len(text)
+    if length <= max then
+        return text
+    end
+    if utf8Substr ~= nil then
+        return utf8Substr(text, 0, max - 3) .. "..."
+    end
+    return string.sub(text, 1, max - 3) .. "..."
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- Language (FarmOps's own texts in another language than the game's)
+---------------------------------------------------------------------------------------------------------------------
+
+-- the languages the game has (codes of its translation files); a choice only when FarmOps has that file
+local LANGUAGE_CODES = {"en", "de", "fr", "es", "it", "pl", "cz", "nl", "pt", "br", "ru", "uk", "hu", "ro", "tr", "da", "sv",
+                        "no", "fi", "jp", "kr", "cs", "ct", "ea", "fc"}
+
+local function languagePath(code)
+    return F.MOD_DIR .. "translations/translation_" .. code .. ".xml"
+end
+
+local LANGUAGE_CHOICES = {"game"}
+if fileExists ~= nil and F.MOD_DIR ~= nil then
+    for _, code in ipairs(LANGUAGE_CODES) do
+        if fileExists(languagePath(code)) then
+            table.insert(LANGUAGE_CHOICES, code)
+        end
+    end
+end
+
+-- {["fo_key"] = text} of a translation file, or nil
+local function loadLanguage(code)
+    local path = languagePath(code)
+    if XMLFile == nil or XMLFile.load == nil or fileExists == nil or not fileExists(path) then
+        return nil
+    end
+    local xml = XMLFile.load("foLanguage", path)
+    if xml == nil then
+        return nil
+    end
+    local texts, count = {}, 0
+    while count < 20000 do
+        local base = string.format("l10n.texts.text(%d)", count)
+        local name = xml:getString(base .. "#name")
+        if name == nil then
+            break
+        end
+        texts[name] = xml:getString(base .. "#text") or ""
+        count = count + 1
+    end
+    xml:delete()
+    return count > 0 and texts or nil
+end
+
+local function applyLanguage(code)
+    code = code or FOSettings.get("language") or "game"
+    if code == "game" then
+        F.languageTexts = nil
+        return true
+    end
+    local texts = loadLanguage(code)
+    F.languageTexts = texts
+    if texts == nil then
+        F.log("language %s: no texts found", tostring(code))
+        return false
+    end
+    return true
+end
+
+FOSettings.register({key = "language", kind = "choice", default = "game", choices = LANGUAGE_CHOICES, group = "look",
+    show = function(v) return v == "game" and T("set_languageGame") or T("set_lang_" .. v) end,
+    onChange = function(v) applyLanguage(v) end})
+
+-- the notification categories of the reminders, goals and weather alerts (FOReminders, Calendar)
+FOSettings.register({key = "notifyReminders", kind = "bool", default = true, group = "notify"})
+FOSettings.register({key = "notifyGoals", kind = "bool", default = true, group = "notify"})
+FOSettings.register({key = "notifyWeather", kind = "bool", default = true, group = "notify"})
+
+-- the language is applied by FOSettings itself (onChange runs on load and on every change)
+
+-- the title of a settings group: our own groups, else the module's title
+local function groupTitle(group)
+    if not OWN_GROUPS[group] and F.getModule(group) ~= nil then
+        return F.moduleTitle(F.getModule(group))
+    end
+    return T("setgroup_" .. tostring(group))
+end
 
 local function defsOf(group)
     local list = {}
@@ -62,7 +173,16 @@ local function settingIcon(def, value)
     if def.kind == "bool" then
         return value and "check" or "cross", value and "good" or "faint"
     end
-    return GROUP_ICON[def.group] or "gear", "accent"
+    local module = not OWN_GROUPS[def.group] and F.getModule(def.group) or nil
+    return GROUP_ICON[def.group] or (module ~= nil and module.icon) or "gear", "accent"
+end
+
+-- a change made here: the def's own reaction (language, ...); the side menu follows a new language
+local function afterChange(def, ctx)
+    if def.key == "language" and ctx ~= nil and ctx.screen ~= nil and ctx.screen.reloadModules ~= nil then
+        ctx.screen:reloadModules()
+        ctx.open("settings", "look", def.key)
+    end
 end
 
 local function settingRow(item)
@@ -85,8 +205,9 @@ local function settingRow(item)
 end
 
 local function stepAction(def, step, text)
-    return {text = text, run = function()
+    return {text = text, run = function(_, c)
         FOSettings.step(def.key, step)
+        afterChange(def, c)
         return true
     end}
 end
@@ -121,14 +242,15 @@ local function settingDetail(def)
     else
         actions = {stepAction(def, 1, T("set_next")), stepAction(def, -1, T("set_previous"))}
     end
-    table.insert(actions, {text = T("set_reset"), enabled = isChanged(def), run = function()
+    table.insert(actions, {text = T("set_reset"), enabled = isChanged(def), run = function(_, c)
         FOSettings.set(def.key, def.default)
+        afterChange(def, c)
         return true
     end})
     local icon, iconColor = settingIcon(def, value)
     return {
         title = T("set_" .. def.key),
-        sub = T("setgroup_" .. def.group),
+        sub = groupTitle(def.group),
         icon = icon,
         iconColor = iconColor,
         badge = valueBadge(def, value),
@@ -184,6 +306,8 @@ local function buildLook(ctx)
         {label = T("set_accent"), value = FOSettings.showValue("accent"), sub = T("set_kpiAccentSub"), color = "accent", icon = "star"},
         {label = T("set_refresh"), value = FOSettings.showValue("refresh"), sub = T("set_kpiRefreshSub"), icon = "refresh"},
         {label = T("set_rememberTab"), value = remember, sub = T("set_kpiRememberSub"), color = rememberColor, icon = "pin"},
+        {label = T("set_language"), value = FOSettings.showValue("language"), sub = T("set_kpiLanguageSub", #LANGUAGE_CHOICES - 1),
+         color = "info", icon = "info"},
     })
 end
 
@@ -376,7 +500,7 @@ local function gameMode()
 end
 
 local function sharedCounts()
-    local plans, tasks, pins = 0, 0, 0
+    local plans, tasks, pins, other = 0, 0, 0, 0
     if FOShared ~= nil and FOShared.allRecords ~= nil then
         for _, record in ipairs(FOShared.allRecords()) do
             if record.kind == "plan" then
@@ -385,10 +509,12 @@ local function sharedCounts()
                 tasks = tasks + 1
             elseif record.kind == "pin" then
                 pins = pins + 1
+            else
+                other = other + 1
             end
         end
     end
-    return plans + tasks + pins, plans, tasks, pins
+    return plans + tasks + pins + other, plans, tasks, pins, other
 end
 
 local function clearNotifications(ctx)
@@ -435,9 +561,10 @@ local function diagnostics()
             FONotify.markAllRead()
             return true
          end}})
-    local total, plans, tasks, pins = sharedCounts()
+    local total, plans, tasks, pins, other = sharedCounts()
     add("shared", tostring(total), "info", {{label = T("set_diagPlans"), value = tostring(plans)},
-        {label = T("set_diagTasks"), value = tostring(tasks)}, {label = T("set_diagPins"), value = tostring(pins)}})
+        {label = T("set_diagTasks"), value = tostring(tasks)}, {label = T("set_diagPins"), value = tostring(pins)},
+        {label = T("set_diagOther"), value = tostring(other)}})
     return list
 end
 
@@ -499,6 +626,339 @@ local function buildData(ctx)
     }
 end
 
+---------------------------------------------------------------------------------------------------------------------
+-- game (the savegame's game settings, read-only)
+---------------------------------------------------------------------------------------------------------------------
+
+local function missionInfo()
+    return g_currentMission ~= nil and g_currentMission.missionInfo or {}
+end
+
+local function boolValue(v)
+    if v == nil then
+        return nil
+    end
+    local on = v == true or v == "true"
+    return on and T("ui_on") or T("ui_off"), on and "good" or "faint"
+end
+
+-- a number setting with texts set_<prefix>_<n> for the values it can have (else the number)
+local function levelValue(v, prefix, maxKnown)
+    local n = tonumber(v)
+    if n == nil then
+        return nil
+    end
+    if n >= 1 and n <= maxKnown and n == math.floor(n) then
+        return T(prefix .. n), "accent"
+    end
+    return tostring(v), "accent"
+end
+
+local DIFFICULTY_NAMES = {EASY = 1, NORMAL = 2, HARD = 3}
+
+-- the rows: {id, read = function(info) -> text, color}
+local GAME_ROWS = {
+    {id = "economicDifficulty", read = function(info)
+        local v = info.economicDifficulty
+        if type(v) == "string" then
+            v = DIFFICULTY_NAMES[string.upper(v)] or v
+        end
+        return levelValue(v, "set_diff_", 3)
+    end},
+    {id = "growthMode", read = function(info) return levelValue(info.growthMode, "set_growth_", 3) end},
+    {id = "daysPerPeriod", read = function(info)
+        local env = F.getEnvironment()
+        local d = env ~= nil and env.daysPerPeriod or info.plannedDaysPerPeriod
+        return d ~= nil and tostring(d) or nil, "accent"
+    end},
+    {id = "timeScale", read = function(info)
+        local scale
+        if g_currentMission ~= nil and g_currentMission.getEffectiveTimeScale ~= nil then
+            scale = tonumber(g_currentMission:getEffectiveTimeScale())
+        end
+        scale = scale or tonumber(info.timeScale)
+        if scale == nil then
+            return nil
+        end
+        return T("set_timeScaleValue", F.formatNumber(scale, scale < 1 and 1 or 0)), "accent"
+    end},
+    {id = "plowingRequiredEnabled", read = function(info) return boolValue(info.plowingRequiredEnabled) end},
+    {id = "limeRequired", read = function(info) return boolValue(info.limeRequired) end},
+    {id = "weedsEnabled", read = function(info) return boolValue(info.weedsEnabled) end},
+    {id = "stonesEnabled", read = function(info) return boolValue(info.stonesEnabled) end},
+    {id = "fruitDestruction", read = function(info) return boolValue(info.fruitDestruction) end},
+    {id = "isSnowEnabled", read = function(info) return boolValue(info.isSnowEnabled) end},
+    {id = "fuelUsage", read = function(info) return levelValue(info.fuelUsage, "set_level_", 3) end},
+    {id = "dirtInterval", read = function(info) return levelValue(info.dirtInterval, "set_dirt_", 4) end},
+    {id = "helperBuyFuel", read = function(info) return boolValue(info.helperBuyFuel) end},
+    {id = "helperBuySeeds", read = function(info) return boolValue(info.helperBuySeeds) end},
+    {id = "helperBuyFertilizer", read = function(info) return boolValue(info.helperBuyFertilizer) end},
+    {id = "helperSlurrySource", read = function(info)
+        local n = tonumber(info.helperSlurrySource)
+        return n ~= nil and T(n <= 1 and "set_source_off" or (n == 2 and "set_source_buy" or "set_source_storage")) or nil, "accent"
+    end},
+    {id = "helperManureSource", read = function(info)
+        local n = tonumber(info.helperManureSource)
+        return n ~= nil and T(n <= 1 and "set_source_off" or (n == 2 and "set_source_buy" or "set_source_storage")) or nil, "accent"
+    end},
+    {id = "trafficEnabled", read = function(info) return boolValue(info.trafficEnabled) end},
+    {id = "stopAndGoBraking", read = function(info) return boolValue(info.stopAndGoBraking) end},
+    {id = "trailerFillLimit", read = function(info) return boolValue(info.trailerFillLimit) end},
+    {id = "automaticMotorStartEnabled", read = function(info) return boolValue(info.automaticMotorStartEnabled) end},
+}
+
+local function gameValues()
+    local info = missionInfo()
+    local list = {}
+    for i, row in ipairs(GAME_ROWS) do
+        local text, color = row.read(info)
+        if text ~= nil then
+            table.insert(list, {id = row.id, text = text, color = color or "accent", order = i})
+        end
+    end
+    return list
+end
+
+local function buildGame(ctx)
+    local rows, byKey = {}, {}
+    local values = {}
+    for _, v in ipairs(gameValues()) do
+        values[v.id] = v
+        local key = "game_" .. v.id
+        byKey[key] = v
+        table.insert(rows, {
+            key = key,
+            icon = GROUP_ICON.game,
+            iconColor = v.color == "faint" and "faint" or "accent",
+            cells = {name = T("set_game_" .. v.id), value = {text = v.text, color = v.color}, state = {text = T("set_readOnly"), color = "faint"}},
+            sort = {name = v.order, value = v.text, state = 0},
+        })
+    end
+    local rules, on = 0, 0
+    for _, id in ipairs({"plowingRequiredEnabled", "limeRequired", "weedsEnabled", "stonesEnabled"}) do
+        if values[id] ~= nil then
+            rules = rules + 1
+            if values[id].color == "good" then
+                on = on + 1
+            end
+        end
+    end
+    local function kpiValue(id)
+        return values[id] ~= nil and values[id].text or "-"
+    end
+    return {
+        live = false,
+        kpis = {
+            {label = T("set_game_economicDifficulty"), value = kpiValue("economicDifficulty"), sub = T("set_kpiDifficultySub"), color = "accent",
+             icon = "coins"},
+            {label = T("set_game_growthMode"), value = kpiValue("growthMode"), sub = T("set_kpiGrowthSub"), color = "good", icon = "leaf"},
+            {label = T("set_game_timeScale"), value = kpiValue("timeScale"), sub = T("set_kpiTimeSub", kpiValue("daysPerPeriod")), icon = "clock"},
+            {label = T("set_kpiRules"), value = T("set_kpiOf", on, rules), sub = T("set_kpiRulesSub"), color = "info", icon = "field",
+             progress = rules > 0 and on / rules or 0},
+        },
+        columns = SETTING_COLUMNS(),
+        rows = rows,
+        sort = {key = "name"},
+        empty = T("set_noGameSettings"),
+        summary = groupSummary("game"),
+        detail = function(row)
+            local v = byKey[row.key]
+            if v == nil then
+                return nil
+            end
+            return {title = T("set_game_" .. v.id), sub = T("setgroup_game"), icon = GROUP_ICON.game, badge = {text = v.text, color = v.color},
+                    lines = {{label = T("set_current"), value = v.text, color = v.color}, {label = T("set_colState"), value = T("set_readOnly")}},
+                    notes = T("set_game_" .. v.id .. "_desc") .. "\n" .. T("set_gameChangeNote")}
+        end,
+    }
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- integrations (other mods, DLCs, the map)
+---------------------------------------------------------------------------------------------------------------------
+
+local function buildIntegrations(ctx)
+    local rows, byKey = {}, {}
+    local known = FOIntegrations.getKnown()
+    local activeKnown = 0
+    for _, k in ipairs(known) do
+        if k.active then
+            activeKnown = activeKnown + 1
+        end
+        local key = "int_" .. k.id
+        byKey[key] = {kind = "known", entry = k}
+        table.insert(rows, {
+            key = key,
+            icon = k.active and "link" or "dot",
+            iconColor = k.active and (k.uses and "good" or "accent") or "faint",
+            dim = not k.active,
+            cells = {name = k.dtm and T("set_intDtm", k.title) or k.title,
+                     value = k.active and {text = T("set_active"), color = "good"} or {text = T("set_notActive"), color = "faint"},
+                     state = k.active and (k.uses and {text = T("set_intUsed"), color = "good"} or {text = T("set_intDetected"), color = "info"})
+                         or {text = "-", color = "faint"}},
+            sort = {name = (k.active and 0 or 1) * 1000 + k.order, value = k.active and 0 or 1, state = k.uses and 0 or 1},
+        })
+    end
+    local map = FOIntegrations.getMap()
+    byKey.int_map = {kind = "map", map = map}
+    table.insert(rows, {key = "int_map", icon = "map", iconColor = "accent",
+        cells = {name = T("set_intMap"), value = {text = shorten(map.title, 30), color = "accent"}, state = map.modName ~= nil and T("set_intMapMod")
+            or {text = T("set_intMapBase"), color = "dim"}},
+        sort = {name = -1, value = 0, state = 0}})
+    local knownMods = {}
+    for _, k in ipairs(FOIntegrations.KNOWN) do
+        knownMods[k.mod] = true
+    end
+    local mods, dlcs = 0, 0
+    for i, m in ipairs(FOIntegrations.getMods()) do
+        if m.isDlc then
+            dlcs = dlcs + 1
+        else
+            mods = mods + 1
+        end
+        if not knownMods[m.name] and not m.isMap then
+            local key = "mod_" .. m.name
+            byKey[key] = {kind = "mod", mod = m}
+            table.insert(rows, {key = key, icon = m.isDlc and "star" or "box", iconColor = m.isDlc and "violet" or "dim",
+                cells = {name = shorten(m.title, 40), value = m.version ~= nil and {text = tostring(m.version), color = "dim"} or {text = "-", color = "faint"},
+                         state = m.isDlc and {text = T("set_intDlc"), color = "violet"} or {text = T("set_intMod"), color = "faint"}},
+                sort = {name = 10000 + (m.isDlc and 0 or 5000) + i, value = 2, state = 2}})
+        end
+    end
+    return {
+        live = false,
+        kpis = {
+            {label = T("set_kpiMods"), value = tostring(mods), sub = T("set_kpiModsSub"), icon = "box"},
+            {label = T("set_kpiDlcs"), value = tostring(dlcs), sub = T("set_kpiDlcsSub"), color = "violet", icon = "star"},
+            {label = T("set_kpiKnown"), value = T("set_kpiOf", activeKnown, #known), sub = T("set_kpiKnownSub"), color = "good", icon = "link",
+             progress = #known > 0 and activeKnown / #known or 0},
+            {label = T("set_intMap"), value = shorten(map.title, 18), sub = map.modName ~= nil and T("set_intMapMod") or T("set_intMapBase"),
+             color = "accent", icon = "map"},
+        },
+        columns = {
+            {key = "name", title = T("set_colMod")},
+            {key = "value", title = T("set_colState"), w = 200, kind = "badge"},
+            {key = "state", title = T("set_colFarmOps"), w = 200},
+        },
+        rows = rows,
+        sort = {key = "name"},
+        empty = T("set_noMods"),
+        summary = groupSummary("integrations"),
+        detail = function(row)
+            local item = byKey[row.key]
+            if item == nil then
+                return nil
+            elseif item.kind == "known" then
+                local k = item.entry
+                local lines = {{label = T("set_intFile"), value = k.mod}, {label = T("set_colState"), value = k.active and T("set_active") or T("set_notActive"),
+                    color = k.active and "good" or "faint"}}
+                if k.version ~= nil then
+                    table.insert(lines, {label = T("set_intVersion"), value = tostring(k.version)})
+                end
+                if k.dtm then
+                    table.insert(lines, {label = T("set_intDtmLabel"), value = T("ui_yes"), color = "accent"})
+                end
+                local actions = {}
+                if k.id == "pf" then
+                    table.insert(actions, {text = T("set_usePrecisionFarming"), run = function(_, c) c.open("settings", "data", "usePrecisionFarming") end})
+                elseif k.id == "els" then
+                    table.insert(actions, {text = T("module_economy"), run = function(_, c) c.open("economy", "loan") end})
+                end
+                return {title = k.title, sub = k.dtm and T("set_intDtmSub") or T("set_intSub"), icon = "link", iconColor = k.active and "good" or "faint",
+                        badge = k.active and {text = T("set_active"), color = "good"} or {text = T("set_notActive"), color = "faint"},
+                        lines = lines, notes = T("int_" .. k.id .. "_does"), actions = actions}
+            elseif item.kind == "map" then
+                local m = item.map
+                return {title = m.title, sub = T("set_intMap"), icon = "map", lines = {{label = T("set_intMapId"), value = tostring(m.mapId or "-")},
+                        {label = T("set_intFile"), value = m.modName or T("set_intMapBase")}}, notes = T("set_intMapNote")}
+            end
+            local m = item.mod
+            return {title = m.title, sub = m.isDlc and T("set_intDlc") or T("set_intMod"), icon = m.isDlc and "star" or "box",
+                    lines = {{label = T("set_intFile"), value = m.name}, {label = T("set_intVersion"), value = tostring(m.version or "-")}},
+                    notes = T("set_intOtherNote")}
+        end,
+    }
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- modules (the settings other modules registered)
+---------------------------------------------------------------------------------------------------------------------
+
+local function moduleSettings()
+    local groups = {}
+    for gi, module in ipairs(F.modules) do
+        local defs = {}
+        if not OWN_GROUPS[module.id] then
+            for i, def in ipairs(FOSettings.DEFS) do
+                if def.group == module.id then
+                    table.insert(defs, {def = def, order = i})
+                end
+            end
+        end
+        if #defs > 0 then
+            table.insert(groups, {module = module, defs = defs, index = gi})
+        end
+    end
+    return groups
+end
+
+local function buildModules(ctx)
+    local rows, headers = {}, {}
+    local total, changed = 0, 0
+    local groups = moduleSettings()
+    for _, g in ipairs(groups) do
+        local key = "mod_" .. g.module.id
+        headers[key] = g
+        table.insert(rows, {key = key, icon = g.module.icon or "info", iconColor = "accent",
+            cells = {name = {text = F.moduleTitle(g.module), color = "accent"}, value = {text = T("set_modCount", #g.defs), color = "info"},
+                     state = ""},
+            sort = {name = g.index * 1000, value = g.index * 1000, state = g.index * 1000}})
+        for _, item in ipairs(g.defs) do
+            total = total + 1
+            if isChanged(item.def) then
+                changed = changed + 1
+            end
+            local row = settingRow(item)
+            row.cells.name = "    " .. row.cells.name
+            row.sort = {name = g.index * 1000 + item.order, value = g.index * 1000 + item.order, state = g.index * 1000 + item.order}
+            table.insert(rows, row)
+        end
+    end
+    local columns = SETTING_COLUMNS()
+    for _, col in ipairs(columns) do
+        col.sort = false
+    end
+    return {
+        live = false,
+        kpis = {
+            {label = T("set_kpiModSettings"), value = tostring(total), sub = T("set_kpiModSettingsSub"), icon = "plan"},
+            {label = T("set_kpiModGroups"), value = tostring(#groups), sub = T("set_kpiModGroupsSub"), color = "info", icon = "home"},
+            {label = T("set_kpiChanged"), value = tostring(changed), sub = T("set_kpiChangedSub"), color = changed > 0 and "accent" or "faint",
+             icon = "gear"},
+        },
+        columns = columns,
+        rows = rows,
+        sort = {key = "name"},
+        empty = T("set_noModuleSettings"),
+        summary = groupSummary("modules"),
+        detail = function(row)
+            local g = headers[row.key]
+            if g == nil then
+                return settingDetail(FOSettings.byKey[row.key])
+            end
+            local lines = {}
+            for _, item in ipairs(g.defs) do
+                if #lines < 13 then
+                    table.insert(lines, {label = T("set_" .. item.def.key), value = showChoice(item.def, FOSettings.get(item.def.key)),
+                        color = valueBadge(item.def, FOSettings.get(item.def.key)).color})
+                end
+            end
+            return {title = F.moduleTitle(g.module), sub = T("set_modCount", #g.defs), icon = g.module.icon or "info", lines = lines,
+                    notes = T("setgroup_modules_desc"), actions = {{text = T("ui_open"), run = function(_, c) c.open(g.module.id) end}}}
+        end,
+    }
+end
+
 FarmOps.registerModule({
     id = "settings",
     noFarmNeeded = true,
@@ -508,5 +968,8 @@ FarmOps.registerModule({
         {id = "notify", build = buildNotify},
         {id = "menu", build = buildMenu},
         {id = "data", build = buildData},
+        {id = "game", build = buildGame},
+        {id = "integrations", build = buildIntegrations},
+        {id = "modules", build = buildModules},
     },
 })

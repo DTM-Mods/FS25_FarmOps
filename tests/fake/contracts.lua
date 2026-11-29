@@ -2,24 +2,43 @@
 -- g_missionManager with missions on the fake fields (fields 1-8 of tests/fakegame.lua): four on offer (three with
 -- machines to borrow), two running for farm 1 (one close to its deadline, one with borrowed machines), one running for
 -- farm 2 (must NOT show), two finished for farm 1 (one done, one timed out) and one finished for farm 2 (must NOT show).
--- Also the mission enums and the game's mission start event.
+-- Also the mission enums and the game's mission start event, the work area types each contract counts, the mission types
+-- with their instance limits and the generation timer (the Contracts > Board tab).
 
 MissionStatus = MissionStatus or {CREATED = 0, PREPARING = 1, RUNNING = 2, FINISHED = 3, DISMISSED = 4}
 MissionFinishState = MissionFinishState or {NONE = 0, SUCCESS = 1, FAILED = 2, TIMED_OUT = 3, CANCELED = 4}
 MissionManager = MissionManager or {}
 MissionManager.MAX_MISSIONS_PER_FARM = MissionManager.MAX_MISSIONS_PER_FARM or 5
+MissionManager.MAX_MISSIONS = MissionManager.MAX_MISSIONS or 30
+MissionManager.MISSION_GENERATION_INTERVAL = MissionManager.MISSION_GENERATION_INTERVAL or 360000
+
+-- the game's work area types (the same list as tests/fake/machines.lua; whichever loads first defines them)
+local AREA_TYPES = {"DEFAULT", "AUXILIARY", "CULTIVATOR", "PLOW", "SOWINGMACHINE", "SPRAYER", "CUTTER", "MOWER", "WEEDER",
+                    "STONEPICKER", "ROLLER", "TEDDER", "WINDROWER", "BALER", "MULCHER", "FRUITPREPARER", "COMBINECHOPPER"}
+if WorkAreaType == nil then
+    WorkAreaType = {}
+    for i, name in ipairs(AREA_TYPES) do
+        WorkAreaType[name] = i
+    end
+end
+if g_workAreaTypeManager == nil then
+    g_workAreaTypeManager = {}
+    function g_workAreaTypeManager:getWorkAreaTypeNameByIndex(i) return AREA_TYPES[i] end
+    function g_workAreaTypeManager:getWorkAreaTypeIndexByName(name) return WorkAreaType[string.upper(name)] end
+end
 
 MissionStartEvent = MissionStartEvent or {new = function(mission, farmId, spawnVehicles)
     return {kind = "MissionStartEvent", mission = mission, farmId = farmId, spawnVehicles = spawnVehicles}
 end}
 
 local TYPES = {
-    plow = {title = "Plowing", perHa = 2800},
-    fertilize = {title = "Fertilizing", perHa = 1500},
-    harvest = {title = "Harvesting", perHa = 3900},
-    stonePick = {title = "Stone picking", perHa = 1900},
-    weed = {title = "Weeding", perHa = 1400},
-    sow = {title = "Sowing", perHa = 2600},
+    plow = {title = "Plowing", perHa = 2800, area = "PLOW"},
+    fertilize = {title = "Fertilizing", perHa = 1500, area = "SPRAYER", fill = "FERTILIZER"},
+    harvest = {title = "Harvesting", perHa = 3900, area = "CUTTER"},
+    stonePick = {title = "Stone picking", perHa = 1900, area = "STONEPICKER"},
+    weed = {title = "Weeding", perHa = 1400, area = "WEEDER"},
+    sow = {title = "Sowing", perHa = 2600, area = "SOWINGMACHINE"},
+    deadwood = {title = "Deadwood", perHa = 0},
 }
 local typeIds = {}
 for name in pairs(TYPES) do
@@ -80,6 +99,11 @@ local function addMission(def)
         status = def.status or MissionStatus.CREATED, finishState = def.finish or MissionFinishState.NONE, farmId = def.farm,
         completion = def.completion or 0, vehiclesToLoad = def.vehicles, spawnedVehicles = def.leased == true,
         minutesLeft = def.left, reimbursement = def.reimbursement or 0, vehicles = {}}, Mission_mt)
+    local t = TYPES[def.type]
+    m.workAreaTypes = t.area ~= nil and {[WorkAreaType[t.area]] = true} or {}
+    if t.fill ~= nil then
+        m.fillTypeIndex = g_fillTypeManager:getFillTypeIndexByName(t.fill)
+    end
     missions[#missions + 1] = m
     return m
 end
@@ -108,6 +132,16 @@ fakeContracts.missions = missions
 
 g_missionManager = g_missionManager or {}
 g_missionManager.missions = missions
+g_missionManager.generationTimer = 123000
+g_missionManager.missionGenerationInProgress = false
+g_missionManager.missionTypes = {}
+for i, name in ipairs(typeIds) do
+    local used = 0
+    for _, m in ipairs(missions) do
+        if m.type.name == name and m.status ~= MissionStatus.FINISHED then used = used + 1 end
+    end
+    g_missionManager.missionTypes[i] = {name = name, typeId = i, data = {numInstances = used, maxNumInstances = name == "plow" and 2 or 3}}
+end
 function g_missionManager:getMissions() return self.missions end
 function g_missionManager:hasFarmReachedMissionLimit(farmId)
     local total = 0

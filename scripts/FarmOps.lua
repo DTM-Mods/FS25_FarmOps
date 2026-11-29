@@ -21,7 +21,7 @@
 FarmOps = {}
 FarmOps.MOD_NAME = g_currentModName
 FarmOps.MOD_DIR = g_currentModDirectory
-FarmOps.VERSION = "1.0.0.0"
+FarmOps.VERSION = "1.1.0.0"
 FarmOps.TEXT_PREFIX = "fo_"
 FarmOps.modules = {}
 FarmOps.moduleById = {}
@@ -503,6 +503,25 @@ FarmOps.MODULE_ICON = {home = "home", map = "map", calendar = "calendar", fields
                           machines = "tractor", contracts = "contract", economy = "coins", market = "market",
                           multiplayer = "people", settings = "gear"}
 
+-- a tab added to another module from a different file (the module may register later): tab = {id, build},
+-- after = the tab id to put it behind (nil = at the end). Its title is the text "tab_<module>_<tab>".
+FarmOps.pendingTabs = FarmOps.pendingTabs or {}
+
+local function insertTab(module, tab, after)
+    for _, existing in ipairs(module.tabs) do
+        if existing.id == tab.id then
+            return
+        end
+    end
+    local index = #module.tabs + 1
+    for i, existing in ipairs(module.tabs) do
+        if existing.id == after then
+            index = i + 1
+        end
+    end
+    table.insert(module.tabs, index, tab)
+end
+
 -- def = {id, tabs = {{id, build = function(ctx) -> view}, ...}, badge = function() -> count or nil}
 -- title: text "module_<id>", tab titles: text "tab_<module>_<tab>"
 function FarmOps.registerModule(def)
@@ -532,25 +551,6 @@ function FarmOps.registerModule(def)
         end
     end
     return def
-end
-
--- a tab added to another module from a different file (the module may register later): tab = {id, build},
--- after = the tab id to put it behind (nil = at the end). Its title is the text "tab_<module>_<tab>".
-FarmOps.pendingTabs = FarmOps.pendingTabs or {}
-
-local function insertTab(module, tab, after)
-    for _, existing in ipairs(module.tabs) do
-        if existing.id == tab.id then
-            return
-        end
-    end
-    local index = #module.tabs + 1
-    for i, existing in ipairs(module.tabs) do
-        if existing.id == after then
-            index = i + 1
-        end
-    end
-    table.insert(module.tabs, index, tab)
 end
 
 function FarmOps.addTab(moduleId, tab, after)

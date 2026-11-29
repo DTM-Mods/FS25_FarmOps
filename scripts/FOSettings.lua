@@ -133,6 +133,12 @@ function FOSettings.load()
     end
     FarmOps.settings = s
     FarmOps.buildPalette()
+    -- every setting with its own reaction (language, ...) applies its loaded value
+    for _, def in ipairs(FOSettings.DEFS) do
+        if def.onChange ~= nil then
+            FarmOps.guard("setting " .. def.key, def.onChange, s[def.key])
+        end
+    end
     return s
 end
 
@@ -209,6 +215,10 @@ function FOSettings.set(key, value)
     s[key] = value
     if key == "theme" or key == "accent" then
         FarmOps.buildPalette()
+    end
+    local def = FOSettings.byKey[key]
+    if def ~= nil and def.onChange ~= nil and FarmOps.guard ~= nil then
+        FarmOps.guard("setting " .. key, def.onChange, value)
     end
     FOSettings.markDirty()
 end

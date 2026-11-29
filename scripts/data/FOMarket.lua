@@ -14,6 +14,12 @@
 --   getStock()           {[ft] = liters} the farm holds (FOStorage.getTotals; empty without it)
 --   getHistoryStats(ft)  {min, max, avg, n} of the best prices FOHistory recorded, or nil
 --   setTarget(info)      puts the game's map target (the GPS flag) on a selling point, or takes it off again
+--   getSeries(ft)        the recorded best prices (FOHistory, past days) + today's: {prices = {{day, period, price, today}},
+--                         now, first, min, max, avg, n, span (days), change7, changeAll, position (0..1 in min..max)} or nil
+--   getAdvice(ft, liters) where and when to sell: {best, bestInfo, value, normal, season, bestPeriod, wait (months),
+--                         factorNow, factorBest, expected, gain, gainShare, demand, planned, atPeak, advice} where advice
+--                         is "demand" | "waitDemand" | "wait" | "peak" | "sell" | "hold" | "flat" | "nobuyer"
+--   getAdvisor()         getAdvice for every good the farm holds (cached)
 --
 -- Game API used (VS = game source scratchpad/gs/dataS/scripts, file:line; SG = seen in a real savegame file;
 -- MOD = used the same way by other mods; UNV = unverified, read with nil checks only):
@@ -34,6 +40,8 @@
 --     demandDuration (game hours), isRunning, isValid                   SG economy.xml (greatDemand attributes) + API notes
 --     (VR in game); start day = environment.currentMonotonicDay (API notes, VR); the station field is UNV:
 --     sellStation, sellingStation and station are tried; the end of a running demand is an estimate.
+--   advisor: the seasonal factors scale the normal best price (without a running special demand) from this month to
+--     the best month ahead: an estimate of the game's price curve, not of its daily fluctuation or of storage costs.
 
 FOMarket = {}
 FOMarket.TTL = 5000
@@ -41,6 +49,10 @@ FOMarket.ALERT_MIN_VALUE = 2000      -- stock worth less than this does not rais
 FOMarket.PEAK_MIN_DAYS = 5           -- recorded days before "highest price" means anything
 FOMarket.PEAK_MIN_SPREAD = 1.03      -- the recorded prices must have moved at least 3 %
 FOMarket.MAX_ALERTS = 2              -- per kind
+FOMarket.WAIT_MIN_GAIN = 0.05        -- advisor: waiting pays when the best month is at least 5 % better
+FOMarket.SELL_MAX_GAIN = 0.02        -- advisor: under 2 % better later is no reason to wait
+FOMarket.DEMAND_SOON_HOURS = 48      -- advisor: a planned special demand within 2 in-game days is worth waiting for
+FOMarket.DEMAND_MIN_FACTOR = 1.05
 
 local T = function(key, ...) return FarmOps.text(key, ...) end
 
@@ -263,6 +275,143 @@ function FOMarket.getTrend(fillTypeIndex, days)
         return nil
     end
     return FOHistory.getTrend(fillTypeIndex, days or 6)
+end
+
+-- the recorded best prices of the past days and today's best price, with what the Comparison tab shows
+function FOMarket.getSeries(fillTypeIndex)
+    local good = fillTypeIndex ~= nil and FOMarket.getGoods()[fillTypeIndex] or nil
+    if good == nil then
+        return nil
+    end
+    local today = FarmOps.now().monotonicDay
+    local prices = {}
+    local history = FOHistory ~= nil and FOHistory.getPrices ~= nil and FOHistory.getPrices(fillTypeIndex) or {}
+    for _, entry in ipairs(history) do
+        if type(entry.day) == "number" and entry.day < today and type(entry.price) == "number" and entry.price > 0 then
+            table.insert(prices, {day = entry.day, period = entry.period, price = entry.price})
+        end
+    end
+    table.insert(prices, {day = today, period = FarmOps.now().period, price = good.best, today = true})
+    local min, max, sum = math.huge, 0, 0
+    for _, entry in ipairs(prices) do
+        min = math.min(min, entry.price)
+        max = math.max(max, entry.price)
+        sum = sum + entry.price
+    end
+    local result = {prices = prices, now = good.best, first = prices[1].price, min = min, max = max, avg = sum / #prices, n = #prices}
+    result.span = today - prices[1].day
+    if #prices >= 2 then
+        result.changeAll = result.first > 0 and good.best / result.first - 1 or nil
+        local base = prices[1]
+        for _, entry in ipairs(prices) do
+            if entry.day <= today - 7 then
+                base = entry
+            end
+        end
+        result.change7 = base.price > 0 and good.best / base.price - 1 or nil
+    end
+    if max > min * 1.0001 then
+        result.position = (good.best - min) / (max - min)
+    end
+    return result
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- Advisor: where and when to sell what the farm holds
+---------------------------------------------------------------------------------------------------------------------
+
+function FOMarket.getAdvice(fillTypeIndex, liters)
+    local now = FarmOps.now()
+    liters = tonumber(liters) or 0
+    local a = {fillTypeIndex = fillTypeIndex, liters = liters, title = FarmOps.getFillTypeTitle(fillTypeIndex),
+               icon = FarmOps.getFillTypeIcon(fillTypeIndex), name = FarmOps.getFillTypeName(fillTypeIndex)}
+    local good = FOMarket.getGoods()[fillTypeIndex]
+    if good == nil then
+        a.advice = "nobuyer"
+        return a
+    end
+    a.good, a.best, a.bestInfo, a.value = good, good.best, good.bestInfo, liters * good.best
+    -- a running special demand lifts one station: the seasonal curve applies to the normal price
+    local running = FOMarket.getRunningDemands(fillTypeIndex)
+    a.demand = running[1]
+    local normal = good.best
+    if a.demand ~= nil then
+        local boosted = {}
+        for _, demand in ipairs(running) do
+            if demand.info ~= nil then
+                boosted[demand.info] = demand.factor
+            end
+        end
+        normal = nil
+        for _, offer in ipairs(good.offers) do
+            local factor = boosted[offer.info]
+            local price = factor ~= nil and factor > 0 and offer.price / factor or offer.price
+            if normal == nil or price > normal then
+                normal = price
+            end
+        end
+        normal = normal or good.best
+    end
+    a.normal = normal
+    local season = FOMarket.getSeason(fillTypeIndex)
+    a.season = season
+    if season ~= nil and season[now.period] ~= nil and season[now.period] > 0 then
+        local bestPeriod, bestFactor, wait = now.period, season[now.period], 0
+        for i = 1, 11 do
+            local period = (now.period - 1 + i) % 12 + 1
+            if season[period] > bestFactor + 0.0001 then
+                bestPeriod, bestFactor, wait = period, season[period], i
+            end
+        end
+        a.bestPeriod, a.wait, a.factorNow, a.factorBest = bestPeriod, wait, season[now.period], bestFactor
+        a.expected = normal * bestFactor / season[now.period]
+        a.gain = liters * (a.expected - good.best)
+        a.gainShare = good.best > 0 and a.expected / good.best - 1 or 0
+    end
+    for _, demand in ipairs(FOMarket.getDemands()) do
+        if not demand.running and demand.fillTypeIndex == fillTypeIndex and demand.startsIn > 0
+            and (a.planned == nil or demand.startsIn < a.planned.startsIn) then
+            a.planned = demand
+        end
+    end
+    local stats = FOMarket.getHistoryStats(fillTypeIndex)
+    a.stats = stats
+    a.atPeak = stats ~= nil and stats.n >= FOMarket.PEAK_MIN_DAYS and stats.max > stats.min * FOMarket.PEAK_MIN_SPREAD
+        and good.best >= stats.max * 0.999
+    -- the best month beats even a running special demand when the curve rises far enough
+    local waitPays = a.gainShare ~= nil and a.wait > 0 and a.gainShare >= FOMarket.WAIT_MIN_GAIN
+    if a.demand ~= nil and not waitPays then
+        a.advice = "demand"
+    elseif a.planned ~= nil and not waitPays and a.planned.startsIn <= FOMarket.DEMAND_SOON_HOURS
+        and a.planned.factor >= FOMarket.DEMAND_MIN_FACTOR then
+        a.advice = "waitDemand"
+    elseif waitPays then
+        a.advice = "wait"
+    elseif a.atPeak then
+        a.advice = "peak"
+    elseif a.gainShare == nil then
+        a.advice = "flat"
+    elseif a.wait == 0 or a.gainShare < FOMarket.SELL_MAX_GAIN then
+        a.advice = "sell"
+    else
+        a.advice = "hold"
+    end
+    return a
+end
+
+-- the advice for every good the farm holds (by value now, goods nobody buys last)
+function FOMarket.getAdvisor()
+    return FOData.cached("market.advisor", FOMarket.TTL, function()
+        local list = {}
+        for fillTypeIndex, amount in pairs(FOMarket.getStock()) do
+            local liters = tonumber(amount) or 0
+            if liters >= 1 then
+                table.insert(list, FOMarket.getAdvice(fillTypeIndex, liters))
+            end
+        end
+        FarmOps.sortBy(list, function(a) return a.value or -1 end, true)
+        return list
+    end)
 end
 
 ---------------------------------------------------------------------------------------------------------------------

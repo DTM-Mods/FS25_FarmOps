@@ -16,6 +16,7 @@ FOServerLog = {}
 FOServerLog.FILE = "farmOpsLogs.xml"
 FOServerLog.REQUEST_INTERVAL = 15000
 FOServerLog.MAX_PER_EVENT = 400
+FOServerLog.MAX_BYTES_PER_EVENT = 48000   -- encoded text per event; the rest comes with the next request
 FOServerLog.defs = {}
 FOServerLog.samplers = {}
 
@@ -101,19 +102,21 @@ end
 function FOServerLog.entriesAfter(name, farmId, lastSeq)
     local b = bucket(name, farmId)
     local list = {}
+    local bytes = 0
     for _, entry in ipairs(b.entries) do
         if entry.seq > lastSeq then
-            table.insert(list, entry)
-            if #list >= FOServerLog.MAX_PER_EVENT then
-                break
+            if #list >= FOServerLog.MAX_PER_EVENT or bytes >= FOServerLog.MAX_BYTES_PER_EVENT then
+                return list, true
             end
+            table.insert(list, entry)
+            bytes = bytes + #FOServerLog.encodeEntry(entry)
         end
     end
-    return list
+    return list, false
 end
 
 -- a client: entries from the server
-function FOServerLog.receive(name, farmId, entries)
+function FOServerLog.receive(name, farmId, entries, more)
     local b = bucket(name, farmId)
     local lastSeq = #b.entries > 0 and b.entries[#b.entries].seq or 0
     for _, entry in ipairs(entries) do
@@ -123,7 +126,7 @@ function FOServerLog.receive(name, farmId, entries)
         end
     end
     trim(name, b)
-    if #entries >= FOServerLog.MAX_PER_EVENT then
+    if more then
         FOServerLog.request(name, farmId, true)
     end
     if FOData ~= nil then
@@ -328,7 +331,8 @@ function FOLogRequestEvent:run(connection)
     if FOServerLog.defs[self.name] == nil or (not isAdmin and (farm == nil or farm.farmId ~= self.farmId)) then
         return
     end
-    connection:sendEvent(FOLogDataEvent.new(self.name, self.farmId, FOServerLog.entriesAfter(self.name, self.farmId, self.lastSeq)))
+    local entries, more = FOServerLog.entriesAfter(self.name, self.farmId, self.lastSeq)
+    connection:sendEvent(FOLogDataEvent.new(self.name, self.farmId, entries, more))
 end
 
 FOLogDataEvent = {}
@@ -339,15 +343,16 @@ function FOLogDataEvent.emptyNew()
     return Event.new(FOLogDataEvent_mt)
 end
 
-function FOLogDataEvent.new(name, farmId, entries)
+function FOLogDataEvent.new(name, farmId, entries, more)
     local self = FOLogDataEvent.emptyNew()
-    self.name, self.farmId, self.entries = name, farmId, entries
+    self.name, self.farmId, self.entries, self.more = name, farmId, entries, more == true
     return self
 end
 
 function FOLogDataEvent:writeStream(streamId, connection)
     streamWriteString(streamId, self.name)
     streamWriteUInt8(streamId, self.farmId)
+    streamWriteBool(streamId, self.more == true)
     streamWriteInt32(streamId, #self.entries)
     for _, entry in ipairs(self.entries) do
         streamWriteString(streamId, FOServerLog.encodeEntry(entry))
@@ -357,6 +362,7 @@ end
 function FOLogDataEvent:readStream(streamId, connection)
     self.name = streamReadString(streamId)
     self.farmId = streamReadUInt8(streamId)
+    self.more = streamReadBool(streamId)
     local count = streamReadInt32(streamId)
     self.entries = {}
     for _ = 1, count do
@@ -367,6 +373,6 @@ end
 
 function FOLogDataEvent:run(connection)
     if connection:getIsServer() then
-        FOServerLog.receive(self.name, self.farmId, self.entries)
+        FOServerLog.receive(self.name, self.farmId, self.entries, self.more)
     end
 end

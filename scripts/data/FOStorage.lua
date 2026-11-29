@@ -1,9 +1,14 @@
 -- FOStorage: everything the farm holds: silos, silo extensions, the storages of productions and animal buildings,
 -- bunker silos, object storages (bale / pallet sheds), loose pallets and bales. Read-only.
---   FOStorage.collect()            one cached pass: {locations, bunkers, groups, goods, totals, ...}
---   FOStorage.getTotals()          shared interface: {[fillTypeIndex] = liters} everything the farm holds
+-- The readers take an optional farmId (default: the player's farm); the server's daily snapshots pass each farm.
+--   FOStorage.collect(farmId)      one cached pass: {locations, bunkers, groups, goods, totals, ...}
+--   FOStorage.getTotals(farmId)    shared interface: {[fillTypeIndex] = liters} everything the farm holds
 --   FOStorage.getLocations(), getBunkers(), getGoods(), getObjectGroups() and *ByKey(key)
--- Alert source "storage": a silo above 95 %; a bunker silo that is fermented and ready to open.
+--   FOStorage.getTanks(farmId)     liquids (milk, slurry, water, fuels, sprays ...) per tank / silo with levels
+--   FOStorage.getStockOut(farmId)  stock-out forecast: production inputs and animal feed, stock vs use per day
+--   FOStorage.isLiquid(ft)
+-- Alert source "storage": a silo above 95 %; a bunker silo that is fermented and ready to open; a production input or
+-- animal feed that runs out in less than the setting storeOutDays (3 days), while there is still some in stock.
 --
 -- Game API used (VS = game source dataS/scripts file:line; MOD = used like this in other FS25 mods; UNV = unverified):
 --   g_currentMission.placeableSystem.placeables, Placeable:getOwnerFarmId / getName / getUniqueId   via FOData
@@ -34,6 +39,9 @@
 --   bale:isa(Bale) MOD (DTMSearchables); getVisibility(node) engine (scriptBinding.xml): skip hidden bales kept inside
 --     object storages (they count in the shed), as DTMSearchables does
 --   prices: FOProduction.unitPrice (FOMarket.getBestPrice, else economyManager:getPricePerLiter, VS Bale.lua:772)
+--   liquids: g_fillTypeManager:getIsFillTypeInCategory(ft, "LIQUID") VS FillTypeManager.lua:660 (a "LIQUID" category in
+--     the game's fill types: UNVERIFIED), else a list of liquid fill type names (MILK, WATER, DIESEL, ...)
+--   use per day: FOAnimals.getUse (per day) / FOProduction recipes (per month / environment.daysPerPeriod)
 
 FOStorage = {}
 FOStorage.TTL = 3000
@@ -53,6 +61,22 @@ FOStorage.SOURCE_OF = {silo = "silos", extension = "silos", production = "produc
                         bale = "bales", stored = "sheds"}
 FOStorage.STATE_ORDER = {ready = 1, fermenting = 2, filling = 3, emptying = 4, empty = 5}
 FOStorage.STATE_COLOR = {ready = "good", fermenting = "info", filling = "accent", emptying = "warn", empty = "faint"}
+-- liquids by name (when the map has no LIQUID category)
+FOStorage.LIQUID_NAMES = {MILK = true, GOATMILK = true, BUFFALOMILK = true, WATER = true, DIESEL = true, DEF = true,
+                          METHANE = true, LIQUIDMANURE = true, DIGESTATE = true, LIQUIDFERTILIZER = true, HERBICIDE = true,
+                          LIQUIDLIME = true, SUNFLOWER_OIL = true, CANOLA_OIL = true, OLIVE_OIL = true, RICE_OIL = true,
+                          GRAPEJUICE = true}
+FOStorage.TANK_FULL = 0.9
+-- the stock-out forecast: an alert below this many days (setting), cleared again above it + OUT_HYSTERESIS
+FOStorage.OUT_DAYS_DEFAULT = 3
+FOStorage.OUT_HYSTERESIS = 0.5
+FOStorage.OUT_MAX_ALERTS = 5
+FOStorage.outActive = {}
+
+if FOSettings ~= nil and FOSettings.register ~= nil then
+    FOSettings.register({key = "storeOutDays", kind = "choice", default = FOStorage.OUT_DAYS_DEFAULT, choices = {1, 2, 3, 5, 7},
+        group = "storage", show = function(v) return FarmOps.text("store_days", tostring(v)) end})
+end
 
 local function num(v)
     return type(v) == "number" and v or nil
@@ -85,8 +109,8 @@ end
 ---------------------------------------------------------------------------------------------------------------------
 
 local function newLocation(key, kind, name, placeable)
-    return {key = key, kind = kind, name = name, placeable = placeable, goods = {}, caps = {}, used = 0, capacity = 0,
-            fullest = 0, unit = "l", image = placeable ~= nil and F.getStoreImage(placeable.configFileName) or nil}
+    return {key = key, kind = kind, name = name, placeable = placeable, goods = {}, caps = {}, levels = {}, used = 0,
+            capacity = 0, fullest = 0, unit = "l", image = placeable ~= nil and F.getStoreImage(placeable.configFileName) or nil}
 end
 
 -- adds one Storage object to a place: its fill levels, capacity and the fullest share (per fill type or shared).
@@ -100,6 +124,7 @@ local function addStorage(location, storage)
     local sharedUsed, sharedNeeded = 0, false
     for ft, level in pairs(levels) do
         if type(level) == "number" and not isNoFillType(ft) then
+            location.levels[ft] = (location.levels[ft] or 0) + math.max(level, 0)
             if level > 0 then
                 location.goods[ft] = (location.goods[ft] or 0) + level
                 location.used = location.used + level
@@ -121,6 +146,7 @@ local function addStorage(location, storage)
         end
     end
     if sharedNeeded then
+        location.shared = true
         local shared = num(storage.capacity)
         if shared == nil and storage.getCapacity ~= nil then
             for ft in pairs(levels) do
@@ -259,15 +285,16 @@ end
 -- One pass over everything
 ---------------------------------------------------------------------------------------------------------------------
 
-function FOStorage.collect()
-    return FOData.cached(FOStorage.CACHE, FOStorage.TTL, function()
+function FOStorage.collect(farmId)
+    local own = farmId == nil
+    farmId = farmId or F.getFarmId()
+    return FOData.cached(FOStorage.CACHE .. "." .. tostring(farmId), FOStorage.TTL, function()
         local data = {locations = {}, bunkers = {}, groups = {}, goods = {}, totals = {},
                       locationByKey = {}, bunkerByKey = {}, groupByKey = {}, goodByKey = {},
-                      pallets = 0, bales = 0, stored = 0, fermenting = 0}
-        if not F.hasFarm() then
+                      pallets = 0, bales = 0, stored = 0, fermenting = 0, farmId = farmId}
+        if (own and not F.hasFarm()) or farmId == nil or farmId <= 0 then
             return data
         end
-        local farmId = F.getFarmId()
         local goods = {}          -- ft -> {liters, places, sources = {source -> liters}, where = {{name, liters, key, tab}}}
         local function addGood(ft, liters, source, name, key, tab)
             if isNoFillType(ft) or liters <= 0 then
@@ -458,8 +485,8 @@ function FOStorage.collect()
 end
 
 -- shared interface: {[fillTypeIndex] = liters} of everything the farm holds
-function FOStorage.getTotals()
-    return FOStorage.collect().totals
+function FOStorage.getTotals(farmId)
+    return FOStorage.collect(farmId).totals
 end
 
 function FOStorage.getLocations()
@@ -500,6 +527,215 @@ function FOStorage.isSilo(location)
 end
 
 ---------------------------------------------------------------------------------------------------------------------
+-- Tanks: the liquids in every storage place and on pallets (IBC tanks)
+---------------------------------------------------------------------------------------------------------------------
+
+function FOStorage.isLiquid(fillTypeIndex)
+    if fillTypeIndex == nil then
+        return false
+    end
+    if g_fillTypeManager ~= nil and g_fillTypeManager.getIsFillTypeInCategory ~= nil
+        and g_fillTypeManager:getIsFillTypeInCategory(fillTypeIndex, "LIQUID") then
+        return true
+    end
+    local name = F.getFillTypeName(fillTypeIndex)
+    if name == nil then
+        return false
+    end
+    return FOStorage.LIQUID_NAMES[name] == true or string.find(name, "MILK", 1, true) ~= nil
+        or string.find(name, "_OIL", 1, true) ~= nil or string.find(name, "JUICE", 1, true) ~= nil
+end
+
+-- {tank, ...} tank = {key, location (nil for pallets), name, kind, fillTypeIndex, title, level, capacity, fraction,
+--                     shared (the capacity is shared with other goods), value, count (pallets)}
+function FOStorage.getTanks(farmId)
+    local data = FOStorage.collect(farmId)
+    if data.tanks ~= nil then
+        return data.tanks
+    end
+    local tanks = {byKey = {}}
+    local function add(tank)
+        tank.title = F.getFillTypeTitle(tank.fillTypeIndex)
+        tank.fraction = tank.capacity > 0 and F.clamp(tank.level / tank.capacity, 0, 1) or 0
+        tank.value = tank.level * FOStorage.unitPrice(tank.fillTypeIndex)
+        table.insert(tanks, tank)
+        tanks.byKey[tank.key] = tank
+    end
+    for _, location in ipairs(data.locations) do
+        if location.unit == "l" then
+            for ft, level in pairs(location.levels) do
+                local own = location.caps[ft]
+                local capacity = own or (location.shared and location.capacity or 0)
+                if FOStorage.isLiquid(ft) and (level > 0.5 or capacity > 0) then
+                    add({key = location.key .. "/" .. tostring(ft), location = location, name = location.name, kind = location.kind,
+                         fillTypeIndex = ft, level = level, capacity = capacity, shared = own == nil and location.shared == true})
+                end
+            end
+        end
+    end
+    for _, group in ipairs(data.groups) do
+        if (group.kind == "pallet" or group.kind == "bigbag") and FOStorage.isLiquid(group.fillTypeIndex) then
+            add({key = "pal/" .. group.key, name = T("store_tankPallets"), kind = "pallet", fillTypeIndex = group.fillTypeIndex,
+                 level = group.liters, capacity = 0, count = group.count})
+        end
+    end
+    F.sortBy(tanks, function(t) return F.lower(t.title) .. "/" .. F.lower(t.name) end)
+    data.tanks = tanks
+    return tanks
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- Stock-out forecast: what the productions and animals use per day against what the farm holds
+---------------------------------------------------------------------------------------------------------------------
+
+local function daysPerPeriod()
+    return math.max(1, F.now().daysPerPeriod or 1)
+end
+
+-- the in-game day a number of days from now: {period, day, daysPerPeriod}
+function FOStorage.dayFromNow(days)
+    local now = F.now()
+    local dpp = math.max(1, now.daysPerPeriod or 1)
+    local index = (now.day - 1) + math.floor(math.max(days or 0, 0))
+    local period = ((now.period - 1 + math.floor(index / dpp)) % 12) + 1
+    return {period = period, day = index % dpp + 1, daysPerPeriod = dpp}
+end
+
+function FOStorage.dateText(date)
+    if date == nil then
+        return "-"
+    end
+    if (date.daysPerPeriod or 1) > 1 then
+        return T("store_dateDay", F.periodName(date.period), date.day)
+    end
+    return F.periodName(date.period)
+end
+
+-- "2.5 days" / "14 h" / "99+ days"
+function FOStorage.daysText(days)
+    if days == nil then
+        return "-"
+    end
+    if days < 1 then
+        return F.formatHours(math.max(days, 0) * 24)
+    end
+    if days >= 100 then
+        return T("store_daysMany")
+    end
+    return T("store_days", F.formatNumber(days, days < 10 and 1 or 0))
+end
+
+-- {need, ...} need = {key, title, fillTypes, fillTypeIndex (one only), stock, perDay, drain, days, date, users = {names},
+-- animals, production, shared}. Single fill types (production inputs, one-fill-type food groups, straw, water) are
+-- keyed by the fill type; a food group of several fill types by its fill types. A fill type that several needs share
+-- is drained by all of them (a group spreads its use over its fill types by their stock).
+function FOStorage.getStockOut(farmId)
+    local data = FOStorage.collect(farmId)
+    if data.stockOut ~= nil then
+        return data.stockOut
+    end
+    local list = {byKey = {}}
+    local dpp = daysPerPeriod()
+    local totals = data.totals
+    local troughs = FOAnimals ~= nil and FOAnimals.getTroughLevels ~= nil and FOAnimals.getTroughLevels(data.farmId) or {}
+    local function stockOf(ft)
+        return (totals[ft] or 0) + (troughs[ft] or 0)
+    end
+    local seenUser = {}
+    local function need(fillTypes, title)
+        local sorted = {}
+        for _, ft in ipairs(fillTypes) do
+            table.insert(sorted, ft)
+        end
+        table.sort(sorted)
+        local key = table.concat(sorted, "+")
+        local entry = list.byKey[key]
+        if entry == nil then
+            entry = {key = key, title = title, fillTypes = sorted, perDay = 0, users = {}}
+            list.byKey[key] = entry
+            seenUser[key] = {}
+            table.insert(list, entry)
+        end
+        return entry
+    end
+    local function addUser(entry, name)
+        if name ~= nil and not seenUser[entry.key][name] then
+            seenUser[entry.key][name] = true
+            table.insert(entry.users, name)
+        end
+    end
+    -- production inputs of the recipes switched on
+    if FOProduction ~= nil and FOProduction.getRecipes ~= nil then
+        for _, recipe in ipairs(FOProduction.getRecipes(data.farmId)) do
+            if recipe.enabled then
+                for _, input in ipairs(recipe.inputs) do
+                    if input.perMonth > 0 then
+                        local entry = need({input.fillTypeIndex}, input.title)
+                        entry.perDay = entry.perDay + input.perMonth * recipe.share / dpp
+                        entry.production = true
+                        addUser(entry, recipe.plant.name)
+                    end
+                end
+            end
+        end
+    end
+    -- animal food, straw and water: what the animals eat right now (FOAnimals.getUse: the food group they eat now)
+    if FOAnimals ~= nil and FOAnimals.getUse ~= nil then
+        for _, use in ipairs(FOAnimals.getUse(data.farmId)) do
+            local entry = need(use.fillTypes, use.title)
+            entry.perDay = entry.perDay + use.perDay
+            entry.animals = true
+            for _, name in ipairs(use.users) do
+                addUser(entry, name)
+            end
+        end
+    end
+    -- how much of each fill type is drained per day (a group spreads its use over its fill types by stock)
+    local drain = {}
+    for _, entry in ipairs(list) do
+        local stock = 0
+        for _, ft in ipairs(entry.fillTypes) do
+            stock = stock + stockOf(ft)
+        end
+        entry.stock = stock
+        for _, ft in ipairs(entry.fillTypes) do
+            local part = 1 / #entry.fillTypes
+            if stock > 0 then
+                part = stockOf(ft) / stock
+            end
+            drain[ft] = (drain[ft] or 0) + entry.perDay * part
+        end
+    end
+    for _, entry in ipairs(list) do
+        local use = 0
+        for _, ft in ipairs(entry.fillTypes) do
+            use = use + (drain[ft] or 0)
+        end
+        entry.drain = use
+        entry.shared = use > entry.perDay + 0.01
+        if use > 0 then
+            entry.days = entry.stock / use
+            entry.date = FOStorage.dayFromNow(entry.days)
+        end
+        if #entry.fillTypes == 1 then
+            entry.fillTypeIndex = entry.fillTypes[1]
+        end
+    end
+    F.sortBy(list, function(e) return e.days or 99999 end)
+    data.stockOut = list
+    return list
+end
+
+-- the alert limit in days (setting storeOutDays)
+function FOStorage.outDays()
+    local days = FOSettings ~= nil and FOSettings.get ~= nil and FOSettings.get("storeOutDays") or nil
+    if type(days) ~= "number" then
+        return FOStorage.OUT_DAYS_DEFAULT
+    end
+    return days
+end
+
+---------------------------------------------------------------------------------------------------------------------
 -- Alerts
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -521,5 +757,25 @@ FOData.registerAlertSource("storage", function()
                 text = T("store_alertReadyText", F.formatVolumeShort(bunker.fillLevel), F.getFillTypeTitle(bunker.fillTypeIndex))})
         end
     end
+    -- stock-out forecast: still some in stock, but it runs out within the limit (on below it, off again only above it +
+    -- OUT_HYSTERESIS, so the alert does not flicker while the stock goes up and down a little); the soonest few only.
+    -- Empty stock is left to the production and animal alerts (they already say what is missing).
+    local limit = FOStorage.outDays()
+    local active, count = {}, 0
+    for _, entry in ipairs(FOStorage.getStockOut()) do
+        local key = "store_out_" .. entry.key
+        local wasOn = FOStorage.outActive[key] == true
+        local on = entry.days ~= nil and entry.stock > 0.5
+            and (entry.days < limit or (wasOn and entry.days < limit + FOStorage.OUT_HYSTERESIS))
+        if on and count < FOStorage.OUT_MAX_ALERTS then
+            count = count + 1
+            active[key] = true
+            table.insert(alerts, {key = key, severity = FOData.SEVERITY_WARN, module = "storage", tab = "forecast",
+                rowKey = entry.key, icon = "clock", title = T("store_alertOut", entry.title),
+                text = T("store_alertOutText", FOStorage.daysText(entry.days), FOStorage.dateText(entry.date),
+                         F.formatVolumeShort(entry.stock), table.concat(entry.users, ", "))})
+        end
+    end
+    FOStorage.outActive = active
     return alerts
 end)

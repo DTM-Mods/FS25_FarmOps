@@ -3,8 +3,13 @@
 --   recipes  every recipe: cycles per hour, inputs -> outputs, running costs, estimated profit; switch it on or off
 --   stock    the input and output storage of every production point with fill bars; change an output's mode
 --   profit   the recipes ranked by estimated profit per hour (table, or a chart with the tab button)
--- Data: FOProduction (scripts/data/FOProduction.lua). Changes go through the game's own functions/events after
--- ctx.confirm (FOProduction.setRecipeEnabled / setOutputMode).
+--   chains   for every input where it comes from on the farm (own fields' crops, animals' products, other
+--            productions, bunker silos, storage) and where every product goes; flags inputs nothing on the farm makes
+--   analysis the server's daily counts (FOSnapshots): made and used per day, running time, profit and its trend;
+--            table, or charts of value / costs and profit per day (tab button)
+-- Data: FOProduction (scripts/data/FOProduction.lua), FOSnapshots, FOFields / FOCrops, FOAnimals, FOStorage, FOMarket
+-- (all with nil checks). Changes go through the game's own functions/events after ctx.confirm
+-- (FOProduction.setRecipeEnabled / setOutputMode).
 
 local T = function(key, ...) return FarmOps.text(key, ...) end
 local F = FarmOps
@@ -675,6 +680,515 @@ local function buildProfit(ctx)
     return view
 end
 
+---------------------------------------------------------------------------------------------------------------------
+-- chains: where every input comes from on the farm and where every product goes
+---------------------------------------------------------------------------------------------------------------------
+
+local CHAIN_FILTERS = {"all", "inputs", "outputs", "bought"}
+
+-- by-products of crop groups (FOCrops.GROUPS): straw from cereals, grass goods from grassland, chaff from maize
+local BY_PRODUCT = {STRAW = {cereal = true}, HAY = {grass = true}, GRASS_WINDROW = {grass = true}, DRYGRASS_WINDROW = {grass = true},
+                    SILAGE = {grass = true, maize = true}, CHAFF = {maize = true, grass = true}}
+
+local function cropMakes(crop, fillTypeIndex)
+    if crop == nil then
+        return false
+    end
+    if crop.fillTypeIndex == fillTypeIndex then
+        return true
+    end
+    local name = F.getFillTypeName(fillTypeIndex)
+    local groups = name ~= nil and BY_PRODUCT[name] or nil
+    local group = FOCrops ~= nil and FOCrops.GROUPS ~= nil and FOCrops.GROUPS[crop.name or ""] or nil
+    return groups ~= nil and group ~= nil and groups[group] == true
+end
+
+-- what the farm has once per build (the tab asks for many goods)
+local function chainContext(plants)
+    local c = {plants = plants, recipes = FOProduction.getRecipes()}
+    c.fields = FOFields ~= nil and FOFields.getOwn ~= nil and FOFields.getOwn() or {}
+    c.products = FOAnimals ~= nil and FOAnimals.getProducts ~= nil and FOAnimals.getProducts() or {}
+    c.barns = FOAnimals ~= nil and FOAnimals.getBarns ~= nil and FOAnimals.getBarns() or {}
+    c.totals = FOStorage ~= nil and FOStorage.getTotals ~= nil and FOStorage.getTotals() or {}
+    c.bunkers = FOStorage ~= nil and FOStorage.getBunkers ~= nil and FOStorage.getBunkers() or {}
+    return c
+end
+
+-- {{kind, name, value, color}}, makers (fields / animals / productions / bunkers), stock elsewhere
+local function sourcesOf(c, item)
+    local ft = item.fillTypeIndex
+    local list, makers = {}, 0
+    local count, area = 0, 0
+    for _, info in ipairs(c.fields) do
+        if cropMakes(info.crop, ft) then
+            count = count + 1
+            area = area + (info.areaHa or 0)
+        end
+    end
+    if count > 0 then
+        makers = makers + 1
+        table.insert(list, {kind = T("prod_srcFields"), name = T("prod_fieldsLine", count, F.formatArea(area, 1)),
+                            short = T("prod_fieldsShort", count), color = "good"})
+    end
+    for _, product in ipairs(c.products) do
+        if product.fillTypeIndex == ft then
+            makers = makers + 1
+            table.insert(list, {kind = T("prod_srcAnimals"), name = product.barn.name,
+                                value = T("prod_perDay", F.formatVolumeShort(product.perDay)), color = "good"})
+        end
+    end
+    for _, recipe in ipairs(c.recipes) do
+        for _, output in ipairs(recipe.outputs) do
+            if output.fillTypeIndex == ft and recipe.plant ~= item.plant then
+                makers = makers + 1
+                table.insert(list, {kind = T("prod_srcProduction"), name = recipe.plant.name .. " (" .. recipe.name .. ")",
+                                    value = recipe.enabled and T("prod_perHour", F.formatVolumeShort(output.perHour * recipe.share)) or T("prod_status_inactive"),
+                                    color = recipe.enabled and "good" or "faint"})
+            end
+        end
+    end
+    for _, bunker in ipairs(c.bunkers) do
+        if bunker.outputFillType == ft then
+            makers = makers + 1
+            table.insert(list, {kind = T("prod_srcBunker"), name = bunker.name, value = F.formatVolumeShort(bunker.fillLevel), color = "good"})
+        end
+    end
+    local elsewhere = math.max((c.totals[ft] or 0) - (item.level or 0), 0)
+    if elsewhere > 0.5 then
+        table.insert(list, {kind = T("prod_srcStorage"), name = T("prod_onFarm"), short = T("prod_stockShort"),
+                            value = F.formatVolumeShort(elsewhere), color = "info"})
+    end
+    return list, makers, elsewhere
+end
+
+-- {{kind, name, value, color}}, users on the farm (productions / animals)
+local function usesOf(c, item)
+    local ft = item.fillTypeIndex
+    local list, users = {}, 0
+    for _, recipe in ipairs(c.recipes) do
+        for _, input in ipairs(recipe.inputs) do
+            if input.fillTypeIndex == ft and recipe.plant ~= item.plant then
+                users = users + 1
+                table.insert(list, {kind = T("prod_useProduction"), name = recipe.plant.name .. " (" .. recipe.name .. ")",
+                                    value = recipe.enabled and T("prod_perHour", F.formatVolumeShort(input.perHour * recipe.share)) or T("prod_status_inactive"),
+                                    color = recipe.enabled and "accent" or "faint"})
+            end
+        end
+    end
+    for _, barn in ipairs(c.barns) do
+        local eats = false
+        if barn.food ~= nil then
+            for _, group in ipairs(barn.food.groups) do
+                for _, f in ipairs(group.fillTypes or {}) do
+                    if f == ft then
+                        eats = true
+                    end
+                end
+            end
+        end
+        local beds = barn.straw ~= nil and barn.straw.needed and barn.straw.fillTypeIndex == ft
+        if eats or beds then
+            users = users + 1
+            table.insert(list, {kind = T("prod_useAnimals"), name = barn.name, value = barn.typeTitle, color = "accent"})
+        end
+    end
+    if item.isOutput then
+        table.insert(list, {kind = T("prod_useMode"), name = modeText(item.mode), color = FOProduction.MODE_COLOR[item.mode or "keep"]})
+    end
+    if FOMarket ~= nil and FOMarket.getBestStation ~= nil then
+        local best = FOMarket.getBestStation(ft)
+        if best ~= nil and best.name ~= nil then
+            table.insert(list, {kind = T("prod_useMarket"), name = tostring(best.name),
+                                value = type(best.price) == "number" and F.formatPrice(best.price) or nil, color = "good"})
+        end
+    end
+    return list, users
+end
+
+local function chainState(item, makers, elsewhere, users)
+    if item.isInput and not item.isOutput then
+        if makers > 0 then
+            return {text = T("prod_chainMade"), color = "good"}, 2
+        elseif elsewhere > 0.5 then
+            return {text = T("prod_chainStock"), color = "info"}, 1
+        end
+        return {text = T("prod_chainBuy"), color = "warn"}, 0
+    end
+    if users > 0 then
+        return {text = T("prod_chainUsed"), color = "accent"}, 3
+    end
+    return {text = T("prod_chainSell"), color = "dim"}, 4
+end
+
+local function linkText(parts)
+    local names = {}
+    for i = 1, math.min(#parts, 3) do
+        table.insert(names, parts[i].short or parts[i].name)
+    end
+    if #parts > 3 then
+        table.insert(names, "+" .. (#parts - 3))
+    end
+    return #names > 0 and table.concat(names, ", ") or "-"
+end
+
+local function chainDetail(c, item)
+    if item == nil then
+        return nil
+    end
+    local lines = {}
+    local function add(line)
+        if #lines < 13 then
+            table.insert(lines, line)
+        end
+    end
+    add({label = T("prod_role"), value = roleText(item)})
+    add({label = T("prod_amount"), value = F.formatVolume(item.level)})
+    if item.isInput and item.usePerHour > 0 then
+        add({label = T("prod_usePerHour"), value = F.formatVolume(item.usePerHour, 1)})
+    end
+    if item.isOutput and item.makePerHour > 0 then
+        add({label = T("prod_makePerHour"), value = F.formatVolume(item.makePerHour, 1)})
+    end
+    local sources, makers, elsewhere = sourcesOf(c, item)
+    local uses, users = usesOf(c, item)
+    if item.isInput then
+        add({label = T("prod_comesFrom"), value = tostring(#sources), header = true})
+        if #sources == 0 then
+            add({label = T("prod_nothingMakes"), value = "", color = "warn"})
+        end
+        for _, s in ipairs(sources) do
+            add({label = s.kind .. ": " .. s.name, value = s.value or "", color = s.color})
+        end
+    end
+    if item.isOutput then
+        add({label = T("prod_goesTo"), value = tostring(#uses), header = true})
+        for _, u in ipairs(uses) do
+            add({label = u.kind .. ": " .. u.name, value = u.value or "", color = u.color})
+        end
+    end
+    local state = chainState(item, makers, elsewhere, users)
+    local notes
+    if item.isInput and makers == 0 then
+        notes = T("prod_chainNoteBuy", item.title)
+    elseif item.isOutput and users == 0 then
+        notes = T("prod_chainNoteSell", item.title)
+    else
+        notes = T("prod_chainNote")
+    end
+    return {
+        title = item.title,
+        sub = item.plant.name,
+        image = F.getFillTypeIcon(item.fillTypeIndex),
+        icon = "link",
+        badge = state,
+        lines = lines,
+        notes = notes,
+        actions = {
+            {text = T("prod_showPlant"), run = function(_, ctx) ctx.open("production", "plants", item.plant.key) end},
+            {text = T("prod_showGoods"), run = function(_, ctx) ctx.open("storage", "goods", tostring(item.fillTypeIndex)) end},
+            {text = T("prod_showForecast"), run = function(_, ctx) ctx.open("storage", "forecast", tostring(item.fillTypeIndex)) end},
+        },
+    }
+end
+
+local function buildChains(ctx)
+    local plants = FOProduction.getPlants()
+    ctx.state.filter = ctx.state.filter or 1
+    local filter = CHAIN_FILTERS[ctx.state.filter] or "all"
+    local c = chainContext(plants)
+    local rows, byKey = {}, {}
+    local inputs, made, bought, outputs, used = 0, 0, 0, 0, 0
+    for _, plant in ipairs(plants) do
+        for _, item in ipairs(plant.stock) do
+            if item.isInput or item.isOutput then
+                local sources, makers, elsewhere = sourcesOf(c, item)
+                local uses, users = usesOf(c, item)
+                local state, order = chainState(item, makers, elsewhere, users)
+                local isIn = item.isInput and not item.isOutput
+                if isIn then
+                    inputs = inputs + 1
+                    if makers > 0 then
+                        made = made + 1
+                    else
+                        bought = bought + 1
+                    end
+                else
+                    outputs = outputs + 1
+                    if users > 0 then
+                        used = used + 1
+                    end
+                end
+                local pass = filter == "all" or (filter == "inputs" and isIn) or (filter == "outputs" and not isIn)
+                    or (filter == "bought" and isIn and makers == 0)
+                if pass then
+                    byKey[item.key] = item
+                    table.insert(rows, {
+                        key = item.key,
+                        icon = fillIcon(item.fillTypeIndex, "link"),
+                        cells = {
+                            plant = {text = plant.name, color = "dim"},
+                            good = item.title,
+                            role = {text = roleText(item), color = isIn and "info" or "accent"},
+                            link = {text = (isIn and T("prod_fromShort") or T("prod_toShort")) .. " " .. linkText(isIn and sources or uses),
+                                    color = "text"},
+                            state = state,
+                        },
+                        sort = {plant = F.lower(plant.name) .. (isIn and "1" or "2") .. F.lower(item.title), good = F.lower(item.title),
+                                role = isIn and 1 or 2, link = isIn and makers or users, state = order},
+                    })
+                end
+            end
+        end
+    end
+    return {
+        kpis = {
+            {label = T("prod_kpiInputs"), value = tostring(inputs), sub = T("prod_kpiInputsSub", #plants), icon = "down", color = "info"},
+            {label = T("prod_kpiMade"), value = tostring(made), sub = T("prod_kpiMadeSub"), icon = "check", color = "good"},
+            {label = T("prod_kpiBought"), value = tostring(bought), sub = T("prod_kpiBoughtSub"), icon = bought > 0 and "warn" or "check",
+             color = bought > 0 and "warn" or "good"},
+            {label = T("prod_kpiOutputs"), value = tostring(outputs), sub = T("prod_kpiOutputsSub", used), icon = "up", color = "accent"},
+            {label = T("prod_kpiLoop"), value = outputs > 0 and F.formatPercent(used / outputs) or "-", sub = T("prod_kpiLoopSub"),
+             icon = "link", color = "violet", progress = outputs > 0 and used / outputs or 0},
+        },
+        columns = {
+            {key = "plant", title = T("prod_colPlant"), w = 160},
+            {key = "good", title = T("prod_colGood"), w = 140},
+            {key = "role", title = T("prod_colRole"), w = 90},
+            {key = "link", title = T("prod_colLink")},
+            {key = "state", title = T("prod_colChain"), w = 150, kind = "badge"},
+        },
+        rows = rows,
+        sort = {key = "plant"},
+        empty = #plants == 0 and T("prod_noPlants") or T("prod_noMatch"),
+        detail = function(row) return chainDetail(c, byKey[row.key]) end,
+        tabAction = {text = T("ui_filter", T("prod_filter_" .. filter)), run = function(cx)
+            cx.state.filter = cx.state.filter % #CHAIN_FILTERS + 1
+            return true
+        end},
+    }
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- analysis: the server's daily production counts (FOSnapshots): made and used per day, running time, profit trend
+---------------------------------------------------------------------------------------------------------------------
+
+local ANALYSIS_MODES = {"table", "value", "profit"}
+
+-- every recipe over the recorded days, per 24 in-game hours
+local function analyse(snaps)
+    local list, byKey = {}, {}
+    for index, snap in ipairs(snaps) do
+        for _, r in ipairs(snap.recipes) do
+            local a = byKey[r.key]
+            if a == nil then
+                a = {key = r.key, name = r.name, plant = r.plant, main = r.main, days = 0, run = 0, on = 0, value = 0, inputValue = 0,
+                     costs = 0, outputs = {}, inputs = {}, series = {}, first = index}
+                byKey[r.key] = a
+                table.insert(list, a)
+            end
+            local k = snap.perDay
+            a.name, a.plant = r.name, r.plant
+            a.days = a.days + 1
+            a.run = a.run + r.runMinutes * k
+            a.on = a.on + r.onMinutes * k
+            a.value = a.value + r.value * k
+            a.inputValue = a.inputValue + r.inputValue * k
+            a.costs = a.costs + r.costs * k
+            for _, out in ipairs(r.outputs) do
+                a.outputs[out.name] = a.outputs[out.name] or {name = out.name, fillTypeIndex = out.fillTypeIndex, liters = 0}
+                a.outputs[out.name].liters = a.outputs[out.name].liters + out.liters * k
+            end
+            for _, inp in ipairs(r.inputs) do
+                a.inputs[inp.name] = a.inputs[inp.name] or {name = inp.name, fillTypeIndex = inp.fillTypeIndex, liters = 0}
+                a.inputs[inp.name].liters = a.inputs[inp.name].liters + inp.liters * k
+            end
+            table.insert(a.series, {snap = snap, profit = (r.value - r.inputValue - r.costs) * k, run = r.runMinutes * k})
+        end
+    end
+    for _, a in ipairs(list) do
+        -- days since it first showed up (switched-off days count as idle)
+        local span = math.max(#snaps - a.first + 1, 1)
+        a.span = span
+        a.runShare = F.clamp(a.run / (span * 1440), 0, 1)
+        a.hoursPerDay = a.run / span / 60
+        a.profitPerDay = (a.value - a.inputValue - a.costs) / span
+        local outTotal, inTotal = 0, 0
+        for _, out in pairs(a.outputs) do
+            outTotal = outTotal + out.liters
+        end
+        for _, inp in pairs(a.inputs) do
+            inTotal = inTotal + inp.liters
+        end
+        a.outPerDay, a.inPerDay = outTotal / span, inTotal / span
+        -- trend: the newer half against the older half of its days
+        local n = #a.series
+        if n >= 4 then
+            local half = math.floor(n / 2)
+            local old, new = 0, 0
+            for i = 1, half do
+                old = old + a.series[i].profit
+            end
+            for i = n - half + 1, n do
+                new = new + a.series[i].profit
+            end
+            old, new = old / half, new / half
+            local scale = math.max(math.abs(old), math.abs(new), 1)
+            a.trend = (new - old) / scale
+        end
+    end
+    return list, byKey
+end
+
+local function trendBadge(trend)
+    if trend == nil then
+        return {text = T("prod_trendNew"), color = "faint"}
+    elseif trend > 0.1 then
+        return {text = T("prod_trendUp"), color = "good"}
+    elseif trend < -0.1 then
+        return {text = T("prod_trendDown"), color = "bad"}
+    end
+    return {text = T("prod_trendFlat"), color = "dim"}
+end
+
+local function perDayText(liters)
+    return T("prod_perDay", F.formatVolumeShort(liters))
+end
+
+local function analysisDetail(a)
+    if a == nil then
+        return nil
+    end
+    local lines = {}
+    local function add(line)
+        if #lines < 13 then
+            table.insert(lines, line)
+        end
+    end
+    add({label = T("prod_anaDays"), value = T("prod_anaDaysLine", a.days, a.span)})
+    add({label = T("prod_anaRunning"), value = T("prod_anaRunningLine", F.formatHours(a.hoursPerDay), F.formatPercent(a.runShare)),
+         bar = a.runShare, barColor = "good"})
+    add({label = T("prod_anaProfit"), value = T("prod_perDay", F.formatSignedMoney(a.profitPerDay)), color = moneyColor(a.profitPerDay)})
+    add({label = T("prod_outputs"), value = T("prod_anaPerDay"), header = true})
+    for _, out in pairs(a.outputs) do
+        add({label = out.fillTypeIndex ~= nil and F.getFillTypeTitle(out.fillTypeIndex) or out.name, value = perDayText(out.liters / a.span),
+             color = "good"})
+    end
+    add({label = T("prod_inputs"), value = T("prod_anaPerDay"), header = true})
+    for _, inp in pairs(a.inputs) do
+        add({label = inp.fillTypeIndex ~= nil and F.getFillTypeTitle(inp.fillTypeIndex) or inp.name, value = perDayText(inp.liters / a.span)})
+    end
+    local bars = {}
+    for _, point in ipairs(FOSnapshots.last(a.series, 12)) do
+        table.insert(bars, {value = point.profit, label = FOSnapshots.chartLabel(point.snap), color = point.profit >= 0 and "good" or "bad"})
+    end
+    return {
+        title = a.name,
+        sub = a.plant,
+        image = a.main ~= nil and g_fillTypeManager ~= nil and F.getFillTypeIcon(g_fillTypeManager:getFillTypeIndexByName(a.main)) or nil,
+        icon = "factory",
+        badge = trendBadge(a.trend),
+        lines = lines,
+        chart = #bars > 1 and {title = T("prod_anaChartMini"), bars = bars} or nil,
+        notes = T("prod_anaNote"),
+        actions = {
+            {text = T("prod_showRecipes"), run = function(_, ctx) ctx.open("production", "recipes", a.key) end},
+            {text = T("prod_showChart"), run = function(_, ctx)
+                ctx.state.mode = 2
+                return true
+            end},
+        },
+    }
+end
+
+local function buildAnalysis(ctx)
+    local snaps = FOSnapshots.getProduction()
+    local list, byKey = analyse(snaps)
+    ctx.state.mode = ctx.state.mode or 1
+    if ANALYSIS_MODES[ctx.state.mode] == nil then
+        ctx.state.mode = 1
+    end
+    local mode = ANALYSIS_MODES[ctx.state.mode]
+    local rows = {}
+    local totalProfit, totalRun, totalSpan, best = 0, 0, 0, nil
+    for _, a in ipairs(list) do
+        totalProfit = totalProfit + a.profitPerDay * a.span
+        totalRun = totalRun + a.run
+        totalSpan = totalSpan + a.span * 1440
+        if best == nil or a.profitPerDay > best.profitPerDay then
+            best = a
+        end
+        table.insert(rows, {
+            key = a.key,
+            icon = a.main ~= nil and g_fillTypeManager ~= nil and fillIcon(g_fillTypeManager:getFillTypeIndexByName(a.main)) or "factory",
+            cells = {
+                recipe = a.name,
+                plant = {text = a.plant, color = "dim"},
+                run = {value = a.runShare, text = T("prod_hoursDay", F.formatNumber(a.hoursPerDay, 1)), color = "good"},
+                out = perDayText(a.outPerDay),
+                inp = perDayText(a.inPerDay),
+                profit = {text = F.formatSignedMoney(a.profitPerDay), color = moneyColor(a.profitPerDay)},
+                trend = trendBadge(a.trend),
+            },
+            sort = {recipe = F.lower(a.name), plant = F.lower(a.plant), run = a.runShare, out = a.outPerDay, inp = a.inPerDay,
+                    profit = a.profitPerDay, trend = a.trend or -99},
+        })
+    end
+    local days = #snaps
+    local view = {
+        kpis = {
+            {label = T("prod_kpiAnaDays"), value = tostring(days), sub = days > 0 and T("prod_kpiAnaSince", FOSnapshots.dayLabel(snaps[1]))
+                or T("prod_kpiAnaNone"), icon = "calendar", color = "accent"},
+            {label = T("prod_kpiAnaProfit"), value = F.formatSignedMoney(totalProfit), sub = T("prod_kpiAnaProfitSub"), icon = "coins",
+             color = moneyColor(totalProfit)},
+            {label = T("prod_kpiAnaPerDay"), value = days > 0 and F.formatSignedMoney(totalProfit / days) or "-", sub = T("prod_kpiAnaPerDaySub"),
+             icon = "up", color = moneyColor(totalProfit)},
+            {label = T("prod_kpiBest"), value = best ~= nil and T("prod_perDay", F.formatSignedMoney(best.profitPerDay)) or "-",
+             sub = best ~= nil and best.name or T("prod_noneShort"), icon = "star", color = "accent"},
+            {label = T("prod_kpiAnaRun"), value = totalSpan > 0 and F.formatPercent(totalRun / totalSpan) or "-", sub = T("prod_kpiAnaRunSub"),
+             icon = "clock", color = "good", progress = totalSpan > 0 and totalRun / totalSpan or 0},
+        },
+        columns = {
+            {key = "recipe", title = T("prod_colRecipe"), w = 150},
+            {key = "plant", title = T("prod_colPlant"), w = 140},
+            {key = "run", title = T("prod_colRun"), w = 140, kind = "bar"},
+            {key = "out", title = T("prod_colOutDay")},
+            {key = "inp", title = T("prod_colInDay"), w = 110, align = "right"},
+            {key = "profit", title = T("prod_colProfitDay"), w = 110, align = "right"},
+            {key = "trend", title = T("prod_colTrend"), w = 90, kind = "badge"},
+        },
+        rows = rows,
+        sort = {key = "profit", desc = true},
+        empty = T("prod_anaEmpty"),
+        summary = days == 0 and {title = T("tab_production_analysis"), sub = T("prod_anaEmptyTitle"), icon = "calendar",
+                                 notes = T("prod_anaEmpty")} or nil,
+        detail = function(row) return analysisDetail(byKey[row.key]) end,
+    }
+    if mode ~= "table" and days > 0 then
+        local bars = {}
+        for _, snap in ipairs(FOSnapshots.last(snaps, 24)) do
+            local k = snap.perDay
+            if mode == "profit" then
+                local profit = snap.profit * k
+                table.insert(bars, {value = profit, label = FOSnapshots.chartLabel(snap), color = profit >= 0 and "good" or "bad",
+                                    text = F.formatNumber(profit, 0)})
+            else
+                table.insert(bars, {value = snap.value * k, value2 = snap.costs * k, label = FOSnapshots.chartLabel(snap),
+                                    color = "good", color2 = "bad"})
+            end
+        end
+        view.main = "chart"
+        view.chart = {title = T("prod_anaChart_" .. mode), legend = T("prod_anaLegend_" .. mode), bars = bars,
+                      format = function(v) return F.formatMoney(v) end}
+        view.detail = nil
+        view.summary = {title = T("tab_production_analysis"), sub = T("prod_anaChart_" .. mode), icon = "coins", notes = T("prod_anaNote")}
+    end
+    view.tabAction = {text = T("prod_anaView", T("prod_anaMode_" .. mode)), run = function(c)
+        c.state.mode = (c.state.mode or 1) % #ANALYSIS_MODES + 1
+        return true
+    end}
+    return view
+end
+
 FarmOps.registerModule({
     id = "production",
     tabs = {
@@ -682,5 +1196,7 @@ FarmOps.registerModule({
         {id = "recipes", build = buildRecipes},
         {id = "stock", build = buildStock},
         {id = "profit", build = buildProfit},
+        {id = "chains", build = buildChains},
+        {id = "analysis", build = buildAnalysis},
     },
 })

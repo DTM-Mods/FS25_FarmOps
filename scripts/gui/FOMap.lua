@@ -3,12 +3,26 @@
 --      IngameMap.mapExtensionOffsetX / mapExtensionScaleFactor),
 --   2. a data layer from our own MapOverlayGenerator (the class the game's map menu uses): crops, growth, soil or
 --      farmlands; its legend comes from the generator's display lists and can switch single entries off,
---   3. markers: field numbers (own fields bright), the selected field, own machines, the player, own map pins.
+--   3. our own density overlays (FOMapLayers): a Precision Farming layer, the ownership tint, the filter veil,
+--   4. field borders / numbers / areas, "needs attention" and "active work" marks, markers (buildings, ...), own
+--      machines, pins, shapes (a drawing tool, the measure tool), the player, a scale bar and a north arrow.
 -- Clicking the map picks the field (or pin) under the mouse; the map view decides which row that selects.
 --
 -- view.map = {layer = "crops" | "growth" | "soil" | "farmlands" | "none", fields = "own" | "all" | false,
 --             vehicles = bool, pins = {{x, z, text, color}}, selectedFieldId, filter = {[legend index] = false},
---             pick = function(x, z) -> rowKey | nil, legendTitle, legend (filled by FOMap.legendFor)}
+--             pick = function(x, z) -> rowKey | nil, legendTitle, legend (filled by FOMap.legendFor),
+--             onClick = function(x, z, ctx) -> true (rebuild) | rowKey, shapes = {{points, color, closed, label, vertices}},
+--             -- newer keys (all optional; without `overlays` the fields are drawn as before):
+--             overlays = {borders, numbers, areas, ownership, attention, active = bool} (FOMapLayers.getOverlays()),
+--             fieldList = {info, ...} (the fields the filter shows), labelsAll = bool (label other farms' fields too),
+--             pfLayer = "ph" | "nitrogen" | "soilType" | "yield" | "samples", veil = bool (darken filtered-out land),
+--             markers = {{key, x, z, icon, color, label, own}}}
+--
+-- Engine API: Overlay.new / setUVs / setPosition / setDimension / setColor / render (VS gui/base/Overlay.lua:39-234),
+-- renderOverlay / setOverlayUVs (scriptBinding.xml; the UV order bottom-left, top-left, bottom-right, top-right is the
+-- documented one), renderText / setTextAlignment / setTextBold / setTextColor (scriptBinding.xml),
+-- MapOverlayGenerator (VS gui/base/MapOverlayGenerator.lua), field:getPolygonPoints (VS FieldManager.lua:138).
+-- Unverified in game: the orientation of the picture and layer UVs (north up is assumed: world -z at the top).
 
 FOMap = {}
 FOMap.generator = nil
@@ -16,6 +30,7 @@ FOMap.overlayId = nil
 FOMap.overlayKey = nil
 FOMap.busy = false
 FOMap.REGEN_INTERVAL = 30000
+FOMap.cells = {}
 
 local function ingameMap()
     local hud = g_currentMission ~= nil and g_currentMission.hud or nil
@@ -44,7 +59,7 @@ function FOMap.getPicture()
         return nil
     end
     FOMap.picture = Overlay.new(filename, 0, 0, 1, 1)
-    return overlay
+    return FOMap.picture
 end
 
 function FOMap.getGenerator()
@@ -71,7 +86,7 @@ local function colorArray(c)
         local r, g, b = c:unpack()
         return {r, g, b}
     end
-    if type(c[1]) == "table" or (type(c[1]) == "table" and c[1].unpack ~= nil) then
+    if type(c[1]) == "table" then
         return colorArray(c[#c])
     end
     return {c[1] or 1, c[2] or 1, c[3] or 1}
@@ -202,6 +217,9 @@ function FOMap.update(dt)
     if gen ~= nil and FOMap.busy and gen.checkOverlayFinished ~= nil then
         gen:checkOverlayFinished()
     end
+    if FOMapLayers ~= nil and FOMapLayers.update ~= nil then
+        FOMapLayers.update()
+    end
 end
 
 ---------------------------------------------------------------------------------------------------------------------
@@ -255,19 +273,24 @@ function FOMap.focus(x, z, zoomIndex)
         return
     end
     if zoomIndex ~= nil and FOMap.zoomIndex < zoomIndex then
-        FOMap.zoomIndex = zoomIndex
+        FOMap.zoomIndex = math.min(zoomIndex, #FOMap.ZOOMS)
     end
     FOMap.centerX, FOMap.centerZ = x, z
     clampCenter()
 end
 
+-- metres per screen pixel (of a 1080 px high screen) at the current zoom, for an area of hPx pixels height
+local function metersPerPx(area)
+    local hPx = area.absSize[2] * (g_screenHeight or 1080)
+    return FOMap.getWorldSize() / (math.max(hPx, 1) * FOMap.getZoom())
+end
+
 -- the world window of the area: x0, z0 (top left, north), visible width and height in metres
 local function window(area)
-    local size = FOMap.getWorldSize()
     local wPx = area.absSize[1] * (g_screenWidth or 1920)
     local hPx = area.absSize[2] * (g_screenHeight or 1080)
-    local metersPerPx = size / (math.max(hPx, 1) * FOMap.getZoom())
-    local visW, visH = wPx * metersPerPx, hPx * metersPerPx
+    local mpp = metersPerPx(area)
+    local visW, visH = wPx * mpp, hPx * mpp
     return FOMap.centerX - visW / 2, FOMap.centerZ - visH / 2, visW, visH
 end
 
@@ -296,44 +319,72 @@ local function inside(area, sx, sy, margin)
 end
 
 ---------------------------------------------------------------------------------------------------------------------
--- Drawing
+-- Drawing primitives: any cell of our sheet as a small overlay, text with a shadow
 ---------------------------------------------------------------------------------------------------------------------
 
-local function getDot()
-    if FOMap.dot == nil and Overlay ~= nil and FOScreen ~= nil then
-        local overlay = Overlay.new(FarmOps.MOD_DIR .. FOScreen.SHEET, 0, 0, 1, 1)
-        -- the "circle" cell (3rd cell of the first row)
-        local c, inset, size = FOScreen.CELL, FOScreen.INSET, FOScreen.SHEET_SIZE
-        if overlay.setUVs ~= nil and GuiUtils ~= nil then
-            overlay:setUVs(GuiUtils.getUVs({2 * c + inset, inset, c - 2 * inset, c - 2 * inset}, {size, size}))
-        end
-        FOMap.dot = overlay
+local cellIndex = nil
+
+-- an Overlay showing one cell of gui/farmOps_ui.dds (FOLayout.CELLS order, 8 per row)
+local function getCell(name)
+    local overlay = FOMap.cells[name]
+    if overlay ~= nil then
+        return overlay
     end
-    return FOMap.dot
+    if Overlay == nil or FOScreen == nil or FOLayout == nil then
+        return nil
+    end
+    if cellIndex == nil then
+        cellIndex = {}
+        for i, cell in ipairs(FOLayout.CELLS) do
+            cellIndex[cell] = i
+        end
+    end
+    local i = cellIndex[name]
+    if i == nil then
+        return nil
+    end
+    overlay = Overlay.new(FarmOps.MOD_DIR .. FOScreen.SHEET, 0, 0, 1, 1)
+    local col, row = (i - 1) % 8, math.floor((i - 1) / 8)
+    local c, inset, size = FOScreen.CELL, FOScreen.INSET, FOScreen.SHEET_SIZE
+    if overlay.setUVs ~= nil and GuiUtils ~= nil then
+        overlay:setUVs(GuiUtils.getUVs({col * c + inset, row * c + inset, c - 2 * inset, c - 2 * inset}, {size, size}))
+    end
+    FOMap.cells[name] = overlay
+    return overlay
+end
+
+-- a sheet cell centred on x, y
+local function drawCell(name, x, y, w, h, r, g, b, a)
+    local overlay = getCell(name)
+    if overlay == nil then
+        return
+    end
+    overlay:setPosition(x - w / 2, y - h / 2)
+    overlay:setDimension(w, h)
+    overlay:setColor(r, g, b, a)
+    overlay:render()
 end
 
 local function drawDot(x, y, w, h, r, g, b, a)
-    local dot = getDot()
-    if dot == nil then
-        return
-    end
-    dot:setPosition(x - w / 2, y - h / 2)
-    dot:setDimension(w, h)
-    dot:setColor(r, g, b, a)
-    dot:render()
+    drawCell("circle", x, y, w, h, r, g, b, a)
+end
+
+-- a filled rectangle, x / y = bottom left
+local function drawRect(x, y, w, h, r, g, b, a)
+    drawCell("solid", x + w / 2, y + h / 2, w, h, r, g, b, a)
 end
 
 local function drawLabel(x, y, size, text, r, g, b, a, bold)
-    if renderText == nil then
+    if renderText == nil or text == nil then
         return
     end
     setTextAlignment(RenderText.ALIGN_CENTER)
     setTextBold(bold == true)
     -- a dark shadow, then the text
     setTextColor(0, 0, 0, 0.75 * (a or 1))
-    renderText(x + size * 0.06, y - size * 0.42, size, text)
+    renderText(x + size * 0.06, y - size * 0.42, size, tostring(text))
     setTextColor(r, g, b, a or 1)
-    renderText(x, y - size * 0.35, size, text)
+    renderText(x, y - size * 0.35, size, tostring(text))
 end
 
 local function resetText()
@@ -344,44 +395,48 @@ local function resetText()
     end
 end
 
--- the corner points of a field (world x, z), read once
-FOMap.outlines = {}
-local function outlineOf(info)
-    local points = FOMap.outlines[info.id]
-    if points == nil then
-        points = {}
-        local field = info.field
-        local nodes = field ~= nil and field.getPolygonPoints ~= nil and field:getPolygonPoints() or {}
-        for _, node in ipairs(nodes) do
-            local x, _, z = getWorldTranslation(node)
-            table.insert(points, {x, z})
-        end
-        FOMap.outlines[info.id] = points
+-- the outlines of a field: {{{x, z}, ...}, ...} (game fields: read once; drawn fields: their polygon; merged fields:
+-- one per member), FOMapLayers keeps them
+local function outlinesOf(info)
+    if FOMapLayers ~= nil and FOMapLayers.outlinesOf ~= nil then
+        return FOMapLayers.outlinesOf(info)
     end
-    return points
+    return {}
+end
+FOMap.outlinesOf = outlinesOf
+
+-- a dotted line along points; dot = px size of a dot, step = px between dots
+local function drawDotted(area, points, closed, px, py, dot, step, r, g, b, a, shadow)
+    local n = #points
+    if n < 2 then
+        return
+    end
+    local last = closed and n or n - 1
+    for i = 1, last do
+        local p, q = points[i], points[i % n + 1]
+        local sx1, sy1 = toScreen(area, p[1], p[2])
+        local sx2, sy2 = toScreen(area, q[1], q[2])
+        local dx, dy = sx2 - sx1, (sy2 - sy1) * (px / py)
+        local length = math.sqrt(dx * dx + dy * dy)
+        local count = math.min(400, math.max(1, math.floor(length / (step * px))))
+        for k = 0, count - 1 do
+            local t = k / count
+            local x, y = sx1 + (sx2 - sx1) * t, sy1 + (sy2 - sy1) * t
+            if inside(area, x, y) then
+                if shadow then
+                    drawDot(x, y, (dot + 2) * px, (dot + 2) * py, 0, 0, 0, 0.6 * a)
+                end
+                drawDot(x, y, dot * px, dot * py, r, g, b, a)
+            end
+        end
+    end
 end
 
 -- a dotted line round the selected field
 local function drawOutline(area, info, px, py, r, g, b)
-    local points = outlineOf(info)
-    if #points < 3 then
-        return
-    end
-    local step = 7 * px
-    for i = 1, #points do
-        local a, c = points[i], points[i % #points + 1]
-        local sx1, sy1 = toScreen(area, a[1], a[2])
-        local sx2, sy2 = toScreen(area, c[1], c[2])
-        local dx, dy = sx2 - sx1, (sy2 - sy1) * (px / py)
-        local length = math.sqrt(dx * dx + dy * dy)
-        local n = math.min(400, math.max(1, math.floor(length / step)))
-        for k = 0, n - 1 do
-            local t = k / n
-            local x, y = sx1 + (sx2 - sx1) * t, sy1 + (sy2 - sy1) * t
-            if inside(area, x, y) then
-                drawDot(x, y, 6 * px, 6 * py, 0, 0, 0, 0.6)
-                drawDot(x, y, 4 * px, 4 * py, r, g, b, 1)
-            end
+    for _, points in ipairs(outlinesOf(info)) do
+        if #points >= 3 then
+            drawDotted(area, points, true, px, py, 4, 7, r, g, b, 1, true)
         end
     end
 end
@@ -406,8 +461,11 @@ local function drawPicture(area, picture)
     picture:render()
 end
 
--- the data layer covers the terrain only: draw the part of the terrain inside the window
+-- a data layer covers the terrain only: draw the part of the terrain inside the window
 local function drawLayer(area, overlayId)
+    if overlayId == nil or renderOverlay == nil then
+        return
+    end
     local size = FOMap.getWorldSize()
     local half = size / 2
     local x0, z0, visW, visH = window(area)
@@ -425,82 +483,171 @@ local function drawLayer(area, overlayId)
     end
     renderOverlay(overlayId, sx0, syBottom, sx1 - sx0, syTop - syBottom)
 end
+FOMap.drawLayer = drawLayer
 
-function FOMap.draw(screen, area, mapView)
-    if area == nil or area.absPosition == nil or mapView == nil then
-        return
-    end
-    local ax, ay = area.absPosition[1], area.absPosition[2]
-    local w, h = area.absSize[1], area.absSize[2]
-    local picture = FOMap.getPicture()
-    if picture ~= nil then
-        drawPicture(area, picture)
-    end
-    FOMap.requestLayer(mapView.layer, mapView.filter)
-    if FOMap.overlayId ~= nil and FOMap.overlayKey ~= nil and mapView.layer ~= "none" and renderOverlay ~= nil
-        and string.sub(FOMap.overlayKey, 1, #mapView.layer) == mapView.layer then
-        drawLayer(area, FOMap.overlayId)
-    end
-    local px = screen.pxX or (1 / 1920)
-    local py = screen.pxY or (1 / 1080)
-    -- the selected row decides what is highlighted (rows of map views carry fieldId / vehicle / pin)
-    local row = screen.row
-    local selectedFieldId = row ~= nil and row.fieldId or mapView.selectedFieldId
-    local selectedVehicle = row ~= nil and row.vehicle or nil
-    local selectedPin = row ~= nil and row.pin or nil
+---------------------------------------------------------------------------------------------------------------------
+-- Fields, markers, machines, pins, shapes
+---------------------------------------------------------------------------------------------------------------------
+
+-- the older field drawing (views without `overlays`): numbers of own fields, the selected field outlined
+local function drawFieldsSimple(area, mapView, selectedFieldId, px, py)
     local ar, ag, ab = FarmOps.getColor("accent")
-    -- field numbers, the selected field outlined
-    if mapView.fields ~= false then
-        local textSize = (FOMap.getZoom() >= 3 and 15 or 13) * py
-        for _, info in ipairs(FOFields.getAll()) do
-            if info.x ~= nil and (info.isOwn or mapView.fields == "all" or info.id == selectedFieldId) then
-                local sx, sy = toScreen(area, info.x, info.z)
-                local selected = info.id == selectedFieldId
+    local textSize = (FOMap.getZoom() >= 3 and 15 or 13) * py
+    for _, info in ipairs(FOFields.getAll()) do
+        if info.x ~= nil and (info.isOwn or mapView.fields == "all" or info.id == selectedFieldId) then
+            local sx, sy = toScreen(area, info.x, info.z)
+            local selected = info.id == selectedFieldId
+            if selected then
+                drawOutline(area, info, px, py, ar, ag, ab)
+            end
+            if inside(area, sx, sy) then
                 if selected then
-                    drawOutline(area, info, px, py, ar, ag, ab)
+                    drawDot(sx, sy, 30 * px, 30 * py, ar, ag, ab, 0.95)
+                    drawLabel(sx, sy, 15 * py, info.name, 1, 1, 1, 1, true)
+                elseif info.isOwn then
+                    drawLabel(sx, sy, textSize, info.name, 1, 1, 1, 1, true)
+                else
+                    drawLabel(sx, sy, textSize * 0.85, info.name, 0.85, 0.85, 0.85, 0.6, false)
                 end
-                if inside(area, sx, sy) then
-                    if selected then
-                        drawDot(sx, sy, 30 * px, 30 * py, ar, ag, ab, 0.95)
-                        drawLabel(sx, sy, 15 * py, info.name, 1, 1, 1, 1, true)
-                    elseif info.isOwn then
-                        drawLabel(sx, sy, textSize, info.name, 1, 1, 1, 1, true)
+            end
+        end
+    end
+end
+
+-- a small round badge with a sheet icon (marks and markers)
+local function drawBadge(sx, sy, size, icon, role, px, py, alpha)
+    local r, g, b = FarmOps.getColor(role or "accent")
+    drawDot(sx, sy, (size + 4) * px, (size + 4) * py, 0, 0, 0, 0.72 * (alpha or 1))
+    drawCell(icon or "circle", sx, sy, size * px, size * py, r, g, b, alpha or 1)
+end
+
+-- the fields with the overlay switches: borders, numbers, areas, marks
+local function drawFields(area, mapView, selectedFieldId, px, py)
+    local overlays = mapView.overlays
+    local zoom = FOMap.getZoom()
+    local fields = mapView.fieldList or FOFields.getAll()
+    local ar, ag, ab = FarmOps.getColor("accent")
+    local active = {}
+    if overlays.active and FOMapLayers ~= nil then
+        active = FOMapLayers.getActiveWork().byField
+    end
+    local selectedInfo = nil
+    -- borders first (under the labels)
+    for _, info in ipairs(fields) do
+        if info.id == selectedFieldId then
+            selectedInfo = info
+        elseif overlays.borders and (info.isOwn or mapView.labelsAll or zoom >= 2) then
+            for _, points in ipairs(outlinesOf(info)) do
+                if #points >= 3 then
+                    if info.isOwn then
+                        drawDotted(area, points, true, px, py, 2.5, 6, 1, 1, 1, 0.85, false)
                     else
-                        drawLabel(sx, sy, textSize * 0.85, info.name, 0.85, 0.85, 0.85, 0.6, false)
+                        drawDotted(area, points, true, px, py, 2, 7, 0.8, 0.8, 0.8, 0.5, false)
                     end
                 end
             end
         end
     end
-    -- own machines
-    if mapView.vehicles then
-        local farmId = FarmOps.getFarmId()
-        for _, vehicle in ipairs(FOData.getVehicles()) do
-            if vehicle.rootNode ~= nil and vehicle.getOwnerFarmId ~= nil and vehicle:getOwnerFarmId() == farmId
-                and vehicle.spec_pallet == nil and (vehicle.getAttacherVehicle == nil or vehicle:getAttacherVehicle() == nil) then
-                local x, _, z = getWorldTranslation(vehicle.rootNode)
-                local sx, sy = toScreen(area, x, z)
-                if inside(area, sx, sy) then
-                    local role = "dim"
-                    if vehicle.getIsAIActive ~= nil and vehicle:getIsAIActive() then
-                        role = "good"
-                    elseif vehicle.getIsControlled ~= nil and vehicle:getIsControlled() then
-                        role = "info"
+    if selectedInfo == nil and selectedFieldId ~= nil and FOFields.byId ~= nil then
+        selectedInfo = FOFields.byId(selectedFieldId)
+    end
+    if selectedInfo ~= nil then
+        drawOutline(area, selectedInfo, px, py, ar, ag, ab)
+    end
+    local textSize = (zoom >= 3 and 15 or 13) * py
+    for _, info in ipairs(fields) do
+        if info.x ~= nil then
+            local sx, sy = toScreen(area, info.x, info.z)
+            local selected = info.id == selectedFieldId
+            if inside(area, sx, sy) then
+                local labelled = selected or (overlays.numbers and (info.isOwn or mapView.labelsAll or zoom >= 2))
+                -- a label colour / text the farm gave the field (field areas)
+                local lr, lg, lb = 1, 1, 1
+                if info.labelColor ~= nil and info.labelColor ~= "" then
+                    lr, lg, lb = FarmOps.getColor(info.labelColor)
+                end
+                local below = 0
+                if selected then
+                    drawDot(sx, sy, 30 * px, 30 * py, ar, ag, ab, 0.95)
+                    drawLabel(sx, sy, 15 * py, info.name, 1, 1, 1, 1, true)
+                elseif labelled and info.isOwn then
+                    drawLabel(sx, sy, textSize, info.name, lr, lg, lb, 1, true)
+                elseif labelled then
+                    drawLabel(sx, sy, textSize * 0.85, info.name, 0.85, 0.85, 0.85, 0.65, false)
+                end
+                if labelled and info.label ~= nil and info.label ~= "" then
+                    below = below + 14
+                    drawLabel(sx, sy - below * py, 11 * py, info.label, lr, lg, lb, 0.95, true)
+                end
+                if overlays.areas and labelled and info.areaHa ~= nil then
+                    below = below + 14
+                    drawLabel(sx, sy - below * py, 11 * py, FarmOps.formatArea(info.areaHa, 1), 0.95, 0.95, 0.95, 0.9, false)
+                end
+                -- marks left and right of the number (its width estimated from the characters)
+                local half = math.max(selected and 15 or 8, string.len(tostring(info.name or "")) * 4.5) + 12
+                local need = overlays.attention and FOMapLayers ~= nil and FOMapLayers.urgentNeed(info) or nil
+                if need ~= nil then
+                    drawBadge(sx + half * px, sy, 13, "warn", "warn", px, py)
+                    if zoom >= 3 or selected then
+                        drawLabel(sx, sy + 20 * py, 11 * py, FOFields.needText(need), 1, 0.85, 0.4, 1, false)
                     end
-                    local selected = selectedVehicle ~= nil and selectedVehicle == vehicle
-                    local r, g, b = FarmOps.getColor(selected and "accent" or role)
-                    local size = selected and 18 or 11
-                    drawDot(sx, sy, size * px, size * py, 0, 0, 0, 0.7)
-                    drawDot(sx, sy, (size - 4) * px, (size - 4) * py, r, g, b, 1)
-                    if selected and vehicle.getFullName ~= nil then
-                        drawLabel(sx, sy + 20 * py, 13 * py, vehicle:getFullName(), 1, 1, 1, 1, true)
-                    end
+                end
+                if active[info.id] ~= nil then
+                    drawBadge(sx - half * px, sy, 13, "work", "good", px, py)
                 end
             end
         end
     end
-    -- own pins
-    for _, pin in ipairs(mapView.pins or {}) do
+end
+
+-- markers: {{key, x, z, icon, color, label, own}}; the selected row's marker is bigger and named
+local function drawMarkers(area, markers, selectedKey, px, py)
+    local zoom = FOMap.getZoom()
+    for _, marker in ipairs(markers or {}) do
+        if marker.x ~= nil then
+            local sx, sy = toScreen(area, marker.x, marker.z)
+            if inside(area, sx, sy) then
+                local selected = selectedKey ~= nil and marker.key == selectedKey
+                local size = selected and 20 or (marker.own and 15 or 12)
+                drawBadge(sx, sy, size, marker.icon, selected and "accent" or marker.color, px, py, marker.own == false and 0.85 or 1)
+                if marker.label ~= nil and (selected or zoom >= 4 or (zoom >= 3 and marker.own)) then
+                    drawLabel(sx, sy + (size + 6) * py, (selected and 13 or 11) * py, marker.label, 1, 1, 1, selected and 1 or 0.85,
+                        selected)
+                end
+            end
+        end
+    end
+end
+
+local function drawVehicles(area, selectedVehicle, px, py)
+    local farmId = FarmOps.getFarmId()
+    for _, vehicle in ipairs(FOData.getVehicles()) do
+        if vehicle.rootNode ~= nil and vehicle.getOwnerFarmId ~= nil and vehicle:getOwnerFarmId() == farmId
+            and vehicle.spec_pallet == nil and (vehicle.getAttacherVehicle == nil or vehicle:getAttacherVehicle() == nil) then
+            local x, _, z = getWorldTranslation(vehicle.rootNode)
+            local sx, sy = toScreen(area, x, z)
+            if inside(area, sx, sy) then
+                local role = "dim"
+                if vehicle.getIsAIActive ~= nil and vehicle:getIsAIActive() then
+                    role = "good"
+                elseif vehicle.getIsControlled ~= nil and vehicle:getIsControlled() then
+                    role = "info"
+                end
+                local selected = selectedVehicle ~= nil and selectedVehicle == vehicle
+                local r, g, b = FarmOps.getColor(selected and "accent" or role)
+                local size = selected and 18 or 11
+                drawDot(sx, sy, size * px, size * py, 0, 0, 0, 0.7)
+                drawDot(sx, sy, (size - 4) * px, (size - 4) * py, r, g, b, 1)
+                if selected and vehicle.getFullName ~= nil then
+                    drawLabel(sx, sy + 20 * py, 13 * py, vehicle:getFullName(), 1, 1, 1, 1, true)
+                end
+            end
+        end
+    end
+end
+
+local function drawPins(area, pins, selectedPin, px, py)
+    for _, pin in ipairs(pins or {}) do
         local sx, sy = toScreen(area, pin.x, pin.z)
         if inside(area, sx, sy) then
             local r, g, b = FarmOps.getColor(pin.color or "info")
@@ -513,26 +660,15 @@ function FOMap.draw(screen, area, mapView)
             end
         end
     end
-    -- shapes of the view: {{points = {{x, z}, ...}, color = role, closed = bool, label = text, vertices = bool}, ...}
-    for _, shape in ipairs(mapView.shapes or {}) do
+end
+
+-- shapes of the view: {{points = {{x, z}, ...}, color = role, closed = bool, label = text, vertices = bool}, ...}
+local function drawShapes(area, shapes, px, py)
+    for _, shape in ipairs(shapes or {}) do
         local points = shape.points or {}
         local r, g, b = FarmOps.getColor(shape.color or "accent")
         local n = #points
-        local last = shape.closed and n or n - 1
-        for i = 1, last do
-            local a, c = points[i], points[i % n + 1]
-            local sx1, sy1 = toScreen(area, a[1], a[2])
-            local sx2, sy2 = toScreen(area, c[1], c[2])
-            local dx, dy = sx2 - sx1, (sy2 - sy1) * (px / py)
-            local steps = math.min(400, math.max(1, math.floor(math.sqrt(dx * dx + dy * dy) / (7 * px))))
-            for k = 0, steps - 1 do
-                local t = k / steps
-                local qx, qy = sx1 + (sx2 - sx1) * t, sy1 + (sy2 - sy1) * t
-                if inside(area, qx, qy) then
-                    drawDot(qx, qy, 5 * px, 5 * py, r, g, b, 1)
-                end
-            end
-        end
+        drawDotted(area, points, shape.closed == true, px, py, 5, 7, r, g, b, 1, false)
         if shape.vertices ~= false then
             for _, point in ipairs(points) do
                 local sx, sy = toScreen(area, point[1], point[2])
@@ -553,6 +689,96 @@ function FOMap.draw(screen, area, mapView)
             end
         end
     end
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- Scale bar and north arrow
+---------------------------------------------------------------------------------------------------------------------
+
+FOMap.SCALE_STEPS = {5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000}
+
+-- the bar length in metres and pixels for a bar of at most maxPx pixels
+function FOMap.scaleBar(area, maxPx)
+    local mpp = metersPerPx(area)
+    local best = FOMap.SCALE_STEPS[1]
+    for _, m in ipairs(FOMap.SCALE_STEPS) do
+        if m / mpp <= maxPx then
+            best = m
+        end
+    end
+    return best, best / mpp
+end
+
+local function drawScale(area, px, py)
+    local ax, ay = area.absPosition[1], area.absPosition[2]
+    local h = area.absSize[2]
+    local meters, barPx = FOMap.scaleBar(area, 140)
+    local x, y = ax + 16 * px, ay + h - 30 * py
+    local w = barPx * px
+    -- a dark plate, the bar with end ticks, the length above
+    drawRect(x - 8 * px, y - 8 * py, w + 16 * px, 30 * py, 0, 0, 0, 0.45)
+    drawRect(x, y, w, 3 * py, 1, 1, 1, 0.95)
+    drawRect(x, y, 2 * px, 8 * py, 1, 1, 1, 0.95)
+    drawRect(x + w - 2 * px, y, 2 * px, 8 * py, 1, 1, 1, 0.95)
+    drawRect(x + w / 2 - 1 * px, y, 2 * px, 5 * py, 1, 1, 1, 0.8)
+    local text = meters >= 1000 and string.format("%s km", FarmOps.formatNumber(meters / 1000, meters % 1000 == 0 and 0 or 1))
+        or string.format("%d m", meters)
+    drawLabel(x + w / 2, y + 14 * py, 11 * py, text, 1, 1, 1, 0.95, false)
+    -- the north arrow in the top right corner (north = up: world -z is at the top of the picture)
+    local nx, ny = ax + area.absSize[1] - 26 * px, ay + h - 30 * py
+    drawDot(nx, ny, 34 * px, 34 * py, 0, 0, 0, 0.45)
+    drawCell("up", nx, ny + 5 * py, 14 * px, 14 * py, 1, 1, 1, 0.95)
+    drawLabel(nx, ny - 7 * py, 11 * py, FarmOps.text("map_north"), 1, 1, 1, 0.95, true)
+end
+
+---------------------------------------------------------------------------------------------------------------------
+
+function FOMap.draw(screen, area, mapView)
+    if area == nil or area.absPosition == nil or mapView == nil then
+        return
+    end
+    local ax, ay = area.absPosition[1], area.absPosition[2]
+    local w, h = area.absSize[1], area.absSize[2]
+    local picture = FOMap.getPicture()
+    if picture ~= nil then
+        drawPicture(area, picture)
+    end
+    FOMap.requestLayer(mapView.layer, mapView.filter)
+    if FOMap.overlayId ~= nil and FOMap.overlayKey ~= nil and mapView.layer ~= nil and mapView.layer ~= "none"
+        and renderOverlay ~= nil and string.sub(FOMap.overlayKey, 1, #mapView.layer) == mapView.layer then
+        drawLayer(area, FOMap.overlayId)
+    end
+    -- our own density overlays
+    local overlays = mapView.overlays
+    if FOMapLayers ~= nil then
+        if mapView.pfLayer ~= nil then
+            drawLayer(area, FOMapLayers.requestPF(mapView.pfLayer))
+        end
+        if overlays ~= nil and overlays.ownership and mapView.layer ~= "farmlands" then
+            drawLayer(area, FOMapLayers.requestTint())
+        end
+        if mapView.veil then
+            drawLayer(area, FOMapLayers.requestVeil())
+        end
+    end
+    local px = screen.pxX or (1 / 1920)
+    local py = screen.pxY or (1 / 1080)
+    -- the selected row decides what is highlighted (rows of map views carry fieldId / vehicle / pin / key)
+    local row = screen.row
+    local selectedFieldId = row ~= nil and row.fieldId or mapView.selectedFieldId
+    local selectedVehicle = row ~= nil and row.vehicle or nil
+    local selectedPin = row ~= nil and row.pin or nil
+    if overlays ~= nil then
+        drawFields(area, mapView, selectedFieldId, px, py)
+    elseif mapView.fields ~= false then
+        drawFieldsSimple(area, mapView, selectedFieldId, px, py)
+    end
+    drawMarkers(area, mapView.markers, row ~= nil and row.key or nil, px, py)
+    if mapView.vehicles then
+        drawVehicles(area, selectedVehicle, px, py)
+    end
+    drawPins(area, mapView.pins, selectedPin, px, py)
+    drawShapes(area, mapView.shapes, px, py)
     -- the player
     local x, z = FarmOps.getPlayerPosition()
     if x ~= nil then
@@ -563,7 +789,8 @@ function FOMap.draw(screen, area, mapView)
             drawDot(sx, sy, 11 * px, 11 * py, r, g, b, 1)
         end
     end
-    if FOMap.busy then
+    drawScale(area, px, py)
+    if FOMap.busy or (FOMapLayers ~= nil and FOMapLayers.isBuilding()) then
         drawLabel(ax + w / 2, ay + h - 20 * py, 14 * py, FarmOps.text("map_loading"), 1, 1, 1, 0.8, false)
     end
     resetText()
@@ -647,22 +874,30 @@ function FOMap.pick(screen, area, posX, posY)
     end
 end
 
--- the nearest field (by farmland under the point, else the closest centre within 150 m)
+-- the field at a point: an own drawn field (its polygon), the field of the farmland there (a merged member's farmland
+-- gives the merged field), else the closest field centre within 150 m
 function FOMap.fieldAt(x, z)
-    if g_farmlandManager ~= nil and g_farmlandManager.getFarmlandIdAtWorldPosition ~= nil then
-        local farmlandId = g_farmlandManager:getFarmlandIdAtWorldPosition(x, z)
-        if farmlandId ~= nil and farmlandId > 0 then
-            local info = FOFields.byFarmland(farmlandId)
-            if info ~= nil then
-                return info
-            end
-        end
+    local found = FOMapLayers ~= nil and FOMapLayers.fieldAt ~= nil and FOMapLayers.fieldAt(x, z) or nil
+    if found ~= nil then
+        return found
     end
     local best, bestD = nil, 150
     for _, info in ipairs(FOFields.getAll()) do
         local d = FarmOps.distance(x, z, info.x, info.z)
         if d ~= nil and d < bestD then
             best, bestD = info, d
+        end
+    end
+    return best
+end
+
+-- the row whose x / z is nearest to a point (markers, machines, pins), within a radius that shrinks when zoomed in
+function FOMap.nearestRow(rows, x, z)
+    local best, bestD = nil, 60 / FOMap.getZoom() + 15
+    for _, row in ipairs(rows or {}) do
+        local d = FarmOps.distance(x, z, row.x, row.z)
+        if d ~= nil and d < bestD then
+            best, bestD = row.key, d
         end
     end
     return best
@@ -696,12 +931,17 @@ function FOMap.reset()
     if FOMap.picture ~= nil and FOMap.picture.delete ~= nil then
         FOMap.picture:delete()
     end
-    if FOMap.dot ~= nil and FOMap.dot.delete ~= nil then
-        FOMap.dot:delete()
+    for _, overlay in pairs(FOMap.cells) do
+        if overlay.delete ~= nil then
+            overlay:delete()
+        end
     end
-    FOMap.generator, FOMap.picture, FOMap.dot = nil, nil, nil
+    if FOMapLayers ~= nil and FOMapLayers.reset ~= nil then
+        FOMapLayers.reset()
+    end
+    FOMap.generator, FOMap.picture = nil, nil
+    FOMap.cells = {}
     FOMap.overlayId, FOMap.overlayKey, FOMap.busy = nil, nil, false
-    FOMap.outlines = {}
     FOMap.drag = nil
     FOMap.resetView()
 end

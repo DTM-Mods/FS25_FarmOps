@@ -8,6 +8,18 @@
 --         growthText, growthFraction, groundType, spray, sprayMax, fertFraction, limeLevel, needsLime, plowLevel,
 --         needsPlow, rollerLevel, needsRolling, weedState, hasWeeds, stoneLevel, hasStones, stubbleShredLevel,
 --         yieldFactor, pf, needs = {{key, priority, crop}, ...}, topNeed, mission}
+--         + from FOFieldAreas.postProcess: areaGrossHa, excludedHa, exclusions, areaNote, note, label, labelColor;
+--           merged leads: merged, members, memberNames, memberFarmlandIds, cropsDiffer, leadName; own drawn fields:
+--           isCustom, customGid, polygon, field = nil, id "c<gid>" (a STRING: everything keyed by field id takes both)
+-- byId also finds a merged member (its lead), byFarmland matches every member's farmland, displayName uses the
+-- farm's label, an own drawn field goes by its name.
+--
+-- The player's rules (Field work > Rules, module settings of the group "work", FOSettings.register) decide which needs
+-- count: fertilize below level N and until a growth stage, which optional jobs show (weeds, lime, rolling, plowing,
+-- cultivating, stones), how urgent a harvest is. Their defaults give the needs FarmOps always gave. The "why" texts
+-- (FOFields.needWhy) add a sentence when a rule changed the advice.
+-- Alerts (source "fields"): ready / withered fields, last month to sow a planned crop, planned treatments past their
+-- month (FOTreatments), a harvest far below the crop's base yield this year (FOHarvestLog).
 
 FOFields = {}
 FOFields.TTL = 5000
@@ -19,6 +31,68 @@ FOFields.WORK = {"harvest", "topping", "clear", "sow", "weed", "fertilize", "lim
 FOFields.WORK_ICON = {harvest = "wheat", topping = "leaf", clear = "refresh", sow = "plus", weed = "leaf",
                        fertilize = "drop", lime = "drop", cultivate = "work", roll = "refresh", plow = "work",
                        stones = "warn", mow = "leaf"}
+FOFields.WORK_SET = {}
+for _, key in ipairs(FOFields.WORK) do
+    FOFields.WORK_SET[key] = true
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- The player's rules (settings of the group "work"; Settings > Modules and Field work > Rules list them)
+---------------------------------------------------------------------------------------------------------------------
+
+FOFields.HARVEST_PRIORITY = {first = 95, normal = 90, late = 70}
+FOFields.RULE_KEYS = {"workFertBelow", "workFertUntil", "workHarvestPriority", "workShowWeed", "workShowLime",
+                       "workShowRoll", "workShowPlow", "workShowCultivate", "workIgnoreStones", "workFertKind"}
+
+if FOSettings ~= nil and FOSettings.register ~= nil then
+    local T = function(key, ...) return FarmOps.text(key, ...) end
+    local function percent(v) return FarmOps.formatPercent(v) end
+    FOSettings.register({key = "workFertBelow", kind = "choice", default = 99, choices = {1, 2, 3, 99}, group = "work",
+        show = function(v) if v >= 99 then return T("wrk_ruleFull") end return T("wrk_ruleBelow", v) end})
+    FOSettings.register({key = "workFertUntil", kind = "choice", default = 0.9, choices = {0.5, 0.75, 0.9, 1.0},
+        group = "work", show = percent})
+    FOSettings.register({key = "workHarvestPriority", kind = "choice", default = "normal", choices = {"first", "normal", "late"},
+        group = "work", show = function(v) return T("wrk_prio_" .. tostring(v)) end})
+    for _, key in ipairs({"workShowWeed", "workShowLime", "workShowRoll", "workShowPlow", "workShowCultivate"}) do
+        FOSettings.register({key = key, kind = "bool", default = true, group = "work"})
+    end
+    FOSettings.register({key = "workIgnoreStones", kind = "bool", default = false, group = "work"})
+    FOSettings.register({key = "workFertKind", kind = "choice", default = "solid", choices = {"solid", "liquid", "slurry"},
+        group = "work", show = function(v) return T("wrk_fert_" .. tostring(v)) end})
+end
+
+-- a rule's value (its default when the settings are not there yet)
+function FOFields.rule(key)
+    local value = nil
+    if FOSettings ~= nil and FOSettings.get ~= nil then
+        value = FOSettings.get(key)
+    end
+    if value == nil and FOSettings ~= nil and FOSettings.byKey ~= nil and FOSettings.byKey[key] ~= nil then
+        value = FOSettings.byKey[key].default
+    end
+    return value
+end
+
+-- true when a rule is not at its default (the "why" texts say so)
+function FOFields.ruleChanged(key)
+    local def = FOSettings ~= nil and FOSettings.byKey ~= nil and FOSettings.byKey[key] or nil
+    if def == nil then
+        return false
+    end
+    local value = FOFields.rule(key)
+    if type(value) == "number" and type(def.default) == "number" then
+        return math.abs(value - def.default) > 0.001
+    end
+    return value ~= def.default
+end
+
+local function showRule(key, default)
+    local value = FOFields.rule(key)
+    if value == nil then
+        return default
+    end
+    return value == true
+end
 
 local function missionInfo()
     return g_currentMission ~= nil and g_currentMission.missionInfo or {}
@@ -151,24 +225,30 @@ function FOFields.computeNeeds(info)
     end
     local crop = info.crop
     local kind = info.growthKind
+    local showCultivate = showRule("workShowCultivate", true)
     if crop ~= nil then
         if kind == "ready" then
-            add(crop.isGrass and "mow" or "harvest", 90)
+            local priority = FOFields.HARVEST_PRIORITY[FOFields.rule("workHarvestPriority") or "normal"] or 90
+            add(crop.isGrass and "mow" or "harvest", priority)
         elseif kind == "prepare" then
             add("topping", 85)
         elseif kind == "withered" then
             add("clear", 60)
         elseif kind == "harvested" then
-            add("cultivate", 45)
+            if showCultivate then
+                add("cultivate", 45)
+            end
         elseif kind == "growing" then
             local early = (info.growthFraction or 0) < 0.6
-            if info.hasWeeds and early then
+            if info.hasWeeds and early and showRule("workShowWeed", true) then
                 add("weed", 65)
             end
-            if info.sprayMax > 0 and info.spray < info.sprayMax and (info.growthFraction or 0) < 0.9 then
+            local below = math.min(info.sprayMax or 0, tonumber(FOFields.rule("workFertBelow")) or 99)
+            local untilGrowth = tonumber(FOFields.rule("workFertUntil")) or 0.9
+            if info.sprayMax > 0 and info.spray < below and (info.growthFraction or 0) < untilGrowth then
                 add("fertilize", 55 + (info.sprayMax - info.spray) * 3)
             end
-            if info.needsRolling and (info.growthFraction or 0) < 0.35 then
+            if info.needsRolling and (info.growthFraction or 0) < 0.35 and showRule("workShowRoll", true) then
                 add("roll", 40)
             end
         end
@@ -182,17 +262,17 @@ function FOFields.computeNeeds(info)
         elseif plannedCrop == nil then
             add("sow", ready and 50 or 35, {crop = nil})
         end
-        if not ready then
+        if not ready and showCultivate then
             add("cultivate", 40)
         end
     end
-    if info.needsLime and kind ~= "ready" then
+    if info.needsLime and kind ~= "ready" and showRule("workShowLime", true) then
         add("lime", 45)
     end
-    if info.needsPlow and (crop == nil or kind == "harvested" or kind == "withered") then
+    if info.needsPlow and (crop == nil or kind == "harvested" or kind == "withered") and showRule("workShowPlow", true) then
         add("plow", 35)
     end
-    if info.hasStones and (crop == nil or (info.growthFraction or 0) < 0.3) then
+    if info.hasStones and (crop == nil or (info.growthFraction or 0) < 0.3) and not showRule("workIgnoreStones", false) then
         add("stones", 30)
     end
     FarmOps.sortBy(needs, function(n) return -n.priority end)
@@ -207,8 +287,31 @@ function FOFields.needText(need)
     return FarmOps.text("work_" .. need.key)
 end
 
--- why: a short explanation of a need for this field
+-- the sentence a changed rule adds to the "why" of a need (nil when no rule of the player touched it)
+function FOFields.ruleWhy(info, need)
+    local T = FarmOps.text
+    local key = need.key
+    if key == "fertilize" and (FOFields.ruleChanged("workFertBelow") or FOFields.ruleChanged("workFertUntil")) then
+        local below = tonumber(FOFields.rule("workFertBelow")) or 99
+        local levelText = below >= 99 and T("wrk_ruleFull") or T("wrk_ruleBelow", below)
+        return T("wrk_whyFertRule", levelText, FarmOps.formatPercent(tonumber(FOFields.rule("workFertUntil")) or 0.9))
+    elseif (key == "harvest" or key == "mow") and FOFields.ruleChanged("workHarvestPriority") then
+        return T("wrk_whyHarvestRule", T("wrk_prio_" .. tostring(FOFields.rule("workHarvestPriority"))))
+    end
+    return nil
+end
+
+-- why: a short explanation of a need for this field (with the player's rule when one changed the advice)
 function FOFields.needWhy(info, need)
+    local base = FOFields.needWhyBase(info, need)
+    local extra = FOFields.ruleWhy(info, need)
+    if extra ~= nil and extra ~= "" then
+        return base .. " " .. extra
+    end
+    return base
+end
+
+function FOFields.needWhyBase(info, need)
     local T = FarmOps.text
     local key = need.key
     if key == "harvest" or key == "mow" then
@@ -303,18 +406,86 @@ function FOFields.getOwn()
     return list
 end
 
+-- a field by id (number for the game's fields, "c<gid>" for own drawn ones); the id of a field merged into another
+-- one gives the merged field (FOFieldAreas.resolveId)
 function FOFields.byId(id)
     FOFields.getAll()
-    return FOFields.index ~= nil and FOFields.index[id] or nil
+    local index = FOFields.index
+    if index == nil or id == nil then
+        return nil
+    end
+    local info = index[id]
+    if info == nil and FOFieldAreas ~= nil and FOFieldAreas.resolveId ~= nil then
+        local lead = FOFieldAreas.resolveId(id)
+        if lead ~= nil and lead ~= id then
+            info = index[lead]
+        end
+    end
+    if info == nil and type(id) == "string" and tonumber(id) ~= nil then
+        info = index[tonumber(id)]
+    end
+    return info
 end
 
-function FOFields.byFarmland(farmlandId)
+-- does a field info lie on a farmland (merged fields: any of their members' farmlands)?
+function FOFields.onFarmland(info, farmlandId)
+    if info == nil or farmlandId == nil then
+        return false
+    end
+    if info.farmlandId == farmlandId then
+        return true
+    end
+    for _, id in ipairs(info.memberFarmlandIds or {}) do
+        if id == farmlandId then
+            return true
+        end
+    end
+    return false
+end
+
+-- an own drawn field (FOFieldAreas) whose outline holds x, z
+local function customAt(x, z)
+    if x == nil or FOFieldAreas == nil or FOFieldAreas.contains == nil then
+        return nil
+    end
     for _, info in ipairs(FOFields.getAll()) do
-        if info.farmlandId == farmlandId then
+        if info.isCustom and info.polygon ~= nil and FOFieldAreas.contains(info.polygon, x, z) then
             return info
         end
     end
     return nil
+end
+
+function FOFields.byFarmland(farmlandId)
+    local fallback = nil
+    for _, info in ipairs(FOFields.getAll()) do
+        if FOFields.onFarmland(info, farmlandId) then
+            if not info.isCustom then
+                return info
+            end
+            fallback = fallback or info
+        end
+    end
+    return fallback
+end
+
+-- the field at x, z on a farmland: an own drawn field around the point, else the field of the farmland (several
+-- fields on one farmland: the one whose centre is nearest) - for the harvest records
+function FOFields.fieldAtFarmland(farmlandId, x, z)
+    local custom = customAt(x, z)
+    if custom ~= nil then
+        return custom
+    end
+    local best, bestDistance = nil, nil
+    for _, info in ipairs(FOFields.getAll()) do
+        if not info.isCustom and FOFields.onFarmland(info, farmlandId) then
+            local d = (x ~= nil and info.x ~= nil) and FarmOps.distance(x, z, info.x, info.z) or 0
+            if bestDistance == nil or d < bestDistance then
+                best, bestDistance = info, d
+            end
+        end
+    end
+    return best
 end
 
 -- the field under a world position, with the ground state at that very point (for the HUD)
@@ -327,12 +498,14 @@ function FOFields.at(x, z)
     if farmlandId == nil or farmlandId == 0 then
         return nil
     end
-    local info = FOFields.byFarmland(farmlandId)
+    -- an own drawn field counts inside its outline, also where the game has no field ground (a meadow)
+    local custom = customAt(x, z)
+    local info = custom or FOFields.byFarmland(farmlandId)
     if info == nil then
         return nil
     end
     local point = FOFields.readGround(x, z, {})
-    if point.groundType == nil or (FieldGroundType ~= nil and point.groundType == FieldGroundType.NONE) then
+    if custom == nil and (point.groundType == nil or (FieldGroundType ~= nil and point.groundType == FieldGroundType.NONE)) then
         return nil
     end
     point.field = info
@@ -340,9 +513,16 @@ function FOFields.at(x, z)
     return point
 end
 
+-- "Field 12", the farm's own label for it when it has one, an own drawn field by its name alone
 function FOFields.displayName(info)
     if info == nil then
         return "-"
+    end
+    if info.label ~= nil and info.label ~= "" then
+        return tostring(info.label)
+    end
+    if info.isCustom then
+        return tostring(info.name or "?")
     end
     return FarmOps.text("ui_field", info.name)
 end
@@ -404,9 +584,50 @@ FOData.registerAlertSource("fields", function()
                 end
             end
         end
+        FOFields.addYieldAlert(alerts, info, now)
     end
+    FOFields.addPlanAlerts(alerts)
     return alerts
 end)
+
+-- a harvest this year far below the crop's base yield (info only: no pop-up)
+function FOFields.addYieldAlert(alerts, info, now)
+    if FOHarvestLog == nil or FOHarvestLog.getSeasons == nil then
+        return
+    end
+    local last = FOHarvestLog.getSeasons(info.id)[1]
+    -- only a harvest whose area the machines measured (a wagon or baler may have picked up part of the field)
+    if last == nil or last.year ~= now.year or last.ratio == nil or not last.measured or last.ratio >= FOHarvestLog.LOW_RATIO then
+        return
+    end
+    local T = FarmOps.text
+    table.insert(alerts, {key = "field_lowYield_" .. tostring(info.id) .. "_" .. tostring(last.year),
+        severity = FOData.SEVERITY_INFO, module = "fields", tab = "analysis", rowKey = info.id,
+        title = T("fld_alertLowYield", FOFields.displayName(info)),
+        text = T("fld_alertLowYieldText", last.title, FarmOps.formatPercent(last.ratio)), icon = "wheat"})
+end
+
+-- planned treatments whose month is over (a warning when it is assigned to this player, else info)
+function FOFields.addPlanAlerts(alerts)
+    if FOTreatments == nil or FOTreatments.getOverdue == nil then
+        return
+    end
+    local T = FarmOps.text
+    local me = FOShared ~= nil and FOShared.getOwnName ~= nil and FarmOps.lower(FOShared.getOwnName()) or nil
+    for _, entry in ipairs(FOTreatments.getOverdue()) do
+        local info = FOFields.byId(entry.fieldId)
+        if info ~= nil and info.isOwn then
+            local mine = entry.assignee ~= nil and entry.assignee ~= "" and FarmOps.lower(entry.assignee) == me
+            table.insert(alerts, {key = "field_planLate_" .. tostring(entry.gid),
+                severity = mine and FOData.SEVERITY_WARN or FOData.SEVERITY_INFO, module = "work", tab = "plan",
+                rowKey = FOTreatments.jobKey(entry.fieldId, entry.work),
+                title = T("wrk_alertLate", FOFields.needText({key = entry.work}), FOFields.displayName(info)),
+                text = T("wrk_alertLateText", FarmOps.periodName(entry.month or 1),
+                    (entry.assignee ~= nil and entry.assignee ~= "") and entry.assignee or T("wrk_nobody")),
+                icon = "clock"})
+        end
+    end
+end
 
 function FOFields.reset()
     FOFields.fieldState = nil

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="116" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
     <author>DTM Mods, Fennell</author>
-    <version>1.0.0.0</version>
+    <version>1.1.0.0</version>
     <title>
         <en>FarmOps</en>
     </title>
@@ -11,47 +11,65 @@ Hotkeys: Alt+C opens and closes the FarmOps window. Controller: none by default,
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
 
 Modules:
-- Home: the farm at a glance, a to-do list from every module, notifications and an activity log
-- Map: the game's map with crop, growth, soil and farmland layers, your machines and shared map pins
-- Calendar: sowing and harvest months of every crop, your fields over the year, what fits this month
-- Fields: every field with crop, growth, fertilizer, lime, weeds and stones; soil data with Precision Farming; history; farmlands
-- Field work: what each field needs next, why, and when
-- Crop plan: plan five years per field, rotation advice, feed and production demand, yield and income forecast, suggestions
-- Animals: barns, herds, feed and water left, products, breeding
-- Production: productions, recipes, stock and profit per hour
-- Storage: every good on the farm, by location, bunker silos, pallets and bales
-- Machines: the fleet with condition, fuel and value; repair, repaint and helpers
-- Contracts: available, active and finished contracts with their net result
-- Economy: balance, income and expenses, loan, farm value
-- Market: best prices and where to sell, your stock's value, price history, special demands
-- Multiplayer: players, farms, a shared task board
-- Settings: ten themes and accent colours, HUD, notifications, hidden modules
+- Home: the farm at a glance, a to-do list from every module, notifications, activity, statistics over time, goals and one search over everything
+- Map: the game's map with crop, growth, soil and farmland layers, your machines, shared pins, buildings and selling points, your own field areas; field filter and a measure tool
+- Calendar: sowing and harvest months of every crop, your fields over the year, this month, the next 12 months, shared reminders, the weather forecast with spraying and harvest windows
+- Fields: every field with crop, growth, fertilizer, lime, weeds and stones; soil data with Precision Farming; history; farmlands; what each harvest brought per hectare
+- Field work: what each field needs next, why and when; a shared treatment plan, done work, your own rules, the seed and fertilizer it takes, the work time with your machines
+- Crop plan: plan five years per field, rotation advice and why, feed and production demand, yield and income forecast, suggestions with catch crops, a plan calendar
+- Animals: barns, herds, feed and water left, products, breeding, productivity, daily history, a feed planner with mixed rations
+- Production: productions, recipes, stock, profit per hour, where every input comes from, daily analysis
+- Storage: every good on the farm, by place, bunker silos, pallets and bales, tanks, history, when feed and inputs run out
+- Machines: the fleet with condition, fuel and value; which machines are free and the best set for each job, where they are, repair, repaint, helpers, history, costs
+- Contracts: available contracts ranked by profit per hour, running and finished ones with their net result, the contract board
+- Economy: balance with a cash-flow forecast, income and expenses, month by month history, profitability per area, budgets, loan, farm value
+- Market: best prices and where to sell, a sell advisor (where and when), your stock's value, price history and comparison, special demands
+- Multiplayer: players, farms, a shared task board, activity, roles and permissions, a server overview for admins
+- Settings: ten themes and accent colours, HUD, notifications, menu, language, the savegame's game settings, active mods, every module's settings
 
-Precision Farming: soil type, pH and nitrogen show in the field list, field details and HUD when the DLC is active.
-Multiplayer: supported. The crop plan, the task board and map pins belong to the farm and are saved by the server; only the farm's own players (or an admin) can change them.]]></en>
+HUD: balance, the most urgent alert, the field you stand on, what your machine is doing and the nearest field that needs work.
+Precision Farming: soil type, pH and nitrogen show in the field list, field details, the map and the HUD when the DLC is active.
+Multiplayer: supported. The crop plan, task board, map pins, treatment plan, reminders, goals, budgets and field areas belong to the farm and are saved by the server; only the farm's own players (or an admin) can change them. The server also keeps the farm's money, harvest, machine and stock logs, so every player of the farm sees the same history.
+
+Changelog 1.1.0.0:
+- 39 new tabs, 105 in all: Home statistics, goals and search; Map objects and field areas; Calendar year, reminders and weather; field harvest analysis; treatment plan, done work, rules and inputs; crop plan calendar, reasons and settings; animal productivity, history and feed planner; production chains and analysis; storage tanks, history and forecast; machine availability, location and history; contracts by profit per hour and the contract board; economy history, profitability and budgets; sell advisor and price comparison; multiplayer roles and admin; game, integrations and module settings
+- Field areas: merge fields, cut out areas, draw your own fields, notes and labels on the map
+- Server logs: money, harvests, machines, animals, productions and stock are recorded by the server for the whole farm
+- Map: the legend also switches overlays and filters fields; Precision Farming layers and soil sampling; measure tool
+- HUD: what your machine is doing and the nearest field job
+- FarmOps's own language setting]]></en>
         <de><![CDATA[Beschreibung: Ein Fenster für den ganzen Hof. Felder und ihre nächsten Arbeiten, ein Fünf-Jahres-Anbauplan, der Anbaukalender, Tiere, Produktionen, Lager, Maschinen, Aufträge, Geld und Preise, mit Karte und kleinem HUD.
-Tastenkombinationen: Alt+C öffnet und schließt das Farm-Assist-Fenster. Controller: standardmäßig keine Belegung, unter Einstellungen > Steuerung festlegen ("FarmOps").
+Tastenkombinationen: Alt+C öffnet und schließt das FarmOps-Fenster. Controller: standardmäßig keine Belegung, unter Einstellungen > Steuerung festlegen ("FarmOps").
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
 
 Module:
-- Start: der Hof auf einen Blick, eine Aufgabenliste aus allen Modulen, Meldungen und ein Aktivitätsprotokoll
-- Karte: die Karte des Spiels mit Ebenen für Früchte, Wachstum, Boden und Grundstücke, deinen Maschinen und gemeinsamen Markierungen
-- Kalender: Saat- und Erntemonate jeder Frucht, deine Felder übers Jahr, was in diesen Monat passt
-- Felder: jedes Feld mit Frucht, Wachstum, Dünger, Kalk, Unkraut und Steinen; Bodendaten mit Precision Farming; Verlauf; Grundstücke
-- Feldarbeit: was jedes Feld als Nächstes braucht, warum und wann
-- Anbauplan: fünf Jahre pro Feld planen, Fruchtfolge-Tipps, Bedarf für Tiere und Produktionen, Ertrags- und Erlösprognose, Vorschläge
-- Tiere: Ställe, Herden, Futter und Wasser, Erzeugnisse, Zucht
-- Produktion: Produktionen, Rezepte, Bestand und Gewinn pro Stunde
-- Lager: alle Waren des Hofs, nach Ort, Fahrsilos, Paletten und Ballen
-- Maschinen: der Fuhrpark mit Zustand, Kraftstoff und Wert; Reparieren, Lackieren und Helfer
-- Aufträge: verfügbare, laufende und erledigte Aufträge mit ihrem Ergebnis
-- Finanzen: Kontostand, Einnahmen und Ausgaben, Kredit, Hofwert
-- Markt: beste Preise und wo verkaufen, Wert deiner Bestände, Preisverlauf, Sonderbedarf
-- Mehrspieler: Spieler, Höfe, eine gemeinsame Aufgabentafel
-- Einstellungen: zehn Designs und Akzentfarben, HUD, Meldungen, ausgeblendete Module
+- Start: der Hof auf einen Blick, eine Aufgabenliste aus allen Modulen, Meldungen, Aktivität, Statistik über die Zeit, Ziele und eine Suche über alles
+- Karte: die Karte des Spiels mit Ebenen für Früchte, Wachstum, Boden und Grundstücke, deinen Maschinen, gemeinsamen Markierungen, Gebäuden und Verkaufsstellen, eigenen Feldflächen; Feldfilter und Messwerkzeug
+- Kalender: Saat- und Erntemonate jeder Frucht, deine Felder übers Jahr, dieser Monat, die nächsten 12 Monate, gemeinsame Erinnerungen, die Wettervorhersage mit Zeitfenstern zum Spritzen und Ernten
+- Felder: jedes Feld mit Frucht, Wachstum, Dünger, Kalk, Unkraut und Steinen; Bodendaten mit Precision Farming; Verlauf; Grundstücke; was jede Ernte pro Hektar gebracht hat
+- Feldarbeit: was jedes Feld als Nächstes braucht, warum und wann; ein gemeinsamer Arbeitsplan, erledigte Arbeit, eigene Regeln, das nötige Saatgut und der Dünger, die Arbeitszeit mit deinen Maschinen
+- Anbauplan: fünf Jahre pro Feld planen, Fruchtfolge-Tipps und warum, Bedarf für Tiere und Produktionen, Ertrags- und Erlösprognose, Vorschläge mit Zwischenfrüchten, ein Plankalender
+- Tiere: Ställe, Herden, Futter und Wasser, Erzeugnisse, Zucht, Produktivität, täglicher Verlauf, ein Futterplaner mit Mischrationen
+- Produktion: Produktionen, Rezepte, Bestand, Gewinn pro Stunde, woher jeder Rohstoff kommt, tägliche Auswertung
+- Lager: alle Waren des Hofs, nach Ort, Fahrsilos, Paletten und Ballen, Tanks, Verlauf, wann Futter und Rohstoffe ausgehen
+- Maschinen: der Fuhrpark mit Zustand, Kraftstoff und Wert; welche Maschinen frei sind und das beste Gespann je Arbeit, wo sie stehen, Reparieren, Lackieren, Helfer, Verlauf, Kosten
+- Aufträge: verfügbare Aufträge nach Gewinn pro Stunde, laufende und erledigte mit ihrem Ergebnis, die Auftragstafel
+- Finanzen: Kontostand mit Liquiditätsprognose, Einnahmen und Ausgaben, Verlauf Monat für Monat, Rentabilität je Bereich, Budgets, Kredit, Hofwert
+- Markt: beste Preise und wo verkaufen, ein Verkaufsberater (wo und wann), Wert deiner Bestände, Preisverlauf und Vergleich, Sonderbedarf
+- Mehrspieler: Spieler, Höfe, eine gemeinsame Aufgabentafel, Aktivität, Rollen und Rechte, eine Serverübersicht für Admins
+- Einstellungen: zehn Designs und Akzentfarben, HUD, Meldungen, Menü, Sprache, die Spieleinstellungen des Spielstands, aktive Mods, die Einstellungen jedes Moduls
 
-Precision Farming: Bodenart, pH-Wert und Stickstoff erscheinen in der Feldliste, den Felddetails und im HUD, wenn das DLC aktiv ist.
-Mehrspieler: unterstützt. Anbauplan, Aufgabentafel und Kartenmarkierungen gehören dem Hof und werden vom Server gespeichert; ändern können sie nur die Spieler des Hofs (oder ein Admin).]]></de>
+HUD: Kontostand, die dringendste Meldung, das Feld unter dir, was deine Maschine gerade macht und das nächste Feld, das Arbeit braucht.
+Precision Farming: Bodenart, pH-Wert und Stickstoff erscheinen in der Feldliste, den Felddetails, auf der Karte und im HUD, wenn das DLC aktiv ist.
+Mehrspieler: unterstützt. Anbauplan, Aufgabentafel, Kartenmarkierungen, Arbeitsplan, Erinnerungen, Ziele, Budgets und Feldflächen gehören dem Hof und werden vom Server gespeichert; ändern können sie nur die Spieler des Hofs (oder ein Admin). Der Server führt auch die Protokolle des Hofs zu Geld, Ernten, Maschinen und Beständen, so sieht jeder Spieler des Hofs denselben Verlauf.
+
+Changelog 1.1.0.0:
+- 39 neue Reiter, 105 insgesamt: Start Statistik, Ziele und Suche; Karte Objekte und Flächen; Kalender Jahr, Erinnerungen und Wetter; Ernteanalyse der Felder; Arbeitsplan, erledigte Arbeit, Regeln und Betriebsmittel; Plankalender, Begründungen und Einstellungen des Anbauplans; Produktivität, Verlauf und Futterplaner der Tiere; Ketten und Auswertung der Produktion; Tanks, Verlauf und Prognose im Lager; Verfügbarkeit, Standort und Verlauf der Maschinen; Aufträge nach Stundenlohn und die Auftragstafel; Verlauf, Rentabilität und Budgets der Finanzen; Verkaufsberater und Preisvergleich; Rollen und Admin im Mehrspieler; Spiel, Integrationen und Moduleinstellungen
+- Feldflächen: Felder zusammenlegen, Bereiche ausschneiden, eigene Felder zeichnen, Notizen und Beschriftungen auf der Karte
+- Server-Protokolle: Geld, Ernten, Maschinen, Tiere, Produktionen und Bestände zeichnet der Server für den ganzen Hof auf
+- Karte: die Legende schaltet auch Overlays und filtert Felder; Precision-Farming-Ebenen und Bodenproben; Messwerkzeug
+- HUD: was deine Maschine gerade macht und die nächste Feldarbeit
+- Eigene Spracheinstellung für FarmOps]]></de>
     </description>
     <iconFilename>icon_FarmOps.dds</iconFilename>
     <multiplayer supported="true"/>

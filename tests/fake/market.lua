@@ -2,7 +2,8 @@
 -- Selling points as the game lists them (g_currentMission.storageSystem:getUnloadingStations()): a station with
 -- owningPlaceable, isSellingPoint, acceptedFillTypes and getEffectiveFillTypePrice(ft) (price per liter); stations
 -- that must NOT count (a farm's own production, another farm's selling point, one hidden from the price list);
--- the economy manager with base prices and special (great) demands; seasonal price factors; recorded best prices.
+-- the economy manager with base prices and special (great) demands; seasonal price factors (cereals, soybeans best
+-- now, sugar beet nearly flat: the Sell advisor's cases); recorded best prices (FOHistory: price history, Comparison).
 
 local function ft(name)
     return g_fillTypeManager:getFillTypeIndexByName(name)
@@ -74,6 +75,17 @@ for _, name in ipairs({"WHEAT", "BARLEY", "CANOLA", "MAIZE"}) do
     end
     fillType.showOnPriceTable = true
 end
+-- Sell advisor variety: soybeans pay best right now (August = period 6), sugar beet only a little more in spring
+local CURVES = {SOYBEAN = {0.95, 0.97, 1.0, 1.04, 1.08, 1.12, 1.05, 0.98, 0.95, 0.93, 0.92, 0.94},
+                SUGARBEET = {1.02, 1.03, 1.01, 1.0, 0.99, 1.0, 0.99, 0.98, 0.99, 1.0, 1.01, 1.02}}
+for name, curve in pairs(CURVES) do
+    local fillType = g_fillTypeManager:getFillTypeByName(name)
+    fillType.economy = {factors = {}, history = {}}
+    for period, factor in ipairs(curve) do
+        fillType.economy.factors[period] = factor
+        fillType.economy.history[period] = factor * fillType.pricePerLiter
+    end
+end
 
 -- the economy manager: base prices and special demands (day = environment.currentMonotonicDay, 52 at 08:25)
 g_currentMission.economyManager = g_currentMission.economyManager or {}
@@ -114,7 +126,8 @@ Mission00.loadMission00Finished = function(...)
     if FOHistory ~= nil and FOHistory.prices ~= nil and next(FOHistory.prices) == nil then
         local env = g_currentMission.environment
         local periodOf = FAKE_PERIOD_OF_DAY or function() return env.currentPeriod end
-        local series = {WHEAT = {0.43, 0.012}, BARLEY = {0.39, 0.008}, CANOLA = {0.87, 0.03}, MILK = {0.70, 0.01}}
+        local series = {WHEAT = {0.43, 0.012}, BARLEY = {0.39, 0.008}, CANOLA = {0.87, 0.03}, MILK = {0.70, 0.01},
+                        SOYBEAN = {0.86, 0.02}, MAIZE = {0.42, 0.015}}
         for name, s in pairs(series) do
             local list = {}
             for d = env.currentMonotonicDay - 18, env.currentMonotonicDay - 1 do
