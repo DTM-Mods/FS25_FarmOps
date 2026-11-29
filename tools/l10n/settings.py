@@ -1,5 +1,5 @@
-# Texts of the Settings module (scripts/views/FASViewSettings.lua). key: (English, German)
-# set_<key> / set_<key>_desc exist for every entry of FASSettings.DEFS (scripts/FASSettings.lua).
+# Texts of the Settings module (scripts/views/FOViewSettings.lua). key: (English, German)
+# set_<key> / set_<key>_desc exist for every entry of FOSettings.DEFS (scripts/FOSettings.lua).
 TEXTS = {
     "tab_settings_look": ("Look", "Aussehen"),
     "tab_settings_hud": ("HUD", "HUD"),
@@ -23,10 +23,10 @@ TEXTS = {
     "setgroup_menu_desc": ("Hide the modules you don't use. Home and Settings always stay.",
                            "Blende Module aus, die du nicht nutzt. Start und Einstellungen bleiben immer."),
     "setgroup_data": ("Data", "Daten"),
-    "setgroup_data_desc": ("Where FarmAssist takes its data from, and what it sees in this savegame.",
-                           "Woher FarmAssist seine Daten nimmt und was es in diesem Spielstand sieht."),
+    "setgroup_data_desc": ("Where FarmOps takes its data from, and what it sees in this savegame.",
+                           "Woher FarmOps seine Daten nimmt und was es in diesem Spielstand sieht."),
 
-    # the settings (FASSettings.DEFS)
+    # the settings (FOSettings.DEFS)
     "set_theme": ("Theme", "Design"),
     "set_theme_desc": ("The colours of the window and the HUD.", "Die Farben von Fenster und HUD."),
     "set_accent": ("Accent colour", "Akzentfarbe"),
@@ -39,8 +39,8 @@ TEXTS = {
     "set_refresh_desc": ("How often an open tab reads the game again; a longer time is lighter on slow PCs.",
                          "Wie oft ein offener Reiter das Spiel neu liest; eine längere Zeit schont langsame PCs."),
     "set_hudEnabled": ("Show the HUD", "HUD anzeigen"),
-    "set_hudEnabled_desc": ("Shows the small FarmAssist box on the screen while you play.",
-                            "Zeigt beim Spielen die kleine FarmAssist-Box auf dem Bildschirm."),
+    "set_hudEnabled_desc": ("Shows the small FarmOps box on the screen while you play.",
+                            "Zeigt beim Spielen die kleine FarmOps-Box auf dem Bildschirm."),
     "set_hudPosition": ("HUD position", "HUD-Position"),
     "set_hudPosition_desc": ("The place on the screen where the HUD sits.", "Die Stelle am Bildschirm, an der das HUD sitzt."),
     "set_hudScale": ("HUD size", "HUD-Größe"),
@@ -131,7 +131,7 @@ TEXTS = {
     "set_kpiShownSub": ("in the side menu", "im Seitenmenü"),
     "set_kpiHidden": ("Hidden", "Ausgeblendet"),
     "set_kpiHiddenSub": ("Show all modules brings them back", "Alle Module zeigen holt sie zurück"),
-    "set_kpiVersionSub": ("FarmAssist on this PC", "FarmAssist auf diesem PC"),
+    "set_kpiVersionSub": ("FarmOps on this PC", "FarmOps auf diesem PC"),
     "set_kpiModeSub": ("how this PC plays", "wie dieser PC spielt"),
     "set_kpiPfSub": ("DLC in this savegame", "DLC in diesem Spielstand"),
     "set_kpiSharedSub": ("plans, tasks and pins of all farms", "Pläne, Aufgaben und Markierungen aller Höfe"),
@@ -155,9 +155,9 @@ TEXTS = {
     "set_showAll": ("Show all modules", "Alle Module zeigen"),
     "set_noModules": ("No modules are registered.", "Es sind keine Module registriert."),
 
-    # data: what FarmAssist sees
+    # data: what FarmOps sees
     "set_readOnly": ("Read only", "Nur Anzeige"),
-    "set_diagSub": ("What FarmAssist sees (read only)", "Was FarmAssist sieht (nur Anzeige)"),
+    "set_diagSub": ("What FarmOps sees (read only)", "Was FarmOps sieht (nur Anzeige)"),
     "set_modeSingle": ("Single player", "Einzelspieler"),
     "set_modeHost": ("Multiplayer host", "Mehrspieler-Host"),
     "set_modeClient": ("Multiplayer, joined", "Mehrspieler, beigetreten"),
@@ -182,8 +182,8 @@ TEXTS = {
                          "Alle %d Meldungen aus der Meldungszentrale löschen?"),
     "set_cleared": ("Notifications cleared", "Meldungen gelöscht"),
     "set_diag_version": ("Version", "Version"),
-    "set_diag_version_desc": ("The FarmAssist version on this PC; on a server every player needs the same one.",
-                              "Die FarmAssist-Version auf diesem PC; auf einem Server braucht jeder Spieler dieselbe."),
+    "set_diag_version_desc": ("The FarmOps version on this PC; on a server every player needs the same one.",
+                              "Die FarmOps-Version auf diesem PC; auf einem Server braucht jeder Spieler dieselbe."),
     "set_diag_mode": ("Game", "Spiel"),
     "set_diag_mode_desc": ("Single player, the host of a multiplayer game, or a player who joined a server.",
                            "Einzelspieler, Host eines Mehrspielerspiels oder ein Spieler, der einem Server beigetreten ist."),
@@ -194,9 +194,9 @@ TEXTS = {
                                "Aktivität)."),
     "set_diag_pf": ("Precision Farming", "Precision Farming"),
     "set_diag_pf_desc": ("Whether the Precision Farming DLC runs in this savegame; the setting above decides whether "
-                         "FarmAssist uses it.",
+                         "FarmOps uses it.",
                          "Ob das Precision-Farming-DLC in diesem Spielstand läuft; die Einstellung oben entscheidet, ob "
-                         "FarmAssist es nutzt."),
+                         "FarmOps es nutzt."),
     "set_diag_fields": ("Fields", "Felder"),
     "set_diag_fields_desc": ("The fields of the map and how many of them your farm owns.",
                              "Die Felder der Karte und wie viele davon deinem Hof gehören."),

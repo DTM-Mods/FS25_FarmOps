@@ -3,7 +3,7 @@
 -- an animal building's storage, an object storage (bales and pallets put away), three bunker silos (one fermented and
 -- ready, one fermenting, one filling), pallets, a big bag and bales (some fermenting, one hidden inside a storage).
 -- Farm 2: a silo, a pallet and a bale that must NOT show.
--- The fields and functions are the ones scripts/data/FASStorage.lua reads (see its header for the game sources).
+-- The fields and functions are the ones scripts/data/FOStorage.lua reads (see its header for the game sources).
 
 local function ft(name)
     return g_fillTypeManager:getFillTypeIndexByName(name)

@@ -1,4 +1,4 @@
-# Texts of the Market module (scripts/views/FASViewMarket.lua, scripts/data/FASMarket.lua). key: (English, German)
+# Texts of the Market module (scripts/views/FOViewMarket.lua, scripts/data/FOMarket.lua). key: (English, German)
 TEXTS = {
     # tabs
     "tab_market_prices": ("Prices", "Preise"),
@@ -116,8 +116,8 @@ TEXTS = {
     "mkt_historyTitleNone": ("Price history", "Preisverlauf"),
     "mkt_historyLegend": ("Recorded once a day on this PC  ·  the last bar is now",
                           "Einmal am Tag auf diesem PC aufgezeichnet  ·  der letzte Balken ist jetzt"),
-    "mkt_historyLegendEmpty": ("Farm Assist records the best prices once a day while you play: the chart fills up day by day.",
-                               "Farm Assist zeichnet die besten Preise einmal am Tag auf, während du spielst: das Diagramm füllt sich Tag für Tag."),
+    "mkt_historyLegendEmpty": ("FarmOps records the best prices once a day while you play: the chart fills up day by day.",
+                               "FarmOps zeichnet die besten Preise einmal am Tag auf, während du spielst: das Diagramm füllt sich Tag für Tag."),
     "mkt_historySub": ("Best price at any selling point", "Bester Preis an irgendeiner Verkaufsstelle"),
     "mkt_bestNow": ("Best price now", "Bester Preis jetzt"),
     "mkt_where": ("Where", "Wo"),

@@ -1,8 +1,8 @@
-"""Builds FS25_FarmAssist.zip from the shipped files only (forward-slash paths, modDesc at the root) and checks every
+"""Builds FS25_FarmOps.zip from the shipped files only (forward-slash paths, modDesc at the root) and checks every
 entry against the source by SHA-256, plus GIANTS' limits (at most 128 files, every Lua file at most 0.5 MB, only game
 file types, no pcall).
 
-Usage: python tools/build_zip.py [out.zip]        (default dist/FS25_FarmAssist.zip; an existing file is replaced)
+Usage: python tools/build_zip.py [out.zip]        (default dist/FS25_FarmOps.zip; an existing file is replaced)
 Run tools/make_gui.py, tools/make_l10n.py and the offline tests first.
 """
 import hashlib
@@ -13,9 +13,9 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 project = pathlib.Path(__file__).resolve().parent.parent
-out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else project / "dist" / "FS25_FarmAssist.zip"
+out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else project / "dist" / "FS25_FarmOps.zip"
 
-files = ["modDesc.xml", "icon_FarmAssist.dds", "gui/FarmAssistScreen.xml", "gui/farmAssist_ui.dds"]
+files = ["modDesc.xml", "icon_FarmOps.dds", "gui/FarmOpsScreen.xml", "gui/farmOps_ui.dds"]
 files += sorted(p.relative_to(project).as_posix() for p in (project / "scripts").rglob("*.lua"))
 files += sorted(p.relative_to(project).as_posix() for p in (project / "translations").glob("*.xml"))
 

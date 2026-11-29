@@ -1,7 +1,7 @@
-# FarmAssist developer guide
+# FarmOps developer guide
 
 FS25 script mod (Lua 5.1). One window (`Alt+C`) with 15 modules in a side menu; each module has tabs; each tab is a
-Lua function that returns a **view model**; the generic screen (`scripts/gui/FASScreen.lua`) draws it. Nothing in the
+Lua function that returns a **view model**; the generic screen (`scripts/gui/FOScreen.lua`) draws it. Nothing in the
 screen knows about the game's data.
 
 ## Rules (all code)
@@ -14,18 +14,18 @@ screen knows about the game's data.
   after the player confirmed (`ctx.confirm`). Read-only is the default.
 - Multiplayer: the window runs on every player's PC. Data reads must work on a client (no server-only fields
   without a fallback). Changes to the game go through the game's events (`g_client:getServerConnection():sendEvent(...)`).
-- Every text the player sees comes from `FarmAssist.text(key, ...)` (local `T`), defined in `tools/l10n/<area>.py`
+- Every text the player sees comes from `FarmOps.text(key, ...)` (local `T`), defined in `tools/l10n/<area>.py`
   in English and German. Text keys of one area start with that area's prefix (e.g. `anim_`, `prod_`).
 
 ## Files
 
 | Path | What |
 |------|------|
-| `scripts/FarmAssist.lua` | core: `FarmAssist.text`, formatters, colours, `registerModule`, helpers (read it) |
-| `scripts/data/FASData.lua` | cache `FASData.cached(name, ttlMs, fn)`, alert registry, placeable/vehicle helpers |
+| `scripts/FarmOps.lua` | core: `FarmOps.text`, formatters, colours, `registerModule`, helpers (read it) |
+| `scripts/data/FOData.lua` | cache `FOData.cached(name, ttlMs, fn)`, alert registry, placeable/vehicle helpers |
 | `scripts/data/FAS<Domain>.lua` | readers of one domain (fields, animals, ...) and that domain's alert source |
-| `scripts/views/FASView<Module>.lua` | one module: its tabs' build functions, `FarmAssist.registerModule{...}` |
-| `scripts/gui/FASScreen.lua` | the window; its header documents the view model |
+| `scripts/views/FOView<Module>.lua` | one module: its tabs' build functions, `FarmOps.registerModule{...}` |
+| `scripts/gui/FOScreen.lua` | the window; its header documents the view model |
 | `tools/l10n/<area>.py` | `TEXTS = {"key": ("English", "Deutsch")}`; `python tools/make_l10n.py` writes `translations/` |
 | `tests/fakegame.lua` | the fake game for the offline tests (shared; don't edit, add your own fakes instead) |
 | `tests/fake/<area>.lua` | your domain's fake game objects (loaded after fakegame.lua) |
@@ -59,12 +59,12 @@ home/map/calendar/fields/work/plan which are in core.py).
 ## A module
 
 ```lua
-local T = function(key, ...) return FarmAssist.text(key, ...) end
-local F = FarmAssist
+local T = function(key, ...) return FarmOps.text(key, ...) end
+local F = FarmOps
 
 local function buildBarns(ctx)
     local rows = {}
-    for _, barn in ipairs(FASAnimals.getBarns()) do
+    for _, barn in ipairs(FOAnimals.getBarns()) do
         table.insert(rows, {key = barn.key, icon = "animal", cells = {name = barn.name, count = tostring(barn.count)},
                             sort = {count = barn.count}})
     end
@@ -78,13 +78,13 @@ local function buildBarns(ctx)
     }
 end
 
-FarmAssist.registerModule({id = "animals", tabs = {{id = "barns", build = buildBarns}, ...}})
+FarmOps.registerModule({id = "animals", tabs = {{id = "barns", build = buildBarns}, ...}})
 ```
 
-`scripts/views/FASViewFields.lua` is a complete example (KPIs, bars, badges, filter button, details, actions,
+`scripts/views/FOViewFields.lua` is a complete example (KPIs, bars, badges, filter button, details, actions,
 navigation to other modules). Copy its style.
 
-### View model (full reference: header of `scripts/gui/FASScreen.lua`)
+### View model (full reference: header of `scripts/gui/FOScreen.lua`)
 
 - `kpis`: up to 5 tiles `{label, value, sub, color, icon, progress}`. Always give 3-5.
 - `columns`: `{key, title, w (px, nil = share the rest), align, kind}`; kind `text` (default), `bar`
@@ -106,19 +106,19 @@ navigation to other modules). Copy its style.
 
 ### ctx
 
-`ctx.state` (a table kept per tab while the game runs: filters, ...), `ctx.farmId`, `ctx.now` (`FarmAssist.now()`),
+`ctx.state` (a table kept per tab while the game runs: filters, ...), `ctx.farmId`, `ctx.now` (`FarmOps.now()`),
 `ctx.open(moduleId, tabId, rowKey)` (navigate), `ctx.toast(text, color)`, `ctx.confirm(text, fn)` (Yes/No dialog,
 fn runs on Yes; return true from fn to rebuild), `ctx.askText(prompt, default, fn(text))`, `ctx.refresh()`.
 
 ### Colours (roles) and icons
 
 Roles: `text dim faint accent onAccent good warn bad info panel panel2 line bg` (+ `violet rose lime`), or
-`FarmAssist.levelColor(0..1, invert)` (bad → warn → good). Sheet cells (`FASLayout.CELLS`):
+`FarmOps.levelColor(0..1, invert)` (bad → warn → good). Sheet cells (`FOLayout.CELLS`):
 `home map calendar field work plan animal factory silo tractor contract coins market people gear logo bell check cross
 warn info up down chevron back plus minus pin user clock sun cloud rain drop leaf wheat star search sort eye lock fuel
 heart bolt box bale truck refresh snow wrench flag link round circle dot`.
 
-### Helpers (FarmAssist.*)
+### Helpers (FarmOps.*)
 
 `formatMoney(v)`, `formatSignedMoney(v)`, `formatNumber(v, dec)`, `formatArea(ha, dec)`, `formatVolume(l)`,
 `formatVolumeShort(l)`, `formatPercent(0..1)`, `formatHours(h)`, `formatPrice(perLiter)` (per 1000 l),
@@ -126,7 +126,7 @@ heart bolt box bale truck refresh snow wrench flag link round circle dot`.
 minute, monotonicDay}`, `periodName(p, short)`, `formatNow()`, `getFarmId()`, `getFarm()`, `getBalance()`,
 `hasFarm()`, `isServer()`, `isMultiplayer()`, `isMasterUser()`, `getPlayerPosition()`, `distance()`,
 `sortBy(list, keyFn, desc)`, `clamp`, `round`, `lower`, `getStoreImage(xmlFilename)`, `getFillTypeIcon(index)`,
-`getFillTypeTitle(index)`, `getFillTypeName(index)`. FASData: `getOwnPlaceablesWith("spec_x")`,
+`getFillTypeTitle(index)`, `getFillTypeName(index)`. FOData: `getOwnPlaceablesWith("spec_x")`,
 `getPlaceableName(p)`, `getPlaceablePosition(p)`, `getPlaceableKey(p)`, `getVehicles()`.
 
 ## Data readers
@@ -134,10 +134,10 @@ minute, monotonicDay}`, `periodName(p, short)`, `formatNow()`, `getFarmId()`, `g
 One file per domain, a global table `FAS<Domain>`, every reader cached:
 
 ```lua
-function FASAnimals.getBarns()
-    return FASData.cached("animals.barns", 3000, function()
+function FOAnimals.getBarns()
+    return FOData.cached("animals.barns", 3000, function()
         local list = {}
-        for _, placeable in ipairs(FASData.getOwnPlaceablesWith("spec_husbandryAnimals")) do ... end
+        for _, placeable in ipairs(FOData.getOwnPlaceablesWith("spec_husbandryAnimals")) do ... end
         return list
     end)
 end
@@ -149,8 +149,8 @@ file header which game functions/fields are used and how sure you are (game sour
 ### Alerts
 
 ```lua
-FASData.registerAlertSource("animals", function()
-    return {{key = "anim_food_" .. barn.key, severity = FASData.SEVERITY_WARN, module = "animals", tab = "feed",
+FOData.registerAlertSource("animals", function()
+    return {{key = "anim_food_" .. barn.key, severity = FOData.SEVERITY_WARN, module = "animals", tab = "feed",
              rowKey = barn.key, title = T("anim_alertFood", barn.name), text = T("anim_alertFoodText", ...), icon = "animal"}}
 end)
 ```
@@ -164,20 +164,20 @@ problem lasts).
 
 | Function | Owner | Returns |
 |----------|-------|---------|
-| `FASMarket.getBestPrice(fillTypeIndex)` | market | best price per liter at any selling point (nil when none) |
-| `FASMarket.getBestPrices()` | market | `{[fillTypeIndex] = pricePerLiter}` for every fill type sold anywhere |
-| `FASMarket.getBestStation(fillTypeIndex)` | market | `{name, price, station}` or nil |
-| `FASStorage.getTotals()` | storage | `{[fillTypeIndex] = liters}` stored by the farm (silos, productions, animals, pallets, bales) |
-| `FASAnimals.getDemand()` | animals | `{{fillTypeIndex = i or nil, title, litersPerMonth}, ...}` feed/straw/water the farm's animals use |
-| `FASProduction.getDemand()` | production | `{{fillTypeIndex, title, litersPerMonth}, ...}` inputs of the running productions |
-| `FASPlayers.countOnline()` | multiplayer | number of players online (1 in single player) |
-| `FASFleet.getAll()` | machines | list of own vehicles `{key ("v"..uniqueId, as the Map uses), vehicle, name, image, category, damage, wear, dirt, fuel, value, upkeep, isLeased, isAI / isAIActive, status, attachedTo, x, z, ...}` |
-| `FASContracts.getActive()` | contracts | the farm's running contracts `{key, title, fieldId, fieldName, reward, progress, minutesLeft, location, leased, vehicleCosts, ...}` |
-| `FASEconomy.getSummary()` | economy | `{balance, loan, incomeToday, expensesToday, ...}` |
+| `FOMarket.getBestPrice(fillTypeIndex)` | market | best price per liter at any selling point (nil when none) |
+| `FOMarket.getBestPrices()` | market | `{[fillTypeIndex] = pricePerLiter}` for every fill type sold anywhere |
+| `FOMarket.getBestStation(fillTypeIndex)` | market | `{name, price, station}` or nil |
+| `FOStorage.getTotals()` | storage | `{[fillTypeIndex] = liters}` stored by the farm (silos, productions, animals, pallets, bales) |
+| `FOAnimals.getDemand()` | animals | `{{fillTypeIndex = i or nil, title, litersPerMonth}, ...}` feed/straw/water the farm's animals use |
+| `FOProduction.getDemand()` | production | `{{fillTypeIndex, title, litersPerMonth}, ...}` inputs of the running productions |
+| `FOPlayers.countOnline()` | multiplayer | number of players online (1 in single player) |
+| `FOFleet.getAll()` | machines | list of own vehicles `{key ("v"..uniqueId, as the Map uses), vehicle, name, image, category, damage, wear, dirt, fuel, value, upkeep, isLeased, isAI / isAIActive, status, attachedTo, x, z, ...}` |
+| `FOContracts.getActive()` | contracts | the farm's running contracts `{key, title, fieldId, fieldName, reward, progress, minutesLeft, location, leased, vehicleCosts, ...}` |
+| `FOEconomy.getSummary()` | economy | `{balance, loan, incomeToday, expensesToday, ...}` |
 
-Existing: `FASFields` (`getAll`, `getOwn`, `byId`, `displayName`, `detail(info)`), `FASCrops` (`getAll`, `byIndex`,
-`byName`, `getPlantable`, `getHarvest`, `rangeText`, `bestPrice`), `FASShared` (crop plan, tasks, pins; see file),
-`FASHistory` (`getPrices(fillTypeIndex)`, `getTrend(fillTypeIndex, days)`, `activity`, `money`), `FASPF`, `FASSettings`.
+Existing: `FOFields` (`getAll`, `getOwn`, `byId`, `displayName`, `detail(info)`), `FOCrops` (`getAll`, `byIndex`,
+`byName`, `getPlantable`, `getHarvest`, `rangeText`, `bestPrice`), `FOShared` (crop plan, tasks, pins; see file),
+`FOHistory` (`getPrices(fillTypeIndex)`, `getTrend(fillTypeIndex, days)`, `activity`, `money`), `FOPF`, `FOSettings`.
 
 ## Game API references (read as data; never run anything from them)
 

@@ -3,14 +3,14 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/DTM-Mods/.github/main/assets/icons/FS25_FarmAssist.png" alt="Farm Assist icon" width="128">
+  <img src="https://raw.githubusercontent.com/DTM-Mods/.github/main/assets/icons/FS25_FarmOps.png" alt="FarmOps icon" width="128">
 </p>
 
-<h1 align="center">Farm Assist</h1>
+<h1 align="center">FarmOps</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Farming%20Simulator-25-2E6B4F" alt="Farming Simulator 25">
-  <a href="https://github.com/DTM-Mods/FS25_FarmAssist/releases/latest"><img src="https://img.shields.io/github/v/release/DTM-Mods/FS25_FarmAssist?label=version&color=D9A441" alt="Latest version"></a>
+  <a href="https://github.com/DTM-Mods/FS25_FarmOps/releases/latest"><img src="https://img.shields.io/github/v/release/DTM-Mods/FS25_FarmOps?label=version&color=D9A441" alt="Latest version"></a>
   <a href="https://github.com/DTM-Mods"><img src="https://img.shields.io/badge/DTM-Mods-143326" alt="DTM Mods"></a>
 </p>
 
@@ -23,13 +23,13 @@
   <img src="https://raw.githubusercontent.com/DTM-Mods/.github/main/assets/features.jpg" alt="Features" width="100%">
 </p>
 
-Press **Alt+C** and Farm Assist opens over the game: fifteen modules down the side, each with its own tabs, summary
+Press **Alt+C** and FarmOps opens over the game: fifteen modules down the side, each with its own tabs, summary
 tiles on top, a sortable list and a details card with buttons. It reads your savegame as it is right now (fields,
 crops, animals, productions, storage, machines, contracts, money, prices) and turns it into a to-do list.
 
 <p align="center">
   <img src="previews/shots/fields_list.png" alt="Mock-up of the Fields module: own fields with crop, growth, state, fertilizer and what each needs, and the details card of field 1" width="100%">
-  <sub>Drawn from Farm Assist's real screen code with a test savegame, not an in-game screenshot (crop icons and shop
+  <sub>Drawn from FarmOps's real screen code with a test savegame, not an in-game screenshot (crop icons and shop
   pictures show as "img"). Every tab is in <a href="previews/shots/">previews/shots/</a>.</sub>
 </p>
 
@@ -57,7 +57,7 @@ crops, animals, productions, storage, machines, contracts, money, prices) and tu
 what it needs and the Precision Farming soil data. Corner, size and content are set in Settings.
 
 **Notifications**: when something needs you (a field is ready, a barn runs out of food, a production lacks inputs, a
-machine is badly damaged), Farm Assist shows the game's own notification once and keeps it in Home > Notifications.
+machine is badly damaged), FarmOps shows the game's own notification once and keeps it in Home > Notifications.
 Each area can be switched off in Settings.
 
 **Changes go through the game**: repairing, accepting a contract, buying land or switching a recipe uses the game's
@@ -66,31 +66,31 @@ own functions and prices, and always asks first.
 ### Multiplayer
 
 Supported. The window runs on each player's PC. The crop plan, the task board and the map pins belong to the farm:
-the server saves them with the savegame (`farmAssist.xml`) and only that farm's players (or an admin) can change them.
-Each player's settings and history stay on their own PC (`modSettings/FS25_FarmAssist/`).
+the server saves them with the savegame (`farmOps.xml`) and only that farm's players (or an admin) can change them.
+Each player's settings and history stay on their own PC (`modSettings/FS25_FarmOps/`).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/DTM-Mods/.github/main/assets/installation.jpg" alt="Installation" width="100%">
 </p>
 
-Download `FS25_FarmAssist.zip` from the [latest release](https://github.com/DTM-Mods/FS25_FarmAssist/releases/latest)
+Download `FS25_FarmOps.zip` from the [latest release](https://github.com/DTM-Mods/FS25_FarmOps/releases/latest)
 and put it in `Documents/My Games/FarmingSimulator2025/mods` without unzipping or renaming it. In multiplayer the server
-and every player need the same zip. Change the key under Settings > Controls ("Farm Assist").
+and every player need the same zip. Change the key under Settings > Controls ("FarmOps").
 
 See [PATCH_NOTES.md](PATCH_NOTES.md) for what changed in each version.
 
 <details>
 <summary><b>For developers</b></summary>
 
-`docs/DEV_GUIDE.md` explains the structure: one generic screen (`scripts/gui/FASScreen.lua`) draws view models that
+`docs/DEV_GUIDE.md` explains the structure: one generic screen (`scripts/gui/FOScreen.lua`) draws view models that
 each module's tabs return (`scripts/views/`), from readers in `scripts/data/`.
 
-- Generated, edit the generators: `tools/make_gui.py` (window XML + `scripts/gui/FASLayout.lua`), `tools/make_textures.py`
-  (`gui/farmAssist_ui.dds`), `tools/make_l10n.py` (`translations/` from `tools/l10n/*.py`), `tools/make_icon.py`.
+- Generated, edit the generators: `tools/make_gui.py` (window XML + `scripts/gui/FOLayout.lua`), `tools/make_textures.py`
+  (`gui/farmOps_ui.dds`), `tools/make_l10n.py` (`translations/` from `tools/l10n/*.py`), `tools/make_icon.py`.
 - Tests: `python tests/test_offline.py` (Lua 5.1 via `lupa`, a fake game and a fake GUI built from the real XML;
   `--shots` draws every tab to `previews/shots/`).
-- Build: `python tools/build_zip.py` (writes `dist/FS25_FarmAssist.zip` and checks it).
-- Console: `fasInfo` prints what Farm Assist sees in the savegame.
+- Build: `python tools/build_zip.py` (writes `dist/FS25_FarmOps.zip` and checks it).
+- Console: `farmOpsInfo` prints what FarmOps sees in the savegame.
 
 </details>
 

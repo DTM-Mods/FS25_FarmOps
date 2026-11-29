@@ -1,4 +1,4 @@
-# Texts of the Machines module (scripts/views/FASViewMachines.lua, scripts/data/FASFleet.lua). key: (English, German)
+# Texts of the Machines module (scripts/views/FOViewMachines.lua, scripts/data/FOFleet.lua). key: (English, German)
 TEXTS = {
     # tabs
     "tab_machines_fleet": ("Fleet", "Fuhrpark"),

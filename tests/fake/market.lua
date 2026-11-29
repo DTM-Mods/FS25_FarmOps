@@ -108,10 +108,10 @@ if g_currentMission.setMapTargetHotspot == nil then
     function g_currentMission:setMapTargetHotspot(hotspot) self.currentMapTargetHotspot = hotspot end
 end
 
--- best prices recorded on the last days (as FASHistory.sampleDay writes them; filled once the mod has loaded)
+-- best prices recorded on the last days (as FOHistory.sampleDay writes them; filled once the mod has loaded)
 local oldLoadFinished = Mission00.loadMission00Finished
 Mission00.loadMission00Finished = function(...)
-    if FASHistory ~= nil and FASHistory.prices ~= nil and next(FASHistory.prices) == nil then
+    if FOHistory ~= nil and FOHistory.prices ~= nil and next(FOHistory.prices) == nil then
         local env = g_currentMission.environment
         local periodOf = FAKE_PERIOD_OF_DAY or function() return env.currentPeriod end
         local series = {WHEAT = {0.43, 0.012}, BARLEY = {0.39, 0.008}, CANOLA = {0.87, 0.03}, MILK = {0.70, 0.01}}
@@ -121,7 +121,7 @@ Mission00.loadMission00Finished = function(...)
                 local wave = math.sin(d * 0.7) * s[2]
                 table.insert(list, {day = d, period = periodOf(d), price = s[1] + wave})
             end
-            FASHistory.prices[name] = list
+            FOHistory.prices[name] = list
         end
     end
     if oldLoadFinished ~= nil then

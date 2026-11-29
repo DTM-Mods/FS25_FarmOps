@@ -1,7 +1,7 @@
 -- Fake production points for the offline tests (loaded after tests/fakegame.lua).
 -- Farm 1: a grain mill (one recipe running, one off; flour is distributed), a bakery (two recipes on, sharing the
 -- throughput; bread waits for sugar), a sugar mill whose sugar storage is full. Farm 2: a sawmill that must NOT show.
--- The fields and functions are the ones scripts/data/FASProduction.lua reads (see its header for the game sources).
+-- The fields and functions are the ones scripts/data/FOProduction.lua reads (see its header for the game sources).
 
 ProductionPoint = ProductionPoint or {}
 ProductionPoint.PROD_STATUS = ProductionPoint.PROD_STATUS or {INACTIVE = 0, RUNNING = 1, MISSING_INPUTS = 2, NO_OUTPUT_SPACE = 3}

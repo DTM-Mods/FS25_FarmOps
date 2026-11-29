@@ -1,4 +1,4 @@
--- Fake contracts for the Contracts module (scripts/data/FASContracts.lua, scripts/views/FASViewContracts.lua).
+-- Fake contracts for the Contracts module (scripts/data/FOContracts.lua, scripts/views/FOViewContracts.lua).
 -- g_missionManager with missions on the fake fields (fields 1-8 of tests/fakegame.lua): four on offer (three with
 -- machines to borrow), two running for farm 1 (one close to its deadline, one with borrowed machines), one running for
 -- farm 2 (must NOT show), two finished for farm 1 (one done, one timed out) and one finished for farm 2 (must NOT show).

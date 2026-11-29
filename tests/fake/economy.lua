@@ -1,7 +1,7 @@
 -- Fake economy for the offline tests (loaded after tests/fakegame.lua, before the mod's scripts).
 -- The game's finance statistics as the game keeps them: FinanceStats.statNames (the order of the finances page),
 -- farm.stats.finances = today, farm.stats.financesHistory[i] = i days ago (a savegame stores <stats day="0..4">).
--- Also an owned building with a sell value (assets), and a few recorded days of the balance (FASHistory.money).
+-- Also an owned building with a sell value (assets), and a few recorded days of the balance (FOHistory.money).
 
 FinanceStats = FinanceStats or {}
 FinanceStats.statNames = FinanceStats.statNames or {
@@ -62,7 +62,7 @@ function shed:getSellPrice() return 61200, false end
 function shed:getDailyUpkeep() return 42 end
 table.insert(g_currentMission.placeableSystem.placeables, shed)
 
--- the balance at the start of the last days, as FASHistory records it (filled once the mod has loaded)
+-- the balance at the start of the last days, as FOHistory records it (filled once the mod has loaded)
 local function periodOfDay(monotonicDay)
     local env = g_currentMission.environment
     local index0 = (env.currentDayInPeriod - 1) - (env.currentMonotonicDay - monotonicDay)
@@ -73,11 +73,11 @@ FAKE_PERIOD_OF_DAY = periodOfDay
 
 local oldLoadFinished = Mission00.loadMission00Finished
 Mission00.loadMission00Finished = function(...)
-    if FASHistory ~= nil and FASHistory.money ~= nil and #FASHistory.money == 0 then
+    if FOHistory ~= nil and FOHistory.money ~= nil and #FOHistory.money == 0 then
         local env = g_currentMission.environment
         local balance = 151000
         for d = env.currentMonotonicDay - 20, env.currentMonotonicDay do
-            table.insert(FASHistory.money, {day = d, year = env.currentYear, period = periodOfDay(d), balance = balance})
+            table.insert(FOHistory.money, {day = d, year = env.currentYear, period = periodOfDay(d), balance = balance})
             balance = balance + ((d * 7919) % 9000) - 2600
         end
     end

@@ -1,4 +1,4 @@
--- Fakes for the Multiplayer module (scripts/data/FASPlayers.lua): the players behind the two users of fakegame.lua,
+-- Fakes for the Multiplayer module (scripts/data/FOPlayers.lua): the players behind the two users of fakegame.lua,
 -- farm colours and a farm manager. Player Two sits in a tractor (seen through player:getCurrentVehicle, so the
 -- vehicle is not added to the vehicle list other modules read).
 

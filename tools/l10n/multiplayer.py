@@ -1,4 +1,4 @@
-# Texts of the Multiplayer module (scripts/views/FASViewMultiplayer.lua, scripts/data/FASPlayers.lua).
+# Texts of the Multiplayer module (scripts/views/FOViewMultiplayer.lua, scripts/data/FOPlayers.lua).
 # key: (English, German)
 TEXTS = {
     "tab_multiplayer_players": ("Players", "Spieler"),

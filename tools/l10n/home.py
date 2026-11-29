@@ -1,4 +1,4 @@
-# Texts of the Home module (scripts/views/FASViewHome.lua). key: (English, German)
+# Texts of the Home module (scripts/views/FOViewHome.lua). key: (English, German)
 TEXTS = {
     "home_critical": ("Critical", "Kritisch"),
     "home_warning": ("Warning", "Warnung"),

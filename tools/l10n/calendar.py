@@ -1,4 +1,4 @@
-# Texts of the Calendar module (scripts/views/FASViewCalendar.lua) and crop groups. key: (English, German)
+# Texts of the Calendar module (scripts/views/FOViewCalendar.lua) and crop groups. key: (English, German)
 TEXTS = {
     "cal_sowMonths": ("Sowing", "Aussaat"),
     "cal_harvestMonths": ("Harvest", "Ernte"),

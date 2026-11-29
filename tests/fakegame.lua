@@ -1,5 +1,5 @@
--- The game, as far as FarmAssist uses it, for the offline tests (tests/test_offline.py, Lua 5.1 via lupa).
--- Engine functions, the GUI (elements built from gui/FarmAssistScreen.xml by the Python side: FAKE_GUI_TREE), and a small
+-- The game, as far as FarmOps uses it, for the offline tests (tests/test_offline.py, Lua 5.1 via lupa).
+-- Engine functions, the GUI (elements built from gui/FarmOpsScreen.xml by the Python side: FAKE_GUI_TREE), and a small
 -- savegame: two farms, 8 fields in different states, crops with growth tables, a few placeables.
 -- Domain fakes (animals, productions, vehicles, missions, ...) are in tests/fake/*.lua, loaded after this file.
 
@@ -49,8 +49,8 @@ function string.split(s, sep)
 end
 
 g_time = 100000
-g_currentModName = "FS25_FarmAssist"
-g_currentModDirectory = "mods/FS25_FarmAssist/"
+g_currentModName = "FS25_FarmOps"
+g_currentModDirectory = "mods/FS25_FarmOps/"
 g_modSettingsDirectory = "profile/modSettings/"
 g_screenWidth, g_screenHeight = 1920, 1080
 g_pixelSizeX, g_pixelSizeY = 1 / 1920, 1 / 1080
@@ -111,7 +111,7 @@ end
 TEXTS = TEXTS or {}
 g_i18n = {}
 function g_i18n:hasText(key)
-    if TEXTS[key] == nil and string.sub(key, 1, 4) == "fas_" then
+    if TEXTS[key] == nil and string.sub(key, 1, 4) == "fo_" then
         missingTexts[key] = true
     end
     return TEXTS[key] ~= nil
@@ -183,7 +183,7 @@ function removeConsoleCommand(name) consoleCommands[name] = nil end
 modListeners = {}
 function addModEventListener(l) modListeners[#modListeners + 1] = l end
 
-InputAction = {FAS_MENU = "FAS_MENU", MENU_PAGE_PREV = "MENU_PAGE_PREV", MENU_PAGE_NEXT = "MENU_PAGE_NEXT"}
+InputAction = {FARMOPS_MENU = "FARMOPS_MENU", MENU_PAGE_PREV = "MENU_PAGE_PREV", MENU_PAGE_NEXT = "MENU_PAGE_NEXT"}
 g_inputBinding = {events = {}}
 function g_inputBinding:registerActionEvent(action, target, fn, up, down, always, active)
     self.events[#self.events + 1] = {action = action, target = target, fn = fn}
@@ -219,7 +219,7 @@ g_client = {getServerConnection = function() return {sendEvent = function(_, e) 
 g_server = {broadcastEvent = function(_, e) broadcasted[#broadcasted + 1] = e end}
 
 ---------------------------------------------------------------------------------------------------------------------
--- GUI (elements from gui/FarmAssistScreen.xml)
+-- GUI (elements from gui/FarmOpsScreen.xml)
 ---------------------------------------------------------------------------------------------------------------------
 
 GuiOverlay = {STATE_NORMAL = 1, STATE_DISABLED = 2, STATE_FOCUSED = 3, STATE_SELECTED = 4, STATE_HIGHLIGHTED = 5,

@@ -1,4 +1,4 @@
-# Texts of the Field work module (scripts/views/FASViewWork.lua). key: (English, German)
+# Texts of the Field work module (scripts/views/FOViewWork.lua). key: (English, German)
 TEXTS = {
     "wrk_urgent": ("Urgent", "Dringend"),
     "wrk_soon": ("Soon", "Bald"),

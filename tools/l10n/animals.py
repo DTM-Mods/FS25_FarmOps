@@ -1,4 +1,4 @@
-# Texts of the Animals module (scripts/views/FASViewAnimals.lua, scripts/data/FASAnimals.lua). key: (English, German)
+# Texts of the Animals module (scripts/views/FOViewAnimals.lua, scripts/data/FOAnimals.lua). key: (English, German)
 TEXTS = {
     # tabs
     "tab_animals_barns": ("Buildings", "Gebäude"),

@@ -1,5 +1,5 @@
-"""Offline tests for FarmAssist: the real scripts in Lua 5.1 (lupa) against a fake game (tests/fakegame.lua and
-tests/fake/*.lua) and a fake GUI built from the real gui/FarmAssistScreen.xml. No game needed.
+"""Offline tests for FarmOps: the real scripts in Lua 5.1 (lupa) against a fake game (tests/fakegame.lua and
+tests/fake/*.lua) and a fake GUI built from the real gui/FarmOpsScreen.xml. No game needed.
 
     pip install lupa
     python tests/test_offline.py              exit code 0 = all passed
@@ -75,7 +75,7 @@ for key, values in texts.items():
 # the GUI tree for the fake GUI
 # ---------------------------------------------------------------------------------------------------------------------
 
-gui = ET.parse(ROOT / "gui" / "FarmAssistScreen.xml").getroot()
+gui = ET.parse(ROOT / "gui" / "FarmOpsScreen.xml").getroot()
 root_el = next(e for e in gui if e.get("id") == "dialogElement")
 ids = [e.get("id") for e in gui.iter() if e.get("id")]
 check(len(ids) == len(set(ids)), "GUI ids are unique", str([i for i in ids if ids.count(i) > 1][:5]))
@@ -140,22 +140,22 @@ lua.execute("""
 
 EXPECTED = ["home", "map", "calendar", "fields", "work", "plan", "animals", "production", "storage", "machines",
             "contracts", "economy", "market", "multiplayer", "settings"]
-mods = lua.eval("FarmAssist.modules")
+mods = lua.eval("FarmOps.modules")
 have = [mods[i + 1].id for i in range(len(mods))]
 for m in EXPECTED:
     check(m in have, f"module {m} registered")
 
-check(lua.eval("FASScreen.instance ~= nil"), "screen registered")
+check(lua.eval("FOScreen.instance ~= nil"), "screen registered")
 check(len(lua.eval("g_inputBinding.events")) > 0, "hotkey registered")
 
-lua.execute("FASScreen.open()")
-check(lua.eval("FASScreen.getIsOpen()"), "screen opens")
+lua.execute("FOScreen.open()")
+check(lua.eval("FOScreen.getIsOpen()"), "screen opens")
 
 inspect = lua.eval("""
 function(moduleId, tabId)
-    local screen = FASScreen.instance
+    local screen = FOScreen.instance
     local before = #errors
-    FASScreen.open(moduleId, tabId)
+    FOScreen.open(moduleId, tabId)
     local view = screen.view
     local out = {errors = {}, rows = 0, keys = {}, problems = {}}
     for i = before + 1, #errors do out.errors[#out.errors + 1] = errors[i] end
@@ -197,11 +197,11 @@ dump = {}
 total_tabs = 0
 for i in range(len(mods)):
     module = mods[i + 1]
-    check(lua.eval(f'FarmAssist.hasText("module_{module.id}")'), f"title text of module {module.id}")
+    check(lua.eval(f'FarmOps.hasText("module_{module.id}")'), f"title text of module {module.id}")
     for j in range(len(module.tabs)):
         tab = module.tabs[j + 1]
         total_tabs += 1
-        check(lua.eval(f'FarmAssist.hasText("tab_{module.id}_{tab.id}")'), f"title text of tab {module.id}/{tab.id}")
+        check(lua.eval(f'FarmOps.hasText("tab_{module.id}_{tab.id}")'), f"title text of tab {module.id}/{tab.id}")
         result = inspect(module.id, tab.id)
         errs = list(result.errors.values())
         probs = list(result.problems.values())
@@ -210,11 +210,11 @@ for i in range(len(mods)):
         if SHOTS:
             import preview_screen
             lua.execute("""
-                local s = FASScreen.instance
+                local s = FOScreen.instance
                 if s.rows[1] ~= nil and s.itemList ~= nil then s.itemList:setSelectedItem(1, 1) end
                 s:updateTopBar()
             """)
-            preview_screen.shoot(lua, lua.eval("FASScreen.instance"), ROOT / "previews" / "shots" / f"{module.id}_{tab.id}.png")
+            preview_screen.shoot(lua, lua.eval("FOScreen.instance"), ROOT / "previews" / "shots" / f"{module.id}_{tab.id}.png")
 print(f"{len(mods)} modules, {total_tabs} tabs built")
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -222,68 +222,85 @@ print(f"{len(mods)} modules, {total_tabs} tabs built")
 # ---------------------------------------------------------------------------------------------------------------------
 
 before = len(lua.eval("errors"))
-lua.execute("FASScreen.instance:close()")
-lua.execute("g_time = g_time + 5000; FASHud.update(2000); rendered = {}; FASHud.draw()")
+lua.execute("FOScreen.instance:close()")
+lua.execute("g_time = g_time + 5000; FOHud.update(2000); rendered = {}; FOHud.draw()")
 rendered = list(lua.eval("rendered").values())
 check(len(rendered) > 3, "HUD draws", str(rendered[:6]))
 check(any("Field 2" in str(t) for t in rendered), "HUD shows the field under the player", str(rendered[:12]))
 
-alerts = lua.eval("FASData.getAlerts()")
+alerts = lua.eval("FOData.getAlerts()")
 check(len(alerts) > 0, "alerts exist")
-lua.execute("FASNotify.timer = 0; FASNotify.update(1); g_time = g_time + 20000; FASData.invalidate()")
-check(len(lua.eval("FASNotify.list")) > 0, "notifications collected")
+lua.execute("FONotify.timer = 0; FONotify.update(1); g_time = g_time + 20000; FOData.invalidate()")
+check(len(lua.eval("FONotify.list")) > 0, "notifications collected")
 
 lua.execute("""
-    FASHistory.sampleFields()
+    FOHistory.sampleFields()
     fieldDefs[3].fruit = BARLEY.index; fieldDefs[3].growth = 1; fieldDefs[3].ground = FieldGroundType.SOWN
-    g_time = g_time + 10000; FASData.invalidate()
-    FASHistory.sampleFields()
-    FASHistory.save()
-    FASHistory.load()
+    g_time = g_time + 10000; FOData.invalidate()
+    FOHistory.sampleFields()
+    FOHistory.save()
+    FOHistory.load()
 """)
-check(len(lua.eval("FASHistory.getFieldEvents(3)")) > 0, "field history records a sowing and survives save/load")
-check(len(lua.eval("FASHistory.activity")) > 0, "activity log")
+check(len(lua.eval("FOHistory.getFieldEvents(3)")) > 0, "field history records a sowing and survives save/load")
+check(len(lua.eval("FOHistory.activity")) > 0, "activity log")
 
 lua.execute("""
-    FASSettings.set("theme", "night"); FASSettings.set("hudScale", 1.25); FASSettings.save()
-    FarmAssist.settings = nil; FASSettings.load()
+    FOSettings.set("theme", "night"); FOSettings.set("hudScale", 1.25); FOSettings.save()
+    FarmOps.settings = nil; FOSettings.load()
 """)
-check(lua.eval('FarmAssist.settings.theme') == "night", "settings survive save/load")
-check(abs(lua.eval('FarmAssist.settings.hudScale') - 1.25) < 0.001, "number settings survive save/load")
-lua.execute('FASSettings.set("theme", "violet")')
+check(lua.eval('FarmOps.settings.theme') == "night", "settings survive save/load")
+check(abs(lua.eval('FarmOps.settings.hudScale') - 1.25) < 0.001, "number settings survive save/load")
+lua.execute('FOSettings.set("theme", "violet")')
 
 lua.execute("""
-    FASShared.request({kind = "plan", fieldId = 3, year = 2, crop = "BARLEY"})
-    FASShared.request({kind = "plan", fieldId = 7, year = 2, crop = "WHEAT"})
-    FASShared.request({kind = "task", op = "add", text = "Fix the fence", author = "Player One"})
-    FASShared.save(); FASShared.load()
+    FOShared.request({kind = "plan", fieldId = 3, year = 2, crop = "BARLEY"})
+    FOShared.request({kind = "plan", fieldId = 7, year = 2, crop = "WHEAT"})
+    FOShared.request({kind = "task", op = "add", text = "Fix the fence", author = "Player One"})
+    FOShared.save(); FOShared.load()
 """)
-check(lua.eval('FASShared.getPlannedCrop(3, 2)') == "BARLEY", "plan saved and loaded")
-check(lua.eval('FASShared.getPlannedCrop(7, 2)') is None, "a farm can't plan a field it doesn't own")
-check(len(lua.eval("FASShared.getTasks(1)")) == 1, "task board saved and loaded")
+check(lua.eval('FOShared.getPlannedCrop(3, 2)') == "BARLEY", "plan saved and loaded")
+check(lua.eval('FOShared.getPlannedCrop(7, 2)') is None, "a farm can't plan a field it doesn't own")
+check(len(lua.eval("FOShared.getTasks(1)")) == 1, "task board saved and loaded")
+
+# generic kinds: put / list / delete, typed values, limits, save and load
+lua.execute("""
+    FOShared.registerKind("testNote", {max = 2, validate = function(record, data) return data.text ~= "bad" end})
+    FOShared.put("testNote", nil, {text = "007", amount = 12.5, done = false})
+    FOShared.put("testNote", nil, {text = "bad"})
+    FOShared.put("testNote", "x", {text = "second"})
+    FOShared.put("testNote", nil, {text = "third, over the limit"})
+    FOShared.save(); FOShared.load()
+""")
+notes = lua.eval("FOShared.list('testNote')")
+check(len(notes) == 2, "generic kind: limit and validation", str(len(notes)))
+first = notes[1]
+check(first.text == "007" and first.amount == 12.5 and first.done is False, "generic kind: typed values survive save/load",
+      f"{first.text!r} {first.amount!r} {first.done!r}")
+lua.execute("FOShared.remove('testNote', 'x')")
+check(len(lua.eval("FOShared.list('testNote')")) == 1, "generic kind: delete")
 
 # network: a client sends a change, the server checks and broadcasts; a joining player gets everything
 lua.execute("""
     g_currentMission.missionDynamicInfo.isMultiplayer = true
     streamReset()
-    local e = FASSharedEvent.new({kind = "task", op = "add", farmId = 1, text = "From a client"})
+    local e = FOSharedEvent.new({kind = "task", op = "add", farmId = 1, text = "From a client"})
     e:writeStream(1, {})
-    local r = FASSharedEvent.emptyNew()
+    local r = FOSharedEvent.emptyNew()
     broadcasted = {}
     r:readStream(1, {getIsServer = function() return false end, userId = 1})
     streamReset()
-    local s = FASSyncEvent.new(FASShared.allRecords())
+    local s = FOSyncEvent.new(FOShared.allRecords())
     s:writeStream(1, {})
-    local c = FASSyncEvent.emptyNew()
+    local c = FOSyncEvent.emptyNew()
     c:readStream(1, {getIsServer = function() return true end})
 """)
 check(len(lua.eval("broadcasted")) == 1, "the server broadcasts an allowed change")
-check(len(lua.eval("FASShared.getTasks(1)")) == 2, "a joining player gets the full farm data")
+check(len(lua.eval("FOShared.getTasks(1)")) == 2, "a joining player gets the full farm data")
 lua.execute("""
     streamReset()
-    local e = FASSharedEvent.new({kind = "task", op = "add", farmId = 1, text = "Sneaky"})
+    local e = FOSharedEvent.new({kind = "task", op = "add", farmId = 1, text = "Sneaky"})
     e:writeStream(1, {})
-    local r = FASSharedEvent.emptyNew()
+    local r = FOSharedEvent.emptyNew()
     broadcasted = {}
     r:readStream(1, {getIsServer = function() return false end, userId = 2})
 """)
@@ -292,23 +309,23 @@ lua.execute("g_currentMission.missionDynamicInfo.isMultiplayer = false")
 
 # repair / repaint only at a workshop unless the setting allows anywhere
 at_ws = lua.eval("""(function()
-    FASData.invalidate()
+    FOData.invalidate()
     local at, away
-    for _, e in ipairs(FASFleet.getAll()) do
+    for _, e in ipairs(FOFleet.getAll()) do
         if e.vehicle.rootNode.x == 20 and e.vehicle.rootNode.z == 40 then at = e.vehicle end
         if e.vehicle.rootNode.x == -450 then away = e.vehicle end
     end
-    FarmAssist.settings.serviceAnywhere = false
-    local a = FASFleet.canService(at)
-    local b = FASFleet.canService(away)
-    FarmAssist.settings.serviceAnywhere = true
-    local c = FASFleet.canService(away)
-    FarmAssist.settings.serviceAnywhere = false
+    FarmOps.settings.serviceAnywhere = false
+    local a = FOFleet.canService(at)
+    local b = FOFleet.canService(away)
+    FarmOps.settings.serviceAnywhere = true
+    local c = FOFleet.canService(away)
+    FarmOps.settings.serviceAnywhere = false
     return tostring(a) .. "," .. tostring(b) .. "," .. tostring(c)
 end)()""")
 check(at_ws == "true,false,true", "repair only at a workshop unless allowed anywhere", at_ws)
 
-lua.execute("FASMain:consoleInfo()")
+lua.execute("FOMain:consoleInfo()")
 lua.execute("for _, l in ipairs(modListeners) do l:deleteMap() end")
 after = list(lua.eval("errors").values())[before:]
 check(not after, "no errors in HUD / alerts / history / shared / console", " | ".join(after)[:400])

@@ -1,12 +1,12 @@
-"""Draws the FarmAssist GUI sheet with Pillow:
+"""Draws the FarmOps GUI sheet with Pillow:
 
-  gui/farmAssist_ui.dds    white shapes and icons (512x512, 8x8 cells of 64 px, DXT5), tinted in the game
+  gui/farmOps_ui.dds    white shapes and icons (512x512, 8x8 cells of 64 px, DXT5), tinted in the game
   previews/ui_sheet.png    the same sheet on a dark background, to look at
 
 Usage: python -I tools/make_textures.py
 
-The cell order is CELLS below; tools/make_gui.py copies it into scripts/gui/FASLayout.lua (FASLayout.CELLS), so the
-Lua side always matches. The mod icon (icon_FarmAssist.dds) is not made here.
+The cell order is CELLS below; tools/make_gui.py copies it into scripts/gui/FOLayout.lua (FOLayout.CELLS), so the
+Lua side always matches. The mod icon (icon_FarmOps.dds) is not made here.
 """
 import io
 import math
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CELLS = [
     # shapes
     "solid", "round", "circle", "ring", "fadeV", "fadeH", "dot", "frame",
-    # modules (FarmAssist.MODULES order)
+    # modules (FarmOps.MODULES order)
     "home", "map", "calendar", "field", "work", "plan", "animal", "factory",
     "silo", "tractor", "contract", "coins", "market", "people", "gear", "logo",
     # small icons
@@ -198,7 +198,7 @@ def draw_cell(name):
         d.ellipse(b(12, 12, 52, 52), fill=W)
         d.ellipse(b(24, 24, 40, 40), fill=0)
     elif name == "logo":
-        # FarmAssist mark: a sprout growing out of field rows
+        # FarmOps mark: a sprout growing out of field rows
         for i, y in enumerate((44, 52, 60)):
             d.rounded_rectangle(b(6 + i * 3, y - 3, 58 - i * 3, y), radius=1.5 * S, fill=W)
         line([(32, 40), (32, 20)], 4)
@@ -375,7 +375,7 @@ def make_sheet():
         white = Image.new("RGBA", (CELL, CELL), (255, 255, 255, 255))
         white.putalpha(alpha)
         sheet.paste(white, (col * CELL, row * CELL))
-    save_dds(sheet, ROOT / "gui" / "farmAssist_ui.dds", "DXT5")
+    save_dds(sheet, ROOT / "gui" / "farmOps_ui.dds", "DXT5")
     rows = (len(CELLS) + 7) // 8
     preview = Image.new("RGBA", (SIZE, rows * CELL), (20, 36, 27, 255))
     preview.alpha_composite(sheet.crop((0, 0, SIZE, rows * CELL)))

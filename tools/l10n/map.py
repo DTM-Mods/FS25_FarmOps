@@ -1,4 +1,4 @@
-# Texts of the Map module (scripts/views/FASViewMap.lua). key: (English, German)
+# Texts of the Map module (scripts/views/FOViewMap.lua). key: (English, German)
 TEXTS = {
     "map_teleport": ("Teleport", "Teleportieren"),
     "map_teleportUnavailable": ("Teleporting is not possible here.", "Teleportieren ist hier nicht möglich."),

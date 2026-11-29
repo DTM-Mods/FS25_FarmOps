@@ -1,4 +1,4 @@
-# Texts of the Fields module (scripts/views/FASViewFields.lua). key: (English, German)
+# Texts of the Fields module (scripts/views/FOViewFields.lua). key: (English, German)
 TEXTS = {
     "fld_crop": ("Crop", "Frucht"),
     "fld_growth": ("Growth", "Wachstum"),
@@ -55,7 +55,7 @@ TEXTS = {
     "fld_kpiPf": ("Precision Farming", "Precision Farming"),
     "fld_kpiPfOff": ("not active in this savegame", "in diesem Spielstand nicht aktiv"),
     "fld_kpiEvents": ("Recorded events", "Aufgezeichnete Ereignisse"),
-    "fld_kpiEventsSub": ("since Farm Assist runs on this PC", "seit Farm Assist auf diesem PC läuft"),
+    "fld_kpiEventsSub": ("since FarmOps runs on this PC", "seit FarmOps auf diesem PC läuft"),
     "fld_colLast": ("Last event", "Letztes Ereignis"),
     "fld_colWhen": ("When", "Wann"),
     "fld_colHarvests": ("Harvests", "Ernten"),

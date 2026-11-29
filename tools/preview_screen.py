@@ -1,7 +1,7 @@
-"""Draws the FarmAssist window as the offline tests left it (fake GUI elements filled by the real Lua), one PNG per tab.
+"""Draws the FarmOps window as the offline tests left it (fake GUI elements filled by the real Lua), one PNG per tab.
 
 Used by tests/test_offline.py --shots (writes previews/shots/<module>_<tab>.png). The fake elements carry their pixel
-box (from gui/FarmAssistScreen.xml, moved / resized by the screen code), their tint, sheet cell, text and visibility,
+box (from gui/FarmOpsScreen.xml, moved / resized by the screen code), their tint, sheet cell, text and visibility,
 so the picture shows what the screen code did. The game's own pieces (button glyphs, slider, fonts) are look-alikes,
 the map is a stand-in (the game draws its map picture and layer there).
 """
@@ -56,7 +56,7 @@ class Shot:
         self.screen = screen
         self.img = Image.new("RGBA", (1920, 1080), (40, 60, 40, 255))
         self.draw = ImageDraw.Draw(self.img, "RGBA")
-        geo = lua.eval("FASLayout.GEO")
+        geo = lua.eval("FOLayout.GEO")
         self.rows = {"itemList": (geo.table.row, geo.table.gap), "moduleList": (geo.nav.item, geo.nav.gap)}
 
     def bitmap(self, e, x, y, w, h, selected):
@@ -68,11 +68,11 @@ class Shot:
             elif colors[0] is not None:
                 color = colors[0]
         fill = lua_color(color)
-        if e.fasPicture is not None:
+        if e.foPicture is not None:
             self.draw.rounded_rectangle([x, y, x + w, y + h], radius=6, fill=(150, 140, 120, 255))
             self.draw.text((x + w / 2, y + h / 2), "img", fill=(40, 40, 40, 255), font=font(11, True), anchor="mm")
             return
-        cell = e.fasIcon
+        cell = e.foIcon
         if cell is None:
             return
         if fill[3] == 0:
@@ -93,7 +93,7 @@ class Shot:
         if value is None or value == "" or str(value).startswith("$l10n"):
             return
         profile = str(e.profile or "")
-        style = STYLES.get(profile.replace("fasT_", ""), (15, False, "left", "text", {}))
+        style = STYLES.get(profile.replace("foT_", ""), (15, False, "left", "text", {}))
         size, bold, align = style[0], style[1], style[2]
         if e.textAlignment is not None:
             align = {0: "left", 1: "center", 2: "right"}.get(int(e.textAlignment), align)
@@ -194,8 +194,8 @@ class Shot:
         self.draw.rectangle([x, y, x + w, y + h], fill=(58, 74, 48, 255))
         lua = self.lua
         area = self.screen.mapArea
-        to_screen = lua.eval("FASMap.toScreen")
-        infos = lua.eval("FASFields.getAll()")
+        to_screen = lua.eval("FOMap.toScreen")
+        infos = lua.eval("FOFields.getAll()")
         row = self.screen.row
         selected = row.fieldId if row is not None else None
         for i in range(1, len(infos) + 1):

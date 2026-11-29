@@ -1,4 +1,4 @@
-# Texts of the Storage module (scripts/views/FASViewStorage.lua, scripts/data/FASStorage.lua). key: (English, German)
+# Texts of the Storage module (scripts/views/FOViewStorage.lua, scripts/data/FOStorage.lua). key: (English, German)
 TEXTS = {
     "tab_storage_goods": ("Goods", "Waren"),
     "tab_storage_locations": ("Places", "Lagerorte"),

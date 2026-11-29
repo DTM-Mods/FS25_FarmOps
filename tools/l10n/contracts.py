@@ -1,4 +1,4 @@
-# Texts of the Contracts module (scripts/views/FASViewContracts.lua, scripts/data/FASContracts.lua). key: (English, German)
+# Texts of the Contracts module (scripts/views/FOViewContracts.lua, scripts/data/FOContracts.lua). key: (English, German)
 TEXTS = {
     # tabs
     "tab_contracts_available": ("Available", "Verfügbar"),
@@ -65,8 +65,8 @@ TEXTS = {
     "con_leasedNote": ("Borrowed for this contract: %s", "Für diesen Auftrag geliehen: %s"),
     "con_ownNote": ("Done with your own machines.", "Mit eigenen Maschinen erledigt."),
     "con_gameNote": ("The game still lists this contract.", "Das Spiel führt diesen Auftrag noch."),
-    "con_recordedNote": ("The game no longer lists this contract; FarmAssist saw it end this session.",
-                         "Das Spiel führt diesen Auftrag nicht mehr; FarmAssist hat sein Ende in dieser Sitzung gesehen."),
+    "con_recordedNote": ("The game no longer lists this contract; FarmOps saw it end this session.",
+                         "Das Spiel führt diesen Auftrag nicht mehr; FarmOps hat sein Ende in dieser Sitzung gesehen."),
     "con_chartNote": ("Each bar is one finished contract, the newest on the right (field number below).",
                       "Jeder Balken ist ein beendeter Auftrag, der neueste rechts (Feldnummer darunter)."),
 

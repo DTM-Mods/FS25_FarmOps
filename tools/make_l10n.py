@@ -3,8 +3,8 @@
 Usage: python tools/make_l10n.py            write the files
        python tools/make_l10n.py --check    also list text keys the scripts use that have no text (exit 1)
 
-Each tools/l10n/<area>.py has TEXTS = {"key": ("English", "Deutsch"), ...}. Keys are written with the prefix "fas_"
-(FarmAssist.text("ui_close") reads "fas_ui_close"). A key may only be defined once over all files. The order of the
+Each tools/l10n/<area>.py has TEXTS = {"key": ("English", "Deutsch"), ...}. Keys are written with the prefix "fo_"
+(FarmOps.text("ui_close") reads "fo_ui_close"). A key may only be defined once over all files. The order of the
 languages is LANGS below; a missing translation falls back to English.
 """
 import importlib.util
@@ -15,7 +15,7 @@ from xml.sax.saxutils import quoteattr
 
 ROOT = Path(__file__).resolve().parent.parent
 LANGS = ["en", "de"]
-PREFIX = "fas_"
+PREFIX = "fo_"
 # keys the game looks up by its own name (the Controls menu shows "input_<ACTION>"): written without the prefix
 RAW_PREFIXES = ("input_",)
 
@@ -64,7 +64,7 @@ DYNAMIC = ("module_", "tab_", "season_", "work_", "growth_", "theme_", "accent_"
 
 def check(texts):
     used = set()
-    pattern = re.compile(r"""(?:\bT|FarmAssist\.text|FarmAssist\.hasText)\(\s*"([A-Za-z0-9_]+)"\s*[,)]""")
+    pattern = re.compile(r"""(?:\bT|FarmOps\.text|FarmOps\.hasText)\(\s*"([A-Za-z0-9_]+)"\s*[,)]""")
     for path in (ROOT / "scripts").rglob("*.lua"):
         for key in pattern.findall(path.read_text(encoding="utf-8")):
             used.add(key)

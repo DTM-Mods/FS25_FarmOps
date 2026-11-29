@@ -1,4 +1,4 @@
-# Texts of the Crop plan module (scripts/views/FASViewPlan.lua). key: (English, German)
+# Texts of the Crop plan module (scripts/views/FOViewPlan.lua). key: (English, German)
 TEXTS = {
     "pln_good": ("Good", "Gut"),
     "pln_ok": ("OK", "OK"),

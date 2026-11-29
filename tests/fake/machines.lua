@@ -1,4 +1,4 @@
--- Fake machines for the Machines module (scripts/data/FASFleet.lua, scripts/views/FASViewMachines.lua).
+-- Fake machines for the Machines module (scripts/data/FOFleet.lua, scripts/views/FOViewMachines.lua).
 -- Vehicles in g_currentMission.vehicleSystem.vehicles: tractors (one driven by the player with a cultivator on it, one
 -- badly damaged, one almost out of fuel and very dirty), a combine run by an AI helper with its header, a leased tractor, a
 -- trailer, plus things the fleet must NOT show: a pallet, a tractor of farm 2 and a machine borrowed for a contract.
@@ -46,7 +46,7 @@ end
 
 local DIESEL = g_fillTypeManager:getFillTypeIndexByName("DIESEL")
 
--- the vehicle methods FASFleet uses (Vehicle, Wearable, Washable; Motorized, FillUnit, Enterable, AIJobVehicle and
+-- the vehicle methods FOFleet uses (Vehicle, Wearable, Washable; Motorized, FillUnit, Enterable, AIJobVehicle and
 -- Attachable below)
 local Fake = {}
 local Fake_mt = {__index = Fake}

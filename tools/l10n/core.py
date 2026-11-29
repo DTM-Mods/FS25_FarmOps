@@ -1,11 +1,11 @@
 # Core texts: window, modules and tabs, seasons, growth, field work, HUD, history, themes.
-# key: (English, German). FarmAssist.text("key") reads "fas_key".
+# key: (English, German). FarmOps.text("key") reads "fo_key".
 TEXTS = {
     # the key in Settings > Controls
-    "input_FAS_MENU": ("Farm Assist", "Farm Assist"),
+    "input_FARMOPS_MENU": ("FarmOps", "FarmOps"),
 
     # window
-    "ui_brand": ("Farm Assist", "Farm Assist"),
+    "ui_brand": ("FarmOps", "FarmOps"),
     "ui_close": ("Close", "Schließen"),
     "ui_ok": ("OK", "OK"),
     "ui_cancel": ("Cancel", "Abbrechen"),
@@ -35,8 +35,8 @@ TEXTS = {
     "ui_none": ("None", "Keine"),
     "ui_seconds": ("%d s", "%d s"),
     "ui_allYear": ("all year", "ganzjährig"),
-    "ui_noScreen": ("The FarmAssist window could not be loaded (details in log.txt).",
-                    "Das FarmAssist-Fenster konnte nicht geladen werden (Details in log.txt)."),
+    "ui_noScreen": ("The FarmOps window could not be loaded (details in log.txt).",
+                    "Das FarmOps-Fenster konnte nicht geladen werden (Details in log.txt)."),
     "ui_open": ("Open", "Öffnen"),
     "ui_show": ("Show", "Anzeigen"),
     "ui_showOnMap": ("Show on map", "Auf Karte zeigen"),

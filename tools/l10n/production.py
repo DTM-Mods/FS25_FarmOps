@@ -1,4 +1,4 @@
-# Texts of the Production module (scripts/views/FASViewProduction.lua, scripts/data/FASProduction.lua).
+# Texts of the Production module (scripts/views/FOViewProduction.lua, scripts/data/FOProduction.lua).
 # key: (English, German)
 TEXTS = {
     "tab_production_plants": ("Plants", "Anlagen"),

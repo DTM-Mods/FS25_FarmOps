@@ -1,4 +1,4 @@
-# Texts of the Economy module (scripts/views/FASViewEconomy.lua, scripts/data/FASEconomy.lua). key: (English, German)
+# Texts of the Economy module (scripts/views/FOViewEconomy.lua, scripts/data/FOEconomy.lua). key: (English, German)
 TEXTS = {
     # tabs
     "tab_economy_overview": ("Overview", "Übersicht"),
@@ -45,8 +45,8 @@ TEXTS = {
     "eco_chartTitle": ("Balance per day", "Kontostand pro Tag"),
     "eco_chartLegend": ("Balance at the start of each day, recorded on this PC  ·  the last bar is now",
                         "Kontostand zu Beginn jedes Tages, auf diesem PC aufgezeichnet  ·  der letzte Balken ist jetzt"),
-    "eco_chartEmpty": ("Farm Assist records the balance once a day while you play: the chart fills up day by day.",
-                       "Farm Assist zeichnet den Kontostand einmal am Tag auf, während du spielst: das Diagramm füllt sich Tag für Tag."),
+    "eco_chartEmpty": ("FarmOps records the balance once a day while you play: the chart fills up day by day.",
+                       "FarmOps zeichnet den Kontostand einmal am Tag auf, während du spielst: das Diagramm füllt sich Tag für Tag."),
     "eco_summaryTitle": ("Farm finances", "Finanzen des Hofs"),
     "eco_assetsHeader": ("Assets", "Vermögen"),
     "eco_sinceRecorded": ("Change over %d recorded days", "Änderung in %d aufgezeichneten Tagen"),

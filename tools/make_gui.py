@@ -1,7 +1,7 @@
-"""Builds the FarmAssist window from one layout model:
+"""Builds the FarmOps window from one layout model:
 
-  gui/FarmAssistScreen.xml     the GUI the game loads (elements + our own profiles)
-  scripts/gui/FASLayout.lua    the same model for the Lua side: sheet cells, theme roles of every named element,
+  gui/FarmOpsScreen.xml     the GUI the game loads (elements + our own profiles)
+  scripts/gui/FOLayout.lua    the same model for the Lua side: sheet cells, theme roles of every named element,
                                the geometry the screen needs at run time (table, chart, map, detail rows)
 
 Usage: python tools/make_gui.py
@@ -9,7 +9,7 @@ Usage: python tools/make_gui.py
 Coordinates are pixels of a 1920 x 1080 screen, top left = 0 0, y down. Every element hangs directly under the root
 (anchor top left), except the cells of the lists (relative to their row). The game scales the whole thing with the
 UI size. Colours: the profiles get the default theme ("field") as linear light; the screen re-tints everything from
-the active theme when it opens (FASScreen.applyTheme), so the profile colours only matter for the first frame.
+the active theme when it opens (FOScreen.applyTheme), so the profile colours only matter for the first frame.
 """
 import importlib.util
 import json
@@ -22,7 +22,7 @@ textures = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(textures)
 CELLS = textures.CELLS
 
-# default theme (sRGB), the same as FarmAssist.THEMES.violet in scripts/FarmAssist.lua
+# default theme (sRGB), the same as FarmOps.THEMES.violet in scripts/FarmOps.lua
 THEME = {
     "bg": "#0A0B0F", "bg2": "#0F1117", "panel": "#151821", "panel2": "#1C2030", "line": "#2A2F42",
     "text": "#F3F2F8", "dim": "#A4A8BA", "faint": "#6A6F86", "accent": "#B81EFF", "onAccent": "#FFFFFF",
@@ -87,10 +87,10 @@ class Model:
     def key(self, ident, name):
         if ident is None and name is None:
             self.auto += 1
-            name = "fasAuto%d" % self.auto
+            name = "foAuto%d" % self.auto
         return ident, name
 
-    def bitmap(self, x, y, w, h, cell="solid", role="panel", alpha=1.0, ident=None, name=None, profile="fasShape",
+    def bitmap(self, x, y, w, h, cell="solid", role="panel", alpha=1.0, ident=None, name=None, profile="foShape",
                into=None, extra=""):
         ident, name = self.key(ident, name)
         attrs = f'profile="{profile}" position="{x:g}px {-y:g}px" size="{w:g}px {h:g}px"'
@@ -109,7 +109,7 @@ class Model:
 
     def text(self, x, y, w, h, style, ident=None, name=None, text="", into=None, role=None):
         ident, name = self.key(ident, name)
-        attrs = f'profile="fasT_{style}" position="{x:g}px {-y:g}px" size="{w:g}px {h:g}px"'
+        attrs = f'profile="foT_{style}" position="{x:g}px {-y:g}px" size="{w:g}px {h:g}px"'
         if ident:
             attrs += f' id="{ident}"'
         if name:
@@ -123,7 +123,7 @@ class Model:
         return k
 
     def button(self, x, y, w, h, ident, onClick, into=None):
-        attrs = f'profile="fasClick" position="{x:g}px {-y:g}px" size="{w:g}px {h:g}px" id="{ident}" onClick="{onClick}"'
+        attrs = f'profile="foClick" position="{x:g}px {-y:g}px" size="{w:g}px {h:g}px" id="{ident}" onClick="{onClick}"'
         (into if into is not None else self.root).append(f"<Button {attrs}/>")
 
 
@@ -134,17 +134,17 @@ GEO = {}
 # frame
 # ---------------------------------------------------------------------------------------------------------------------
 
-M.bitmap(0, 0, 1920, 1080, role="bg", alpha=0.97, ident="fasBackdrop")
-M.bitmap(24, 20, 1872, 1040, role="bg", ident="fasWindow")
-M.bitmap(24, 20, 1872, 72, role="bg2", ident="fasTopBand")
+M.bitmap(0, 0, 1920, 1080, role="bg", alpha=0.97, ident="foBackdrop")
+M.bitmap(24, 20, 1872, 1040, role="bg", ident="foWindow")
+M.bitmap(24, 20, 1872, 72, role="bg2", ident="foTopBand")
 M.bitmap(24, 92, 1872, 1, role="line")
-M.bitmap(24, 93, 272, 967, role="bg2", ident="fasSideBand")
+M.bitmap(24, 93, 272, 967, role="bg2", ident="foSideBand")
 M.bitmap(296, 93, 1, 967, role="line")
 
 # top bar
 M.bitmap(40, 30, 52, 52, cell="round", role="accent", ident="logoTile")
 M.bitmap(46, 36, 40, 40, cell="logo", role="onAccent", ident="logoIcon")
-M.text(106, 29, 400, 20, "brand", ident="brandText", text="Farm Assist")
+M.text(106, 29, 400, 20, "brand", ident="brandText", text="FarmOps")
 M.text(106, 49, 820, 34, "title", ident="titleText", text="Home  ·  Overview")
 
 M.bitmap(1000, 44, 22, 22, cell="clock", role="dim", ident="dateIcon")
@@ -171,19 +171,19 @@ M.text(60, 164, 212, 20, "small", ident="farmSub2", text="4 players online", rol
 # sidebar: module list (SmoothList)
 NAV_Y, NAV_ITEM, NAV_GAP, NAV_COUNT = 204, 46, 2, 15
 nav = []
-M.bitmap(0, 0, 240, 46, cell="round", role="navBg", alpha=0, name="navBg", profile="fasNavBg", into=nav)
+M.bitmap(0, 0, 240, 46, cell="round", role="navBg", alpha=0, name="navBg", profile="foNavBg", into=nav)
 M.bitmap(0, 9, 4, 28, role="accent", name="navBar", into=nav)
 M.bitmap(14, 11, 24, 24, cell="home", role="dim", name="navIcon", into=nav)
 M.text(48, 0, 150, 46, "nav", name="navLabel", text="Home", into=nav)
 M.bitmap(198, 13, 32, 20, cell="round", role="bad", name="navBadgeBg", into=nav)
 M.text(198, 13, 32, 20, "tiny", name="navBadge", text="2", into=nav, role="text")
 nav_h = NAV_COUNT * NAV_ITEM + (NAV_COUNT - 1) * NAV_GAP
-M.root.append(f'<SmoothList profile="fasNavList" id="moduleList" position="40px {-NAV_Y}px" size="240px {nav_h}px" '
+M.root.append(f'<SmoothList profile="foNavList" id="moduleList" position="40px {-NAV_Y}px" size="240px {nav_h}px" '
               f'listItemSpacing="{NAV_GAP}px">'
-              f'<ListItem profile="fasNavItem">' + "".join(nav) + "</ListItem></SmoothList>")
+              f'<ListItem profile="foNavItem">' + "".join(nav) + "</ListItem></SmoothList>")
 GEO["nav"] = dict(y=NAV_Y, item=NAV_ITEM, gap=NAV_GAP, count=NAV_COUNT)
 
-M.text(40, 1000, 240, 20, "small", ident="versionText", text="FarmAssist 1.0.0.0", role="faint")
+M.text(40, 1000, 240, 20, "small", ident="versionText", text="FarmOps 1.0.0.0", role="faint")
 M.text(40, 1022, 240, 20, "small", ident="hotkeyText", text="Alt+F opens and closes", role="faint")
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -235,8 +235,8 @@ M.bitmap(LIST_X, BY + 18, 12, 12, cell="down", role="accent", ident="sortIcon")
 M.bitmap(TX + 12, BY + 44, TW - 24, 1, role="line", ident="headRule")
 
 row = []
-M.bitmap(0, 0, LIST_W, ROW_H, cell="round", role="row", alpha=1, name="rowBg", profile="fasRowBg", into=row)
-M.bitmap(0, 7, 3, ROW_H - 14, role="accent", alpha=0, name="rowMark", profile="fasRowMark", into=row)
+M.bitmap(0, 0, LIST_W, ROW_H, cell="round", role="row", alpha=1, name="rowBg", profile="foRowBg", into=row)
+M.bitmap(0, 7, 3, ROW_H - 14, role="accent", alpha=0, name="rowMark", profile="foRowMark", into=row)
 M.bitmap(10, 7, 28, 28, cell="field", role="dim", name="rowIcon", into=row)
 CELLS_TEXT, BARS, BADGES, MONTHS = 8, 2, 2, 12
 for i in range(CELLS_TEXT):
@@ -254,21 +254,21 @@ for i in range(MONTHS):
     x = 300 + i * 40
     M.bitmap(x, 9, 36, 24, cell="solid", role="line", name=f"rowM{i + 1}Bg", into=row)
     M.text(x, 9, 36, 24, "cellSmall", name=f"rowM{i + 1}Text", text="", into=row)
-M.root.append(f'<SmoothList profile="fasList" id="itemList" position="{LIST_X}px {-LIST_Y}px" '
+M.root.append(f'<SmoothList profile="foList" id="itemList" position="{LIST_X}px {-LIST_Y}px" '
               f'size="{LIST_W}px {LIST_H}px" listItemSpacing="{ROW_GAP}px">'
-              f'<ListItem profile="fasRow">' + "".join(row) + "</ListItem></SmoothList>")
-M.root.append(f'<ThreePartBitmap profile="fasSliderBox" position="{LIST_X + LIST_W + 6}px {-LIST_Y}px" '
+              f'<ListItem profile="foRow">' + "".join(row) + "</ListItem></SmoothList>")
+M.root.append(f'<ThreePartBitmap profile="foSliderBox" position="{LIST_X + LIST_W + 6}px {-LIST_Y}px" '
               f'size="10px {LIST_H}px" id="itemSliderBox">'
-              f'<Slider profile="fasSlider" size="6px {LIST_H - 8}px" dataElementId="itemList"/></ThreePartBitmap>')
+              f'<Slider profile="foSlider" size="6px {LIST_H - 8}px" dataElementId="itemList"/></ThreePartBitmap>')
 M.text(TX + 12, BY + 280, TW - 24, 60, "empty", ident="emptyText", text="Nothing to show")
 GEO["cells"] = dict(text=CELLS_TEXT, bars=BARS, badges=BADGES, months=MONTHS)
 
-# map (drawn by FASMap in the screen's draw; these are the frame, the zoom buttons, the legend and the hit area)
+# map (drawn by FOMap in the screen's draw; these are the frame, the zoom buttons, the legend and the hit area)
 MAP_X, MAP_Y = TX + 12, BY + 12
 MAP_W, MAP_H = 760, BH - 24
 M.bitmap(MAP_X - 1, MAP_Y - 1, MAP_W + 2, MAP_H + 2, role="line", ident="mapFrame")
 M.bitmap(MAP_X, MAP_Y, MAP_W, MAP_H, role="bg", ident="mapBack")
-M.root.append(f'<GuiElement profile="fasArea" position="{MAP_X}px {-MAP_Y}px" size="{MAP_W}px {MAP_H}px" id="mapArea"/>')
+M.root.append(f'<GuiElement profile="foArea" position="{MAP_X}px {-MAP_Y}px" size="{MAP_W}px {MAP_H}px" id="mapArea"/>')
 # zoom box bottom right of the map: label, -, +, reset
 ZX, ZY = MAP_X + MAP_W - 262, MAP_Y + MAP_H - 58
 M.bitmap(ZX, ZY, 250, 46, cell="round", role="panel", alpha=0.92, ident="zoomBg")
@@ -318,7 +318,7 @@ DX, DW = TX + TW + 16, MW - TW - 16
 M.bitmap(DX, BY, DW, BH, cell="round", role="panel", ident="detailPanel")
 M.bitmap(DX + DW - 108, BY + 16, 92, 92, cell="round", role="panel2", ident="detailPicTile")
 M.bitmap(DX + DW - 88, BY + 36, 52, 52, cell="info", role="dim", ident="detailIcon")
-M.bitmap(DX + DW - 104, BY + 20, 84, 84, cell=None, role=None, ident="detailPicture", profile="fasPicture")
+M.bitmap(DX + DW - 104, BY + 20, 84, 84, cell=None, role=None, ident="detailPicture", profile="foPicture")
 M.text(DX + 20, BY + 16, DW - 140, 32, "detailTitle", ident="detailTitle", text="Field 12")
 M.text(DX + 20, BY + 48, DW - 140, 22, "small", ident="detailSub", text="Wheat · 4.2 ha")
 M.bitmap(DX + 20, BY + 78, 170, 26, cell="round", role="accent", alpha=0.18, ident="detailBadgeBg")
@@ -359,7 +359,7 @@ M.text(DX + 20, BY + 300, DW - 40, 60, "empty", ident="detailEmpty", text="Selec
 # ---------------------------------------------------------------------------------------------------------------------
 
 M.text(MX, 972, 560, 44, "small", ident="statusText", text="Updated just now")
-M.root.append('<BoxLayout profile="fasButtonBox" id="buttonBox">'
+M.root.append('<BoxLayout profile="foButtonBox" id="buttonBox">'
               '<Button profile="buttonOK" id="okButton" onClick="onClickOk"/>'
               '<Bitmap profile="fs25_dialogButtonBoxSeparator" id="okSeparator"/>'
               '<Button profile="buttonActivate" id="activateButton" onClick="onClickActivate"/>'
@@ -377,7 +377,7 @@ M.bitmap(MX + MW / 2 - 300, 900, 4, 48, role="accent", ident="toastBar")
 M.text(MX + MW / 2 - 284, 900, 568, 48, "toast", ident="toastText", text="Saved")
 
 # calibration: 1000 x 1000 px, invisible; the screen measures it to turn pixels into the game's GUI units
-M.root.append('<GuiElement profile="fasArea" position="0px 0px" size="1000px 1000px" id="ruler"/>')
+M.root.append('<GuiElement profile="foArea" position="0px 0px" size="1000px 1000px" id="ruler"/>')
 
 # ---------------------------------------------------------------------------------------------------------------------
 # profiles
@@ -385,34 +385,34 @@ M.root.append('<GuiElement profile="fasArea" position="0px 0px" size="1000px 100
 
 def profiles():
     out = []
-    out.append(f'''<Profile name="fasRootProfile" extends="emptyPanel" with="anchorMiddleCenter">
+    out.append(f'''<Profile name="foRootProfile" extends="emptyPanel" with="anchorMiddleCenter">
             <size value="1920px 1080px"/>
         </Profile>
-        <Profile name="fasArea" extends="emptyPanel" with="anchorTopLeft"/>
-        <Profile name="fasShape" extends="baseReference" with="anchorTopLeft">
+        <Profile name="foArea" extends="emptyPanel" with="anchorTopLeft"/>
+        <Profile name="foShape" extends="baseReference" with="anchorTopLeft">
             <imageColor value="1 1 1 1"/>
         </Profile>
-        <Profile name="fasPicture" extends="fasShape">
+        <Profile name="foPicture" extends="foShape">
             <imageColor value="1 1 1 1"/>
         </Profile>
-        <Profile name="fasNavBg" extends="fasShape">
+        <Profile name="foNavBg" extends="foShape">
             <imageColor value="{color("panel", 0)}"/>
             <imageSelectedColor value="{color("panel2")}"/>
             <imageHighlightedColor value="{color("panel", 0.8)}"/>
             <imageFocusedColor value="{color("panel2")}"/>
         </Profile>
-        <Profile name="fasRowBg" extends="fasShape">
+        <Profile name="foRowBg" extends="foShape">
             <imageColor value="{color("panel2", 0.55)}"/>
             <imageSelectedColor value="{color("accent", 0.16)}"/>
             <imageHighlightedColor value="{color("panel2")}"/>
             <imageFocusedColor value="{color("accent", 0.16)}"/>
         </Profile>
-        <Profile name="fasRowMark" extends="fasShape">
+        <Profile name="foRowMark" extends="foShape">
             <imageColor value="{color("accent", 0)}"/>
             <imageSelectedColor value="{color("accent")}"/>
             <imageFocusedColor value="{color("accent")}"/>
         </Profile>
-        <Profile name="fasClick" extends="baseReference" with="anchorTopLeft">
+        <Profile name="foClick" extends="baseReference" with="anchorTopLeft">
             <handleFocus value="false"/>
             <hideKeyboardGlyph value="true"/>
             <imageColor value="0 0 0 0"/>
@@ -428,34 +428,34 @@ def profiles():
             <textDisabledColor value="0 0 0 0"/>
             <textPressedColor value="0 0 0 0"/>
         </Profile>
-        <Profile name="fasList" extends="emptyPanel" with="anchorTopLeft">
+        <Profile name="foList" extends="emptyPanel" with="anchorTopLeft">
             <selectedWithoutFocus value="true"/>
         </Profile>
-        <Profile name="fasNavList" extends="emptyPanel" with="anchorTopLeft">
+        <Profile name="foNavList" extends="emptyPanel" with="anchorTopLeft">
             <selectedWithoutFocus value="true"/>
         </Profile>
-        <Profile name="fasRow" extends="baseReference" with="anchorTopStretchingX">
+        <Profile name="foRow" extends="baseReference" with="anchorTopStretchingX">
             <height value="{ROW_H}px"/>
             <imageColor value="0 0 0 0"/>
             <imageSelectedColor value="0 0 0 0"/>
             <imageFocusedColor value="0 0 0 0"/>
             <imageHighlightedColor value="0 0 0 0"/>
         </Profile>
-        <Profile name="fasNavItem" extends="baseReference" with="anchorTopStretchingX">
+        <Profile name="foNavItem" extends="baseReference" with="anchorTopStretchingX">
             <height value="{NAV_ITEM}px"/>
             <imageColor value="0 0 0 0"/>
             <imageSelectedColor value="0 0 0 0"/>
             <imageFocusedColor value="0 0 0 0"/>
             <imageHighlightedColor value="0 0 0 0"/>
         </Profile>
-        <Profile name="fasSliderBox" extends="fs25_listSliderBox" with="anchorTopLeft"/>
-        <Profile name="fasSlider" extends="fs25_listSlider"/>
-        <Profile name="fasButtonBox" extends="fs25_dialogButtonBox" with="anchorTopLeft">
+        <Profile name="foSliderBox" extends="fs25_listSliderBox" with="anchorTopLeft"/>
+        <Profile name="foSlider" extends="fs25_listSlider"/>
+        <Profile name="foButtonBox" extends="fs25_dialogButtonBox" with="anchorTopLeft">
             <position value="{MX + 560}px -964px"/>
             <size value="{MW - 560}px 60px"/>
         </Profile>''')
     for name, (size, bold, align, role, extras) in STYLES.items():
-        lines = [f'<Profile name="fasT_{name}" extends="baseReference" with="anchorTopLeft">',
+        lines = [f'<Profile name="foT_{name}" extends="baseReference" with="anchorTopLeft">',
                  f'    <textSize value="{size}px"/>',
                  f'    <textBold value="{"true" if bold else "false"}"/>',
                  f'    <textColor value="{color(role)}"/>',
@@ -471,13 +471,13 @@ def profiles():
 def write_xml():
     body = "\n            ".join(M.root)
     xml = f'''<?xml version="1.0" encoding="utf-8" standalone="no" ?>
-<!-- FarmAssist window. GENERATED by tools/make_gui.py: edit the generator, not this file.
+<!-- FarmOps window. GENERATED by tools/make_gui.py: edit the generator, not this file.
      One generic screen for every module: top bar, module list, 8 tabs, 5 summary tiles, a table (or the map or a
      chart) on the left, details with up to 3 actions on the right, the game's buttons at the bottom.
-     Sizes for 1920 x 1080; colours are re-tinted at run time from the active theme (FASScreen.applyTheme). -->
+     Sizes for 1920 x 1080; colours are re-tinted at run time from the active theme (FOScreen.applyTheme). -->
 <GUI onOpen="onOpen" onClose="onClose" onCreate="onCreate">
     <GuiElement profile="newLayer"/>
-    <GuiElement profile="fasRootProfile" id="dialogElement">
+    <GuiElement profile="foRootProfile" id="dialogElement">
             {body}
     </GuiElement>
 
@@ -486,7 +486,7 @@ def write_xml():
     </GUIProfiles>
 </GUI>
 '''
-    (ROOT / "gui" / "FarmAssistScreen.xml").write_text(xml, encoding="utf-8")
+    (ROOT / "gui" / "FarmOpsScreen.xml").write_text(xml, encoding="utf-8")
 
 
 def lua_value(v):
@@ -504,34 +504,34 @@ def lua_value(v):
 
 
 def write_lua():
-    lines = ["-- FASLayout: GENERATED by tools/make_gui.py (the same model as gui/FarmAssistScreen.xml). Do not edit.",
-             "-- CELLS = cells of gui/farmAssist_ui.dds; ROLES[name or id] = {kind, theme role, alpha};",
+    lines = ["-- FOLayout: GENERATED by tools/make_gui.py (the same model as gui/FarmOpsScreen.xml). Do not edit.",
+             "-- CELLS = cells of gui/farmOps_ui.dds; ROLES[name or id] = {kind, theme role, alpha};",
              "-- CELL_OF[name or id] = sheet cell of a Bitmap; GEO = pixel geometry (1920 x 1080) the screen needs.",
              "",
-             "FASLayout = {}",
-             "FASLayout.CELLS = {"]
+             "FOLayout = {}",
+             "FOLayout.CELLS = {"]
     for i in range(0, len(CELLS), 8):
         lines.append("    " + ", ".join(json.dumps(c) for c in CELLS[i:i + 8]) + ",")
     lines.append("}")
-    lines.append("FASLayout.ROLES = {")
+    lines.append("FOLayout.ROLES = {")
     for k in sorted(M.roles):
         kind, role, alpha = M.roles[k]
         lines.append(f'    {k} = {{"{kind}", "{role}", {alpha:g}}},')
     lines.append("}")
-    lines.append("FASLayout.CELL_OF = {")
+    lines.append("FOLayout.CELL_OF = {")
     for k in sorted(M.cells):
         lines.append(f'    {k} = "{M.cells[k]}",')
     lines.append("}")
-    lines.append("FASLayout.GEO = {")
+    lines.append("FOLayout.GEO = {")
     for k in sorted(GEO):
         lines.append(f"    {k} = {lua_value(GEO[k])},")
     lines.append("}")
-    lines.append("FASLayout.DEFAULT_THEME = {")
+    lines.append("FOLayout.DEFAULT_THEME = {")
     for k in sorted(THEME):
         lines.append(f'    {k} = "{THEME[k]}",')
     lines.append("}")
     (ROOT / "scripts" / "gui").mkdir(parents=True, exist_ok=True)
-    (ROOT / "scripts" / "gui" / "FASLayout.lua").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (ROOT / "scripts" / "gui" / "FOLayout.lua").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def write_preview_model():
@@ -545,4 +545,4 @@ if __name__ == "__main__":
     write_xml()
     write_lua()
     write_preview_model()
-    print("gui/FarmAssistScreen.xml, scripts/gui/FASLayout.lua,", len(M.roles), "themed elements")
+    print("gui/FarmOpsScreen.xml, scripts/gui/FOLayout.lua,", len(M.roles), "themed elements")

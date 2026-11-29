@@ -1,7 +1,7 @@
 """Draws the mod icon in the ModHub style of the DTM mods (the FS Icon Generator background, a white glyph, the title):
 
-  icon_FarmAssist.png    512x512, the editable source (not shipped)
-  icon_FarmAssist.dds    512x512 DXT1 without mipmaps (ModHub rule), the file modDesc.xml names
+  icon_FarmOps.png    512x512, the editable source (not shipped)
+  icon_FarmOps.dds    512x512 DXT1 without mipmaps (ModHub rule), the file modDesc.xml names
 
 Usage: python tools/make_icon.py
 Needs Pillow 13+ (writes DXT1 .dds) and the brand kit next to this repository (../_brand: modhub/modIcon_background.png,
@@ -69,11 +69,11 @@ if hasattr(font, "set_variation_by_axes"):
         font.set_variation_by_axes([700])
     except OSError:
         pass
-text = "Farm Assist"
+text = "FarmOps"
 box = d.textbbox((0, 0), text, font=font)
 d.text(((W - (box[2] - box[0])) / 2 - box[0], 470 * S - (box[3] - box[1]) / 2 - box[1]), text, font=font, fill=WHITE)
 
 icon = Image.alpha_composite(bg, layer).resize((512, 512), Image.LANCZOS).convert("RGB")
-icon.save(ROOT / "icon_FarmAssist.png")
-icon.save(ROOT / "icon_FarmAssist.dds", pixel_format="DXT1")
-print("icon_FarmAssist.png, icon_FarmAssist.dds")
+icon.save(ROOT / "icon_FarmOps.png")
+icon.save(ROOT / "icon_FarmOps.dds", pixel_format="DXT1")
+print("icon_FarmOps.png, icon_FarmOps.dds")
