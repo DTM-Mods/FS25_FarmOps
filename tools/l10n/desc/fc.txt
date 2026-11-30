@@ -25,6 +25,9 @@ HUD : solde, l'alerte la plus urgente, le champ sur lequel vous êtes, ce que fa
 Precision Farming : type de sol, pH et azote s'affichent dans la liste des champs, les détails du champ, la carte et le HUD quand le DLC est actif.
 Multijoueur : pris en charge. L'assolement, le tableau des tâches, les repères de carte, le plan de traitement, les rappels, les objectifs, les budgets, les alertes de prix et les surfaces des champs appartiennent à la ferme et sont enregistrés par le serveur ; seuls les joueurs de la ferme (ou un admin) peuvent les modifier. Le serveur conserve aussi les journaux d'argent, de récoltes, de machines et d'inventaire de la ferme, pour que chaque joueur de la ferme voie le même historique.
 
+Changelog 1.3.0.1:
+- Barre du bas corrigée : le bouton Fermer affiche son texte et le bouton R (Extra 2) remplace la barre blanche
+
 Changelog 1.3.0.0:
 - Nouveau module Conseiller : marges brutes par hectare, achats de terres classés par amortissement, conseils de prêt, alertes de prix
 - Nouveau module Rapports : bulletin du matin, bilan de l'année, pointage de santé de la ferme avec conseils, carte des champs, classement des champs

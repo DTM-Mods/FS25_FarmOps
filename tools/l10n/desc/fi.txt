@@ -25,6 +25,9 @@ HUD: saldo, kiireellisin hälytys, pelto, jolla seisot, mitä koneesi tekee ja l
 Precision Farming: maalaji, pH ja typpi näkyvät peltolistassa, pellon tiedoissa, kartalla ja HUDissa, kun DLC on käytössä.
 Moninpeli: tuettu. Viljelysuunnitelma, tehtävätaulu, karttamerkit, hoitosuunnitelma, muistutukset, tavoitteet, budjetit, hintahälytykset ja peltoalueet kuuluvat tilalle, ja palvelin tallentaa ne; vain tilan omat pelaajat (tai ylläpitäjä) voivat muuttaa niitä. Palvelin pitää myös tilan raha-, sato-, kone- ja varastolokeja, joten jokainen tilan pelaaja näkee saman historian.
 
+Changelog 1.3.0.1:
+- Alapalkki korjattu: Sulje-painike näyttää tekstinsä ja R-painike (Extra 2) korvaa valkoisen palkin
+
 Changelog 1.3.0.0:
 - Uusi moduuli Neuvoja: kasvien katteet hehtaarilta, maakaupat takaisinmaksuajan mukaan, lainaneuvot, hintahälytykset
 - Uusi moduuli Raportit: aamukatsaus, vuosikatsaus, tilan kuntopisteet vinkkeineen, peltokartta, peltovertailu

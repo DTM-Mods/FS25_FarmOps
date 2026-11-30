@@ -84,6 +84,19 @@ for lang in make_l10n.LANGS:
            if k in lua_texts and l10n_sheets.placeholder_problem(lua_texts[k], v)]
     check(not bad, f"language {lang} placeholders", " | ".join(bad[:5]))
 
+# the window's game profiles: only ones the game is known to have (its log of 2026-11-29 warned only about
+# "buttonExtra2", which FS25 doesn't have); a new one must be seen working in game before it goes on this list
+KNOWN_GAME_PROFILES = {"baseReference", "emptyPanel", "newLayer", "buttonOK", "buttonBack", "buttonActivate",
+                       "buttonExtra1", "fs25_dialogButtonBox", "fs25_dialogButtonBoxSeparator", "fs25_listSlider",
+                       "fs25_listSliderBox"}
+gui_text = (ROOT / "gui" / "FarmOpsScreen.xml").read_text(encoding="utf-8")
+own_profiles = set(re.findall(r'<Profile name="([^"]+)"', gui_text))
+used_profiles = set(re.findall(r'profile="([^"]+)"', gui_text)) | set(re.findall(r'extends="([^"]+)"', gui_text))
+unknown_profiles = sorted(used_profiles - own_profiles - KNOWN_GAME_PROFILES)
+check(not unknown_profiles, "the window uses only game profiles known to exist", ", ".join(unknown_profiles))
+missing_refs = sorted(set(k for k in re.findall(r"\$l10n_([A-Za-z0-9_]+)", gui_text) if k not in lua_texts))
+check(not missing_refs, "every $l10n_ text of the window exists", ", ".join(missing_refs))
+
 # the mod description: every language has this version's changelog (ModHub)
 version = moddesc.findtext("version")
 for desc in moddesc.find("description"):

@@ -183,7 +183,7 @@ M.root.append(f'<SmoothList profile="foNavList" id="moduleList" position="40px {
               f'<ListItem profile="foNavItem">' + "".join(nav) + "</ListItem></SmoothList>")
 GEO["nav"] = dict(y=NAV_Y, item=NAV_ITEM, gap=NAV_GAP, count=NAV_COUNT)
 
-M.text(40, 1000, 240, 20, "small", ident="versionText", text="FarmOps 1.3.0.0", role="faint")
+M.text(40, 1000, 240, 20, "small", ident="versionText", text="FarmOps 1.3.0.1", role="faint")
 M.text(40, 1022, 240, 20, "small", ident="hotkeyText", text="Alt+F opens and closes", role="faint")
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -368,9 +368,10 @@ M.root.append('<BoxLayout profile="foButtonBox" id="buttonBox">'
               '<Bitmap profile="fs25_dialogButtonBoxSeparator" id="activateSeparator"/>'
               '<Button profile="buttonExtra1" id="extra1Button" onClick="onClickExtra1"/>'
               '<Bitmap profile="fs25_dialogButtonBoxSeparator" id="extra1Separator"/>'
-              '<Button profile="buttonExtra2" id="extra2Button" onClick="onClickExtra2"/>'
+              # FS25 has no buttonExtra2 profile (log: "Could not retrieve GUI profile"): Extra 1's look, Extra 2's key
+              '<Button profile="buttonExtra1" inputAction="MENU_EXTRA_2" id="extra2Button" onClick="onClickExtra2"/>'
               '<Bitmap profile="fs25_dialogButtonBoxSeparator" id="extra2Separator"/>'
-              '<Button profile="buttonBack" id="backButton" text="$l10n_fas_ui_close" onClick="onClickBack"/>'
+              '<Button profile="buttonBack" id="backButton" text="$l10n_fo_ui_close" onClick="onClickBack"/>'
               '</BoxLayout>')
 
 # toast (short messages after an action)

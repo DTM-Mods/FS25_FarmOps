@@ -25,6 +25,9 @@ HUD: balance, the most urgent alert, the field you stand on, what your machine i
 Precision Farming: soil type, pH and nitrogen show in the field list, field details, the map and the HUD when the DLC is active.
 Multiplayer: supported. The crop plan, task board, map pins, treatment plan, reminders, goals, budgets, price alerts and field areas belong to the farm and are saved by the server; only the farm's own players (or an admin) can change them. The server also keeps the farm's money, harvest, machine and stock logs, so every player of the farm sees the same history.
 
+Changelog 1.3.0.1:
+- Bottom bar fixed: the Close button shows its text and the R button (Extra 2) is back instead of a white bar
+
 Changelog 1.3.0.0:
 - New module Advisor: crop margins per hectare, land deals ranked by payback, loan advice, price alerts
 - New module Reports: morning briefing, year in review, farm health score with tips, field map, field ranking

@@ -21,7 +21,7 @@
 FarmOps = {}
 FarmOps.MOD_NAME = g_currentModName
 FarmOps.MOD_DIR = g_currentModDirectory
-FarmOps.VERSION = "1.3.0.0"
+FarmOps.VERSION = "1.3.0.1"
 FarmOps.TEXT_PREFIX = "fo_"
 FarmOps.modules = {}
 FarmOps.moduleById = {}

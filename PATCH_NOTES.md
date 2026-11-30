@@ -4,6 +4,13 @@
 
 # Patch notes
 
+## 1.3.0.1
+
+- The bottom bar works in the game: the Close button shows its text (it asked for a text key from before the rename)
+  and the R button (Extra 2) is back. FS25 has no "buttonExtra2" button style, so the game drew a white bar there;
+  the button now uses Extra 1's style with the Extra 2 key. The tests now refuse unknown game styles and missing
+  `$l10n_` texts in the window.
+
 ## 1.3.0.0
 
 Two new modules, 115 tabs in all.
