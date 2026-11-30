@@ -12,6 +12,258 @@
         <text name="fo_accent_violet" text="Violet"/>
         <text name="fo_act_harvested" text="%s: recoltat %s"/>
         <text name="fo_act_sown" text="%s: semănat %s"/>
+        <text name="fo_adv_above" text="la sau peste"/>
+        <text name="fo_adv_addAbove" text="Alertă la sau peste"/>
+        <text name="fo_adv_addAlert" text="Adaugă o alertă"/>
+        <text name="fo_adv_addBelow" text="Alertă la sau sub"/>
+        <text name="fo_adv_addRefused" text="Alerta nu s-a putut adăuga (limita e atinsă sau nu e ferma ta)."/>
+        <text name="fo_adv_added" text="Alertă de preț pentru %s adăugată"/>
+        <text name="fo_adv_adviceBorrow" text="Împrumută %s: prognoza pe 12 luni scade sub marja ta de siguranță de %s."/>
+        <text name="fo_adv_adviceKeep" text="Păstrează împrumutul deocamdată: prognoza are nevoie de bani ca să rămână peste marja ta de siguranță de %s."/>
+        <text name="fo_adv_adviceNone" text="Nu ai niciun împrumut, iar prognoza rămâne peste marja ta de siguranță."/>
+        <text name="fo_adv_adviceRepay" text="Rambursează %s: prognoza nu are nevoie niciodată de acești bani și păstrează totuși %s ca marjă de siguranță."/>
+        <text name="fo_adv_adviceTight" text="Prognoza pe 12 luni scade sub marja ta de siguranță de %s, iar jocul nu-ți mai împrumută nimic: ține costurile jos sau vinde din stoc la timp."/>
+        <text name="fo_adv_alertNote" text="Ferma își împarte alertele de preț: fiecare jucător al fermei le vede și le poate schimba. Prețurile sunt la 1000 l, la cel mai bun punct de vânzare."/>
+        <text name="fo_adv_alertReached" text="Alertă de preț: %s"/>
+        <text name="fo_adv_alertReachedAbove" text="%s / 1000 l la %s: la sau peste ținta ta de %s."/>
+        <text name="fo_adv_alertReachedBelow" text="%s / 1000 l la %s: la sau sub ținta ta de %s."/>
+        <text name="fo_adv_alertSubAbove" text="la sau peste %s"/>
+        <text name="fo_adv_alertSubBelow" text="la sau sub %s"/>
+        <text name="fo_adv_alertsForGood" text="Alerte pentru produs"/>
+        <text name="fo_adv_alertsHelp" text="Încă nicio alertă de preț. Extra 2 adaugă una: alege un produs și setează prețul țintă. Primești o notificare când prețul ajunge acolo, cel mult o dată pe zi."/>
+        <text name="fo_adv_askTarget" text="Ținta nouă la 1000 l pentru %s"/>
+        <text name="fo_adv_askTargetAbove" text="Alertă când %s ajunge la acest preț la 1000 l sau mai mult"/>
+        <text name="fo_adv_askTargetBelow" text="Alertă când %s scade la acest preț la 1000 l sau mai puțin"/>
+        <text name="fo_adv_backToAlerts" text="Înapoi la alerte"/>
+        <text name="fo_adv_badAmount" text="Acesta nu e un preț. Scrie un număr, de exemplu 450."/>
+        <text name="fo_adv_basisAverageN" text="media a %d zile"/>
+        <text name="fo_adv_basisButton" text="Prețuri: %s"/>
+        <text name="fo_adv_basisFallback" text="fără date pentru baza aleasă"/>
+        <text name="fo_adv_basisSeasonMonth" text="cea mai bună lună: %s"/>
+        <text name="fo_adv_basis_average" text="Media înregistrată"/>
+        <text name="fo_adv_basis_best" text="Cel mai bun preț acum"/>
+        <text name="fo_adv_basis_season" text="Cea mai bună lună"/>
+        <text name="fo_adv_below" text="la sau sub"/>
+        <text name="fo_adv_bestNow" text="Cel mai bun preț acum"/>
+        <text name="fo_adv_borrowNotPays" text="Un împrumut mai mare nu merită: cea mai bună ofertă a ta aduce %s, împrumutul costă %s pe an."/>
+        <text name="fo_adv_borrowNotPaysShort" text="un împrumut mai mare nu merită"/>
+        <text name="fo_adv_borrowPays" text="Un împrumut mai mare ar putea merita: cea mai bună ofertă a ta aduce %s, împrumutul costă %s pe an."/>
+        <text name="fo_adv_borrowPaysShort" text="un împrumut mai mare ar putea merita"/>
+        <text name="fo_adv_borrowUnknown" text="Dacă merită să te împrumuți se vede după ce FarmOps cunoaște o marjă de cultură sau o ofertă de teren."/>
+        <text name="fo_adv_borrowUnknownShort" text="încă nicio ofertă de comparat"/>
+        <text name="fo_adv_bufferNote" text="%s × costuri curente de %s pe lună"/>
+        <text name="fo_adv_buyLand" text="Cumpără (Câmpuri)"/>
+        <text name="fo_adv_changeTarget" text="Schimbă ținta"/>
+        <text name="fo_adv_chartForecast" text="Prognoza soldului"/>
+        <text name="fo_adv_colAlerts" text="Alerte"/>
+        <text name="fo_adv_colArea" text="Suprafață"/>
+        <text name="fo_adv_colBestNow" text="Maxim acum"/>
+        <text name="fo_adv_colCosts" text="Costuri/ha"/>
+        <text name="fo_adv_colCrop" text="Cultură"/>
+        <text name="fo_adv_colDirection" text="Când"/>
+        <text name="fo_adv_colDistance" text="Distanță"/>
+        <text name="fo_adv_colFieldArea" text="Câmp"/>
+        <text name="fo_adv_colGap" text="Diferență"/>
+        <text name="fo_adv_colGood" text="Produs"/>
+        <text name="fo_adv_colHours" text="h/ha"/>
+        <text name="fo_adv_colItem" text="Ce"/>
+        <text name="fo_adv_colKind" text="Sfat"/>
+        <text name="fo_adv_colLand" text="Teren"/>
+        <text name="fo_adv_colLandPrice" text="Preț"/>
+        <text name="fo_adv_colLast" text="Ultima"/>
+        <text name="fo_adv_colMargin" text="Marjă/ha"/>
+        <text name="fo_adv_colMarginYear" text="Marjă/an"/>
+        <text name="fo_adv_colNote" text="Notă"/>
+        <text name="fo_adv_colPayback" text="Amortizare"/>
+        <text name="fo_adv_colPerHa" text="Preț/ha"/>
+        <text name="fo_adv_colPerHour" text="Pe oră"/>
+        <text name="fo_adv_colPotential" text="Potențial"/>
+        <text name="fo_adv_colPrice" text="Preț/1000 l"/>
+        <text name="fo_adv_colRevenue" text="Venit/ha"/>
+        <text name="fo_adv_colState" text="Stare"/>
+        <text name="fo_adv_colTarget" text="Țintă"/>
+        <text name="fo_adv_colValue" text="Valoare"/>
+        <text name="fo_adv_colWhere" text="Unde"/>
+        <text name="fo_adv_colYield" text="Randament"/>
+        <text name="fo_adv_confirmDelete" text="Ștergi alerta de preț pentru %s?"/>
+        <text name="fo_adv_costFert" text="Îngrășământ"/>
+        <text name="fo_adv_costFuel" text="Combustibil"/>
+        <text name="fo_adv_costHerbicide" text="Erbicid"/>
+        <text name="fo_adv_costLime" text="Var"/>
+        <text name="fo_adv_costSeed" text="Sămânță"/>
+        <text name="fo_adv_costWage" text="Salariu ajutor"/>
+        <text name="fo_adv_costs" text="Costuri"/>
+        <text name="fo_adv_cropMargins" text="Marje culturi"/>
+        <text name="fo_adv_daysAgo" text="acum %d zile"/>
+        <text name="fo_adv_delete" text="Șterge"/>
+        <text name="fo_adv_direction" text="Se declanșează"/>
+        <text name="fo_adv_economyLoan" text="Economie: împrumut"/>
+        <text name="fo_adv_estimate" text="Estimare"/>
+        <text name="fo_adv_farmland" text="Terenul %s"/>
+        <text name="fo_adv_financesPage" text="Finanțe joc"/>
+        <text name="fo_adv_fuelAuto" text="Din utilaje"/>
+        <text name="fo_adv_fuelFrom_fallback" text="consum estimat"/>
+        <text name="fo_adv_fuelFrom_machine" text="consumul utilajelor"/>
+        <text name="fo_adv_fuelFrom_setting" text="setarea ta"/>
+        <text name="fo_adv_gap" text="Preț minus țintă"/>
+        <text name="fo_adv_helpAvailable" text="Cât îi mai împrumută jocul fermei tale chiar acum."/>
+        <text name="fo_adv_helpBuffer" text="Ce poți rambursa e cel mai mic sold din prognoză minus marja de siguranță (setarea ta: luni de costuri curente), rotunjit în jos."/>
+        <text name="fo_adv_helpForecast" text="Prognoza de numerar pentru următoarele 12 luni din joc (Economie): recoltele așteptate și veniturile și costurile curente ale fermei. E o estimare."/>
+        <text name="fo_adv_helpInterest" text="Dobânda împrumutului la această rată (o estimare). Luarea și rambursarea se fac pe pagina de finanțe a jocului."/>
+        <text name="fo_adv_helpLoan" text="Ce datorează ferma acum: împrumutul jocului sau împrumuturile din Enhanced Loan System când rulează."/>
+        <text name="fo_adv_helpRate" text="Jocul nu le arată modurilor rata dobânzii, așa că FarmOps o calculează din dobânda percepută de joc în ultimele zile întregi împărțită la împrumut, pentru un an din joc. Fără împrumut presupune o rată."/>
+        <text name="fo_adv_helpReturn" text="Teren: marja pe an împărțită la preț. Cultură: marja pe sezon împărțită la costurile ei. Când una dintre ele bate rata dobânzii, un împrumut pentru ea ar putea merita."/>
+        <text name="fo_adv_hours" text="Timp de lucru"/>
+        <text name="fo_adv_hoursGuessed" text="parțial estimat"/>
+        <text name="fo_adv_kindAlert" text="Alertă de preț"/>
+        <text name="fo_adv_kindCrop" text="Cultura #%d"/>
+        <text name="fo_adv_kindLand" text="Teren"/>
+        <text name="fo_adv_kindLoan" text="Împrumut"/>
+        <text name="fo_adv_kpiAdvice" text="Sfat împrumut"/>
+        <text name="fo_adv_kpiAlerts" text="Alerte de preț"/>
+        <text name="fo_adv_kpiAlertsMax" text="din cel mult %d"/>
+        <text name="fo_adv_kpiAvailable" text="Poți împrumuta"/>
+        <text name="fo_adv_kpiAvailableSub" text="în plus de la joc"/>
+        <text name="fo_adv_kpiBalance" text="Sold"/>
+        <text name="fo_adv_kpiBalanceSub" text="banii din cont"/>
+        <text name="fo_adv_kpiBasis" text="Bază de preț"/>
+        <text name="fo_adv_kpiBasisSub" text="Extra 2 o schimbă"/>
+        <text name="fo_adv_kpiBestDeal" text="Cel mai bun teren"/>
+        <text name="fo_adv_kpiBestHour" text="Maxim pe oră"/>
+        <text name="fo_adv_kpiBestMargin" text="Marjă maximă"/>
+        <text name="fo_adv_kpiCheapest" text="Cel mai ieftin"/>
+        <text name="fo_adv_kpiCrops" text="Culturi"/>
+        <text name="fo_adv_kpiCropsSub" text="%d cu randamente proprii"/>
+        <text name="fo_adv_kpiEstimates" text="toate cifrele sunt estimări"/>
+        <text name="fo_adv_kpiForSale" text="De vânzare"/>
+        <text name="fo_adv_kpiForSaleSub" text="terenuri"/>
+        <text name="fo_adv_kpiFuel" text="Consum combustibil"/>
+        <text name="fo_adv_kpiFuelSub" text="motorină %s la 1000 l"/>
+        <text name="fo_adv_kpiHowPick" text="Alertă nouă"/>
+        <text name="fo_adv_kpiHowPickSub" text="apoi setează ținta"/>
+        <text name="fo_adv_kpiHowPickValue" text="Alege un produs"/>
+        <text name="fo_adv_kpiInterestMonth" text="Dobândă / lună"/>
+        <text name="fo_adv_kpiInterestMonthSub" text="%s pe zi"/>
+        <text name="fo_adv_kpiLandCrop" text="Cultură de calcul"/>
+        <text name="fo_adv_kpiLoan" text="Împrumut"/>
+        <text name="fo_adv_kpiLoanSub" text="ce datorează ferma"/>
+        <text name="fo_adv_kpiNotify" text="Pop-up-uri"/>
+        <text name="fo_adv_kpiNotifySub" text="Setări &gt; Module &gt; Consilier"/>
+        <text name="fo_adv_kpiPick" text="Produse"/>
+        <text name="fo_adv_kpiPickSub" text="le cumpără punctele de vânzare"/>
+        <text name="fo_adv_kpiRate" text="Rata dobânzii"/>
+        <text name="fo_adv_kpiRateSub" text="dobândă %s pe an"/>
+        <text name="fo_adv_kpiReached" text="Alerte la țintă"/>
+        <text name="fo_adv_kpiReachedSub" text="alerte de preț atinse acum"/>
+        <text name="fo_adv_landArea" text="Suprafață totală"/>
+        <text name="fo_adv_landCrop" text="Cea mai bună cultură"/>
+        <text name="fo_adv_landDistance" text="Până la cel mai apropiat câmp al tău"/>
+        <text name="fo_adv_landFieldArea" text="Suprafață câmp"/>
+        <text name="fo_adv_landMarginHa" text="Marjă pe ha"/>
+        <text name="fo_adv_landMarginYear" text="Marjă pe an"/>
+        <text name="fo_adv_landNoFieldNote" text="Pe acest teren nu e niciun câmp: cumpără-l pe harta jocului."/>
+        <text name="fo_adv_landNote" text="O estimare: marja la ha a celei mai bune culturi × suprafața câmpului dă marja pe an; prețul împărțit la ea dă amortizarea în ani. Terenul fără câmp nu aduce nimic aici."/>
+        <text name="fo_adv_landNotePf" text="Potențialul de randament al terenului din Precision Farming ajustează venitul."/>
+        <text name="fo_adv_landPayback" text="Se amortizează în"/>
+        <text name="fo_adv_landPerFieldHa" text="Preț pe ha de câmp"/>
+        <text name="fo_adv_landPerHa" text="Preț pe ha"/>
+        <text name="fo_adv_landPotential" text="Potențial de randament (PF)"/>
+        <text name="fo_adv_landPrice" text="Preț"/>
+        <text name="fo_adv_landReturn" text="Rentabilitate"/>
+        <text name="fo_adv_landSub" text="%s  ·  %s"/>
+        <text name="fo_adv_lastFired" text="Atinsă ultima dată"/>
+        <text name="fo_adv_leftOut" text="lăsată deoparte"/>
+        <text name="fo_adv_limeNone" text="nu e necesar"/>
+        <text name="fo_adv_limeShare" text="%s dintr-o aplicare de var"/>
+        <text name="fo_adv_litersPerHour" text="%s l/h"/>
+        <text name="fo_adv_loanEls" text="Enhanced Loan System"/>
+        <text name="fo_adv_loanOfMax" text="din cel mult %s"/>
+        <text name="fo_adv_lowestNow" text="acum"/>
+        <text name="fo_adv_makeAbove" text="La sau peste țintă"/>
+        <text name="fo_adv_makeBelow" text="La sau sub țintă"/>
+        <text name="fo_adv_margin" text="Marjă"/>
+        <text name="fo_adv_marginHour" text="Pe oră de lucru"/>
+        <text name="fo_adv_marginNote" text="O estimare pentru un sezon și un hectar: randamentul așteptat × preț, minus sămânță, îngrășământ, var, erbicid și combustibil (orele de lucru ale celor mai bune utilaje ale tale × motorină). Întreținerea utilajelor nu se numără."/>
+        <text name="fo_adv_marginSub" text="Marjă %s la ha și sezon"/>
+        <text name="fo_adv_monthsN" text="%s × costurile lunare"/>
+        <text name="fo_adv_never" text="niciodată"/>
+        <text name="fo_adv_noAlerts" text="Încă nicio alertă de preț: Extra 2 adaugă una."/>
+        <text name="fo_adv_noBuyer" text="nu cumpără nimeni"/>
+        <text name="fo_adv_noCrops" text="Nu s-au găsit culturi pe care ferma le poate semăna."/>
+        <text name="fo_adv_noField" text="niciun câmp pe el"/>
+        <text name="fo_adv_noGoods" text="Niciun punct de vânzare nu cumpără nimic acum."/>
+        <text name="fo_adv_noLand" text="Niciun teren nu e de vânzare acum."/>
+        <text name="fo_adv_noLandPayback" text="Niciun teren de vânzare cu câmp"/>
+        <text name="fo_adv_noLandShort" text="Niciun teren de vânzare"/>
+        <text name="fo_adv_noSeed" text="nimic: crește din nou"/>
+        <text name="fo_adv_noneReached" text="Nicio alertă la țintă (%d setate)"/>
+        <text name="fo_adv_notCounted" text="neinclus (setare)"/>
+        <text name="fo_adv_noteCrop" text="%s pe oră de lucru  ·  %s"/>
+        <text name="fo_adv_noteLoan" text="rata dobânzii %s  ·  dobândă %s pe lună"/>
+        <text name="fo_adv_notePayback" text="se amortizează în %s  ·  %s pe an"/>
+        <text name="fo_adv_openTab" text="Deschide %s"/>
+        <text name="fo_adv_orInvest" text="sau investește-i: cea mai bună ofertă aduce mai mult"/>
+        <text name="fo_adv_overviewNote" text="Sfaturile dintr-o privire. Fiecare cifră e o estimare din datele fermei tale și prețurile de azi; selectează un rând și deschide-i fila pentru detalii și cum se calculează."/>
+        <text name="fo_adv_passes" text="treceri: %s"/>
+        <text name="fo_adv_perDayNote" text="un an din joc are %d zile"/>
+        <text name="fo_adv_perHour" text="%s/h"/>
+        <text name="fo_adv_perSeason" text="%s pe sezon"/>
+        <text name="fo_adv_perYear" text="%s pe an"/>
+        <text name="fo_adv_pickNote" text="Alege dacă alerta se declanșează când prețul crește până la ținta ta sau scade până la ea, apoi scrie prețul la 1000 l."/>
+        <text name="fo_adv_pickSub" text="Alege acest produs pentru o alertă de preț"/>
+        <text name="fo_adv_planBasisMargin" text="Culturile sunt ordonate după marja lor la hectar (estimarea din Consilier: venit minus sămânță, îngrășământ, var, erbicid și combustibil)."/>
+        <text name="fo_adv_planBasisValue" text="Culturile sunt ordonate după valoarea de azi la hectar (randament așteptat × cel mai bun preț)."/>
+        <text name="fo_adv_planColMargin" text="Marjă"/>
+        <text name="fo_adv_planColMarginHa" text="Marjă / ha"/>
+        <text name="fo_adv_planCrops" text="Sugestii culturi"/>
+        <text name="fo_adv_planHowMargin" text="Marjă / ha"/>
+        <text name="fo_adv_planHowMarginSub" text="estimare Consilier, rotația la egalitate"/>
+        <text name="fo_adv_planRankingSub" text="marjă la ha, rotație"/>
+        <text name="fo_adv_planStepBetter" text="După marja la hectar, %s ar fi mai bună (%s la ha)."/>
+        <text name="fo_adv_price" text="Preț"/>
+        <text name="fo_adv_priceAlert" text="Alertă de preț"/>
+        <text name="fo_adv_rateAssumed" text="presupusă: nicio dobândă percepută recent"/>
+        <text name="fo_adv_rateEls" text="dobânzile împrumuturilor tale"/>
+        <text name="fo_adv_rateFrom" text="Sursa dobânzii"/>
+        <text name="fo_adv_rateMeasured" text="ce a perceput jocul în %d zile"/>
+        <text name="fo_adv_reached" text="Atinsă"/>
+        <text name="fo_adv_recorded" text="Înregistrat (%d zile)"/>
+        <text name="fo_adv_repayNote" text="rotunjit în jos la pași de %s"/>
+        <text name="fo_adv_revenue" text="Venit"/>
+        <text name="fo_adv_rowAdvice" text="Sfat"/>
+        <text name="fo_adv_rowAvailable" text="Maxim de împrumutat"/>
+        <text name="fo_adv_rowBalance" text="Sold acum"/>
+        <text name="fo_adv_rowBuffer" text="Marjă de siguranță"/>
+        <text name="fo_adv_rowCropReturn" text="Cea mai bună cultură aduce"/>
+        <text name="fo_adv_rowLandReturn" text="Cel mai bun teren aduce"/>
+        <text name="fo_adv_rowLoan" text="Împrumut"/>
+        <text name="fo_adv_rowLowest" text="Cel mai mic sold (12 luni)"/>
+        <text name="fo_adv_rowPerDay" text="Dobândă pe zi"/>
+        <text name="fo_adv_rowPerMonth" text="Dobândă pe lună"/>
+        <text name="fo_adv_rowPerYear" text="Dobândă pe an"/>
+        <text name="fo_adv_rowRate" text="Rata dobânzii"/>
+        <text name="fo_adv_rowRepay" text="Poți rambursa"/>
+        <text name="fo_adv_rowShortfall" text="Lipsă față de marjă"/>
+        <text name="fo_adv_setBy" text="Setată de"/>
+        <text name="fo_adv_shortBorrow" text="Împrumută %s"/>
+        <text name="fo_adv_shortKeep" text="Păstrează împrumutul"/>
+        <text name="fo_adv_shortNone" text="Niciun împrumut necesar"/>
+        <text name="fo_adv_shortRepay" text="Rambursează %s"/>
+        <text name="fo_adv_shortTight" text="Bani la limită"/>
+        <text name="fo_adv_shortfallNote" text="prognoza scade sub marja ta de siguranță"/>
+        <text name="fo_adv_skippedNote" text="Ferma ta lasă această cultură deoparte din sugestii (Plan culturi &gt; Setări)."/>
+        <text name="fo_adv_target" text="Țintă la 1000 l"/>
+        <text name="fo_adv_toGo" text="mai lipsesc %s"/>
+        <text name="fo_adv_today" text="azi"/>
+        <text name="fo_adv_whenAbove" text="la sau peste țintă"/>
+        <text name="fo_adv_whenBelow" text="la sau sub țintă"/>
+        <text name="fo_adv_where" text="Unde"/>
+        <text name="fo_adv_years" text="%s ani"/>
+        <text name="fo_adv_yield" text="Randament așteptat"/>
+        <text name="fo_adv_yieldBase" text="randament de bază"/>
+        <text name="fo_adv_yieldNoteBase" text="Încă nu e înregistrată nicio recoltă din această cultură, așa că se folosește randamentul de bază al culturii."/>
+        <text name="fo_adv_yieldNoteOwn" text="Randamentul e media ta proprie din %d recolte înregistrate."/>
+        <text name="fo_adv_yieldOwn" text="propriu: %s din %d recolte"/>
         <text name="fo_alert_fieldReady" text="%s e gata de recoltat"/>
         <text name="fo_alert_fieldReadyText" text="%s de pe %s se poate recolta acum."/>
         <text name="fo_alert_fieldWithered" text="%s s-a uscat"/>
@@ -2284,6 +2536,7 @@
         <text name="fo_mkt_trend" text="Tendință, %d zile"/>
         <text name="fo_mkt_vsBase" text="Cel mai bun față de prețul de bază"/>
         <text name="fo_mkt_where" text="Unde"/>
+        <text name="fo_module_advisor" text="Consilier"/>
         <text name="fo_module_animals" text="Animale"/>
         <text name="fo_module_calendar" text="Calendar"/>
         <text name="fo_module_contracts" text="Contracte"/>
@@ -2296,6 +2549,7 @@
         <text name="fo_module_multiplayer" text="Multiplayer"/>
         <text name="fo_module_plan" text="Plan culturi"/>
         <text name="fo_module_production" text="Producție"/>
+        <text name="fo_module_reports" text="Rapoarte"/>
         <text name="fo_module_settings" text="Setări"/>
         <text name="fo_module_storage" text="Depozitare"/>
         <text name="fo_module_work" text="Lucrări câmp"/>
@@ -2911,6 +3165,328 @@
         <text name="fo_prod_value" text="Valoare"/>
         <text name="fo_prod_viewChart" text="Arată ca grafic"/>
         <text name="fo_prod_viewTable" text="Arată ca tabel"/>
+        <text name="fo_rep_agoToday" text="azi"/>
+        <text name="fo_rep_agoYesterday" text="ieri"/>
+        <text name="fo_rep_amount" text="Cantitate"/>
+        <text name="fo_rep_animalsText" text="Pui născuți: %d  ·  vândute, moarte sau mutate: %d"/>
+        <text name="fo_rep_area" text="Suprafață"/>
+        <text name="fo_rep_avgProfit" text="Media a %d recolte"/>
+        <text name="fo_rep_bestCrop" text="Cea mai bună cultură aici"/>
+        <text name="fo_rep_bestField" text="Cel mai bun câmp (randament față de bază)"/>
+        <text name="fo_rep_bestMonth" text="Cea mai bună lună"/>
+        <text name="fo_rep_births" text="Nașteri"/>
+        <text name="fo_rep_briefingNone" text="Niciun buletin pentru această zi: acest PC n-a păstrat niciunul, iar înregistrările serverului nu au nimic pentru ea."/>
+        <text name="fo_rep_briefingStatus" text="Buletinul pleacă la %s în fiecare zi din joc (Setări &gt; Module &gt; Rapoarte)"/>
+        <text name="fo_rep_brokeText" text="%s e grav uzat (%s)"/>
+        <text name="fo_rep_byMonth" text="Rezultat pe lună"/>
+        <text name="fo_rep_chartLegend" text="Bara stângă: %s  ·  bara dreaptă: %s"/>
+        <text name="fo_rep_chartProfit" text="Profit la ha pe recoltă"/>
+        <text name="fo_rep_chartSub" text="față de %s"/>
+        <text name="fo_rep_chartTitle" text="Rezultat pe lună, %s"/>
+        <text name="fo_rep_colBest" text="Cultura de top"/>
+        <text name="fo_rep_colChange" text="Schimbare"/>
+        <text name="fo_rep_colField" text="Câmp"/>
+        <text name="fo_rep_colItem" text="Ce"/>
+        <text name="fo_rep_colKind" text="Tip"/>
+        <text name="fo_rep_colLast" text="Ultima cultură"/>
+        <text name="fo_rep_colNote" text="De ce / unde"/>
+        <text name="fo_rep_colProfit" text="Profit/ha (medie)"/>
+        <text name="fo_rep_colRank" text="#"/>
+        <text name="fo_rep_colScore" text="Scor / puncte"/>
+        <text name="fo_rep_colSeasons" text="Recolte"/>
+        <text name="fo_rep_colSection" text="Secțiune"/>
+        <text name="fo_rep_colTopic" text="Subiect"/>
+        <text name="fo_rep_colTrend" text="Tendință randament"/>
+        <text name="fo_rep_colValue" text="Valoare"/>
+        <text name="fo_rep_colWhat" text="Ce"/>
+        <text name="fo_rep_colWhen" text="Când"/>
+        <text name="fo_rep_colYearSoFar" text="Anul %d până acum"/>
+        <text name="fo_rep_contractsPaid" text="Contracte plătite"/>
+        <text name="fo_rep_costBasis" text="Costuri din"/>
+        <text name="fo_rep_costsAdvisor" text="Costuri cu consumabile (Consilier)"/>
+        <text name="fo_rep_costsEstimate" text="Costuri cu consumabile (estimare)"/>
+        <text name="fo_rep_costsFromAdvisor" text="Consilier"/>
+        <text name="fo_rep_costsHa" text="Costuri cu consumabile la ha"/>
+        <text name="fo_rep_costsOwnEstimate" text="Estimare"/>
+        <text name="fo_rep_cropArea" text="%s  ·  câmpuri: %d"/>
+        <text name="fo_rep_cropProfit" text="%s  ·  %s/ha"/>
+        <text name="fo_rep_day" text="Zi"/>
+        <text name="fo_rep_dayButton" text="Ziua: %s"/>
+        <text name="fo_rep_daysAgo" text="acum %d zile"/>
+        <text name="fo_rep_daysValue" text="%s zile"/>
+        <text name="fo_rep_earnings" text="Câștiguri"/>
+        <text name="fo_rep_expenses" text="Cheltuieli"/>
+        <text name="fo_rep_fieldSub" text="%s  ·  %s"/>
+        <text name="fo_rep_fieldmapNote" text="Câmpurile tale colorate după o singură cifră: Extra 2 comută între randament, profit la ha și zilele de la ultima lucrare pe câmp (zile fără lucru). Fă clic pe un câmp ca să-i vezi cifrele."/>
+        <text name="fo_rep_fieldmapStatus" text="Profitul la ha e o estimare  ·  ultima lucrare pe câmp din istoricul tău, plan și jurnalul de recoltări"/>
+        <text name="fo_rep_fleetValue" text="Valoarea flotei"/>
+        <text name="fo_rep_goThere" text="Mergi acolo"/>
+        <text name="fo_rep_harvestText" text="%s  ·  câmpuri: %d  ·  %s"/>
+        <text name="fo_rep_headCount" text="%s animale"/>
+        <text name="fo_rep_headEnd" text="Efectiv la sfârșit"/>
+        <text name="fo_rep_headNow" text="Animale acum"/>
+        <text name="fo_rep_headStart" text="Efectiv la început"/>
+        <text name="fo_rep_healthHow" text="Scorul e o estimare din cinci părți, fiecare de la 0 la 100: câmpuri 30, animale 20, utilaje 15, depozitare 15 și finanțe 20. Părțile pe care ferma ta nu le are sunt lăsate deoparte. Punctele unui sfat arată cât crește scorul când faci asta."/>
+        <text name="fo_rep_healthNone" text="Încă nimic de judecat: ferma ta are nevoie de câmpuri, animale, utilaje sau înregistrări de bani."/>
+        <text name="fo_rep_healthStatus" text="Ponderile scorului: câmpuri 30, animale 20, utilaje 15, depozitare 15, finanțe 20"/>
+        <text name="fo_rep_highest" text="Maxim"/>
+        <text name="fo_rep_hlJob" text="1 lucrare pe câmp"/>
+        <text name="fo_rep_hlJobs" text="%d lucrări pe câmp"/>
+        <text name="fo_rep_hlMoney" text="%s ieri"/>
+        <text name="fo_rep_hlPrices" text="alerte de preț: %d"/>
+        <text name="fo_rep_hlQuiet" text="O zi liniștită"/>
+        <text name="fo_rep_hlReminder" text="1 memento"/>
+        <text name="fo_rep_hlReminders" text="%d mementouri"/>
+        <text name="fo_rep_homeHealth" text="Starea fermei"/>
+        <text name="fo_rep_homeNoTrend" text="Rapoarte &gt; Starea fermei"/>
+        <text name="fo_rep_homeTrend" text="%s în 7 zile"/>
+        <text name="fo_rep_homeWarnings" text="%d avertismente"/>
+        <text name="fo_rep_hours" text="Ore de funcționare"/>
+        <text name="fo_rep_how_animals" text="Pe clădire, fiecare clădire contează la fel: productivitatea contează jumătate, hrana pentru 7 zile sau mai mult 30%, apa pentru 3 zile sau mai mult 20%."/>
+        <text name="fo_rep_how_fields" text="Partea din suprafața câmpurilor tale fără o lucrare urgentă: var, îngrășământ, buruieni, o cultură uscată sau o cultură coaptă în ultima lună în care se poate recolta."/>
+        <text name="fo_rep_how_finances" text="Rezerva de numerar față de costurile curente care urmează contează 60% (3 luni de costuri = complet, mai puțin când prognoza coboară sub zero), rezultatul ultimelor 3 luni încheiate 40%."/>
+        <text name="fo_rep_how_machines" text="Pe utilaj: uzura contează 70% (complet până la o uzură de 10%, nimic de la 60%), combustibilul 30% (complet de la 20% în rezervor)."/>
+        <text name="fo_rep_how_storage" text="100 minus puncte: un produs epuizat (25), care se termină în zilele de avertizare stoc epuizat din Depozitare (20) sau într-o săptămână (8), un siloz plin (15) sau aproape plin (5)."/>
+        <text name="fo_rep_income" text="Venituri"/>
+        <text name="fo_rep_investments" text="Investiții"/>
+        <text name="fo_rep_jobText" text="%s  ·  %s"/>
+        <text name="fo_rep_jobsNone" text="Niciun câmp nu are nevoie de lucru acum"/>
+        <text name="fo_rep_jobsOne" text="Un câmp are nevoie de lucru"/>
+        <text name="fo_rep_jobsText" text="%d câmpuri au nevoie de lucru"/>
+        <text name="fo_rep_kindPart" text="Parte"/>
+        <text name="fo_rep_kindTip" text="Sfat"/>
+        <text name="fo_rep_kpiAnimals" text="Animale la sfârșit"/>
+        <text name="fo_rep_kpiAnimalsSub" text="+%d născute  ·  -%d plecate"/>
+        <text name="fo_rep_kpiAt" text="pleacă la %s"/>
+        <text name="fo_rep_kpiAverage" text="Medie"/>
+        <text name="fo_rep_kpiAverageSub" text="din %d câmpuri cu date"/>
+        <text name="fo_rep_kpiBestField" text="Câmp de top"/>
+        <text name="fo_rep_kpiContracts" text="Contracte plătite"/>
+        <text name="fo_rep_kpiCosts" text="Costuri din"/>
+        <text name="fo_rep_kpiCostsSub" text="profitul e o estimare"/>
+        <text name="fo_rep_kpiCrops" text="culturi: %d"/>
+        <text name="fo_rep_kpiDay" text="Buletin"/>
+        <text name="fo_rep_kpiEarnings" text="câștigat %s"/>
+        <text name="fo_rep_kpiFarmAvg" text="Media fermei"/>
+        <text name="fo_rep_kpiFarmAvgSub" text="profit la ha, toate câmpurile"/>
+        <text name="fo_rep_kpiHarvest" text="Recoltă"/>
+        <text name="fo_rep_kpiHarvestSub" text="culturi: %d  ·  recolte: %d"/>
+        <text name="fo_rep_kpiHarvested" text="Recoltat"/>
+        <text name="fo_rep_kpiHealth" text="Starea fermei"/>
+        <text name="fo_rep_kpiHealthSub" text="o estimare din %d părți"/>
+        <text name="fo_rep_kpiInOut" text="intrat %s  ·  ieșit %s"/>
+        <text name="fo_rep_kpiJobs" text="Lucrări pe câmp"/>
+        <text name="fo_rep_kpiJobsNone" text="toate câmpurile sunt în regulă"/>
+        <text name="fo_rep_kpiLogsOnly" text="din înregistrările serverului"/>
+        <text name="fo_rep_kpiMetric" text="Colorat după"/>
+        <text name="fo_rep_kpiMetricSub" text="Extra 2 schimbă"/>
+        <text name="fo_rep_kpiNoAnimals" text="niciun animal înregistrat"/>
+        <text name="fo_rep_kpiNoHarvest" text="nicio recoltă ieri"/>
+        <text name="fo_rep_kpiNoMoney" text="nicio schimbare de bani înregistrată"/>
+        <text name="fo_rep_kpiNoPrev" text="niciun an anterior înregistrat"/>
+        <text name="fo_rep_kpiNotKept" text="nepăstrat pe acest PC"/>
+        <text name="fo_rep_kpiNothing" text="nimic înregistrat"/>
+        <text name="fo_rep_kpiPrevYear" text="%s: %s"/>
+        <text name="fo_rep_kpiRecorded" text="Zile înregistrate"/>
+        <text name="fo_rep_kpiRecordedSub" text="scorurile zilnice ale serverului"/>
+        <text name="fo_rep_kpiResult" text="Rezultat (%s)"/>
+        <text name="fo_rep_kpiSeasons" text="Recolte înregistrate"/>
+        <text name="fo_rep_kpiSeasonsSub" text="pe %d din %d câmpuri"/>
+        <text name="fo_rep_kpiSent" text="trimis la %s"/>
+        <text name="fo_rep_kpiTips" text="Sfaturi"/>
+        <text name="fo_rep_kpiTipsSub" text="până la +%d puncte"/>
+        <text name="fo_rep_kpiTrend" text="Tendință"/>
+        <text name="fo_rep_kpiTrendNone" text="încă nicio zi înregistrată"/>
+        <text name="fo_rep_kpiTrendSub" text="din %s"/>
+        <text name="fo_rep_kpiVsPrev" text="%s față de anul anterior"/>
+        <text name="fo_rep_kpiWeakest" text="Cea mai slabă parte"/>
+        <text name="fo_rep_kpiWeather" text="Vreme"/>
+        <text name="fo_rep_kpiWithData" text="Câmpuri cu date"/>
+        <text name="fo_rep_kpiWithDataSub" text="dintre câmpurile tale"/>
+        <text name="fo_rep_kpiWorstField" text="Cel mai slab câmp"/>
+        <text name="fo_rep_kpiYesterday" text="Ieri"/>
+        <text name="fo_rep_lastHarvest" text="Ultima recoltare"/>
+        <text name="fo_rep_lastWork" text="Ultima lucrare pe câmp"/>
+        <text name="fo_rep_lastWorkWhen" text="Când"/>
+        <text name="fo_rep_leftText" text="încă %s"/>
+        <text name="fo_rep_legAbove" text="%s și peste"/>
+        <text name="fo_rep_legBelow" text="sub %s"/>
+        <text name="fo_rep_legCount" text="%s  (%d)"/>
+        <text name="fo_rep_legDaysOver" text="peste %d zile"/>
+        <text name="fo_rep_legDaysRange" text="%d până la %d zile"/>
+        <text name="fo_rep_legDaysUpTo" text="până la %d zile"/>
+        <text name="fo_rep_legLoss" text="pierdere"/>
+        <text name="fo_rep_legMoney" text="%s până la %s la ha"/>
+        <text name="fo_rep_legMoneyAbove" text="%s la ha și peste"/>
+        <text name="fo_rep_legNoHarvest" text="nicio recoltă înregistrată"/>
+        <text name="fo_rep_legNoProfit" text="niciun câmp n-a avut profit"/>
+        <text name="fo_rep_legNoWork" text="nicio lucrare înregistrată"/>
+        <text name="fo_rep_legRange" text="%s până la %s"/>
+        <text name="fo_rep_losses" text="Pierderi"/>
+        <text name="fo_rep_lowest" text="Minim"/>
+        <text name="fo_rep_made" text="Cantitate produsă"/>
+        <text name="fo_rep_madeValue" text="Valoare produsă"/>
+        <text name="fo_rep_metricButton" text="Culoare: %s"/>
+        <text name="fo_rep_metric_days" text="Zile fără lucru"/>
+        <text name="fo_rep_metric_profit" text="Profit la ha"/>
+        <text name="fo_rep_metric_yield" text="Randament / bază"/>
+        <text name="fo_rep_moneyInvest" text="investiții %s"/>
+        <text name="fo_rep_moneyText" text="Venituri %s  ·  cheltuieli %s"/>
+        <text name="fo_rep_monthsCounted" text="Luni înregistrate"/>
+        <text name="fo_rep_needLastMonth" text="%s (ultima lună)"/>
+        <text name="fo_rep_needsRepair" text="necesită reparație"/>
+        <text name="fo_rep_noCrop" text="nimic nu crește"/>
+        <text name="fo_rep_noFields" text="Ferma ta încă nu are câmpuri."/>
+        <text name="fo_rep_noHarvest" text="Nicio recoltă înregistrată"/>
+        <text name="fo_rep_noRecord" text="Nimic înregistrat"/>
+        <text name="fo_rep_notKeptText" text="Acest PC n-a păstrat partea „azi” pentru această zi (jocul nu rula la ora buletinului). Ieri vine din înregistrările serverului."/>
+        <text name="fo_rep_note_animals" text="Din numărătoarea zilnică a animalelor făcută de server. Pierderile sunt animalele vândute, moarte sau mutate."/>
+        <text name="fo_rep_note_contracts" text="Câștigurile din jurnalul de bani. Contracte plătite numără plățile: două contracte plătite în aceeași oră din joc contează ca unul."/>
+        <text name="fo_rep_note_harvest" text="Din jurnalul de recoltări al serverului: ce au adus combinele, remorcile autoîncărcătoare și presele de baloți de pe câmpurile tale. Randamentul la ha e litri pe suprafața recoltată."/>
+        <text name="fo_rep_note_machines" text="Orele de funcționare și reparațiile din jurnalul de utilaje al serverului. Valoarea flotei e cât ar plăti dealerul la sfârșitul anului."/>
+        <text name="fo_rep_note_money" text="Din jurnalul de bani pe care îl păstrează serverul: fiecare venit și cheltuială a fermei tale, pe luni din joc. Cumpărările și vânzările de utilaje, teren și clădiri se numără și ele."/>
+        <text name="fo_rep_note_production" text="FarmOps numără ce fac producțiile tale (jocul nu păstrează istoric), așa că aceste cifre sunt o estimare."/>
+        <text name="fo_rep_notifyText" text="Buletinul tău de dimineață pentru %s. Rapoarte &gt; Buletin are detaliile."/>
+        <text name="fo_rep_now" text="Acum"/>
+        <text name="fo_rep_ofArea" text="%s din %s"/>
+        <text name="fo_rep_ofCount" text="%d din %d"/>
+        <text name="fo_rep_partSub" text="Pondere %d  ·  reprezintă %s din scor"/>
+        <text name="fo_rep_part_animals" text="Animale"/>
+        <text name="fo_rep_part_fields" text="Câmpuri"/>
+        <text name="fo_rep_part_finances" text="Finanțe"/>
+        <text name="fo_rep_part_machines" text="Utilaje"/>
+        <text name="fo_rep_part_storage" text="Depozitare"/>
+        <text name="fo_rep_perMonth" text="%s pe lună"/>
+        <text name="fo_rep_point1" text="+1 punct"/>
+        <text name="fo_rep_points" text="+%d puncte"/>
+        <text name="fo_rep_priceAbove" text="ținta %s sau mai mult"/>
+        <text name="fo_rep_priceBelow" text="ținta %s sau mai puțin"/>
+        <text name="fo_rep_priceText" text="%s la %s"/>
+        <text name="fo_rep_prodText" text="Produse făcute în valoare de %s (o estimare)"/>
+        <text name="fo_rep_profit" text="Profit"/>
+        <text name="fo_rep_profitHa" text="Profit la ha"/>
+        <text name="fo_rep_profitNoteAdvisor" text="Profitul la ha e o estimare: recolta la cel mai bun preț de azi minus costurile cu consumabile la ha din modulul Consilier (sămânță, îngrășământ, var, erbicid, combustibil și salarii)."/>
+        <text name="fo_rep_profitNoteEstimate" text="Profitul la ha e o estimare: recolta la cel mai bun preț de azi minus sămânța, două treceri cu îngrășământ, o trecere cu erbicid și var o dată la trei ani, la prețurile jocului. Combustibilul, salariile și utilajele nu se numără."/>
+        <text name="fo_rep_quietText" text="Încă nimic înregistrat pentru ieri. În multiplayer, înregistrările serverului pot fi încă pe drum."/>
+        <text name="fo_rep_rankingStatus" text="Profitul la ha e o estimare  ·  tendința randamentului: ultima recoltă față de cele dinainte"/>
+        <text name="fo_rep_remLate" text="întârziat %d zile"/>
+        <text name="fo_rep_remToday" text="scadent azi"/>
+        <text name="fo_rep_repaintText" text="%s a fost revopsit"/>
+        <text name="fo_rep_repairText" text="%s a fost reparat"/>
+        <text name="fo_rep_repairs" text="Reparații"/>
+        <text name="fo_rep_repairsValue" text="%d  ·  %s"/>
+        <text name="fo_rep_result" text="Rezultat"/>
+        <text name="fo_rep_reviewNone" text="Încă nimic înregistrat pentru acest an."/>
+        <text name="fo_rep_reviewStatus" text="Bilanțul anului din înregistrările serverului  ·  Extra 2 alege anul"/>
+        <text name="fo_rep_reviewStatusRunning" text="Acest an e încă în curs: lunile lui de până acum se compară cu tot anul anterior"/>
+        <text name="fo_rep_rsnBalance" text="Sold"/>
+        <text name="fo_rep_rsnBuffer" text="Rezervă de numerar"/>
+        <text name="fo_rep_rsnCostsForecast" text="Costuri curente (prognoză)"/>
+        <text name="fo_rep_rsnCostsLog" text="Costuri curente (ultimele luni)"/>
+        <text name="fo_rep_rsnCount" text="%s (%d)"/>
+        <text name="fo_rep_rsnDamage" text="uzură %s"/>
+        <text name="fo_rep_rsnDamaged" text="Uzură peste 10%"/>
+        <text name="fo_rep_rsnFieldsOk" text="Niciun câmp nu are lucrări urgente"/>
+        <text name="fo_rep_rsnFood" text="hrană pentru %s zile"/>
+        <text name="fo_rep_rsnFreeArea" text="Suprafață fără lucrări urgente"/>
+        <text name="fo_rep_rsnFuel" text="combustibil %s"/>
+        <text name="fo_rep_rsnFull" text="%s plin"/>
+        <text name="fo_rep_rsnLowFuel" text="Combustibil sub 20%"/>
+        <text name="fo_rep_rsnLowest" text="Cel mai mic sold viitor (%s)"/>
+        <text name="fo_rep_rsnMachines" text="Utilaje numărate"/>
+        <text name="fo_rep_rsnMonths" text="%s luni de costuri"/>
+        <text name="fo_rep_rsnNoFood" text="fără hrană"/>
+        <text name="fo_rep_rsnNoTrend" text="Încă nicio lună încheiată înregistrată"/>
+        <text name="fo_rep_rsnNoWater" text="fără apă"/>
+        <text name="fo_rep_rsnOk" text="totul e bine"/>
+        <text name="fo_rep_rsnOut" text="stoc epuizat"/>
+        <text name="fo_rep_rsnProd" text="productivitate %s"/>
+        <text name="fo_rep_rsnStorageOk" text="Nimic nu se termină curând, niciun siloz nu e plin"/>
+        <text name="fo_rep_rsnTrend" text="Rezultat pe lună (ultimele %d)"/>
+        <text name="fo_rep_rsnWater" text="apă pentru %s zile"/>
+        <text name="fo_rep_sameMonths" text="%s până în luna aceasta"/>
+        <text name="fo_rep_scoreValue" text="%d / 100"/>
+        <text name="fo_rep_secToday" text="Azi"/>
+        <text name="fo_rep_secYesterday" text="Ieri"/>
+        <text name="fo_rep_sec_animals" text="Animale"/>
+        <text name="fo_rep_sec_contracts" text="Contracte"/>
+        <text name="fo_rep_sec_harvest" text="Recoltă"/>
+        <text name="fo_rep_sec_machines" text="Utilaje"/>
+        <text name="fo_rep_sec_money" text="Bani"/>
+        <text name="fo_rep_sec_production" text="Producție"/>
+        <text name="fo_rep_sendsAt" text="Pleacă la"/>
+        <text name="fo_rep_showList" text="Înapoi la listă"/>
+        <text name="fo_rep_showParts" text="Arată părțile"/>
+        <text name="fo_rep_showTrend" text="Arată tendința"/>
+        <text name="fo_rep_stockText" text="%s se termină curând"/>
+        <text name="fo_rep_tipBuffer" text="Construiește o rezervă de numerar de 3 luni de costuri (încă %s)"/>
+        <text name="fo_rep_tipDip" text="Planifică pentru %s: soldul din prognoză scade sub zero"/>
+        <text name="fo_rep_tipEmpty" text="Reaprovizionează %s: s-a terminat"/>
+        <text name="fo_rep_tipField" text="%s pe %s"/>
+        <text name="fo_rep_tipFieldMore" text="%s pe %s (și încă %d)"/>
+        <text name="fo_rep_tipFood" text="Completează hrana în %s"/>
+        <text name="fo_rep_tipFull" text="Vinde sau mută produse din %s"/>
+        <text name="fo_rep_tipNote" text="Punctele arată cât crește scorul stării fermei când faci asta: o estimare din cifrele de azi."/>
+        <text name="fo_rep_tipPoints" text="Adaugă la scor"/>
+        <text name="fo_rep_tipProd" text="Crește productivitatea în %s"/>
+        <text name="fo_rep_tipRefuel" text="Alimentează %s"/>
+        <text name="fo_rep_tipRepair" text="Repară %s"/>
+        <text name="fo_rep_tipStock" text="Reaprovizionează %s"/>
+        <text name="fo_rep_tipSub" text="Sfat pentru %s"/>
+        <text name="fo_rep_tipTrend" text="Taie costurile sau vinde mai mult: ultimele luni au fost pe pierdere"/>
+        <text name="fo_rep_tipWater" text="Completează apa în %s"/>
+        <text name="fo_rep_tipWhere" text="Unde"/>
+        <text name="fo_rep_today" text="Azi"/>
+        <text name="fo_rep_topicAnimals" text="Animale"/>
+        <text name="fo_rep_topicContract" text="Contract"/>
+        <text name="fo_rep_topicFieldWork" text="Lucrări câmp"/>
+        <text name="fo_rep_topicHarvest" text="Recoltă"/>
+        <text name="fo_rep_topicJob" text="Lucrare câmp"/>
+        <text name="fo_rep_topicMachines" text="Utilaje"/>
+        <text name="fo_rep_topicMoney" text="Bani"/>
+        <text name="fo_rep_topicPrice" text="Alertă de preț"/>
+        <text name="fo_rep_topicProduction" text="Producție"/>
+        <text name="fo_rep_topicReminder" text="Memento"/>
+        <text name="fo_rep_topicStock" text="Stoc"/>
+        <text name="fo_rep_topicWeather" text="Vreme"/>
+        <text name="fo_rep_topicYesterday" text="Ieri"/>
+        <text name="fo_rep_trendLegend" text="O bară pentru fiecare zi din joc"/>
+        <text name="fo_rep_trendTitle" text="Starea fermei pe zi"/>
+        <text name="fo_rep_valueHa" text="Valoarea recoltei la ha"/>
+        <text name="fo_rep_viewButton" text="Vedere: %s"/>
+        <text name="fo_rep_view_parts" text="părți și sfaturi"/>
+        <text name="fo_rep_view_trend" text="tendință"/>
+        <text name="fo_rep_vsBase" text="Față de randamentul de bază"/>
+        <text name="fo_rep_win_harvestAll" text="recoltare toată ziua"/>
+        <text name="fo_rep_win_harvestNone" text="fără recoltare acum"/>
+        <text name="fo_rep_win_harvestUntil" text="recoltare până la %s"/>
+        <text name="fo_rep_win_sprayAll" text="stropit toată ziua"/>
+        <text name="fo_rep_win_sprayNone" text="fără stropit acum"/>
+        <text name="fo_rep_win_sprayUntil" text="stropit până la %s"/>
+        <text name="fo_rep_workBaled" text="Balotat sau adunat"/>
+        <text name="fo_rep_worstField" text="Cel mai slab câmp (randament față de bază)"/>
+        <text name="fo_rep_worstMonth" text="Cea mai slabă lună"/>
+        <text name="fo_rep_wxDry" text="uscat toată ziua"/>
+        <text name="fo_rep_wxHarvest" text="Recoltare"/>
+        <text name="fo_rep_wxNext" text="Următoarele 24 de ore"/>
+        <text name="fo_rep_wxNow" text="Acum"/>
+        <text name="fo_rep_wxRainFrom" text="ploaie de la %s"/>
+        <text name="fo_rep_wxSnowFrom" text="zăpadă de la %s"/>
+        <text name="fo_rep_wxSpray" text="Stropit"/>
+        <text name="fo_rep_wxStormFrom" text="furtună de la %s"/>
+        <text name="fo_rep_wxUnknown" text="vreme necunoscută"/>
+        <text name="fo_rep_wxWetNow" text="ud acum"/>
+        <text name="fo_rep_wx_cloudy" text="Înnorat"/>
+        <text name="fo_rep_wx_fog" text="Ceață"/>
+        <text name="fo_rep_wx_rain" text="Ploaie"/>
+        <text name="fo_rep_wx_snow" text="Zăpadă"/>
+        <text name="fo_rep_wx_storm" text="Furtună"/>
+        <text name="fo_rep_wx_sun" text="Însorit"/>
+        <text name="fo_rep_wx_unknown" text="Necunoscut"/>
+        <text name="fo_rep_yearBefore" text="Anul anterior"/>
+        <text name="fo_rep_yearButton" text="Anul: %d"/>
+        <text name="fo_rep_yieldPerHa" text="Randament la ha"/>
+        <text name="fo_rep_yieldTrend" text="Tendința randamentului (ultima față de cele dinainte)"/>
         <text name="fo_rot_afterCatch" text="După o cultură intermediară: sol bun"/>
         <text name="fo_rot_afterGrass" text="După iarbă: un început bogat"/>
         <text name="fo_rot_afterLegume" text="După o leguminoasă: solul a primit azot"/>
@@ -2929,6 +3505,14 @@
         <text name="fo_set_accent" text="Culoare de accent"/>
         <text name="fo_set_accent_desc" text="Culoarea de evidențiere a butoanelor, barelor și insignelor; Din temă păstrează culoarea temei."/>
         <text name="fo_set_active" text="Activ"/>
+        <text name="fo_set_advCountWage" text="Numără salariile ajutoarelor"/>
+        <text name="fo_set_advCountWage_desc" text="Adaugă la costurile culturii salariul ajutorului pentru orele de lucru. Pornește-o când ajutoarele îți fac lucrările pe câmp."/>
+        <text name="fo_set_advFuelPerHour" text="Combustibil pe oră de lucru"/>
+        <text name="fo_set_advFuelPerHour_desc" text="Litri de motorină pe oră de lucru în costurile culturii. Din utilaje: fiecare lucrare folosește ce știe FarmOps despre utilajele care ar face-o (măsurat sau estimat), altfel o estimare."/>
+        <text name="fo_set_advLoanSafety" text="Marjă de siguranță împrumut"/>
+        <text name="fo_set_advLoanSafety_desc" text="Câte luni din costurile curente ale fermei rămân în bancă atunci când fila Împrumut sugerează o rambursare."/>
+        <text name="fo_set_advPriceBasis" text="Bază de preț"/>
+        <text name="fo_set_advPriceBasis_desc" text="Prețul de la care pornesc marjele culturilor: cel mai bun preț acum, media prețurilor înregistrate de acest PC sau cea mai bună lună care urmează după prețurile sezoniere ale jocului. Extra 2 în Marje culturi îl schimbă pentru moment."/>
         <text name="fo_set_calRainAlert" text="Avertizare ploaie la recoltare"/>
         <text name="fo_set_calRainAlert_desc" text="Un avertisment când prognoza are ploaie în 6 ore cât câmpurile sunt gata de recoltat."/>
         <text name="fo_set_calSprayWind" text="Vânt maxim pentru stropit"/>
@@ -3197,6 +3781,8 @@
         <text name="fo_set_notify" text="Notificări pop-up"/>
         <text name="fo_set_notifyAnimals" text="Animale"/>
         <text name="fo_set_notifyAnimals_desc" text="Pop-up-uri despre animalele tale și grajdurile lor."/>
+        <text name="fo_set_notifyBriefing" text="Buletin de dimineață"/>
+        <text name="fo_set_notifyBriefing_desc" text="În fiecare dimineață din joc, o notificare rezumă ziua de ieri și de azi: bani, lucrări pe câmp și vremea. Rapoarte &gt; Buletin păstrează buletinul oricum."/>
         <text name="fo_set_notifyContracts" text="Contracte"/>
         <text name="fo_set_notifyContracts_desc" text="Pop-up-uri despre contractele tale."/>
         <text name="fo_set_notifyEconomy" text="Avertizări buget"/>
@@ -3210,6 +3796,8 @@
         <text name="fo_set_notifyMarket" text="Piață"/>
         <text name="fo_set_notifyMarket_desc" text="Pop-up-uri despre prețuri și cereri la punctele de vânzare."/>
         <text name="fo_set_notifyMasterOff" text="Notificările pop-up sunt oprite, așa că acest comutator nu are efect acum."/>
+        <text name="fo_set_notifyPriceAlerts" text="Alerte de preț"/>
+        <text name="fo_set_notifyPriceAlerts_desc" text="Un pop-up când o alertă de preț a fermei tale își atinge ținta, cel mult o dată pe zi pentru fiecare alertă."/>
         <text name="fo_set_notifyProduction" text="Producție"/>
         <text name="fo_set_notifyProduction_desc" text="Pop-up-uri despre punctele tale de producție."/>
         <text name="fo_set_notifyReminders" text="Mementouri"/>
@@ -3231,6 +3819,8 @@
         <text name="fo_set_refresh_desc" text="Cât de des citește din nou jocul o filă deschisă; un timp mai lung e mai ușor pentru PC-urile lente."/>
         <text name="fo_set_rememberTab" text="Ține minte ultima filă"/>
         <text name="fo_set_rememberTab_desc" text="Deschide fereastra unde ai lăsat-o; când e oprit, pornește mereu la Acasă."/>
+        <text name="fo_set_repBriefingHour" text="Ora buletinului"/>
+        <text name="fo_set_repBriefingHour_desc" text="Ora din joc la care pleacă buletinul de dimineață. Dacă intri mai târziu, vine când intri."/>
         <text name="fo_set_reset" text="Înapoi la implicit"/>
         <text name="fo_set_selected" text="selectat"/>
         <text name="fo_set_serviceAnywhere" text="Reparație de oriunde"/>
@@ -3514,6 +4104,11 @@
         <text name="fo_store_viewTable" text="Arată ca tabel"/>
         <text name="fo_store_where" text="Unde"/>
         <text name="fo_store_wrapped" text="Înfoliați"/>
+        <text name="fo_tab_advisor_alerts" text="Alerte preț"/>
+        <text name="fo_tab_advisor_land" text="Oferte teren"/>
+        <text name="fo_tab_advisor_loan" text="Împrumut"/>
+        <text name="fo_tab_advisor_margins" text="Marje culturi"/>
+        <text name="fo_tab_advisor_overview" text="Rezumat"/>
         <text name="fo_tab_animals_barns" text="Clădiri"/>
         <text name="fo_tab_animals_breeding" text="Reproducere"/>
         <text name="fo_tab_animals_feed" text="Hrană"/>
@@ -3597,6 +4192,11 @@
         <text name="fo_tab_production_profit" text="Profit"/>
         <text name="fo_tab_production_recipes" text="Rețete"/>
         <text name="fo_tab_production_stock" text="Stoc"/>
+        <text name="fo_tab_reports_briefing" text="Buletin"/>
+        <text name="fo_tab_reports_fieldmap" text="Hartă câmpuri"/>
+        <text name="fo_tab_reports_health" text="Starea fermei"/>
+        <text name="fo_tab_reports_ranking" text="Clasament câmpuri"/>
+        <text name="fo_tab_reports_review" text="Bilanț anual"/>
         <text name="fo_tab_settings_data" text="Date"/>
         <text name="fo_tab_settings_game" text="Joc"/>
         <text name="fo_tab_settings_hud" text="HUD"/>

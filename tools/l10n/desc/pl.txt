@@ -16,20 +16,19 @@ Moduły:
 - Zlecenia: dostępne zlecenia uszeregowane wg zysku na godzinę, trwające i zakończone z wynikiem netto, tablica zleceń
 - Finanse: saldo z prognozą przepływów pieniężnych, dochody i wydatki, historia miesiąc po miesiącu, rentowność wg obszaru, budżety, kredyt, wartość gospodarstwa
 - Rynek: najlepsze ceny i gdzie sprzedawać, doradca sprzedaży (gdzie i kiedy), wartość Twoich zapasów, historia i porównanie cen, specjalny popyt
+- Doradca: marża na hektar każdej uprawy (zasila sugestie upraw), działki na sprzedaż uszeregowane wg okresu zwrotu, porady kredytowe, alerty cenowe przy Twojej cenie docelowej
+- Raporty: poranny raport każdego dnia w grze, podsumowanie roku w porównaniu z poprzednim, wskaźnik kondycji gospodarstwa ze wskazówkami, mapa pól wg plonu, zysku lub dni bez pracy, ranking pól
 - Multiplayer: gracze, gospodarstwa, wspólna tablica zadań, aktywność, role i uprawnienia, przegląd serwera dla adminów
 - Ustawienia: dziesięć motywów i kolorów akcentu, HUD, powiadomienia, menu, język, ustawienia gry z zapisu, aktywne mody, ustawienia każdego modułu
 
 HUD: saldo, najpilniejszy alert, pole, na którym stoisz, co robi Twoja maszyna i najbliższe pole wymagające pracy.
 Precision Farming: rodzaj gleby, pH i azot są widoczne na liście pól, w szczegółach pola, na mapie i w HUD, gdy DLC jest aktywne.
-Multiplayer: obsługiwany. Plan upraw, tablica zadań, pinezki na mapie, plan zabiegów, przypomnienia, cele, budżety i obszary pól należą do gospodarstwa i są zapisywane przez serwer; zmieniać je mogą tylko gracze tego gospodarstwa (lub admin). Serwer prowadzi też dzienniki pieniędzy, zbiorów, maszyn i zapasów gospodarstwa, więc każdy gracz gospodarstwa widzi tę samą historię.
+Multiplayer: obsługiwany. Plan upraw, tablica zadań, pinezki na mapie, plan zabiegów, przypomnienia, cele, budżety, alerty cenowe i obszary pól należą do gospodarstwa i są zapisywane przez serwer; zmieniać je mogą tylko gracze tego gospodarstwa (lub admin). Serwer prowadzi też dzienniki pieniędzy, zbiorów, maszyn i zapasów gospodarstwa, więc każdy gracz gospodarstwa widzi tę samą historię.
+
+Changelog 1.3.0.0:
+- Nowy moduł Doradca: marże upraw na hektar, oferty działek uszeregowane wg okresu zwrotu, porady kredytowe, alerty cenowe
+- Nowy moduł Raporty: poranny raport, podsumowanie roku, wskaźnik kondycji gospodarstwa ze wskazówkami, mapa pól, ranking pól
+- Sugestie upraw są szeregowane wg marży na hektar; Start pokazuje kondycję gospodarstwa; kafelki podsumowania mogą otwierać swoją kartę
 
 Changelog 1.2.0.0:
 - 25 nowych języków, łącznie 27 (nowe tłumaczenia: poprawki mile widziane na GitHubie)
-
-Changelog 1.1.0.0:
-- 39 nowych kart, łącznie 105: statystyki, cele i wyszukiwanie w Start; obiekty i obszary pól na Mapie; rok, przypomnienia i pogoda w Kalendarzu; analiza zbiorów pól; plan zabiegów, wykonane prace, reguły i środki; kalendarz, uzasadnienia i ustawienia planu upraw; produktywność, historia i planer paszy zwierząt; łańcuchy i analiza produkcji; zbiorniki, historia i prognoza magazynów; dostępność, położenie i historia maszyn; zlecenia wg zysku na godzinę i tablica zleceń; historia, rentowność i budżety finansów; doradca sprzedaży i porównanie cen; role i panel admina w multiplayerze; ustawienia gry, integracje i ustawienia modułów
-- Obszary pól: łączenie pól, wycinanie obszarów, rysowanie własnych pól, notatki i etykiety na mapie
-- Dzienniki serwera: pieniądze, zbiory, maszyny, zwierzęta, produkcje i zapasy są zapisywane przez serwer dla całego gospodarstwa
-- Mapa: legenda przełącza też nakładki i filtruje pola; warstwy Precision Farming i pobieranie próbek gleby; narzędzie pomiaru
-- HUD: co robi Twoja maszyna i najbliższa praca na polu
-- Własne ustawienie języka FarmOps

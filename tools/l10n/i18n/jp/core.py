@@ -61,6 +61,8 @@ TEXTS = {
     "module_contracts": ("契約", "Contracts"),
     "module_economy": ("経済", "Economy"),
     "module_market": ("市場", "Market"),
+    "module_advisor": ("アドバイザー", "Advisor"),
+    "module_reports": ("レポート", "Reports"),
     "module_multiplayer": ("マルチプレイ", "Multiplayer"),
     "module_settings": ("設定", "Settings"),
     "tab_home_overview": ("概要", "Overview"),

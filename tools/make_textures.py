@@ -29,6 +29,8 @@ CELLS = [
     "rain", "drop", "leaf", "wheat", "star", "search", "sort", "eye",
     "lock", "fuel", "heart", "bolt", "box", "bale", "truck", "refresh",
     "snow", "wrench", "flag", "link",
+    # modules added later (appended: the cells before keep their place)
+    "advisor", "report",
 ]
 
 S = 4            # supersampling
@@ -349,6 +351,20 @@ def draw_cell(name):
     elif name == "link":
         d.rounded_rectangle(b(4, 22, 36, 42), radius=10 * S, outline=W, width=5 * S)
         d.rounded_rectangle(b(28, 22, 60, 42), radius=10 * S, outline=W, width=5 * S)
+    elif name == "advisor":
+        # a light bulb: the glass, its neck and the screw base
+        d.ellipse(b(14, 4, 50, 40), fill=W)
+        d.polygon(p((21, 33), (43, 33), (39, 46), (25, 46)), fill=W)
+        d.rounded_rectangle(b(24, 48, 40, 53), radius=2 * S, fill=W)
+        d.rounded_rectangle(b(26, 55, 38, 60), radius=2 * S, fill=W)
+        line([(27, 24), (32, 30), (37, 24)], 3, fill=0)
+    elif name == "report":
+        # a sheet with a folded corner and three bars
+        d.polygon(p((10, 4), (42, 4), (54, 16), (54, 60), (10, 60)), fill=W)
+        d.polygon(p((42, 4), (42, 16), (54, 16)), fill=0)
+        for i, h in enumerate((10, 20, 15)):
+            x0 = 17 + i * 11
+            d.rectangle(b(x0, 52 - h, x0 + 7, 52), fill=0)
     else:
         raise SystemExit("no drawing for cell " + name)
     return im.resize((CELL, CELL), Image.LANCZOS)

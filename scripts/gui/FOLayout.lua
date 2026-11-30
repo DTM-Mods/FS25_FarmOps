@@ -11,7 +11,7 @@ FOLayout.CELLS = {
     "back", "plus", "minus", "pin", "user", "clock", "sun", "cloud",
     "rain", "drop", "leaf", "wheat", "star", "search", "sort", "eye",
     "lock", "fuel", "heart", "bolt", "box", "bale", "truck", "refresh",
-    "snow", "wrench", "flag", "link",
+    "snow", "wrench", "flag", "link", "advisor", "report",
 }
 FOLayout.ROLES = {
     actionBg1 = {"img", "accent", 1},
@@ -639,14 +639,14 @@ FOLayout.CELL_OF = {
     zoomResetIcon = "refresh",
 }
 FOLayout.GEO = {
-    actions = {count = 3},
+    actions = {count = 3, y = 892},
     cells = {badges = 2, bars = 2, months = 12, text = 8},
     chart = {h = 522, slots = 24, w = 912, x = 390, y = 350},
     detail = {barW = 156, rowH = 30, rowY = 406, rows = 13, w = 524, x = 1348},
     kpi = {count = 5, h = 96, y = 168},
     map = {h = 648, legend = 18, legendW = 212, legendX = 1108, w = 760, x = 332, y = 292},
     mini = {h = 56, slots = 12, y = 822},
-    nav = {count = 15, gap = 2, item = 46, y = 204},
+    nav = {count = 17, gap = 2, item = 42, y = 204},
     table = {gap = 2, h = 610, headerH = 28, headerY = 292, headers = 10, iconW = 48, pad = 12, row = 42, w = 972, x = 332, y = 330},
     tabs = {count = 8, gap = 9.43, h = 44, w = 186, x = 320, y = 108},
 }

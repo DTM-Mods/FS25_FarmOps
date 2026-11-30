@@ -12,6 +12,258 @@
         <text name="fo_accent_violet" text="Fialová"/>
         <text name="fo_act_harvested" text="%s – sklizeno: %s"/>
         <text name="fo_act_sown" text="%s – zaseto: %s"/>
+        <text name="fo_adv_above" text="na nebo nad"/>
+        <text name="fo_adv_addAbove" text="Alarm na nebo nad"/>
+        <text name="fo_adv_addAlert" text="Přidat alarm"/>
+        <text name="fo_adv_addBelow" text="Alarm na nebo pod"/>
+        <text name="fo_adv_addRefused" text="Alarm se nepodařilo přidat (plno, nebo to není vaše farma)."/>
+        <text name="fo_adv_added" text="Cenový alarm pro %s přidán"/>
+        <text name="fo_adv_adviceBorrow" text="Půjčte si %s: 12měsíční prognóza klesá pod vaši bezpečnostní rezervu %s."/>
+        <text name="fo_adv_adviceKeep" text="Úvěr si zatím nechte: prognóza ty peníze potřebuje, aby zůstala nad vaší bezpečnostní rezervou %s."/>
+        <text name="fo_adv_adviceNone" text="Nemáte žádný úvěr a prognóza zůstává nad vaší bezpečnostní rezervou."/>
+        <text name="fo_adv_adviceRepay" text="Splaťte %s: prognóza ty peníze nikdy nepotřebuje a stále vám ponechá %s jako bezpečnostní rezervu."/>
+        <text name="fo_adv_adviceTight" text="12měsíční prognóza klesá pod vaši bezpečnostní rezervu %s a hra vám už víc nepůjčí: držte náklady nízko nebo včas prodejte zásoby."/>
+        <text name="fo_adv_alertNote" text="Farma sdílí své cenové alarmy: vidí je a mohou je měnit všichni hráči farmy. Ceny jsou za 1000 l na nejlepším prodejním místě."/>
+        <text name="fo_adv_alertReached" text="Cenový alarm: %s"/>
+        <text name="fo_adv_alertReachedAbove" text="%s za 1000 l (%s): dosahuje vašeho cíle %s nebo ho překračuje."/>
+        <text name="fo_adv_alertReachedBelow" text="%s za 1000 l (%s): dosahuje vašeho cíle %s nebo je pod ním."/>
+        <text name="fo_adv_alertSubAbove" text="na %s nebo výš"/>
+        <text name="fo_adv_alertSubBelow" text="na %s nebo níž"/>
+        <text name="fo_adv_alertsForGood" text="Alarmy pro toto zboží"/>
+        <text name="fo_adv_alertsHelp" text="Zatím žádné cenové alarmy. Extra 2 jeden přidá: vyberte zboží a nastavte cílovou cenu. Když cena cíle dosáhne, dostanete oznámení, nejvýše jednou denně."/>
+        <text name="fo_adv_askTarget" text="Nový cíl za 1000 l pro %s"/>
+        <text name="fo_adv_askTargetAbove" text="Upozornit, když %s dosáhne této ceny za 1000 l nebo víc"/>
+        <text name="fo_adv_askTargetBelow" text="Upozornit, když %s klesne na tuto cenu za 1000 l nebo níž"/>
+        <text name="fo_adv_backToAlerts" text="Zpět na alarmy"/>
+        <text name="fo_adv_badAmount" text="To není cena. Napište číslo, například 450."/>
+        <text name="fo_adv_basisAverageN" text="průměr za %d dní"/>
+        <text name="fo_adv_basisButton" text="Ceny: %s"/>
+        <text name="fo_adv_basisFallback" text="pro zvolenou výchozí cenu nejsou data"/>
+        <text name="fo_adv_basisSeasonMonth" text="nejlepší měsíc: %s"/>
+        <text name="fo_adv_basis_average" text="Zaznamenaný průměr"/>
+        <text name="fo_adv_basis_best" text="Nejlepší cena nyní"/>
+        <text name="fo_adv_basis_season" text="Nejlepší měsíc"/>
+        <text name="fo_adv_below" text="na nebo pod"/>
+        <text name="fo_adv_bestNow" text="Nejlepší cena nyní"/>
+        <text name="fo_adv_borrowNotPays" text="Půjčit si víc se nevyplatí: váš nejlepší obchod vynáší %s, úvěr stojí %s za rok."/>
+        <text name="fo_adv_borrowNotPaysShort" text="další půjčka se nevyplatí"/>
+        <text name="fo_adv_borrowPays" text="Půjčit si víc se může vyplatit: váš nejlepší obchod vynáší %s, úvěr stojí %s za rok."/>
+        <text name="fo_adv_borrowPaysShort" text="další půjčka se může vyplatit"/>
+        <text name="fo_adv_borrowUnknown" text="Zda se půjčka vyplatí, se ukáže, až FarmOps bude znát marži plodiny nebo nabídku pozemku."/>
+        <text name="fo_adv_borrowUnknownShort" text="zatím není s čím srovnat"/>
+        <text name="fo_adv_bufferNote" text="%s × provozní náklady %s za měsíc"/>
+        <text name="fo_adv_buyLand" text="Koupit (Pole)"/>
+        <text name="fo_adv_changeTarget" text="Změnit cíl"/>
+        <text name="fo_adv_chartForecast" text="Prognóza zůstatku"/>
+        <text name="fo_adv_colAlerts" text="Alarmy"/>
+        <text name="fo_adv_colArea" text="Plocha"/>
+        <text name="fo_adv_colBestNow" text="Nejlepší nyní"/>
+        <text name="fo_adv_colCosts" text="Náklady/ha"/>
+        <text name="fo_adv_colCrop" text="Plodina"/>
+        <text name="fo_adv_colDirection" text="Kdy"/>
+        <text name="fo_adv_colDistance" text="Vzdálenost"/>
+        <text name="fo_adv_colFieldArea" text="Pole"/>
+        <text name="fo_adv_colGap" text="Rozdíl"/>
+        <text name="fo_adv_colGood" text="Zboží"/>
+        <text name="fo_adv_colHours" text="h/ha"/>
+        <text name="fo_adv_colItem" text="Co"/>
+        <text name="fo_adv_colKind" text="Rada"/>
+        <text name="fo_adv_colLand" text="Pozemek"/>
+        <text name="fo_adv_colLandPrice" text="Cena"/>
+        <text name="fo_adv_colLast" text="Naposledy"/>
+        <text name="fo_adv_colMargin" text="Marže/ha"/>
+        <text name="fo_adv_colMarginYear" text="Marže/rok"/>
+        <text name="fo_adv_colNote" text="Poznámka"/>
+        <text name="fo_adv_colPayback" text="Návratnost"/>
+        <text name="fo_adv_colPerHa" text="Cena/ha"/>
+        <text name="fo_adv_colPerHour" text="Za hodinu"/>
+        <text name="fo_adv_colPotential" text="Potenciál"/>
+        <text name="fo_adv_colPrice" text="Cena/1000 l"/>
+        <text name="fo_adv_colRevenue" text="Tržba/ha"/>
+        <text name="fo_adv_colState" text="Stav"/>
+        <text name="fo_adv_colTarget" text="Cíl"/>
+        <text name="fo_adv_colValue" text="Hodnota"/>
+        <text name="fo_adv_colWhere" text="Kde"/>
+        <text name="fo_adv_colYield" text="Výnos"/>
+        <text name="fo_adv_confirmDelete" text="Smazat cenový alarm pro %s?"/>
+        <text name="fo_adv_costFert" text="Hnojivo"/>
+        <text name="fo_adv_costFuel" text="Palivo"/>
+        <text name="fo_adv_costHerbicide" text="Herbicid"/>
+        <text name="fo_adv_costLime" text="Vápno"/>
+        <text name="fo_adv_costSeed" text="Osivo"/>
+        <text name="fo_adv_costWage" text="Mzda pomocníka"/>
+        <text name="fo_adv_costs" text="Náklady"/>
+        <text name="fo_adv_cropMargins" text="Marže plodin"/>
+        <text name="fo_adv_daysAgo" text="před %d dny"/>
+        <text name="fo_adv_delete" text="Smazat"/>
+        <text name="fo_adv_direction" text="Spustí se"/>
+        <text name="fo_adv_economyLoan" text="Ekonomika: úvěr"/>
+        <text name="fo_adv_estimate" text="Odhad"/>
+        <text name="fo_adv_farmland" text="Pozemek %s"/>
+        <text name="fo_adv_financesPage" text="Finance hry"/>
+        <text name="fo_adv_fuelAuto" text="Ze strojů"/>
+        <text name="fo_adv_fuelFrom_fallback" text="odhadnutá spotřeba"/>
+        <text name="fo_adv_fuelFrom_machine" text="spotřeba strojů"/>
+        <text name="fo_adv_fuelFrom_setting" text="vaše nastavení"/>
+        <text name="fo_adv_gap" text="Cena minus cíl"/>
+        <text name="fo_adv_helpAvailable" text="Kolik víc vaší farmě hra právě teď půjčí."/>
+        <text name="fo_adv_helpBuffer" text="Splatit můžete nejnižší zůstatek z prognózy minus bezpečnostní rezervu (vaše nastavení: měsíce provozních nákladů), zaokrouhleno dolů."/>
+        <text name="fo_adv_helpForecast" text="Prognóza peněžních toků na příštích 12 herních měsíců (Ekonomika): očekávané sklizně a průběžné příjmy a náklady farmy. Je to odhad."/>
+        <text name="fo_adv_helpInterest" text="Úrok z úvěru při této sazbě (odhad). Půjčování a splácení probíhá na stránce financí hry."/>
+        <text name="fo_adv_helpLoan" text="Co farma nyní dluží: úvěr hry, nebo úvěry Enhanced Loan System, když běží."/>
+        <text name="fo_adv_helpRate" text="Hra modům svou sazbu neukazuje, proto ji FarmOps vypočítá z úroků, které hra účtovala za poslední celé dny, vydělených úvěrem, přepočtených na herní rok. Bez úvěru sazbu předpokládá."/>
+        <text name="fo_adv_helpReturn" text="Pozemek: marže za rok vydělená cenou. Plodina: marže za sezónu vydělená jejími náklady. Když je kterákoli z nich vyšší než úroková sazba, půjčka na ni se může vyplatit."/>
+        <text name="fo_adv_hours" text="Pracovní čas"/>
+        <text name="fo_adv_hoursGuessed" text="zčásti odhadnuto"/>
+        <text name="fo_adv_kindAlert" text="Cenový alarm"/>
+        <text name="fo_adv_kindCrop" text="Plodina č. %d"/>
+        <text name="fo_adv_kindLand" text="Pozemek"/>
+        <text name="fo_adv_kindLoan" text="Úvěr"/>
+        <text name="fo_adv_kpiAdvice" text="Rada k úvěru"/>
+        <text name="fo_adv_kpiAlerts" text="Cenové alarmy"/>
+        <text name="fo_adv_kpiAlertsMax" text="z nejvýše %d"/>
+        <text name="fo_adv_kpiAvailable" text="Lze půjčit"/>
+        <text name="fo_adv_kpiAvailableSub" text="ještě od hry"/>
+        <text name="fo_adv_kpiBalance" text="Zůstatek"/>
+        <text name="fo_adv_kpiBalanceSub" text="peníze na účtu"/>
+        <text name="fo_adv_kpiBasis" text="Výchozí cena"/>
+        <text name="fo_adv_kpiBasisSub" text="přepne Extra 2"/>
+        <text name="fo_adv_kpiBestDeal" text="Nejlepší pozemek"/>
+        <text name="fo_adv_kpiBestHour" text="Nejlepší za hodinu"/>
+        <text name="fo_adv_kpiBestMargin" text="Nejlepší marže"/>
+        <text name="fo_adv_kpiCheapest" text="Nejlevnější"/>
+        <text name="fo_adv_kpiCrops" text="Plodiny"/>
+        <text name="fo_adv_kpiCropsSub" text="s vlastními výnosy: %d"/>
+        <text name="fo_adv_kpiEstimates" text="všechna čísla jsou odhady"/>
+        <text name="fo_adv_kpiForSale" text="Na prodej"/>
+        <text name="fo_adv_kpiForSaleSub" text="pozemky"/>
+        <text name="fo_adv_kpiFuel" text="Spotřeba paliva"/>
+        <text name="fo_adv_kpiFuelSub" text="nafta %s za 1000 l"/>
+        <text name="fo_adv_kpiHowPick" text="Nový alarm"/>
+        <text name="fo_adv_kpiHowPickSub" text="pak nastavte cíl"/>
+        <text name="fo_adv_kpiHowPickValue" text="Vyberte zboží"/>
+        <text name="fo_adv_kpiInterestMonth" text="Úrok / měsíc"/>
+        <text name="fo_adv_kpiInterestMonthSub" text="%s za den"/>
+        <text name="fo_adv_kpiLandCrop" text="Počítaná plodina"/>
+        <text name="fo_adv_kpiLoan" text="Úvěr"/>
+        <text name="fo_adv_kpiLoanSub" text="co farma dluží"/>
+        <text name="fo_adv_kpiNotify" text="Oznámení"/>
+        <text name="fo_adv_kpiNotifySub" text="Nastavení &gt; Moduly &gt; Poradce"/>
+        <text name="fo_adv_kpiPick" text="Zboží"/>
+        <text name="fo_adv_kpiPickSub" text="vykupují je prodejní místa"/>
+        <text name="fo_adv_kpiRate" text="Úroková sazba"/>
+        <text name="fo_adv_kpiRateSub" text="sazba %s ročně"/>
+        <text name="fo_adv_kpiReached" text="Alarmy u cíle"/>
+        <text name="fo_adv_kpiReachedSub" text="cenové alarmy dosažené nyní"/>
+        <text name="fo_adv_landArea" text="Celková plocha"/>
+        <text name="fo_adv_landCrop" text="Nejlepší plodina"/>
+        <text name="fo_adv_landDistance" text="K vašemu nejbližšímu poli"/>
+        <text name="fo_adv_landFieldArea" text="Plocha pole"/>
+        <text name="fo_adv_landMarginHa" text="Marže na ha"/>
+        <text name="fo_adv_landMarginYear" text="Marže za rok"/>
+        <text name="fo_adv_landNoFieldNote" text="Na tomto pozemku není žádné pole: kupte ho na mapě hry."/>
+        <text name="fo_adv_landNote" text="Odhad: marže nejlepší plodiny na ha × plocha pole dává marži za rok; cena vydělená touto marží dává návratnost v letech. Pozemek bez pole zde nic nevydělá."/>
+        <text name="fo_adv_landNotePf" text="Výnosový potenciál pozemku z Precision Farming upravuje tržbu."/>
+        <text name="fo_adv_landPayback" text="Návratnost"/>
+        <text name="fo_adv_landPerFieldHa" text="Cena za ha pole"/>
+        <text name="fo_adv_landPerHa" text="Cena za ha"/>
+        <text name="fo_adv_landPotential" text="Výnosový potenciál (PF)"/>
+        <text name="fo_adv_landPrice" text="Cena"/>
+        <text name="fo_adv_landReturn" text="Výnosnost"/>
+        <text name="fo_adv_landSub" text="%s  ·  %s"/>
+        <text name="fo_adv_lastFired" text="Naposledy dosaženo"/>
+        <text name="fo_adv_leftOut" text="vynecháno"/>
+        <text name="fo_adv_limeNone" text="není potřeba"/>
+        <text name="fo_adv_limeShare" text="%s jednoho vápnění"/>
+        <text name="fo_adv_litersPerHour" text="%s l/h"/>
+        <text name="fo_adv_loanEls" text="Enhanced Loan System"/>
+        <text name="fo_adv_loanOfMax" text="z nejvýše %s"/>
+        <text name="fo_adv_lowestNow" text="nyní"/>
+        <text name="fo_adv_makeAbove" text="Spustit na nebo nad"/>
+        <text name="fo_adv_makeBelow" text="Spustit na nebo pod"/>
+        <text name="fo_adv_margin" text="Marže"/>
+        <text name="fo_adv_marginHour" text="Za pracovní hodinu"/>
+        <text name="fo_adv_marginNote" text="Odhad pro jednu sezónu a hektar: očekávaný výnos × cena, minus osivo, hnojivo, vápno, herbicid a palivo (pracovní hodiny vašich nejlepších strojů × nafta). Údržba strojů se nepočítá."/>
+        <text name="fo_adv_marginSub" text="Marže %s na ha a sezónu"/>
+        <text name="fo_adv_monthsN" text="%s × měsíční náklady"/>
+        <text name="fo_adv_never" text="nikdy"/>
+        <text name="fo_adv_noAlerts" text="Zatím žádné cenové alarmy: Extra 2 jeden přidá."/>
+        <text name="fo_adv_noBuyer" text="nikdo to nekupuje"/>
+        <text name="fo_adv_noCrops" text="Nenalezeny žádné plodiny, které farma může zasít."/>
+        <text name="fo_adv_noField" text="není na něm pole"/>
+        <text name="fo_adv_noGoods" text="Žádné prodejní místo teď nic nevykupuje."/>
+        <text name="fo_adv_noLand" text="Právě teď není na prodej žádný pozemek."/>
+        <text name="fo_adv_noLandPayback" text="Žádný pozemek s polem na prodej"/>
+        <text name="fo_adv_noLandShort" text="Žádný pozemek na prodej"/>
+        <text name="fo_adv_noSeed" text="žádné: plodina znovu doroste"/>
+        <text name="fo_adv_noneReached" text="Žádný alarm u cíle (nastaveno: %d)"/>
+        <text name="fo_adv_notCounted" text="nezapočteno (nastavení)"/>
+        <text name="fo_adv_noteCrop" text="%s za pracovní hodinu  ·  %s"/>
+        <text name="fo_adv_noteLoan" text="sazba %s  ·  úrok %s za měsíc"/>
+        <text name="fo_adv_notePayback" text="návratnost %s  ·  %s za rok"/>
+        <text name="fo_adv_openTab" text="Otevřít: %s"/>
+        <text name="fo_adv_orInvest" text="nebo je investujte: váš nejlepší obchod vynáší víc"/>
+        <text name="fo_adv_overviewNote" text="Rady na první pohled. Každé číslo je odhad z dat vaší farmy a dnešních cen; vyberte řádek a otevřete jeho kartu, kde najdete podrobnosti a jak číslo vzniká."/>
+        <text name="fo_adv_passes" text="přejezdy: %s"/>
+        <text name="fo_adv_perDayNote" text="herní rok má %d dní"/>
+        <text name="fo_adv_perHour" text="%s/h"/>
+        <text name="fo_adv_perSeason" text="%s za sezónu"/>
+        <text name="fo_adv_perYear" text="%s za rok"/>
+        <text name="fo_adv_pickNote" text="Zvolte, zda se alarm spustí, když cena stoupne na váš cíl, nebo když na něj klesne, a pak napište cenu za 1000 l."/>
+        <text name="fo_adv_pickSub" text="Vyberte toto zboží pro cenový alarm"/>
+        <text name="fo_adv_planBasisMargin" text="Plodiny jsou seřazeny podle marže na hektar (odhad Poradce: tržba minus osivo, hnojivo, vápno, herbicid a palivo)."/>
+        <text name="fo_adv_planBasisValue" text="Plodiny jsou seřazeny podle dnešní hodnoty na hektar (očekávaný výnos × nejlepší cena)."/>
+        <text name="fo_adv_planColMargin" text="Marže"/>
+        <text name="fo_adv_planColMarginHa" text="Marže / ha"/>
+        <text name="fo_adv_planCrops" text="Návrhy plodin"/>
+        <text name="fo_adv_planHowMargin" text="Marže / ha"/>
+        <text name="fo_adv_planHowMarginSub" text="odhad Poradce, při shodě rozhodne střídání"/>
+        <text name="fo_adv_planRankingSub" text="marže na ha, střídání"/>
+        <text name="fo_adv_planStepBetter" text="Podle marže na hektar by byla lepší plodina %s (%s na ha)."/>
+        <text name="fo_adv_price" text="Cena"/>
+        <text name="fo_adv_priceAlert" text="Cenový alarm"/>
+        <text name="fo_adv_rateAssumed" text="předpoklad: v poslední době žádné účtované úroky"/>
+        <text name="fo_adv_rateEls" text="sazby vašich úvěrů"/>
+        <text name="fo_adv_rateFrom" text="Zdroj sazby"/>
+        <text name="fo_adv_rateMeasured" text="co hra účtovala za %d dní"/>
+        <text name="fo_adv_reached" text="Dosaženo"/>
+        <text name="fo_adv_recorded" text="Zaznamenáno (%d dní)"/>
+        <text name="fo_adv_repayNote" text="zaokrouhleno dolů na kroky po %s"/>
+        <text name="fo_adv_revenue" text="Tržba"/>
+        <text name="fo_adv_rowAdvice" text="Rada"/>
+        <text name="fo_adv_rowAvailable" text="Lze si půjčit nejvýše"/>
+        <text name="fo_adv_rowBalance" text="Zůstatek nyní"/>
+        <text name="fo_adv_rowBuffer" text="Bezpečnostní rezerva"/>
+        <text name="fo_adv_rowCropReturn" text="Výnosnost nejlepší plodiny"/>
+        <text name="fo_adv_rowLandReturn" text="Výnosnost nejlepšího pozemku"/>
+        <text name="fo_adv_rowLoan" text="Úvěr"/>
+        <text name="fo_adv_rowLowest" text="Nejnižší zůstatek (12 měsíců)"/>
+        <text name="fo_adv_rowPerDay" text="Úrok za den"/>
+        <text name="fo_adv_rowPerMonth" text="Úrok za měsíc"/>
+        <text name="fo_adv_rowPerYear" text="Úrok za rok"/>
+        <text name="fo_adv_rowRate" text="Úroková sazba"/>
+        <text name="fo_adv_rowRepay" text="Můžete splatit"/>
+        <text name="fo_adv_rowShortfall" text="Chybí do rezervy"/>
+        <text name="fo_adv_setBy" text="Nastavil(a)"/>
+        <text name="fo_adv_shortBorrow" text="Půjčit si %s"/>
+        <text name="fo_adv_shortKeep" text="Ponechat úvěr"/>
+        <text name="fo_adv_shortNone" text="Úvěr není třeba"/>
+        <text name="fo_adv_shortRepay" text="Splatit %s"/>
+        <text name="fo_adv_shortTight" text="Peněz bude málo"/>
+        <text name="fo_adv_shortfallNote" text="prognóza klesá pod vaši bezpečnostní rezervu"/>
+        <text name="fo_adv_skippedNote" text="Vaše farma tuto plodinu vynechává z návrhů (Osevní plán &gt; Nastavení)."/>
+        <text name="fo_adv_target" text="Cíl za 1000 l"/>
+        <text name="fo_adv_toGo" text="zbývá %s"/>
+        <text name="fo_adv_today" text="dnes"/>
+        <text name="fo_adv_whenAbove" text="na cíli nebo nad ním"/>
+        <text name="fo_adv_whenBelow" text="na cíli nebo pod ním"/>
+        <text name="fo_adv_where" text="Kde"/>
+        <text name="fo_adv_years" text="%s r."/>
+        <text name="fo_adv_yield" text="Očekávaný výnos"/>
+        <text name="fo_adv_yieldBase" text="základní výnos"/>
+        <text name="fo_adv_yieldNoteBase" text="Sklizeň této plodiny zatím není zaznamenána, proto se použije základní výnos plodiny."/>
+        <text name="fo_adv_yieldNoteOwn" text="Výnos je váš vlastní průměr z %d zaznamenaných sklizní."/>
+        <text name="fo_adv_yieldOwn" text="vlastní %s z %d sklizní"/>
         <text name="fo_alert_fieldReady" text="%s: připraveno ke sklizni"/>
         <text name="fo_alert_fieldReadyText" text="%s (%s): lze nyní sklidit."/>
         <text name="fo_alert_fieldWithered" text="%s: plodina uschla"/>
@@ -2284,6 +2536,7 @@
         <text name="fo_mkt_trend" text="Trend, %d dní"/>
         <text name="fo_mkt_vsBase" text="Nejlepší vs. základní cena"/>
         <text name="fo_mkt_where" text="Kde"/>
+        <text name="fo_module_advisor" text="Poradce"/>
         <text name="fo_module_animals" text="Zvířata"/>
         <text name="fo_module_calendar" text="Kalendář"/>
         <text name="fo_module_contracts" text="Zakázky"/>
@@ -2296,6 +2549,7 @@
         <text name="fo_module_multiplayer" text="Multiplayer"/>
         <text name="fo_module_plan" text="Osevní plán"/>
         <text name="fo_module_production" text="Výroba"/>
+        <text name="fo_module_reports" text="Zprávy"/>
         <text name="fo_module_settings" text="Nastavení"/>
         <text name="fo_module_storage" text="Sklady"/>
         <text name="fo_module_work" text="Polní práce"/>
@@ -2911,6 +3165,328 @@
         <text name="fo_prod_value" text="Hodnota"/>
         <text name="fo_prod_viewChart" text="Zobrazit jako graf"/>
         <text name="fo_prod_viewTable" text="Zobrazit jako tabulku"/>
+        <text name="fo_rep_agoToday" text="dnes"/>
+        <text name="fo_rep_agoYesterday" text="včera"/>
+        <text name="fo_rep_amount" text="Množství"/>
+        <text name="fo_rep_animalsText" text="Narozeno: %d  ·  prodáno, uhynulo nebo přesunuto: %d"/>
+        <text name="fo_rep_area" text="Plocha"/>
+        <text name="fo_rep_avgProfit" text="Průměr z %d sklizní"/>
+        <text name="fo_rep_bestCrop" text="Nejlepší plodina zde"/>
+        <text name="fo_rep_bestField" text="Nejlepší pole (výnos vs základ)"/>
+        <text name="fo_rep_bestMonth" text="Nejlepší měsíc"/>
+        <text name="fo_rep_births" text="Narození"/>
+        <text name="fo_rep_briefingNone" text="Pro tento den není žádná ranní zpráva: toto PC žádnou neuchovalo a záznamy serveru pro něj nic nemají."/>
+        <text name="fo_rep_briefingStatus" text="Ranní zpráva vychází v %s každý herní den (Nastavení &gt; Moduly &gt; Zprávy)"/>
+        <text name="fo_rep_brokeText" text="%s: vážné poškození (%s)"/>
+        <text name="fo_rep_byMonth" text="Výsledek podle měsíců"/>
+        <text name="fo_rep_chartLegend" text="Levý sloupec: %s  ·  pravý sloupec: %s"/>
+        <text name="fo_rep_chartProfit" text="Zisk na ha podle sklizní"/>
+        <text name="fo_rep_chartSub" text="vs. %s"/>
+        <text name="fo_rep_chartTitle" text="Výsledek za měsíc, %s"/>
+        <text name="fo_rep_colBest" text="Nejlepší plodina"/>
+        <text name="fo_rep_colChange" text="Změna"/>
+        <text name="fo_rep_colField" text="Pole"/>
+        <text name="fo_rep_colItem" text="Co"/>
+        <text name="fo_rep_colKind" text="Druh"/>
+        <text name="fo_rep_colLast" text="Poslední plodina"/>
+        <text name="fo_rep_colNote" text="Proč / kde"/>
+        <text name="fo_rep_colProfit" text="Zisk na ha (prům.)"/>
+        <text name="fo_rep_colRank" text="#"/>
+        <text name="fo_rep_colScore" text="Skóre / body"/>
+        <text name="fo_rep_colSeasons" text="Sklizně"/>
+        <text name="fo_rep_colSection" text="Oddíl"/>
+        <text name="fo_rep_colTopic" text="Téma"/>
+        <text name="fo_rep_colTrend" text="Trend výnosu"/>
+        <text name="fo_rep_colValue" text="Hodnota"/>
+        <text name="fo_rep_colWhat" text="Co"/>
+        <text name="fo_rep_colWhen" text="Kdy"/>
+        <text name="fo_rep_colYearSoFar" text="Rok %d zatím"/>
+        <text name="fo_rep_contractsPaid" text="Vyplacené zakázky"/>
+        <text name="fo_rep_costBasis" text="Náklady z"/>
+        <text name="fo_rep_costsAdvisor" text="Náklady na vstupy (Poradce)"/>
+        <text name="fo_rep_costsEstimate" text="Náklady na vstupy (odhad)"/>
+        <text name="fo_rep_costsFromAdvisor" text="Poradce"/>
+        <text name="fo_rep_costsHa" text="Náklady na vstupy na ha"/>
+        <text name="fo_rep_costsOwnEstimate" text="Odhad"/>
+        <text name="fo_rep_cropArea" text="%s  ·  pole: %d"/>
+        <text name="fo_rep_cropProfit" text="%s  ·  %s/ha"/>
+        <text name="fo_rep_day" text="Den"/>
+        <text name="fo_rep_dayButton" text="Den: %s"/>
+        <text name="fo_rep_daysAgo" text="před %d dny"/>
+        <text name="fo_rep_daysValue" text="%s dní"/>
+        <text name="fo_rep_earnings" text="Výdělek"/>
+        <text name="fo_rep_expenses" text="Výdaje"/>
+        <text name="fo_rep_fieldSub" text="%s  ·  %s"/>
+        <text name="fo_rep_fieldmapNote" text="Vaše pole obarvená podle jednoho čísla: Extra 2 přepíná mezi výnosem, ziskem na ha a dny od poslední polní práce (dny bez práce). Klikněte na pole a uvidíte jeho čísla."/>
+        <text name="fo_rep_fieldmapStatus" text="Zisk na ha je odhad  ·  poslední polní práce z vaší historie, plánu a deníku sklizní"/>
+        <text name="fo_rep_fleetValue" text="Hodnota vozového parku"/>
+        <text name="fo_rep_goThere" text="Přejít tam"/>
+        <text name="fo_rep_harvestText" text="%s  ·  pole: %d  ·  %s"/>
+        <text name="fo_rep_headCount" text="zvířat: %s"/>
+        <text name="fo_rep_headEnd" text="Počet zvířat na konci"/>
+        <text name="fo_rep_headNow" text="Zvířata nyní"/>
+        <text name="fo_rep_headStart" text="Počet zvířat na začátku"/>
+        <text name="fo_rep_healthHow" text="Skóre je odhad složený z pěti částí, každá 0 až 100: pole 30, zvířata 20, stroje 15, sklady 15 a finance 20. Části, které vaše farma nemá, se vynechají. Body tipu udávají, o kolik se skóre zvýší, když se to udělá."/>
+        <text name="fo_rep_healthNone" text="Zatím není co hodnotit: vaše farma potřebuje pole, zvířata, stroje nebo peněžní záznamy."/>
+        <text name="fo_rep_healthStatus" text="Váhy skóre: pole 30, zvířata 20, stroje 15, sklady 15, finance 20"/>
+        <text name="fo_rep_highest" text="Nejvyšší"/>
+        <text name="fo_rep_hlJob" text="1 polní práce"/>
+        <text name="fo_rep_hlJobs" text="polní práce: %d"/>
+        <text name="fo_rep_hlMoney" text="včera %s"/>
+        <text name="fo_rep_hlPrices" text="cenové alarmy: %d"/>
+        <text name="fo_rep_hlQuiet" text="Klidný den"/>
+        <text name="fo_rep_hlReminder" text="1 připomínka"/>
+        <text name="fo_rep_hlReminders" text="připomínky: %d"/>
+        <text name="fo_rep_homeHealth" text="Zdraví farmy"/>
+        <text name="fo_rep_homeNoTrend" text="Zprávy &gt; Zdraví farmy"/>
+        <text name="fo_rep_homeTrend" text="%s za 7 dní"/>
+        <text name="fo_rep_homeWarnings" text="varování: %d"/>
+        <text name="fo_rep_hours" text="Provozní hodiny"/>
+        <text name="fo_rep_how_animals" text="Za každou budovu, každá budova se počítá stejně: produktivita tvoří polovinu, krmivo na 7 dní nebo víc 30 %, voda na 3 dny nebo víc 20 %."/>
+        <text name="fo_rep_how_fields" text="Podíl plochy vašich polí bez naléhavé práce: vápno, hnojivo, plevel, uschlá plodina nebo zralá plodina v posledním měsíci, kdy ji lze sklidit."/>
+        <text name="fo_rep_how_finances" text="Hotovostní rezerva vůči nadcházejícím provozním nákladům tvoří 60 % (3 měsíce nákladů = plně, méně, když prognóza klesne pod nulu), výsledek posledních 3 dokončených měsíců 40 %."/>
+        <text name="fo_rep_how_machines" text="Za každý stroj: poškození tvoří 70 % (plně do poškození 10 %, nic od 60 %), palivo 30 % (plně, když je v nádrži aspoň 20 %)."/>
+        <text name="fo_rep_how_storage" text="100 minus body: zboží, které došlo (25), dojde do počtu dní z varování Skladů (20) nebo do týdne (8), silo, které je plné (15) nebo téměř plné (5)."/>
+        <text name="fo_rep_income" text="Příjmy"/>
+        <text name="fo_rep_investments" text="Investice"/>
+        <text name="fo_rep_jobText" text="%s  ·  %s"/>
+        <text name="fo_rep_jobsNone" text="Žádné pole teď nepotřebuje práci"/>
+        <text name="fo_rep_jobsOne" text="Jedno pole potřebuje práci"/>
+        <text name="fo_rep_jobsText" text="Pole, která potřebují práci: %d"/>
+        <text name="fo_rep_kindPart" text="Část"/>
+        <text name="fo_rep_kindTip" text="Tip"/>
+        <text name="fo_rep_kpiAnimals" text="Zvířata na konci"/>
+        <text name="fo_rep_kpiAnimalsSub" text="+%d narozeno  ·  -%d ubylo"/>
+        <text name="fo_rep_kpiAt" text="vychází v %s"/>
+        <text name="fo_rep_kpiAverage" text="Průměr"/>
+        <text name="fo_rep_kpiAverageSub" text="z %d polí s daty"/>
+        <text name="fo_rep_kpiBestField" text="Nejlepší pole"/>
+        <text name="fo_rep_kpiContracts" text="Vyplacené zakázky"/>
+        <text name="fo_rep_kpiCosts" text="Náklady z"/>
+        <text name="fo_rep_kpiCostsSub" text="zisk je odhad"/>
+        <text name="fo_rep_kpiCrops" text="plodiny: %d"/>
+        <text name="fo_rep_kpiDay" text="Ranní zpráva"/>
+        <text name="fo_rep_kpiEarnings" text="vyděláno %s"/>
+        <text name="fo_rep_kpiFarmAvg" text="Průměr farmy"/>
+        <text name="fo_rep_kpiFarmAvgSub" text="zisk na ha, všechna pole"/>
+        <text name="fo_rep_kpiHarvest" text="Sklizeň"/>
+        <text name="fo_rep_kpiHarvestSub" text="plodiny: %d  ·  sklizně: %d"/>
+        <text name="fo_rep_kpiHarvested" text="Sklizeno"/>
+        <text name="fo_rep_kpiHealth" text="Zdraví farmy"/>
+        <text name="fo_rep_kpiHealthSub" text="odhad z %d částí"/>
+        <text name="fo_rep_kpiInOut" text="příjem %s  ·  výdej %s"/>
+        <text name="fo_rep_kpiJobs" text="Polní práce"/>
+        <text name="fo_rep_kpiJobsNone" text="všechna pole jsou v pořádku"/>
+        <text name="fo_rep_kpiLogsOnly" text="ze záznamů serveru"/>
+        <text name="fo_rep_kpiMetric" text="Barva podle"/>
+        <text name="fo_rep_kpiMetricSub" text="přepíná Extra 2"/>
+        <text name="fo_rep_kpiNoAnimals" text="nezaznamenána žádná zvířata"/>
+        <text name="fo_rep_kpiNoHarvest" text="včera žádná sklizeň"/>
+        <text name="fo_rep_kpiNoMoney" text="nezaznamenány žádné změny peněz"/>
+        <text name="fo_rep_kpiNoPrev" text="předchozí rok nezaznamenán"/>
+        <text name="fo_rep_kpiNotKept" text="na tomto PC neuchováno"/>
+        <text name="fo_rep_kpiNothing" text="nic nezaznamenáno"/>
+        <text name="fo_rep_kpiPrevYear" text="%s: %s"/>
+        <text name="fo_rep_kpiRecorded" text="Zaznamenané dny"/>
+        <text name="fo_rep_kpiRecordedSub" text="denní skóre ze serveru"/>
+        <text name="fo_rep_kpiResult" text="Výsledek %s"/>
+        <text name="fo_rep_kpiSeasons" text="Zaznamenané sklizně"/>
+        <text name="fo_rep_kpiSeasonsSub" text="na %d z %d polí"/>
+        <text name="fo_rep_kpiSent" text="odesláno v %s"/>
+        <text name="fo_rep_kpiTips" text="Tipy"/>
+        <text name="fo_rep_kpiTipsSub" text="až +%d bodů"/>
+        <text name="fo_rep_kpiTrend" text="Trend"/>
+        <text name="fo_rep_kpiTrendNone" text="zatím žádné zaznamenané dny"/>
+        <text name="fo_rep_kpiTrendSub" text="od %s"/>
+        <text name="fo_rep_kpiVsPrev" text="%s oproti předchozímu roku"/>
+        <text name="fo_rep_kpiWeakest" text="Nejslabší část"/>
+        <text name="fo_rep_kpiWeather" text="Počasí"/>
+        <text name="fo_rep_kpiWithData" text="Pole s daty"/>
+        <text name="fo_rep_kpiWithDataSub" text="z vašich vlastních polí"/>
+        <text name="fo_rep_kpiWorstField" text="Nejslabší pole"/>
+        <text name="fo_rep_kpiYesterday" text="Včera"/>
+        <text name="fo_rep_lastHarvest" text="Poslední sklizeň"/>
+        <text name="fo_rep_lastWork" text="Poslední polní práce"/>
+        <text name="fo_rep_lastWorkWhen" text="Kdy"/>
+        <text name="fo_rep_leftText" text="zbývá %s"/>
+        <text name="fo_rep_legAbove" text="%s a víc"/>
+        <text name="fo_rep_legBelow" text="pod %s"/>
+        <text name="fo_rep_legCount" text="%s  (%d)"/>
+        <text name="fo_rep_legDaysOver" text="víc než %d dní"/>
+        <text name="fo_rep_legDaysRange" text="%d až %d dní"/>
+        <text name="fo_rep_legDaysUpTo" text="do %d dní"/>
+        <text name="fo_rep_legLoss" text="ztráta"/>
+        <text name="fo_rep_legMoney" text="%s až %s na ha"/>
+        <text name="fo_rep_legMoneyAbove" text="%s na ha a víc"/>
+        <text name="fo_rep_legNoHarvest" text="žádná zaznamenaná sklizeň"/>
+        <text name="fo_rep_legNoProfit" text="žádné pole nebylo v zisku"/>
+        <text name="fo_rep_legNoWork" text="žádná zaznamenaná práce"/>
+        <text name="fo_rep_legRange" text="%s až %s"/>
+        <text name="fo_rep_losses" text="Úbytky"/>
+        <text name="fo_rep_lowest" text="Nejnižší"/>
+        <text name="fo_rep_made" text="Vyrobené množství"/>
+        <text name="fo_rep_madeValue" text="Vyrobená hodnota"/>
+        <text name="fo_rep_metricButton" text="Barva: %s"/>
+        <text name="fo_rep_metric_days" text="Dny bez práce"/>
+        <text name="fo_rep_metric_profit" text="Zisk na ha"/>
+        <text name="fo_rep_metric_yield" text="Výnos vs základ"/>
+        <text name="fo_rep_moneyInvest" text="investice %s"/>
+        <text name="fo_rep_moneyText" text="Příjmy %s  ·  výdaje %s"/>
+        <text name="fo_rep_monthsCounted" text="Zaznamenané měsíce"/>
+        <text name="fo_rep_needLastMonth" text="%s (poslední měsíc)"/>
+        <text name="fo_rep_needsRepair" text="potřebuje opravu"/>
+        <text name="fo_rep_noCrop" text="nic neroste"/>
+        <text name="fo_rep_noFields" text="Vaše farma zatím nemá žádná pole."/>
+        <text name="fo_rep_noHarvest" text="Žádná zaznamenaná sklizeň"/>
+        <text name="fo_rep_noRecord" text="Nic nezaznamenáno"/>
+        <text name="fo_rep_notKeptText" text="Toto PC pro tento den neuchovalo žádnou část „dnes“ (v čase ranní zprávy hra neběžela). Včerejšek pochází ze záznamů serveru."/>
+        <text name="fo_rep_note_animals" text="Z denního sčítání zvířat na serveru. Úbytky jsou zvířata, která byla prodána, uhynula nebo byla přesunuta."/>
+        <text name="fo_rep_note_contracts" text="Výdělek z peněžního deníku. Vyplacené zakázky počítají výplaty: dvě zakázky vyplacené ve stejné herní hodině se počítají jako jedna."/>
+        <text name="fo_rep_note_harvest" text="Z deníku sklizní serveru: co kombajny, samosběrací vozy a lisy sklidily na vašich vlastních polích. Výnos na ha = litry / sklizená plocha."/>
+        <text name="fo_rep_note_machines" text="Provozní hodiny a opravy z deníku strojů na serveru. Hodnota vozového parku je to, co by na konci roku zaplatil prodejce."/>
+        <text name="fo_rep_note_money" text="Z peněžního deníku, který vede server: každý příjem a výdaj vaší farmy po herních měsících. Počítají se i nákupy a prodeje strojů, pozemků a budov."/>
+        <text name="fo_rep_note_production" text="FarmOps počítá, co vaše výrobny vyrobí (hra žádnou historii nevede), takže tato čísla jsou odhad."/>
+        <text name="fo_rep_notifyText" text="Vaše ranní zpráva pro %s. Podrobnosti: Zprávy &gt; Ranní zpráva."/>
+        <text name="fo_rep_now" text="Nyní"/>
+        <text name="fo_rep_ofArea" text="%s z %s"/>
+        <text name="fo_rep_ofCount" text="%d z %d"/>
+        <text name="fo_rep_partSub" text="Váha %d  ·  tvoří %s skóre"/>
+        <text name="fo_rep_part_animals" text="Zvířata"/>
+        <text name="fo_rep_part_fields" text="Pole"/>
+        <text name="fo_rep_part_finances" text="Finance"/>
+        <text name="fo_rep_part_machines" text="Stroje"/>
+        <text name="fo_rep_part_storage" text="Sklady"/>
+        <text name="fo_rep_perMonth" text="%s za měsíc"/>
+        <text name="fo_rep_point1" text="+1 bod"/>
+        <text name="fo_rep_points" text="+%d bodů"/>
+        <text name="fo_rep_priceAbove" text="cíl %s nebo víc"/>
+        <text name="fo_rep_priceBelow" text="cíl %s nebo méně"/>
+        <text name="fo_rep_priceText" text="%s za %s"/>
+        <text name="fo_rep_prodText" text="Vyrobeno zboží v hodnotě %s (odhad)"/>
+        <text name="fo_rep_profit" text="Zisk"/>
+        <text name="fo_rep_profitHa" text="Zisk na ha"/>
+        <text name="fo_rep_profitNoteAdvisor" text="Zisk na ha je odhad: sklizeň za dnešní nejlepší cenu minus náklady na vstupy na ha z modulu Poradce (osivo, hnojivo, vápno, herbicid, palivo a mzdy)."/>
+        <text name="fo_rep_profitNoteEstimate" text="Zisk na ha je odhad: sklizeň za dnešní nejlepší cenu minus osivo, dva přejezdy s hnojivem, jeden přejezd s herbicidem a vápno každé tři roky za ceny hry. Palivo, mzdy a stroje se nepočítají."/>
+        <text name="fo_rep_quietText" text="Za včerejšek zatím nic nezaznamenáno. V multiplayeru mohou být záznamy serveru ještě na cestě."/>
+        <text name="fo_rep_rankingStatus" text="Zisk na ha je odhad  ·  trend výnosu: poslední sklizeň proti předchozím"/>
+        <text name="fo_rep_remLate" text="%d dní po termínu"/>
+        <text name="fo_rep_remToday" text="na řadě dnes"/>
+        <text name="fo_rep_repaintText" text="%s: přelakováno"/>
+        <text name="fo_rep_repairText" text="%s: opraveno"/>
+        <text name="fo_rep_repairs" text="Opravy"/>
+        <text name="fo_rep_repairsValue" text="%d  ·  %s"/>
+        <text name="fo_rep_result" text="Výsledek"/>
+        <text name="fo_rep_reviewNone" text="Za tento rok zatím nic nezaznamenáno."/>
+        <text name="fo_rep_reviewStatus" text="Roční přehled ze záznamů serveru  ·  Extra 2 vybírá rok"/>
+        <text name="fo_rep_reviewStatusRunning" text="Tento rok ještě běží: porovnává své dosavadní měsíce s celým předchozím rokem"/>
+        <text name="fo_rep_rsnBalance" text="Zůstatek"/>
+        <text name="fo_rep_rsnBuffer" text="Hotovostní rezerva"/>
+        <text name="fo_rep_rsnCostsForecast" text="Provozní náklady (prognóza)"/>
+        <text name="fo_rep_rsnCostsLog" text="Provozní náklady (poslední měsíce)"/>
+        <text name="fo_rep_rsnCount" text="%s (%d)"/>
+        <text name="fo_rep_rsnDamage" text="poškození %s"/>
+        <text name="fo_rep_rsnDamaged" text="Poškozeno víc než 10 %"/>
+        <text name="fo_rep_rsnFieldsOk" text="Žádné pole nemá naléhavou práci"/>
+        <text name="fo_rep_rsnFood" text="krmivo na %s dní"/>
+        <text name="fo_rep_rsnFreeArea" text="Plocha bez naléhavé práce"/>
+        <text name="fo_rep_rsnFuel" text="palivo %s"/>
+        <text name="fo_rep_rsnFull" text="naplněno %s"/>
+        <text name="fo_rep_rsnLowFuel" text="Palivo pod 20 %"/>
+        <text name="fo_rep_rsnLowest" text="Nejnižší budoucí zůstatek (%s)"/>
+        <text name="fo_rep_rsnMachines" text="Započtené stroje"/>
+        <text name="fo_rep_rsnMonths" text="%s měs. nákladů"/>
+        <text name="fo_rep_rsnNoFood" text="žádné krmivo"/>
+        <text name="fo_rep_rsnNoTrend" text="Zatím nezaznamenány žádné dokončené měsíce"/>
+        <text name="fo_rep_rsnNoWater" text="žádná voda"/>
+        <text name="fo_rep_rsnOk" text="vše v pořádku"/>
+        <text name="fo_rep_rsnOut" text="došlo"/>
+        <text name="fo_rep_rsnProd" text="produktivita %s"/>
+        <text name="fo_rep_rsnStorageOk" text="Nic brzy nedojde, žádné silo není plné"/>
+        <text name="fo_rep_rsnTrend" text="Výsledek za měsíc (posledních %d)"/>
+        <text name="fo_rep_rsnWater" text="voda na %s dní"/>
+        <text name="fo_rep_sameMonths" text="%s do tohoto měsíce"/>
+        <text name="fo_rep_scoreValue" text="%d / 100"/>
+        <text name="fo_rep_secToday" text="Dnes"/>
+        <text name="fo_rep_secYesterday" text="Včera"/>
+        <text name="fo_rep_sec_animals" text="Zvířata"/>
+        <text name="fo_rep_sec_contracts" text="Zakázky"/>
+        <text name="fo_rep_sec_harvest" text="Sklizeň"/>
+        <text name="fo_rep_sec_machines" text="Stroje"/>
+        <text name="fo_rep_sec_money" text="Peníze"/>
+        <text name="fo_rep_sec_production" text="Výroba"/>
+        <text name="fo_rep_sendsAt" text="Vychází v"/>
+        <text name="fo_rep_showList" text="Zpět na seznam"/>
+        <text name="fo_rep_showParts" text="Zobrazit části"/>
+        <text name="fo_rep_showTrend" text="Zobrazit trend"/>
+        <text name="fo_rep_stockText" text="%s brzy dojde"/>
+        <text name="fo_rep_tipBuffer" text="Vytvořte hotovostní rezervu na 3 měsíce nákladů (ještě %s)"/>
+        <text name="fo_rep_tipDip" text="Připravte se na %s: zůstatek podle prognózy klesne pod nulu"/>
+        <text name="fo_rep_tipEmpty" text="Doplňte zásobu: %s (už došla)"/>
+        <text name="fo_rep_tipField" text="%s: %s"/>
+        <text name="fo_rep_tipFieldMore" text="%s: %s (+ další: %d)"/>
+        <text name="fo_rep_tipFood" text="Doplňte krmivo: %s"/>
+        <text name="fo_rep_tipFull" text="%s: prodejte nebo přesuňte zboží"/>
+        <text name="fo_rep_tipNote" text="Body udávají, o kolik se skóre zdraví farmy zvýší, když se to udělá: odhad z dnešních čísel."/>
+        <text name="fo_rep_tipPoints" text="Přidá ke skóre"/>
+        <text name="fo_rep_tipProd" text="Zvyšte produktivitu: %s"/>
+        <text name="fo_rep_tipRefuel" text="Natankujte %s"/>
+        <text name="fo_rep_tipRepair" text="Opravte %s"/>
+        <text name="fo_rep_tipStock" text="Doplňte zásobu: %s"/>
+        <text name="fo_rep_tipSub" text="Tip: %s"/>
+        <text name="fo_rep_tipTrend" text="Snižte náklady nebo víc prodávejte: poslední měsíce byly ve ztrátě"/>
+        <text name="fo_rep_tipWater" text="Doplňte vodu: %s"/>
+        <text name="fo_rep_tipWhere" text="Kde"/>
+        <text name="fo_rep_today" text="Dnes"/>
+        <text name="fo_rep_topicAnimals" text="Zvířata"/>
+        <text name="fo_rep_topicContract" text="Zakázka"/>
+        <text name="fo_rep_topicFieldWork" text="Polní práce"/>
+        <text name="fo_rep_topicHarvest" text="Sklizeň"/>
+        <text name="fo_rep_topicJob" text="Práce na poli"/>
+        <text name="fo_rep_topicMachines" text="Stroje"/>
+        <text name="fo_rep_topicMoney" text="Peníze"/>
+        <text name="fo_rep_topicPrice" text="Cenový alarm"/>
+        <text name="fo_rep_topicProduction" text="Výroba"/>
+        <text name="fo_rep_topicReminder" text="Připomínka"/>
+        <text name="fo_rep_topicStock" text="Zásoby"/>
+        <text name="fo_rep_topicWeather" text="Počasí"/>
+        <text name="fo_rep_topicYesterday" text="Včera"/>
+        <text name="fo_rep_trendLegend" text="Jeden sloupec za herní den"/>
+        <text name="fo_rep_trendTitle" text="Zdraví farmy za den"/>
+        <text name="fo_rep_valueHa" text="Hodnota sklizně na ha"/>
+        <text name="fo_rep_viewButton" text="Zobrazení: %s"/>
+        <text name="fo_rep_view_parts" text="části a tipy"/>
+        <text name="fo_rep_view_trend" text="trend"/>
+        <text name="fo_rep_vsBase" text="Oproti základnímu výnosu"/>
+        <text name="fo_rep_win_harvestAll" text="sklizeň celý den"/>
+        <text name="fo_rep_win_harvestNone" text="teď bez sklizně"/>
+        <text name="fo_rep_win_harvestUntil" text="sklizeň do %s"/>
+        <text name="fo_rep_win_sprayAll" text="postřik celý den"/>
+        <text name="fo_rep_win_sprayNone" text="teď bez postřiku"/>
+        <text name="fo_rep_win_sprayUntil" text="postřik do %s"/>
+        <text name="fo_rep_workBaled" text="Slisováno nebo sebráno"/>
+        <text name="fo_rep_worstField" text="Nejhorší pole (výnos vs základ)"/>
+        <text name="fo_rep_worstMonth" text="Nejhorší měsíc"/>
+        <text name="fo_rep_wxDry" text="celý den sucho"/>
+        <text name="fo_rep_wxHarvest" text="Sklizeň"/>
+        <text name="fo_rep_wxNext" text="Příštích 24 hodin"/>
+        <text name="fo_rep_wxNow" text="Nyní"/>
+        <text name="fo_rep_wxRainFrom" text="déšť od %s"/>
+        <text name="fo_rep_wxSnowFrom" text="sníh od %s"/>
+        <text name="fo_rep_wxSpray" text="Postřik"/>
+        <text name="fo_rep_wxStormFrom" text="bouřka od %s"/>
+        <text name="fo_rep_wxUnknown" text="počasí neznámé"/>
+        <text name="fo_rep_wxWetNow" text="nyní mokro"/>
+        <text name="fo_rep_wx_cloudy" text="Oblačno"/>
+        <text name="fo_rep_wx_fog" text="Mlha"/>
+        <text name="fo_rep_wx_rain" text="Déšť"/>
+        <text name="fo_rep_wx_snow" text="Sníh"/>
+        <text name="fo_rep_wx_storm" text="Bouřka"/>
+        <text name="fo_rep_wx_sun" text="Slunečno"/>
+        <text name="fo_rep_wx_unknown" text="Neznámé"/>
+        <text name="fo_rep_yearBefore" text="Předchozí rok"/>
+        <text name="fo_rep_yearButton" text="Rok: %d"/>
+        <text name="fo_rep_yieldPerHa" text="Výnos na ha"/>
+        <text name="fo_rep_yieldTrend" text="Trend výnosu (poslední vs dřívější)"/>
         <text name="fo_rot_afterCatch" text="Po meziplodině: dobrá půda"/>
         <text name="fo_rot_afterGrass" text="Po trávě: bohatý start"/>
         <text name="fo_rot_afterLegume" text="Po luskovině: půda získala dusík"/>
@@ -2929,6 +3505,14 @@
         <text name="fo_set_accent" text="Barva zvýraznění"/>
         <text name="fo_set_accent_desc" text="Barva zvýraznění tlačítek, pruhů a štítků; Z motivu ponechá barvu motivu."/>
         <text name="fo_set_active" text="Aktivní"/>
+        <text name="fo_set_advCountWage" text="Počítat mzdy pomocníků"/>
+        <text name="fo_set_advCountWage_desc" text="Přičte k nákladům plodiny mzdu pomocníka za pracovní hodiny. Zapněte to, když vaši polní práci dělají pomocníci."/>
+        <text name="fo_set_advFuelPerHour" text="Palivo za pracovní hodinu"/>
+        <text name="fo_set_advFuelPerHour_desc" text="Litry nafty za pracovní hodinu v nákladech plodiny. Ze strojů: každá práce použije, co FarmOps ví o strojích, které by ji dělaly (naměřeno nebo odhadnuto), jinak odhad."/>
+        <text name="fo_set_advLoanSafety" text="Úvěr: bezpečnostní rezerva"/>
+        <text name="fo_set_advLoanSafety_desc" text="Kolik měsíců provozních nákladů farmy zůstane v bance, když karta Úvěr navrhuje splátku."/>
+        <text name="fo_set_advPriceBasis" text="Výchozí cena"/>
+        <text name="fo_set_advPriceBasis_desc" text="Z jaké ceny marže plodin vycházejí: nejlepší cena nyní, průměr cen zaznamenaných na tomto PC, nebo nejlepší nadcházející měsíc podle sezónních cen hry. V kartě Marže plodin ji Extra 2 na chvíli přepne."/>
         <text name="fo_set_calRainAlert" text="Varovat před deštěm při sklizni"/>
         <text name="fo_set_calRainAlert_desc" text="Varování, když předpověď hlásí déšť do 6 hodin a pole jsou připravená ke sklizni."/>
         <text name="fo_set_calSprayWind" text="Max. vítr pro postřik"/>
@@ -3197,6 +3781,8 @@
         <text name="fo_set_notify" text="Vyskakovací oznámení"/>
         <text name="fo_set_notifyAnimals" text="Zvířata"/>
         <text name="fo_set_notifyAnimals_desc" text="Oznámení o vašich zvířatech a jejich stájích."/>
+        <text name="fo_set_notifyBriefing" text="Ranní zpráva"/>
+        <text name="fo_set_notifyBriefing_desc" text="Každé herní ráno shrne jedno oznámení včerejšek a dnešek: peníze, polní práce a počasí. Karta Zprávy &gt; Ranní zpráva ji uchová tak jako tak."/>
         <text name="fo_set_notifyContracts" text="Zakázky"/>
         <text name="fo_set_notifyContracts_desc" text="Oznámení o vašich zakázkách."/>
         <text name="fo_set_notifyEconomy" text="Upozornění na rozpočet"/>
@@ -3210,6 +3796,8 @@
         <text name="fo_set_notifyMarket" text="Trh"/>
         <text name="fo_set_notifyMarket_desc" text="Oznámení o cenách a poptávce na prodejních místech."/>
         <text name="fo_set_notifyMasterOff" text="Vyskakovací oznámení jsou vypnutá, takže tento přepínač teď nemá žádný účinek."/>
+        <text name="fo_set_notifyPriceAlerts" text="Cenové alarmy"/>
+        <text name="fo_set_notifyPriceAlerts_desc" text="Vyskakovací oznámení, když cenový alarm vaší farmy dosáhne svého cíle, nejvýše jednou denně pro každý alarm."/>
         <text name="fo_set_notifyProduction" text="Výroba"/>
         <text name="fo_set_notifyProduction_desc" text="Oznámení o vašich výrobnách."/>
         <text name="fo_set_notifyReminders" text="Připomínky"/>
@@ -3231,6 +3819,8 @@
         <text name="fo_set_refresh_desc" text="Jak často otevřená karta znovu čte hru; delší čas méně zatěžuje pomalá PC."/>
         <text name="fo_set_rememberTab" text="Pamatovat poslední kartu"/>
         <text name="fo_set_rememberTab_desc" text="Otevře okno tam, kde jste skončili; když je vypnuto, začíná vždy na Domů."/>
+        <text name="fo_set_repBriefingHour" text="Čas ranní zprávy"/>
+        <text name="fo_set_repBriefingHour_desc" text="Herní hodina, kdy ranní zpráva vychází. Když se připojíte později, přijde ve chvíli připojení."/>
         <text name="fo_set_reset" text="Zpět na výchozí"/>
         <text name="fo_set_selected" text="vybráno"/>
         <text name="fo_set_serviceAnywhere" text="Opravy odkudkoli"/>
@@ -3514,6 +4104,11 @@
         <text name="fo_store_viewTable" text="Zobrazit jako tabulku"/>
         <text name="fo_store_where" text="Kde"/>
         <text name="fo_store_wrapped" text="Ovinuté"/>
+        <text name="fo_tab_advisor_alerts" text="Cenové alarmy"/>
+        <text name="fo_tab_advisor_land" text="Nabídky pozemků"/>
+        <text name="fo_tab_advisor_loan" text="Úvěr"/>
+        <text name="fo_tab_advisor_margins" text="Marže plodin"/>
+        <text name="fo_tab_advisor_overview" text="Přehled"/>
         <text name="fo_tab_animals_barns" text="Budovy"/>
         <text name="fo_tab_animals_breeding" text="Rozmnožování"/>
         <text name="fo_tab_animals_feed" text="Krmivo"/>
@@ -3597,6 +4192,11 @@
         <text name="fo_tab_production_profit" text="Zisk"/>
         <text name="fo_tab_production_recipes" text="Recepty"/>
         <text name="fo_tab_production_stock" text="Zásoby"/>
+        <text name="fo_tab_reports_briefing" text="Ranní zpráva"/>
+        <text name="fo_tab_reports_fieldmap" text="Mapa polí"/>
+        <text name="fo_tab_reports_health" text="Zdraví farmy"/>
+        <text name="fo_tab_reports_ranking" text="Žebříček polí"/>
+        <text name="fo_tab_reports_review" text="Roční přehled"/>
         <text name="fo_tab_settings_data" text="Data"/>
         <text name="fo_tab_settings_game" text="Hra"/>
         <text name="fo_tab_settings_hud" text="HUD"/>

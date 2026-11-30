@@ -16,20 +16,19 @@ Module:
 - Contracte: contractele disponibile ordonate după profitul pe oră, cele în curs și cele încheiate cu rezultatul lor net, panoul de contracte
 - Economie: sold cu prognoză de numerar, venituri și cheltuieli, istoric lună de lună, rentabilitate pe zone, bugete, împrumut, valoarea fermei
 - Piață: cele mai bune prețuri și unde să vinzi, un consilier de vânzări (unde și când), valoarea stocului tău, istoric și comparație de prețuri, cereri speciale
+- Consilier: marja la hectar a fiecărei culturi (pe care se bazează sugestiile de culturi), terenurile de vânzare ordonate după amortizare, sfaturi de împrumut, alerte de preț la prețul tău țintă
+- Rapoarte: un buletin de dimineață în fiecare zi din joc, bilanțul anului față de anul trecut, un scor al stării fermei cu sfaturi, o hartă a câmpurilor după randament, profit sau zile fără lucru, un clasament al câmpurilor
 - Multiplayer: jucători, ferme, un panou comun de sarcini, activitate, roluri și permisiuni, o privire de ansamblu asupra serverului pentru admini
 - Setări: zece teme și culori de accent, HUD, notificări, meniu, limbă, setările de joc ale salvării, moduri active, setările fiecărui modul
 
 HUD: soldul, cea mai urgentă alertă, câmpul pe care stai, ce face utilajul tău și cel mai apropiat câmp care are nevoie de lucru.
 Precision Farming: tipul de sol, pH-ul și azotul apar în lista de câmpuri, în detaliile câmpului, pe hartă și în HUD când DLC-ul e activ.
-Multiplayer: suportat. Planul de culturi, panoul de sarcini, marcajele de pe hartă, planul de tratamente, mementourile, obiectivele, bugetele și zonele câmpurilor aparțin fermei și sunt salvate de server; doar jucătorii fermei (sau un admin) le pot schimba. Serverul păstrează și jurnalele de bani, recolte, utilaje și stocuri ale fermei, așa că fiecare jucător al fermei vede același istoric.
+Multiplayer: suportat. Planul de culturi, panoul de sarcini, marcajele de pe hartă, planul de tratamente, mementourile, obiectivele, bugetele, alertele de preț și zonele câmpurilor aparțin fermei și sunt salvate de server; doar jucătorii fermei (sau un admin) le pot schimba. Serverul păstrează și jurnalele de bani, recolte, utilaje și stocuri ale fermei, așa că fiecare jucător al fermei vede același istoric.
+
+Changelog 1.3.0.0:
+- Modul nou Consilier: marjele culturilor la hectar, oferte de teren ordonate după amortizare, sfaturi de împrumut, alerte de preț
+- Modul nou Rapoarte: buletin de dimineață, bilanțul anului, scorul stării fermei cu sfaturi, harta câmpurilor, clasamentul câmpurilor
+- Sugestiile de culturi se ordonează după marja la hectar; Acasă arată starea fermei; casetele de rezumat își pot deschide fila
 
 Changelog 1.2.0.0:
 - Încă 25 de limbi, 27 în total (traduceri noi: corecturile sunt binevenite pe GitHub)
-
-Changelog 1.1.0.0:
-- 39 de file noi, 105 în total: statistici, obiective și căutare în Acasă; obiecte și zone de câmp pe Hartă; an, mementouri și vreme în Calendar; analiza recoltelor pe câmpuri; plan de tratamente, lucrări făcute, reguli și consumabile; calendarul, motivele și setările planului de culturi; productivitatea, istoricul și planificatorul de hrană al animalelor; lanțuri și analiză de producție; rezervoare, istoric și prognoză la depozitare; disponibilitatea, locația și istoricul utilajelor; contracte după profitul pe oră și panoul de contracte; istoric, rentabilitate și bugete la economie; consilier de vânzări și comparație de prețuri; roluri și admin în multiplayer; setări de joc, integrări și setări ale modulelor
-- Zone de câmp: unește câmpuri, decupează zone, desenează propriile câmpuri, note și etichete pe hartă
-- Jurnale de server: banii, recoltele, utilajele, animalele, producțiile și stocurile sunt înregistrate de server pentru toată ferma
-- Hartă: legenda comută și straturile și filtrează câmpurile; straturi Precision Farming și prelevare de probe de sol; unealtă de măsurare
-- HUD: ce face utilajul tău și cea mai apropiată lucrare pe câmp
-- Setare proprie de limbă pentru FarmOps

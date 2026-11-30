@@ -61,6 +61,8 @@ TEXTS = {
     "module_contracts": ("Szerződések", "Contracts"),
     "module_economy": ("Pénzügyek", "Economy"),
     "module_market": ("Piac", "Market"),
+    "module_advisor": ("Tanácsadó", "Advisor"),
+    "module_reports": ("Jelentések", "Reports"),
     "module_multiplayer": ("Többjátékos", "Multiplayer"),
     "module_settings": ("Beállítások", "Settings"),
     "tab_home_overview": ("Áttekintés", "Overview"),

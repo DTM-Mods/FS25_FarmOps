@@ -12,6 +12,258 @@
         <text name="fo_accent_violet" text="Фіолетовий"/>
         <text name="fo_act_harvested" text="%s: зібрано %s"/>
         <text name="fo_act_sown" text="%s: посіяно %s"/>
+        <text name="fo_adv_above" text="не нижче"/>
+        <text name="fo_adv_addAbove" text="Сигнал: не нижче"/>
+        <text name="fo_adv_addAlert" text="Додати сигнал"/>
+        <text name="fo_adv_addBelow" text="Сигнал: не вище"/>
+        <text name="fo_adv_addRefused" text="Не вдалося додати сигнал (ліміт вичерпано або це не ваша ферма)."/>
+        <text name="fo_adv_added" text="Ціновий сигнал для «%s» додано"/>
+        <text name="fo_adv_adviceBorrow" text="Позичте %s: 12-місячний прогноз опускається нижче вашого резерву безпеки %s."/>
+        <text name="fo_adv_adviceKeep" text="Поки залиште кредит: прогнозу потрібні ці гроші, щоб залишатися вище вашого резерву безпеки %s."/>
+        <text name="fo_adv_adviceNone" text="У вас немає кредиту, і прогноз залишається вище вашого резерву безпеки."/>
+        <text name="fo_adv_adviceRepay" text="Погасіть %s: прогнозу ці гроші ніколи не знадобляться, і %s залишиться вашим резервом безпеки."/>
+        <text name="fo_adv_adviceTight" text="12-місячний прогноз опускається нижче вашого резерву безпеки %s, а гра більше не позичає: тримайте витрати низькими або вчасно продавайте запаси."/>
+        <text name="fo_adv_alertNote" text="Ферма ділиться своїми ціновими сигналами: кожен гравець ферми бачить їх і може змінювати. Ціни за 1000 l, у найкращому пункті продажу."/>
+        <text name="fo_adv_alertReached" text="Ціновий сигнал: %s"/>
+        <text name="fo_adv_alertReachedAbove" text="%s за 1000 l (%s): не нижче вашої цілі %s."/>
+        <text name="fo_adv_alertReachedBelow" text="%s за 1000 l (%s): не вище вашої цілі %s."/>
+        <text name="fo_adv_alertSubAbove" text="не нижче %s"/>
+        <text name="fo_adv_alertSubBelow" text="не вище %s"/>
+        <text name="fo_adv_alertsForGood" text="Сигнали товару"/>
+        <text name="fo_adv_alertsHelp" text="Цінових сигналів поки немає. Extra 2 додає сигнал: виберіть товар і задайте цільову ціну. Ви отримаєте сповіщення, коли ціна її досягне, щонайбільше раз на день."/>
+        <text name="fo_adv_askTarget" text="Нова ціль за 1000 l для «%s»"/>
+        <text name="fo_adv_askTargetAbove" text="Сигнал, коли «%s» досягне цієї ціни за 1000 l або вище"/>
+        <text name="fo_adv_askTargetBelow" text="Сигнал, коли «%s» впаде до цієї ціни за 1000 l або нижче"/>
+        <text name="fo_adv_backToAlerts" text="Назад до сигналів"/>
+        <text name="fo_adv_badAmount" text="Це не ціна. Введіть число, наприклад 450."/>
+        <text name="fo_adv_basisAverageN" text="середнє за %d дн."/>
+        <text name="fo_adv_basisButton" text="Ціни: %s"/>
+        <text name="fo_adv_basisFallback" text="немає даних для вибраної основи"/>
+        <text name="fo_adv_basisSeasonMonth" text="найкращий місяць: %s"/>
+        <text name="fo_adv_basis_average" text="Записане середнє"/>
+        <text name="fo_adv_basis_best" text="Найкраща ціна зараз"/>
+        <text name="fo_adv_basis_season" text="Найкращий місяць"/>
+        <text name="fo_adv_below" text="не вище"/>
+        <text name="fo_adv_bestNow" text="Найкраща ціна зараз"/>
+        <text name="fo_adv_borrowNotPays" text="Позичати більше не вигідно: ваша найкраща угода дає %s, кредит коштує %s на рік."/>
+        <text name="fo_adv_borrowNotPaysShort" text="більший кредит не вигідний"/>
+        <text name="fo_adv_borrowPays" text="Позичити більше може окупитися: ваша найкраща угода дає %s, кредит коштує %s на рік."/>
+        <text name="fo_adv_borrowPaysShort" text="більший кредит може окупитися"/>
+        <text name="fo_adv_borrowUnknown" text="Чи вигідно позичати, стане видно, щойно FarmOps знатиме маржу культури або угоду з землею."/>
+        <text name="fo_adv_borrowUnknownShort" text="ще немає угоди для порівняння"/>
+        <text name="fo_adv_bufferNote" text="%s × поточні витрати %s на місяць"/>
+        <text name="fo_adv_buyLand" text="Купити (Поля)"/>
+        <text name="fo_adv_changeTarget" text="Змінити ціль"/>
+        <text name="fo_adv_chartForecast" text="Прогноз балансу"/>
+        <text name="fo_adv_colAlerts" text="Сигнали"/>
+        <text name="fo_adv_colArea" text="Площа"/>
+        <text name="fo_adv_colBestNow" text="Найкраща зараз"/>
+        <text name="fo_adv_colCosts" text="Витрати/ha"/>
+        <text name="fo_adv_colCrop" text="Культура"/>
+        <text name="fo_adv_colDirection" text="Коли"/>
+        <text name="fo_adv_colDistance" text="Відстань"/>
+        <text name="fo_adv_colFieldArea" text="Поле"/>
+        <text name="fo_adv_colGap" text="Різниця"/>
+        <text name="fo_adv_colGood" text="Товар"/>
+        <text name="fo_adv_colHours" text="h/ha"/>
+        <text name="fo_adv_colItem" text="Що"/>
+        <text name="fo_adv_colKind" text="Порада"/>
+        <text name="fo_adv_colLand" text="Ділянка"/>
+        <text name="fo_adv_colLandPrice" text="Ціна"/>
+        <text name="fo_adv_colLast" text="Востаннє"/>
+        <text name="fo_adv_colMargin" text="Маржа/ha"/>
+        <text name="fo_adv_colMarginYear" text="Маржа/рік"/>
+        <text name="fo_adv_colNote" text="Примітка"/>
+        <text name="fo_adv_colPayback" text="Окупність"/>
+        <text name="fo_adv_colPerHa" text="Ціна/ha"/>
+        <text name="fo_adv_colPerHour" text="За годину"/>
+        <text name="fo_adv_colPotential" text="Потенціал"/>
+        <text name="fo_adv_colPrice" text="Ціна/1000 l"/>
+        <text name="fo_adv_colRevenue" text="Виручка/ha"/>
+        <text name="fo_adv_colState" text="Стан"/>
+        <text name="fo_adv_colTarget" text="Ціль"/>
+        <text name="fo_adv_colValue" text="Значення"/>
+        <text name="fo_adv_colWhere" text="Де"/>
+        <text name="fo_adv_colYield" text="Урожай"/>
+        <text name="fo_adv_confirmDelete" text="Видалити ціновий сигнал для «%s»?"/>
+        <text name="fo_adv_costFert" text="Добрива"/>
+        <text name="fo_adv_costFuel" text="Пальне"/>
+        <text name="fo_adv_costHerbicide" text="Гербіцид"/>
+        <text name="fo_adv_costLime" text="Вапно"/>
+        <text name="fo_adv_costSeed" text="Насіння"/>
+        <text name="fo_adv_costWage" text="Платня помічнику"/>
+        <text name="fo_adv_costs" text="Витрати"/>
+        <text name="fo_adv_cropMargins" text="Маржа культур"/>
+        <text name="fo_adv_daysAgo" text="%d дн. тому"/>
+        <text name="fo_adv_delete" text="Видалити"/>
+        <text name="fo_adv_direction" text="Спрацьовує"/>
+        <text name="fo_adv_economyLoan" text="Економіка: кредит"/>
+        <text name="fo_adv_estimate" text="Оцінка"/>
+        <text name="fo_adv_farmland" text="Ділянка %s"/>
+        <text name="fo_adv_financesPage" text="Фінанси гри"/>
+        <text name="fo_adv_fuelAuto" text="З техніки"/>
+        <text name="fo_adv_fuelFrom_fallback" text="оцінена витрата"/>
+        <text name="fo_adv_fuelFrom_machine" text="витрата техніки"/>
+        <text name="fo_adv_fuelFrom_setting" text="ваше налаштування"/>
+        <text name="fo_adv_gap" text="Ціна мінус ціль"/>
+        <text name="fo_adv_helpAvailable" text="Скільки ще гра зараз позичить вашій фермі."/>
+        <text name="fo_adv_helpBuffer" text="Можна погасити найнижчий прогнозований баланс мінус резерв безпеки (ваше налаштування: місяці поточних витрат), округлено вниз."/>
+        <text name="fo_adv_helpForecast" text="Прогноз грошового потоку на наступні 12 ігрових місяців (Економіка): очікувані урожаї та поточні доходи й витрати ферми. Це оцінка."/>
+        <text name="fo_adv_helpInterest" text="Відсотки за кредитом за цією ставкою (оцінка). Узяти й погасити кредит можна на сторінці фінансів гри."/>
+        <text name="fo_adv_helpLoan" text="Скільки ферма зараз винна: кредит гри або кредити Enhanced Loan System, якщо він працює."/>
+        <text name="fo_adv_helpRate" text="Гра не показує модам свою ставку, тож FarmOps обчислює її з відсотків, які гра нарахувала за останні повні дні, поділених на кредит, для ігрового року. Без кредиту використовується припущена ставка."/>
+        <text name="fo_adv_helpReturn" text="Земля: маржа на рік, поділена на ціну. Культура: маржа за сезон, поділена на її витрати. Коли будь-яка з них перевищує відсоткову ставку, позика на це може окупитися."/>
+        <text name="fo_adv_hours" text="Час роботи"/>
+        <text name="fo_adv_hoursGuessed" text="частково оцінено"/>
+        <text name="fo_adv_kindAlert" text="Ціновий сигнал"/>
+        <text name="fo_adv_kindCrop" text="Культура №%d"/>
+        <text name="fo_adv_kindLand" text="Земля"/>
+        <text name="fo_adv_kindLoan" text="Кредит"/>
+        <text name="fo_adv_kpiAdvice" text="Порада: кредит"/>
+        <text name="fo_adv_kpiAlerts" text="Цінові сигнали"/>
+        <text name="fo_adv_kpiAlertsMax" text="з макс. %d"/>
+        <text name="fo_adv_kpiAvailable" text="Можна позичити"/>
+        <text name="fo_adv_kpiAvailableSub" text="ще від гри"/>
+        <text name="fo_adv_kpiBalance" text="Баланс"/>
+        <text name="fo_adv_kpiBalanceSub" text="гроші на рахунку"/>
+        <text name="fo_adv_kpiBasis" text="Основа цін"/>
+        <text name="fo_adv_kpiBasisSub" text="Extra 2 перемикає"/>
+        <text name="fo_adv_kpiBestDeal" text="Найкраща ділянка"/>
+        <text name="fo_adv_kpiBestHour" text="Найкраще за годину"/>
+        <text name="fo_adv_kpiBestMargin" text="Найкраща маржа"/>
+        <text name="fo_adv_kpiCheapest" text="Найдешевша"/>
+        <text name="fo_adv_kpiCrops" text="Культури"/>
+        <text name="fo_adv_kpiCropsSub" text="із власним урожаєм: %d"/>
+        <text name="fo_adv_kpiEstimates" text="усі цифри — оцінки"/>
+        <text name="fo_adv_kpiForSale" text="На продаж"/>
+        <text name="fo_adv_kpiForSaleSub" text="ділянки"/>
+        <text name="fo_adv_kpiFuel" text="Витрата пального"/>
+        <text name="fo_adv_kpiFuelSub" text="дизель %s за 1000 l"/>
+        <text name="fo_adv_kpiHowPick" text="Новий сигнал"/>
+        <text name="fo_adv_kpiHowPickSub" text="потім задайте ціль"/>
+        <text name="fo_adv_kpiHowPickValue" text="Виберіть товар"/>
+        <text name="fo_adv_kpiInterestMonth" text="Відсотки / міс."/>
+        <text name="fo_adv_kpiInterestMonthSub" text="%s на день"/>
+        <text name="fo_adv_kpiLandCrop" text="Врахована культура"/>
+        <text name="fo_adv_kpiLoan" text="Кредит"/>
+        <text name="fo_adv_kpiLoanSub" text="борг ферми"/>
+        <text name="fo_adv_kpiNotify" text="Сповіщення"/>
+        <text name="fo_adv_kpiNotifySub" text="Налаштування &gt; Модулі &gt; Порадник"/>
+        <text name="fo_adv_kpiPick" text="Товари"/>
+        <text name="fo_adv_kpiPickSub" text="їх купують пункти продажу"/>
+        <text name="fo_adv_kpiRate" text="Відсоткова ставка"/>
+        <text name="fo_adv_kpiRateSub" text="ставка %s на рік"/>
+        <text name="fo_adv_kpiReached" text="Сигнали на цілі"/>
+        <text name="fo_adv_kpiReachedSub" text="цінові сигнали, досягнуті зараз"/>
+        <text name="fo_adv_landArea" text="Загальна площа"/>
+        <text name="fo_adv_landCrop" text="Найкраща культура"/>
+        <text name="fo_adv_landDistance" text="До вашого найближчого поля"/>
+        <text name="fo_adv_landFieldArea" text="Площа поля"/>
+        <text name="fo_adv_landMarginHa" text="Маржа за ha"/>
+        <text name="fo_adv_landMarginYear" text="Маржа на рік"/>
+        <text name="fo_adv_landNoFieldNote" text="На цій землі немає поля: купіть її на карті гри."/>
+        <text name="fo_adv_landNote" text="Оцінка: маржа найкращої культури за ha × площа поля дає маржу на рік; ціна, поділена на неї, дає окупність у роках. Земля без поля тут нічого не заробляє."/>
+        <text name="fo_adv_landNotePf" text="Потенціал урожаю цієї землі з Precision Farming пропорційно змінює виручку."/>
+        <text name="fo_adv_landPayback" text="Окупиться за"/>
+        <text name="fo_adv_landPerFieldHa" text="Ціна за ha поля"/>
+        <text name="fo_adv_landPerHa" text="Ціна за ha"/>
+        <text name="fo_adv_landPotential" text="Потенціал урожаю (PF)"/>
+        <text name="fo_adv_landPrice" text="Ціна"/>
+        <text name="fo_adv_landReturn" text="Дохідність"/>
+        <text name="fo_adv_landSub" text="%s  ·  %s"/>
+        <text name="fo_adv_lastFired" text="Востаннє досягнуто"/>
+        <text name="fo_adv_leftOut" text="виключено"/>
+        <text name="fo_adv_limeNone" text="не потрібно"/>
+        <text name="fo_adv_limeShare" text="%s від вапнування"/>
+        <text name="fo_adv_litersPerHour" text="%s l/h"/>
+        <text name="fo_adv_loanEls" text="Enhanced Loan System"/>
+        <text name="fo_adv_loanOfMax" text="з макс. %s"/>
+        <text name="fo_adv_lowestNow" text="зараз"/>
+        <text name="fo_adv_makeAbove" text="Сигнал: не нижче"/>
+        <text name="fo_adv_makeBelow" text="Сигнал: не вище"/>
+        <text name="fo_adv_margin" text="Маржа"/>
+        <text name="fo_adv_marginHour" text="За робочу годину"/>
+        <text name="fo_adv_marginNote" text="Оцінка на один сезон і гектар: очікуваний урожай × ціна мінус насіння, добрива, вапно, гербіцид і пальне (робочі години вашої найкращої техніки × дизель). Утримання техніки не враховано."/>
+        <text name="fo_adv_marginSub" text="Маржа %s за ha і сезон"/>
+        <text name="fo_adv_monthsN" text="%s × місячні витрати"/>
+        <text name="fo_adv_never" text="ніколи"/>
+        <text name="fo_adv_noAlerts" text="Цінових сигналів поки немає: Extra 2 додає сигнал."/>
+        <text name="fo_adv_noBuyer" text="ніхто не купує"/>
+        <text name="fo_adv_noCrops" text="Не знайдено культур, які ферма може посіяти."/>
+        <text name="fo_adv_noField" text="поля немає"/>
+        <text name="fo_adv_noGoods" text="Зараз жоден пункт продажу нічого не купує."/>
+        <text name="fo_adv_noLand" text="Зараз жодна ділянка не продається."/>
+        <text name="fo_adv_noLandPayback" text="Немає ділянок із полем на продаж"/>
+        <text name="fo_adv_noLandShort" text="Немає ділянок на продаж"/>
+        <text name="fo_adv_noSeed" text="немає: відростає"/>
+        <text name="fo_adv_noneReached" text="Жоден сигнал не досяг цілі (задано: %d)"/>
+        <text name="fo_adv_notCounted" text="не враховано (налаштування)"/>
+        <text name="fo_adv_noteCrop" text="%s за робочу годину  ·  %s"/>
+        <text name="fo_adv_noteLoan" text="ставка %s  ·  відсотки %s на місяць"/>
+        <text name="fo_adv_notePayback" text="окупиться за %s  ·  %s на рік"/>
+        <text name="fo_adv_openTab" text="Відкрити %s"/>
+        <text name="fo_adv_orInvest" text="або інвестуйте: ваша найкраща угода дає більше"/>
+        <text name="fo_adv_overviewNote" text="Поради з першого погляду. Кожна цифра — оцінка з даних вашої ферми й сьогоднішніх цін; виберіть рядок і відкрийте його вкладку, щоб побачити подробиці й те, як її пораховано."/>
+        <text name="fo_adv_passes" text="проходів: %s"/>
+        <text name="fo_adv_perDayNote" text="ігровий рік має %d дн."/>
+        <text name="fo_adv_perHour" text="%s/год."/>
+        <text name="fo_adv_perSeason" text="%s за сезон"/>
+        <text name="fo_adv_perYear" text="%s на рік"/>
+        <text name="fo_adv_pickNote" text="Виберіть, чи спрацьовує сигнал, коли ціна зростає до вашої цілі чи падає до неї, потім введіть ціну за 1000 l."/>
+        <text name="fo_adv_pickSub" text="Виберіть цей товар для цінового сигналу"/>
+        <text name="fo_adv_planBasisMargin" text="Культури впорядковано за маржею на гектар (оцінка Порадника: виручка мінус насіння, добрива, вапно, гербіцид і пальне)."/>
+        <text name="fo_adv_planBasisValue" text="Культури впорядковано за сьогоднішньою вартістю на гектар (очікуваний урожай × найкраща ціна)."/>
+        <text name="fo_adv_planColMargin" text="Маржа"/>
+        <text name="fo_adv_planColMarginHa" text="Маржа / ha"/>
+        <text name="fo_adv_planCrops" text="Пропозиції культур"/>
+        <text name="fo_adv_planHowMargin" text="Маржа / ha"/>
+        <text name="fo_adv_planHowMarginSub" text="Оцінка Порадника, сівозміна — при рівності"/>
+        <text name="fo_adv_planRankingSub" text="маржа на ha, сівозміна"/>
+        <text name="fo_adv_planStepBetter" text="За маржею на гектар краще було б %s (%s за ha)."/>
+        <text name="fo_adv_price" text="Ціна"/>
+        <text name="fo_adv_priceAlert" text="Ціновий сигнал"/>
+        <text name="fo_adv_rateAssumed" text="припущення: останнім часом відсотків не нараховано"/>
+        <text name="fo_adv_rateEls" text="ставки ваших кредитів"/>
+        <text name="fo_adv_rateFrom" text="Джерело ставки"/>
+        <text name="fo_adv_rateMeasured" text="що гра нарахувала за %d дн."/>
+        <text name="fo_adv_reached" text="Досягнуто"/>
+        <text name="fo_adv_recorded" text="Записано (%d дн.)"/>
+        <text name="fo_adv_repayNote" text="округлено вниз до кроку %s"/>
+        <text name="fo_adv_revenue" text="Виручка"/>
+        <text name="fo_adv_rowAdvice" text="Порада"/>
+        <text name="fo_adv_rowAvailable" text="Максимум, що можна позичити"/>
+        <text name="fo_adv_rowBalance" text="Баланс зараз"/>
+        <text name="fo_adv_rowBuffer" text="Резерв безпеки"/>
+        <text name="fo_adv_rowCropReturn" text="Дохідність найкращої культури"/>
+        <text name="fo_adv_rowLandReturn" text="Дохідність найкращої ділянки"/>
+        <text name="fo_adv_rowLoan" text="Кредит"/>
+        <text name="fo_adv_rowLowest" text="Найнижчий баланс (12 міс.)"/>
+        <text name="fo_adv_rowPerDay" text="Відсотки за день"/>
+        <text name="fo_adv_rowPerMonth" text="Відсотки за місяць"/>
+        <text name="fo_adv_rowPerYear" text="Відсотки за рік"/>
+        <text name="fo_adv_rowRate" text="Відсоткова ставка"/>
+        <text name="fo_adv_rowRepay" text="Можна погасити"/>
+        <text name="fo_adv_rowShortfall" text="Бракує до резерву"/>
+        <text name="fo_adv_setBy" text="Задав(ла)"/>
+        <text name="fo_adv_shortBorrow" text="Позичити %s"/>
+        <text name="fo_adv_shortKeep" text="Залишити кредит"/>
+        <text name="fo_adv_shortNone" text="Кредит не потрібен"/>
+        <text name="fo_adv_shortRepay" text="Погасити %s"/>
+        <text name="fo_adv_shortTight" text="Грошей стає обмаль"/>
+        <text name="fo_adv_shortfallNote" text="прогноз опускається нижче вашого резерву безпеки"/>
+        <text name="fo_adv_skippedNote" text="Ваша ферма виключає цю культуру з пропозицій (План посівів &gt; Налаштування)."/>
+        <text name="fo_adv_target" text="Ціль за 1000 l"/>
+        <text name="fo_adv_toGo" text="ще %s"/>
+        <text name="fo_adv_today" text="сьогодні"/>
+        <text name="fo_adv_whenAbove" text="не нижче цілі"/>
+        <text name="fo_adv_whenBelow" text="не вище цілі"/>
+        <text name="fo_adv_where" text="Де"/>
+        <text name="fo_adv_years" text="%s р."/>
+        <text name="fo_adv_yield" text="Очікуваний урожай"/>
+        <text name="fo_adv_yieldBase" text="базовий урожай"/>
+        <text name="fo_adv_yieldNoteBase" text="Збирання цієї культури ще не записано, тож використано базовий урожай культури."/>
+        <text name="fo_adv_yieldNoteOwn" text="Урожай — ваше власне середнє із записаних збирань (%d)."/>
+        <text name="fo_adv_yieldOwn" text="власний %s (збирань: %d)"/>
         <text name="fo_alert_fieldReady" text="%s: готово до збирання"/>
         <text name="fo_alert_fieldReadyText" text="Можна збирати: %s, %s."/>
         <text name="fo_alert_fieldWithered" text="%s: культура зів'яла"/>
@@ -2284,6 +2536,7 @@
         <text name="fo_mkt_trend" text="Тренд, %d дн."/>
         <text name="fo_mkt_vsBase" text="Найкраща до базової ціни"/>
         <text name="fo_mkt_where" text="Де"/>
+        <text name="fo_module_advisor" text="Порадник"/>
         <text name="fo_module_animals" text="Тварини"/>
         <text name="fo_module_calendar" text="Календар"/>
         <text name="fo_module_contracts" text="Контракти"/>
@@ -2296,6 +2549,7 @@
         <text name="fo_module_multiplayer" text="Мультиплеєр"/>
         <text name="fo_module_plan" text="План посівів"/>
         <text name="fo_module_production" text="Виробництво"/>
+        <text name="fo_module_reports" text="Звіти"/>
         <text name="fo_module_settings" text="Налаштування"/>
         <text name="fo_module_storage" text="Склад"/>
         <text name="fo_module_work" text="Польові роботи"/>
@@ -2911,6 +3165,328 @@
         <text name="fo_prod_value" text="Вартість"/>
         <text name="fo_prod_viewChart" text="Показати графіком"/>
         <text name="fo_prod_viewTable" text="Показати таблицею"/>
+        <text name="fo_rep_agoToday" text="сьогодні"/>
+        <text name="fo_rep_agoYesterday" text="учора"/>
+        <text name="fo_rep_amount" text="Кількість"/>
+        <text name="fo_rep_animalsText" text="Народилося: %d  ·  продано, загинуло чи переміщено: %d"/>
+        <text name="fo_rep_area" text="Площа"/>
+        <text name="fo_rep_avgProfit" text="Середнє (збирань: %d)"/>
+        <text name="fo_rep_bestCrop" text="Найкраща культура тут"/>
+        <text name="fo_rep_bestField" text="Найкраще поле (урожай до бази)"/>
+        <text name="fo_rep_bestMonth" text="Найкращий місяць"/>
+        <text name="fo_rep_births" text="Народження"/>
+        <text name="fo_rep_briefingNone" text="Немає зведення за цей день: цей ПК його не зберіг, а в записах сервера за цей день нічого немає."/>
+        <text name="fo_rep_briefingStatus" text="Зведення надсилається о %s кожного ігрового дня (Налаштування &gt; Модулі &gt; Звіти)"/>
+        <text name="fo_rep_brokeText" text="%s сильно пошкоджено (%s)"/>
+        <text name="fo_rep_byMonth" text="Результат за місяцями"/>
+        <text name="fo_rep_chartLegend" text="Лівий стовпчик: %s  ·  правий стовпчик: %s"/>
+        <text name="fo_rep_chartProfit" text="Прибуток на ha за збираннями"/>
+        <text name="fo_rep_chartSub" text="порівняно з: %s"/>
+        <text name="fo_rep_chartTitle" text="Результат за місяць, %s"/>
+        <text name="fo_rep_colBest" text="Найкраща культура"/>
+        <text name="fo_rep_colChange" text="Зміна"/>
+        <text name="fo_rep_colField" text="Поле"/>
+        <text name="fo_rep_colItem" text="Що"/>
+        <text name="fo_rep_colKind" text="Вид"/>
+        <text name="fo_rep_colLast" text="Остання культура"/>
+        <text name="fo_rep_colNote" text="Чому / де"/>
+        <text name="fo_rep_colProfit" text="Прибуток/ha (серед.)"/>
+        <text name="fo_rep_colRank" text="#"/>
+        <text name="fo_rep_colScore" text="Оцінка / бали"/>
+        <text name="fo_rep_colSeasons" text="Збирання"/>
+        <text name="fo_rep_colSection" text="Розділ"/>
+        <text name="fo_rep_colTopic" text="Тема"/>
+        <text name="fo_rep_colTrend" text="Тренд урожаю"/>
+        <text name="fo_rep_colValue" text="Значення"/>
+        <text name="fo_rep_colWhat" text="Що"/>
+        <text name="fo_rep_colWhen" text="Коли"/>
+        <text name="fo_rep_colYearSoFar" text="Рік %d наразі"/>
+        <text name="fo_rep_contractsPaid" text="Оплачені контракти"/>
+        <text name="fo_rep_costBasis" text="Джерело витрат"/>
+        <text name="fo_rep_costsAdvisor" text="Витрати на матеріали (Порадник)"/>
+        <text name="fo_rep_costsEstimate" text="Витрати на матеріали (оцінка)"/>
+        <text name="fo_rep_costsFromAdvisor" text="Порадник"/>
+        <text name="fo_rep_costsHa" text="Витрати на матеріали на ha"/>
+        <text name="fo_rep_costsOwnEstimate" text="Оцінка"/>
+        <text name="fo_rep_cropArea" text="%s  ·  полів: %d"/>
+        <text name="fo_rep_cropProfit" text="%s  ·  %s/ha"/>
+        <text name="fo_rep_day" text="День"/>
+        <text name="fo_rep_dayButton" text="День: %s"/>
+        <text name="fo_rep_daysAgo" text="%d дн. тому"/>
+        <text name="fo_rep_daysValue" text="%s дн."/>
+        <text name="fo_rep_earnings" text="Заробіток"/>
+        <text name="fo_rep_expenses" text="Витрати"/>
+        <text name="fo_rep_fieldSub" text="%s  ·  %s"/>
+        <text name="fo_rep_fieldmapNote" text="Ваші поля, розфарбовані за одним показником: Extra 2 перемикає між урожаєм, прибутком на ha і днями від останньої польової роботи (дні простою). Клацніть поле, щоб побачити його цифри."/>
+        <text name="fo_rep_fieldmapStatus" text="Прибуток на ha — оцінка  ·  остання польова робота з вашої історії, плану й журналу збирань"/>
+        <text name="fo_rep_fleetValue" text="Вартість парку"/>
+        <text name="fo_rep_goThere" text="Перейти"/>
+        <text name="fo_rep_harvestText" text="%s  ·  полів: %d  ·  %s"/>
+        <text name="fo_rep_headCount" text="Тварин: %s"/>
+        <text name="fo_rep_headEnd" text="Поголів'я наприкінці"/>
+        <text name="fo_rep_headNow" text="Тварин зараз"/>
+        <text name="fo_rep_headStart" text="Поголів'я на початку"/>
+        <text name="fo_rep_healthHow" text="Оцінка — це наближення з п'яти частин, кожна від 0 до 100: поля 30, тварини 20, техніка 15, склад 15 і фінанси 20. Частини, яких ваша ферма не має, не враховуються. Бали поради — наскільки зросте оцінка, коли це буде зроблено."/>
+        <text name="fo_rep_healthNone" text="Поки нічого оцінювати: вашій фермі потрібні поля, тварини, техніка або записи про гроші."/>
+        <text name="fo_rep_healthStatus" text="Ваги оцінки: поля 30, тварини 20, техніка 15, склад 15, фінанси 20"/>
+        <text name="fo_rep_highest" text="Найвища"/>
+        <text name="fo_rep_hlJob" text="1 польова робота"/>
+        <text name="fo_rep_hlJobs" text="польових робіт: %d"/>
+        <text name="fo_rep_hlMoney" text="%s учора"/>
+        <text name="fo_rep_hlPrices" text="цінових сигналів: %d"/>
+        <text name="fo_rep_hlQuiet" text="Спокійний день"/>
+        <text name="fo_rep_hlReminder" text="1 нагадування"/>
+        <text name="fo_rep_hlReminders" text="нагадувань: %d"/>
+        <text name="fo_rep_homeHealth" text="Стан ферми"/>
+        <text name="fo_rep_homeNoTrend" text="Звіти &gt; Стан ферми"/>
+        <text name="fo_rep_homeTrend" text="%s за 7 днів"/>
+        <text name="fo_rep_homeWarnings" text="попереджень: %d"/>
+        <text name="fo_rep_hours" text="Мотогодини"/>
+        <text name="fo_rep_how_animals" text="По будівлях, кожна будівля важить однаково: продуктивність — половина, корм на 7 днів і більше — 30 %, вода на 3 дні й більше — 20 %."/>
+        <text name="fo_rep_how_fields" text="Частка площі ваших полів без термінової роботи: вапно, добрива, бур'яни, зів'яла культура або стигла культура в останній місяць, коли її можна зібрати."/>
+        <text name="fo_rep_how_finances" text="Грошовий резерв відносно майбутніх поточних витрат — 60 % (3 місяці витрат = повністю, менше, коли прогноз опускається нижче нуля), результат останніх 3 завершених місяців — 40 %."/>
+        <text name="fo_rep_how_machines" text="По техніці: пошкодження — 70 % (повністю, якщо пошкодження до 10 %, нічого від 60 %), пальне — 30 % (повністю, якщо в баку від 20 %)."/>
+        <text name="fo_rep_how_storage" text="100 мінус бали: товар, якого немає (25), який закінчиться в межах днів попередження про нестачу зі Складу (20) або протягом тижня (8), повний силос (15) або майже повний (5)."/>
+        <text name="fo_rep_income" text="Доходи"/>
+        <text name="fo_rep_investments" text="Інвестиції"/>
+        <text name="fo_rep_jobText" text="%s  ·  %s"/>
+        <text name="fo_rep_jobsNone" text="Зараз жодне поле не потребує роботи"/>
+        <text name="fo_rep_jobsOne" text="Одне поле потребує роботи"/>
+        <text name="fo_rep_jobsText" text="Полів, що потребують роботи: %d"/>
+        <text name="fo_rep_kindPart" text="Частина"/>
+        <text name="fo_rep_kindTip" text="Порада"/>
+        <text name="fo_rep_kpiAnimals" text="Тварин наприкінці"/>
+        <text name="fo_rep_kpiAnimalsSub" text="+%d народилося  ·  -%d вибуло"/>
+        <text name="fo_rep_kpiAt" text="надсилається о %s"/>
+        <text name="fo_rep_kpiAverage" text="Середнє"/>
+        <text name="fo_rep_kpiAverageSub" text="з %d полів із даними"/>
+        <text name="fo_rep_kpiBestField" text="Найкраще поле"/>
+        <text name="fo_rep_kpiContracts" text="Оплачені контракти"/>
+        <text name="fo_rep_kpiCosts" text="Джерело витрат"/>
+        <text name="fo_rep_kpiCostsSub" text="прибуток — оцінка"/>
+        <text name="fo_rep_kpiCrops" text="культур: %d"/>
+        <text name="fo_rep_kpiDay" text="Зведення"/>
+        <text name="fo_rep_kpiEarnings" text="зароблено %s"/>
+        <text name="fo_rep_kpiFarmAvg" text="Середнє ферми"/>
+        <text name="fo_rep_kpiFarmAvgSub" text="прибуток на ha, усі поля"/>
+        <text name="fo_rep_kpiHarvest" text="Урожай"/>
+        <text name="fo_rep_kpiHarvestSub" text="культур: %d  ·  збирань: %d"/>
+        <text name="fo_rep_kpiHarvested" text="Зібрано"/>
+        <text name="fo_rep_kpiHealth" text="Стан ферми"/>
+        <text name="fo_rep_kpiHealthSub" text="оцінка з %d частин"/>
+        <text name="fo_rep_kpiInOut" text="дохід %s  ·  витрати %s"/>
+        <text name="fo_rep_kpiJobs" text="Польові роботи"/>
+        <text name="fo_rep_kpiJobsNone" text="усі поля в порядку"/>
+        <text name="fo_rep_kpiLogsOnly" text="із записів сервера"/>
+        <text name="fo_rep_kpiMetric" text="Колір за"/>
+        <text name="fo_rep_kpiMetricSub" text="Extra 2 перемикає"/>
+        <text name="fo_rep_kpiNoAnimals" text="тварин не записано"/>
+        <text name="fo_rep_kpiNoHarvest" text="учора без збирання"/>
+        <text name="fo_rep_kpiNoMoney" text="змін грошей не записано"/>
+        <text name="fo_rep_kpiNoPrev" text="попередній рік не записано"/>
+        <text name="fo_rep_kpiNotKept" text="не збережено на цьому ПК"/>
+        <text name="fo_rep_kpiNothing" text="нічого не записано"/>
+        <text name="fo_rep_kpiPrevYear" text="%s: %s"/>
+        <text name="fo_rep_kpiRecorded" text="Записано днів"/>
+        <text name="fo_rep_kpiRecordedSub" text="щоденні оцінки сервера"/>
+        <text name="fo_rep_kpiResult" text="Результат, %s"/>
+        <text name="fo_rep_kpiSeasons" text="Записано збирань"/>
+        <text name="fo_rep_kpiSeasonsSub" text="на %d з %d полів"/>
+        <text name="fo_rep_kpiSent" text="надіслано о %s"/>
+        <text name="fo_rep_kpiTips" text="Поради"/>
+        <text name="fo_rep_kpiTipsSub" text="до +%d бал."/>
+        <text name="fo_rep_kpiTrend" text="Тренд"/>
+        <text name="fo_rep_kpiTrendNone" text="днів ще не записано"/>
+        <text name="fo_rep_kpiTrendSub" text="з %s"/>
+        <text name="fo_rep_kpiVsPrev" text="%s порівняно з попереднім роком"/>
+        <text name="fo_rep_kpiWeakest" text="Найслабша частина"/>
+        <text name="fo_rep_kpiWeather" text="Погода"/>
+        <text name="fo_rep_kpiWithData" text="Поля з даними"/>
+        <text name="fo_rep_kpiWithDataSub" text="з ваших власних полів"/>
+        <text name="fo_rep_kpiWorstField" text="Найслабше поле"/>
+        <text name="fo_rep_kpiYesterday" text="Учора"/>
+        <text name="fo_rep_lastHarvest" text="Останнє збирання"/>
+        <text name="fo_rep_lastWork" text="Остання польова робота"/>
+        <text name="fo_rep_lastWorkWhen" text="Коли"/>
+        <text name="fo_rep_leftText" text="залишилось %s"/>
+        <text name="fo_rep_legAbove" text="%s і більше"/>
+        <text name="fo_rep_legBelow" text="нижче %s"/>
+        <text name="fo_rep_legCount" text="%s  (%d)"/>
+        <text name="fo_rep_legDaysOver" text="понад %d дн."/>
+        <text name="fo_rep_legDaysRange" text="%d – %d дн."/>
+        <text name="fo_rep_legDaysUpTo" text="до %d дн."/>
+        <text name="fo_rep_legLoss" text="збиток"/>
+        <text name="fo_rep_legMoney" text="%s – %s на ha"/>
+        <text name="fo_rep_legMoneyAbove" text="%s на ha і більше"/>
+        <text name="fo_rep_legNoHarvest" text="збирань не записано"/>
+        <text name="fo_rep_legNoProfit" text="жодне поле не дало прибутку"/>
+        <text name="fo_rep_legNoWork" text="робіт не записано"/>
+        <text name="fo_rep_legRange" text="%s – %s"/>
+        <text name="fo_rep_losses" text="Втрати"/>
+        <text name="fo_rep_lowest" text="Найнижча"/>
+        <text name="fo_rep_made" text="Вироблено"/>
+        <text name="fo_rep_madeValue" text="Вироблено на суму"/>
+        <text name="fo_rep_metricButton" text="Колір: %s"/>
+        <text name="fo_rep_metric_days" text="Днів простою"/>
+        <text name="fo_rep_metric_profit" text="Прибуток на ha"/>
+        <text name="fo_rep_metric_yield" text="Урожай до бази"/>
+        <text name="fo_rep_moneyInvest" text="інвестиції %s"/>
+        <text name="fo_rep_moneyText" text="Доходи %s  ·  витрати %s"/>
+        <text name="fo_rep_monthsCounted" text="Записано місяців"/>
+        <text name="fo_rep_needLastMonth" text="%s (останній місяць)"/>
+        <text name="fo_rep_needsRepair" text="потребує ремонту"/>
+        <text name="fo_rep_noCrop" text="нічого не росте"/>
+        <text name="fo_rep_noFields" text="Ваша ферма ще не має полів."/>
+        <text name="fo_rep_noHarvest" text="Збирань не записано"/>
+        <text name="fo_rep_noRecord" text="Нічого не записано"/>
+        <text name="fo_rep_notKeptText" text="Цей ПК не зберіг частину «сьогодні» за цей день (гра не працювала в час зведення). «Учора» береться із записів сервера."/>
+        <text name="fo_rep_note_animals" text="Із щоденного підрахунку тварин сервером. Втрати — тварини, яких продали, які загинули чи були переміщені."/>
+        <text name="fo_rep_note_contracts" text="Заробіток із журналу грошей. «Оплачені контракти» рахує виплати: два контракти, оплачені в ту саму ігрову годину, рахуються як один."/>
+        <text name="fo_rep_note_harvest" text="З журналу збирань сервера: що комбайни, кормові причепи й прес-підбирачі зібрали на ваших власних полях. Урожай на ha — літри, поділені на зібрану площу."/>
+        <text name="fo_rep_note_machines" text="Мотогодини й ремонти з журналу техніки сервера. Вартість парку — те, що заплатив би дилер наприкінці року."/>
+        <text name="fo_rep_note_money" text="З журналу грошей, який веде сервер: кожен дохід і кожна витрата вашої ферми за ігровими місяцями. Купівля й продаж техніки, землі та будівель теж враховуються."/>
+        <text name="fo_rep_note_production" text="FarmOps рахує, що виробляють ваші виробництва (гра не веде історії), тож ці цифри — оцінка."/>
+        <text name="fo_rep_notifyText" text="Ваше ранкове зведення за %s. Подробиці у Звіти &gt; Зведення."/>
+        <text name="fo_rep_now" text="Зараз"/>
+        <text name="fo_rep_ofArea" text="%s з %s"/>
+        <text name="fo_rep_ofCount" text="%d з %d"/>
+        <text name="fo_rep_partSub" text="Вага %d  ·  це %s оцінки"/>
+        <text name="fo_rep_part_animals" text="Тварини"/>
+        <text name="fo_rep_part_fields" text="Поля"/>
+        <text name="fo_rep_part_finances" text="Фінанси"/>
+        <text name="fo_rep_part_machines" text="Техніка"/>
+        <text name="fo_rep_part_storage" text="Склад"/>
+        <text name="fo_rep_perMonth" text="%s на місяць"/>
+        <text name="fo_rep_point1" text="+1 бал"/>
+        <text name="fo_rep_points" text="+%d бал."/>
+        <text name="fo_rep_priceAbove" text="ціль %s або більше"/>
+        <text name="fo_rep_priceBelow" text="ціль %s або менше"/>
+        <text name="fo_rep_priceText" text="%s за %s"/>
+        <text name="fo_rep_prodText" text="Вироблено товарів на %s (оцінка)"/>
+        <text name="fo_rep_profit" text="Прибуток"/>
+        <text name="fo_rep_profitHa" text="Прибуток на ha"/>
+        <text name="fo_rep_profitNoteAdvisor" text="Прибуток на ha — оцінка: урожай за сьогоднішньою найкращою ціною мінус витрати на матеріали на ha з модуля «Порадник» (насіння, добрива, вапно, гербіцид, пальне й платня)."/>
+        <text name="fo_rep_profitNoteEstimate" text="Прибуток на ha — оцінка: урожай за сьогоднішньою найкращою ціною мінус насіння, два проходи добрив, один прохід гербіциду й вапно кожні три роки за цінами гри. Пальне, платня й техніка не враховуються."/>
+        <text name="fo_rep_quietText" text="За вчора ще нічого не записано. У мультиплеєрі записи сервера можуть бути ще в дорозі."/>
+        <text name="fo_rep_rankingStatus" text="Прибуток на ha — оцінка  ·  тренд урожаю: останнє збирання порівняно з попередніми"/>
+        <text name="fo_rep_remLate" text="запізнення %d дн."/>
+        <text name="fo_rep_remToday" text="на сьогодні"/>
+        <text name="fo_rep_repaintText" text="%s перефарбовано"/>
+        <text name="fo_rep_repairText" text="%s відремонтовано"/>
+        <text name="fo_rep_repairs" text="Ремонти"/>
+        <text name="fo_rep_repairsValue" text="%d  ·  %s"/>
+        <text name="fo_rep_result" text="Результат"/>
+        <text name="fo_rep_reviewNone" text="За цей рік ще нічого не записано."/>
+        <text name="fo_rep_reviewStatus" text="Підсумки року із записів сервера  ·  Extra 2 вибирає рік"/>
+        <text name="fo_rep_reviewStatusRunning" text="Цей рік ще триває: його місяці досі порівнюються з усім попереднім роком"/>
+        <text name="fo_rep_rsnBalance" text="Баланс"/>
+        <text name="fo_rep_rsnBuffer" text="Грошовий резерв"/>
+        <text name="fo_rep_rsnCostsForecast" text="Поточні витрати (прогноз)"/>
+        <text name="fo_rep_rsnCostsLog" text="Поточні витрати (останні місяці)"/>
+        <text name="fo_rep_rsnCount" text="%s (%d)"/>
+        <text name="fo_rep_rsnDamage" text="пошкодження %s"/>
+        <text name="fo_rep_rsnDamaged" text="Пошкоджено понад 10 %"/>
+        <text name="fo_rep_rsnFieldsOk" text="Жодне поле не має термінової роботи"/>
+        <text name="fo_rep_rsnFood" text="корм на %s дн."/>
+        <text name="fo_rep_rsnFreeArea" text="Площа без термінової роботи"/>
+        <text name="fo_rep_rsnFuel" text="пальне %s"/>
+        <text name="fo_rep_rsnFull" text="%s заповнено"/>
+        <text name="fo_rep_rsnLowFuel" text="Пальне нижче 20 %"/>
+        <text name="fo_rep_rsnLowest" text="Найнижчий баланс попереду (%s)"/>
+        <text name="fo_rep_rsnMachines" text="Врахована техніка"/>
+        <text name="fo_rep_rsnMonths" text="%s міс. витрат"/>
+        <text name="fo_rep_rsnNoFood" text="немає корму"/>
+        <text name="fo_rep_rsnNoTrend" text="Завершених місяців ще не записано"/>
+        <text name="fo_rep_rsnNoWater" text="немає води"/>
+        <text name="fo_rep_rsnOk" text="усе гаразд"/>
+        <text name="fo_rep_rsnOut" text="немає на складі"/>
+        <text name="fo_rep_rsnProd" text="продуктивність %s"/>
+        <text name="fo_rep_rsnStorageOk" text="Нічого скоро не закінчиться, жоден силос не повний"/>
+        <text name="fo_rep_rsnTrend" text="Результат за місяць (останні %d)"/>
+        <text name="fo_rep_rsnWater" text="вода на %s дн."/>
+        <text name="fo_rep_sameMonths" text="%s до цього місяця"/>
+        <text name="fo_rep_scoreValue" text="%d / 100"/>
+        <text name="fo_rep_secToday" text="Сьогодні"/>
+        <text name="fo_rep_secYesterday" text="Учора"/>
+        <text name="fo_rep_sec_animals" text="Тварини"/>
+        <text name="fo_rep_sec_contracts" text="Контракти"/>
+        <text name="fo_rep_sec_harvest" text="Урожай"/>
+        <text name="fo_rep_sec_machines" text="Техніка"/>
+        <text name="fo_rep_sec_money" text="Гроші"/>
+        <text name="fo_rep_sec_production" text="Виробництво"/>
+        <text name="fo_rep_sendsAt" text="Надсилається о"/>
+        <text name="fo_rep_showList" text="Назад до списку"/>
+        <text name="fo_rep_showParts" text="Показати частини"/>
+        <text name="fo_rep_showTrend" text="Показати тренд"/>
+        <text name="fo_rep_stockText" text="%s: скоро закінчиться"/>
+        <text name="fo_rep_tipBuffer" text="Створіть грошовий резерв на 3 місяці витрат (ще %s)"/>
+        <text name="fo_rep_tipDip" text="Плануйте наперед (%s): прогнозований баланс опускається нижче нуля"/>
+        <text name="fo_rep_tipEmpty" text="Поповніть %s: закінчилося"/>
+        <text name="fo_rep_tipField" text="%s: %s"/>
+        <text name="fo_rep_tipFieldMore" text="%s: %s (і ще %d)"/>
+        <text name="fo_rep_tipFood" text="Поповніть корм: %s"/>
+        <text name="fo_rep_tipFull" text="Звільніть %s: продайте або вивезіть товари"/>
+        <text name="fo_rep_tipNote" text="Бали — наскільки зросте оцінка стану ферми, коли це буде зроблено: оцінка за сьогоднішніми цифрами."/>
+        <text name="fo_rep_tipPoints" text="Додає до оцінки"/>
+        <text name="fo_rep_tipProd" text="Підвищте продуктивність: %s"/>
+        <text name="fo_rep_tipRefuel" text="Заправте %s"/>
+        <text name="fo_rep_tipRepair" text="Відремонтуйте %s"/>
+        <text name="fo_rep_tipStock" text="Поповніть %s"/>
+        <text name="fo_rep_tipSub" text="Порада: %s"/>
+        <text name="fo_rep_tipTrend" text="Скоротіть витрати або продавайте більше: останні місяці були збиткові"/>
+        <text name="fo_rep_tipWater" text="Поповніть воду: %s"/>
+        <text name="fo_rep_tipWhere" text="Де"/>
+        <text name="fo_rep_today" text="Сьогодні"/>
+        <text name="fo_rep_topicAnimals" text="Тварини"/>
+        <text name="fo_rep_topicContract" text="Контракт"/>
+        <text name="fo_rep_topicFieldWork" text="Польові роботи"/>
+        <text name="fo_rep_topicHarvest" text="Урожай"/>
+        <text name="fo_rep_topicJob" text="Польова робота"/>
+        <text name="fo_rep_topicMachines" text="Техніка"/>
+        <text name="fo_rep_topicMoney" text="Гроші"/>
+        <text name="fo_rep_topicPrice" text="Ціновий сигнал"/>
+        <text name="fo_rep_topicProduction" text="Виробництво"/>
+        <text name="fo_rep_topicReminder" text="Нагадування"/>
+        <text name="fo_rep_topicStock" text="Запаси"/>
+        <text name="fo_rep_topicWeather" text="Погода"/>
+        <text name="fo_rep_topicYesterday" text="Учора"/>
+        <text name="fo_rep_trendLegend" text="Один стовпчик на ігровий день"/>
+        <text name="fo_rep_trendTitle" text="Стан ферми за днями"/>
+        <text name="fo_rep_valueHa" text="Вартість урожаю на ha"/>
+        <text name="fo_rep_viewButton" text="Вигляд: %s"/>
+        <text name="fo_rep_view_parts" text="частини й поради"/>
+        <text name="fo_rep_view_trend" text="тренд"/>
+        <text name="fo_rep_vsBase" text="Порівняно з базовим урожаєм"/>
+        <text name="fo_rep_win_harvestAll" text="збирання весь день"/>
+        <text name="fo_rep_win_harvestNone" text="зараз без збирання"/>
+        <text name="fo_rep_win_harvestUntil" text="збирання до %s"/>
+        <text name="fo_rep_win_sprayAll" text="обприскування весь день"/>
+        <text name="fo_rep_win_sprayNone" text="зараз без обприскування"/>
+        <text name="fo_rep_win_sprayUntil" text="обприскування до %s"/>
+        <text name="fo_rep_workBaled" text="Спресовано або підібрано"/>
+        <text name="fo_rep_worstField" text="Найгірше поле (урожай до бази)"/>
+        <text name="fo_rep_worstMonth" text="Найгірший місяць"/>
+        <text name="fo_rep_wxDry" text="сухо весь день"/>
+        <text name="fo_rep_wxHarvest" text="Збирання"/>
+        <text name="fo_rep_wxNext" text="Наступні 24 години"/>
+        <text name="fo_rep_wxNow" text="Зараз"/>
+        <text name="fo_rep_wxRainFrom" text="дощ з %s"/>
+        <text name="fo_rep_wxSnowFrom" text="сніг з %s"/>
+        <text name="fo_rep_wxSpray" text="Обприскування"/>
+        <text name="fo_rep_wxStormFrom" text="буря з %s"/>
+        <text name="fo_rep_wxUnknown" text="погода невідома"/>
+        <text name="fo_rep_wxWetNow" text="зараз мокро"/>
+        <text name="fo_rep_wx_cloudy" text="Хмарно"/>
+        <text name="fo_rep_wx_fog" text="Туман"/>
+        <text name="fo_rep_wx_rain" text="Дощ"/>
+        <text name="fo_rep_wx_snow" text="Сніг"/>
+        <text name="fo_rep_wx_storm" text="Буря"/>
+        <text name="fo_rep_wx_sun" text="Сонячно"/>
+        <text name="fo_rep_wx_unknown" text="Невідомо"/>
+        <text name="fo_rep_yearBefore" text="Попередній рік"/>
+        <text name="fo_rep_yearButton" text="Рік: %d"/>
+        <text name="fo_rep_yieldPerHa" text="Урожай на ha"/>
+        <text name="fo_rep_yieldTrend" text="Тренд урожаю (останнє до попередніх)"/>
         <text name="fo_rot_afterCatch" text="Після проміжної культури: добрий ґрунт"/>
         <text name="fo_rot_afterGrass" text="Після трави: щедрий старт"/>
         <text name="fo_rot_afterLegume" text="Після бобових: ґрунт отримав азот"/>
@@ -2929,6 +3505,14 @@
         <text name="fo_set_accent" text="Колір акценту"/>
         <text name="fo_set_accent_desc" text="Колір виділення кнопок, смуг і значків; «З теми» зберігає власний колір теми."/>
         <text name="fo_set_active" text="Активний"/>
+        <text name="fo_set_advCountWage" text="Враховувати платню помічників"/>
+        <text name="fo_set_advCountWage_desc" text="Додає до витрат на культуру платню помічника за робочі години. Увімкніть, якщо польові роботи виконують помічники."/>
+        <text name="fo_set_advFuelPerHour" text="Пальне за робочу годину"/>
+        <text name="fo_set_advFuelPerHour_desc" text="Літри дизеля за робочу годину у витратах на культуру. «З техніки»: для кожної роботи береться те, що FarmOps знає про техніку, яка б її виконувала (виміряне або оцінене), інакше оцінка."/>
+        <text name="fo_set_advLoanSafety" text="Резерв безпеки для кредиту"/>
+        <text name="fo_set_advLoanSafety_desc" text="Скільки місяців поточних витрат ферми залишається в банку, коли вкладка «Кредит» пропонує погашення."/>
+        <text name="fo_set_advPriceBasis" text="Основа цін"/>
+        <text name="fo_set_advPriceBasis_desc" text="З якої ціни починається розрахунок маржі культур: найкраща ціна зараз, середнє цін, записаних на цьому ПК, або найкращий місяць попереду за сезонними цінами гри. Extra 2 у «Маржа культур» тимчасово перемикає її."/>
         <text name="fo_set_calRainAlert" text="Попереджати про дощ при збиранні"/>
         <text name="fo_set_calRainAlert_desc" text="Попередження, коли прогноз обіцяє дощ протягом 6 годин, а поля готові до збирання."/>
         <text name="fo_set_calSprayWind" text="Макс. вітер для обприскування"/>
@@ -3197,6 +3781,8 @@
         <text name="fo_set_notify" text="Спливні сповіщення"/>
         <text name="fo_set_notifyAnimals" text="Тварини"/>
         <text name="fo_set_notifyAnimals_desc" text="Сповіщення про ваших тварин і їхні будівлі."/>
+        <text name="fo_set_notifyBriefing" text="Ранкове зведення"/>
+        <text name="fo_set_notifyBriefing_desc" text="Щоранку в грі одне сповіщення підсумовує вчора й сьогодні: гроші, польові роботи й погоду. Вкладка Звіти &gt; Зведення зберігає зведення в будь-якому разі."/>
         <text name="fo_set_notifyContracts" text="Контракти"/>
         <text name="fo_set_notifyContracts_desc" text="Сповіщення про ваші контракти."/>
         <text name="fo_set_notifyEconomy" text="Попередження бюджету"/>
@@ -3210,6 +3796,8 @@
         <text name="fo_set_notifyMarket" text="Ринок"/>
         <text name="fo_set_notifyMarket_desc" text="Сповіщення про ціни й попит у пунктах продажу."/>
         <text name="fo_set_notifyMasterOff" text="Спливні сповіщення вимкнено, тож цей перемикач зараз не діє."/>
+        <text name="fo_set_notifyPriceAlerts" text="Цінові сигнали"/>
+        <text name="fo_set_notifyPriceAlerts_desc" text="Сповіщення, коли ціновий сигнал вашої ферми досягає цілі, щонайбільше раз на день для кожного сигналу."/>
         <text name="fo_set_notifyProduction" text="Виробництво"/>
         <text name="fo_set_notifyProduction_desc" text="Сповіщення про ваші виробництва."/>
         <text name="fo_set_notifyReminders" text="Нагадування"/>
@@ -3231,6 +3819,8 @@
         <text name="fo_set_refresh_desc" text="Як часто відкрита вкладка знову зчитує гру; довший час легший для слабких ПК."/>
         <text name="fo_set_rememberTab" text="Пам'ятати останню вкладку"/>
         <text name="fo_set_rememberTab_desc" text="Відкриває вікно там, де ви його залишили; якщо вимкнено, завжди починає з Головної."/>
+        <text name="fo_set_repBriefingHour" text="Час зведення"/>
+        <text name="fo_set_repBriefingHour_desc" text="Ігрова година, о котрій надсилається ранкове зведення. Якщо ви приєднаєтеся пізніше, воно прийде, щойно ви приєднаєтеся."/>
         <text name="fo_set_reset" text="До типового"/>
         <text name="fo_set_selected" text="вибрано"/>
         <text name="fo_set_serviceAnywhere" text="Ремонт будь-де"/>
@@ -3514,6 +4104,11 @@
         <text name="fo_store_viewTable" text="Показати таблицею"/>
         <text name="fo_store_where" text="Де"/>
         <text name="fo_store_wrapped" text="Обгорнуті"/>
+        <text name="fo_tab_advisor_alerts" text="Цінові сигнали"/>
+        <text name="fo_tab_advisor_land" text="Купівля землі"/>
+        <text name="fo_tab_advisor_loan" text="Кредит"/>
+        <text name="fo_tab_advisor_margins" text="Маржа культур"/>
+        <text name="fo_tab_advisor_overview" text="Огляд"/>
         <text name="fo_tab_animals_barns" text="Будівлі"/>
         <text name="fo_tab_animals_breeding" text="Розведення"/>
         <text name="fo_tab_animals_feed" text="Корм"/>
@@ -3597,6 +4192,11 @@
         <text name="fo_tab_production_profit" text="Прибуток"/>
         <text name="fo_tab_production_recipes" text="Рецепти"/>
         <text name="fo_tab_production_stock" text="Запаси"/>
+        <text name="fo_tab_reports_briefing" text="Зведення"/>
+        <text name="fo_tab_reports_fieldmap" text="Карта полів"/>
+        <text name="fo_tab_reports_health" text="Стан ферми"/>
+        <text name="fo_tab_reports_ranking" text="Рейтинг полів"/>
+        <text name="fo_tab_reports_review" text="Підсумки року"/>
         <text name="fo_tab_settings_data" text="Дані"/>
         <text name="fo_tab_settings_game" text="Гра"/>
         <text name="fo_tab_settings_hud" text="HUD"/>

@@ -33,8 +33,8 @@
             <Text profile="foT_cardTitle" position="60px -116px" size="212px 30px" id="farmName" text="My Farm"/>
             <Text profile="foT_small" position="60px -146px" size="212px 20px" id="farmSub" text="Year 1 · Spring"/>
             <Text profile="foT_small" position="60px -164px" size="212px 20px" id="farmSub2" text="4 players online"/>
-            <SmoothList profile="foNavList" id="moduleList" position="40px -204px" size="240px 718px" listItemSpacing="2px"><ListItem profile="foNavItem"><Bitmap profile="foNavBg" position="0px 0px" size="240px 46px" name="navBg"/><Bitmap profile="foShape" position="0px -9px" size="4px 28px" name="navBar"/><Bitmap profile="foShape" position="14px -11px" size="24px 24px" name="navIcon"/><Text profile="foT_nav" position="48px 0px" size="150px 46px" name="navLabel" text="Home"/><Bitmap profile="foShape" position="198px -13px" size="32px 20px" name="navBadgeBg"/><Text profile="foT_tiny" position="198px -13px" size="32px 20px" name="navBadge" text="2"/></ListItem></SmoothList>
-            <Text profile="foT_small" position="40px -1000px" size="240px 20px" id="versionText" text="FarmOps 1.2.0.0"/>
+            <SmoothList profile="foNavList" id="moduleList" position="40px -204px" size="240px 746px" listItemSpacing="2px"><ListItem profile="foNavItem"><Bitmap profile="foNavBg" position="0px 0px" size="240px 42px" name="navBg"/><Bitmap profile="foShape" position="0px -7px" size="4px 28px" name="navBar"/><Bitmap profile="foShape" position="14px -9px" size="24px 24px" name="navIcon"/><Text profile="foT_nav" position="48px 0px" size="150px 42px" name="navLabel" text="Home"/><Bitmap profile="foShape" position="198px -11px" size="32px 20px" name="navBadgeBg"/><Text profile="foT_tiny" position="198px -11px" size="32px 20px" name="navBadge" text="2"/></ListItem></SmoothList>
+            <Text profile="foT_small" position="40px -1000px" size="240px 20px" id="versionText" text="FarmOps 1.3.0.0"/>
             <Text profile="foT_small" position="40px -1022px" size="240px 20px" id="hotkeyText" text="Alt+F opens and closes"/>
             <Bitmap profile="foShape" position="320px -108px" size="186px 44px" id="tabBg1"/>
             <Text profile="foT_tab" position="328px -108px" size="170px 44px" id="tabText1" text="Tab 1"/>
@@ -76,6 +76,7 @@
             <Text profile="foT_small" position="340px -234px" size="264px 20px" id="kpiSub1" text="sub line"/>
             <Bitmap profile="foShape" position="340px -254px" size="260px 3px" id="kpiTrack1"/>
             <Bitmap profile="foShape" position="340px -254px" size="260px 3px" id="kpiFill1"/>
+            <Button profile="foClick" position="320px -168px" size="300px 96px" id="kpiButton1" onClick="onClickKpi1"/>
             <Bitmap profile="foShape" position="633px -168px" size="300px 96px" id="kpiBg2"/>
             <Bitmap profile="foShape" position="633px -186px" size="4px 60px" id="kpiBar2"/>
             <Bitmap profile="foShape" position="893px -182px" size="24px 24px" id="kpiIcon2"/>
@@ -84,6 +85,7 @@
             <Text profile="foT_small" position="653px -234px" size="264px 20px" id="kpiSub2" text="sub line"/>
             <Bitmap profile="foShape" position="653px -254px" size="260px 3px" id="kpiTrack2"/>
             <Bitmap profile="foShape" position="653px -254px" size="260px 3px" id="kpiFill2"/>
+            <Button profile="foClick" position="633px -168px" size="300px 96px" id="kpiButton2" onClick="onClickKpi2"/>
             <Bitmap profile="foShape" position="946px -168px" size="300px 96px" id="kpiBg3"/>
             <Bitmap profile="foShape" position="946px -186px" size="4px 60px" id="kpiBar3"/>
             <Bitmap profile="foShape" position="1206px -182px" size="24px 24px" id="kpiIcon3"/>
@@ -92,6 +94,7 @@
             <Text profile="foT_small" position="966px -234px" size="264px 20px" id="kpiSub3" text="sub line"/>
             <Bitmap profile="foShape" position="966px -254px" size="260px 3px" id="kpiTrack3"/>
             <Bitmap profile="foShape" position="966px -254px" size="260px 3px" id="kpiFill3"/>
+            <Button profile="foClick" position="946px -168px" size="300px 96px" id="kpiButton3" onClick="onClickKpi3"/>
             <Bitmap profile="foShape" position="1259px -168px" size="300px 96px" id="kpiBg4"/>
             <Bitmap profile="foShape" position="1259px -186px" size="4px 60px" id="kpiBar4"/>
             <Bitmap profile="foShape" position="1519px -182px" size="24px 24px" id="kpiIcon4"/>
@@ -100,6 +103,7 @@
             <Text profile="foT_small" position="1279px -234px" size="264px 20px" id="kpiSub4" text="sub line"/>
             <Bitmap profile="foShape" position="1279px -254px" size="260px 3px" id="kpiTrack4"/>
             <Bitmap profile="foShape" position="1279px -254px" size="260px 3px" id="kpiFill4"/>
+            <Button profile="foClick" position="1259px -168px" size="300px 96px" id="kpiButton4" onClick="onClickKpi4"/>
             <Bitmap profile="foShape" position="1572px -168px" size="300px 96px" id="kpiBg5"/>
             <Bitmap profile="foShape" position="1572px -186px" size="4px 60px" id="kpiBar5"/>
             <Bitmap profile="foShape" position="1832px -182px" size="24px 24px" id="kpiIcon5"/>
@@ -108,6 +112,7 @@
             <Text profile="foT_small" position="1592px -234px" size="264px 20px" id="kpiSub5" text="sub line"/>
             <Bitmap profile="foShape" position="1592px -254px" size="260px 3px" id="kpiTrack5"/>
             <Bitmap profile="foShape" position="1592px -254px" size="260px 3px" id="kpiFill5"/>
+            <Button profile="foClick" position="1572px -168px" size="300px 96px" id="kpiButton5" onClick="onClickKpi5"/>
             <Bitmap profile="foShape" position="320px -280px" size="1012px 672px" id="tablePanel"/>
             <Text profile="foT_header" position="332px -292px" size="86px 28px" id="head1" text="Col 1"/>
             <Button profile="foClick" position="332px -288px" size="86px 36px" id="headButton1" onClick="onClickHeader1"/>
@@ -474,7 +479,7 @@
             <imageHighlightedColor value="0 0 0 0"/>
         </Profile>
         <Profile name="foNavItem" extends="baseReference" with="anchorTopStretchingX">
-            <height value="46px"/>
+            <height value="42px"/>
             <imageColor value="0 0 0 0"/>
             <imageSelectedColor value="0 0 0 0"/>
             <imageFocusedColor value="0 0 0 0"/>

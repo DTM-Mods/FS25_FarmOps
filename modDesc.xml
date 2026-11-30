@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="116" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
     <author>DTM Mods, Fennell</author>
-    <version>1.2.0.0</version>
+    <version>1.3.0.0</version>
     <title>
         <en>FarmOps</en>
     </title>
@@ -24,23 +24,22 @@ Modules:
 - Contracts: available contracts ranked by profit per hour, running and finished ones with their net result, the contract board
 - Economy: balance with a cash-flow forecast, income and expenses, month by month history, profitability per area, budgets, loan, farm value
 - Market: best prices and where to sell, a sell advisor (where and when), your stock's value, price history and comparison, special demands
+- Advisor: the margin per hectare of every crop (feeding the crop suggestions), farmland for sale ranked by payback, loan advice, price alerts at your target price
+- Reports: a morning briefing each in-game day, the year in review against last year, a farm health score with tips, a field map by yield, profit or idle days, a field ranking
 - Multiplayer: players, farms, a shared task board, activity, roles and permissions, a server overview for admins
 - Settings: ten themes and accent colours, HUD, notifications, menu, language, the savegame's game settings, active mods, every module's settings
 
 HUD: balance, the most urgent alert, the field you stand on, what your machine is doing and the nearest field that needs work.
 Precision Farming: soil type, pH and nitrogen show in the field list, field details, the map and the HUD when the DLC is active.
-Multiplayer: supported. The crop plan, task board, map pins, treatment plan, reminders, goals, budgets and field areas belong to the farm and are saved by the server; only the farm's own players (or an admin) can change them. The server also keeps the farm's money, harvest, machine and stock logs, so every player of the farm sees the same history.
+Multiplayer: supported. The crop plan, task board, map pins, treatment plan, reminders, goals, budgets, price alerts and field areas belong to the farm and are saved by the server; only the farm's own players (or an admin) can change them. The server also keeps the farm's money, harvest, machine and stock logs, so every player of the farm sees the same history.
+
+Changelog 1.3.0.0:
+- New module Advisor: crop margins per hectare, land deals ranked by payback, loan advice, price alerts
+- New module Reports: morning briefing, year in review, farm health score with tips, field map, field ranking
+- Crop suggestions rank by margin per hectare; Home shows the farm health; summary tiles can open their tab
 
 Changelog 1.2.0.0:
-- 25 more languages, 27 in all (new translations: corrections are welcome on GitHub)
-
-Changelog 1.1.0.0:
-- 39 new tabs, 105 in all: Home statistics, goals and search; Map objects and field areas; Calendar year, reminders and weather; field harvest analysis; treatment plan, done work, rules and inputs; crop plan calendar, reasons and settings; animal productivity, history and feed planner; production chains and analysis; storage tanks, history and forecast; machine availability, location and history; contracts by profit per hour and the contract board; economy history, profitability and budgets; sell advisor and price comparison; multiplayer roles and admin; game, integrations and module settings
-- Field areas: merge fields, cut out areas, draw your own fields, notes and labels on the map
-- Server logs: money, harvests, machines, animals, productions and stock are recorded by the server for the whole farm
-- Map: the legend also switches overlays and filters fields; Precision Farming layers and soil sampling; measure tool
-- HUD: what your machine is doing and the nearest field job
-- FarmOps's own language setting]]></en>
+- 25 more languages, 27 in all (new translations: corrections are welcome on GitHub)]]></en>
         <de><![CDATA[Beschreibung: Ein Fenster für den ganzen Hof. Felder und ihre nächsten Arbeiten, ein Fünf-Jahres-Anbauplan, der Anbaukalender, Tiere, Produktionen, Lager, Maschinen, Aufträge, Geld und Preise, mit Karte und kleinem HUD.
 Tastenkombinationen: Alt+C öffnet und schließt das FarmOps-Fenster. Controller: standardmäßig keine Belegung, unter Einstellungen > Steuerung festlegen ("FarmOps").
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -59,23 +58,22 @@ Module:
 - Aufträge: verfügbare Aufträge nach Gewinn pro Stunde, laufende und erledigte mit ihrem Ergebnis, die Auftragstafel
 - Finanzen: Kontostand mit Liquiditätsprognose, Einnahmen und Ausgaben, Verlauf Monat für Monat, Rentabilität je Bereich, Budgets, Kredit, Hofwert
 - Markt: beste Preise und wo verkaufen, ein Verkaufsberater (wo und wann), Wert deiner Bestände, Preisverlauf und Vergleich, Sonderbedarf
+- Berater: die Marge pro Hektar jeder Frucht (für die Anbauvorschläge), Grundstücke zum Verkauf nach Amortisation, Kreditberatung, Preisalarme bei deinem Zielpreis
+- Berichte: ein Morgenbericht an jedem Spieltag, der Jahresrückblick im Vergleich zum Vorjahr, ein Hof-Gesundheitswert mit Tipps, eine Feldkarte nach Ertrag, Gewinn oder Ruhetagen, eine Feld-Rangliste
 - Mehrspieler: Spieler, Höfe, eine gemeinsame Aufgabentafel, Aktivität, Rollen und Rechte, eine Serverübersicht für Admins
 - Einstellungen: zehn Designs und Akzentfarben, HUD, Meldungen, Menü, Sprache, die Spieleinstellungen des Spielstands, aktive Mods, die Einstellungen jedes Moduls
 
 HUD: Kontostand, die dringendste Meldung, das Feld unter dir, was deine Maschine gerade macht und das nächste Feld, das Arbeit braucht.
 Precision Farming: Bodenart, pH-Wert und Stickstoff erscheinen in der Feldliste, den Felddetails, auf der Karte und im HUD, wenn das DLC aktiv ist.
-Mehrspieler: unterstützt. Anbauplan, Aufgabentafel, Kartenmarkierungen, Arbeitsplan, Erinnerungen, Ziele, Budgets und Feldflächen gehören dem Hof und werden vom Server gespeichert; ändern können sie nur die Spieler des Hofs (oder ein Admin). Der Server führt auch die Protokolle des Hofs zu Geld, Ernten, Maschinen und Beständen, so sieht jeder Spieler des Hofs denselben Verlauf.
+Mehrspieler: unterstützt. Anbauplan, Aufgabentafel, Kartenmarkierungen, Arbeitsplan, Erinnerungen, Ziele, Budgets, Preisalarme und Feldflächen gehören dem Hof und werden vom Server gespeichert; ändern können sie nur die Spieler des Hofs (oder ein Admin). Der Server führt auch die Protokolle des Hofs zu Geld, Ernten, Maschinen und Beständen, so sieht jeder Spieler des Hofs denselben Verlauf.
+
+Changelog 1.3.0.0:
+- Neues Modul Berater: Fruchtmargen pro Hektar, Grundstücke nach Amortisation, Kreditberatung, Preisalarme
+- Neues Modul Berichte: Morgenbericht, Jahresrückblick, Hof-Gesundheitswert mit Tipps, Feldkarte, Feld-Rangliste
+- Anbauvorschläge nach Marge pro Hektar; Start zeigt die Hof-Gesundheit; Kacheln öffnen ihren Reiter
 
 Changelog 1.2.0.0:
-- 25 weitere Sprachen, 27 insgesamt (neue Übersetzungen: Korrekturen sind auf GitHub willkommen)
-
-Changelog 1.1.0.0:
-- 39 neue Reiter, 105 insgesamt: Start Statistik, Ziele und Suche; Karte Objekte und Flächen; Kalender Jahr, Erinnerungen und Wetter; Ernteanalyse der Felder; Arbeitsplan, erledigte Arbeit, Regeln und Betriebsmittel; Plankalender, Begründungen und Einstellungen des Anbauplans; Produktivität, Verlauf und Futterplaner der Tiere; Ketten und Auswertung der Produktion; Tanks, Verlauf und Prognose im Lager; Verfügbarkeit, Standort und Verlauf der Maschinen; Aufträge nach Stundenlohn und die Auftragstafel; Verlauf, Rentabilität und Budgets der Finanzen; Verkaufsberater und Preisvergleich; Rollen und Admin im Mehrspieler; Spiel, Integrationen und Moduleinstellungen
-- Feldflächen: Felder zusammenlegen, Bereiche ausschneiden, eigene Felder zeichnen, Notizen und Beschriftungen auf der Karte
-- Server-Protokolle: Geld, Ernten, Maschinen, Tiere, Produktionen und Bestände zeichnet der Server für den ganzen Hof auf
-- Karte: die Legende schaltet auch Overlays und filtert Felder; Precision-Farming-Ebenen und Bodenproben; Messwerkzeug
-- HUD: was deine Maschine gerade macht und die nächste Feldarbeit
-- Eigene Spracheinstellung für FarmOps]]></de>
+- 25 weitere Sprachen, 27 insgesamt (neue Übersetzungen: Korrekturen sind auf GitHub willkommen)]]></de>
         <fr><![CDATA[Description : une seule fenêtre pour gérer toute la ferme. Les champs et leurs prochains travaux, un assolement sur cinq ans, le calendrier cultural, les animaux, les productions, le stockage, les machines, les contrats, l'argent et les prix, avec une carte et un petit HUD.
 Raccourcis : Alt+C ouvre et ferme la fenêtre FarmOps. Manette : aucune touche par défaut, à définir dans Paramètres > Commandes (« FarmOps »).
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -94,23 +92,22 @@ Modules :
 - Contrats : contrats disponibles classés par bénéfice par heure, contrats en cours et terminés avec leur résultat net, le tableau des contrats
 - Économie : solde avec prévision de trésorerie, recettes et dépenses, historique mois par mois, rentabilité par domaine, budgets, prêt, valeur de la ferme
 - Marché : meilleurs prix et où vendre, un conseiller de vente (où et quand), la valeur de votre stock, historique et comparaison des prix, demandes spéciales
+- Conseiller : la marge par hectare de chaque culture (qui alimente les suggestions de cultures), les parcelles à vendre classées par amortissement, des conseils de prêt, des alertes de prix à votre prix cible
+- Rapports : un bulletin du matin chaque jour de jeu, le bilan de l'année comparé à l'année précédente, un score de santé de la ferme avec des conseils, une carte des champs par rendement, bénéfice ou jours sans travail, un classement des champs
 - Multijoueur : joueurs, fermes, un tableau des tâches partagé, activité, rôles et permissions, un aperçu du serveur pour les admins
 - Paramètres : dix thèmes et couleurs d'accent, HUD, notifications, menu, langue, les paramètres de jeu de la partie, les mods actifs, les paramètres de chaque module
 
 HUD : solde, l'alerte la plus urgente, le champ sur lequel vous êtes, ce que fait votre machine et le champ le plus proche qui a besoin d'un travail.
 Precision Farming : type de sol, pH et azote s'affichent dans la liste des champs, les détails du champ, la carte et le HUD quand le DLC est actif.
-Multijoueur : pris en charge. L'assolement, le tableau des tâches, les repères de carte, le plan de traitement, les rappels, les objectifs, les budgets et les surfaces des champs appartiennent à la ferme et sont enregistrés par le serveur ; seuls les joueurs de la ferme (ou un admin) peuvent les modifier. Le serveur conserve aussi les journaux d'argent, de récoltes, de machines et de stock de la ferme, pour que chaque joueur de la ferme voie le même historique.
+Multijoueur : pris en charge. L'assolement, le tableau des tâches, les repères de carte, le plan de traitement, les rappels, les objectifs, les budgets, les alertes de prix et les surfaces des champs appartiennent à la ferme et sont enregistrés par le serveur ; seuls les joueurs de la ferme (ou un admin) peuvent les modifier. Le serveur conserve aussi les journaux d'argent, de récoltes, de machines et de stock de la ferme, pour que chaque joueur de la ferme voie le même historique.
+
+Changelog 1.3.0.0:
+- Nouveau module Conseiller : marges brutes par hectare, achats de terres classés par amortissement, conseils de prêt, alertes de prix
+- Nouveau module Rapports : bulletin du matin, bilan de l'année, score de santé de la ferme avec conseils, carte des champs, classement des champs
+- Les suggestions de cultures sont classées par marge par hectare ; Accueil affiche la santé de la ferme ; les tuiles de résumé peuvent ouvrir leur onglet
 
 Changelog 1.2.0.0:
-- 25 langues de plus, 27 au total (nouvelles traductions : les corrections sont les bienvenues sur GitHub)
-
-Changelog 1.1.0.0:
-- 39 nouveaux onglets, 105 au total : statistiques, objectifs et recherche dans Accueil ; objets et surfaces des champs dans Carte ; année, rappels et météo dans Calendrier ; analyse des récoltes des champs ; plan de traitement, travaux faits, règles et intrants ; calendrier, raisons et réglages de l'assolement ; productivité, historique et planificateur d'alimentation des animaux ; chaînes et analyse de production ; cuves, historique et prévisions du stockage ; disponibilité, position et historique des machines ; contrats par bénéfice par heure et tableau des contrats ; historique, rentabilité et budgets de l'économie ; conseiller de vente et comparaison des prix ; rôles et admin en multijoueur ; paramètres du jeu, intégrations et paramètres des modules
-- Surfaces des champs : fusionner des champs, exclure des zones, dessiner vos propres champs, notes et étiquettes sur la carte
-- Journaux du serveur : l'argent, les récoltes, les machines, les animaux, les productions et le stock sont enregistrés par le serveur pour toute la ferme
-- Carte : la légende bascule aussi les calques et filtre les champs ; couches Precision Farming et échantillonnage du sol ; outil de mesure
-- HUD : ce que fait votre machine et le travail le plus proche
-- Réglage de langue propre à FarmOps]]></fr>
+- 25 langues de plus, 27 au total (nouvelles traductions : les corrections sont les bienvenues sur GitHub)]]></fr>
         <fc><![CDATA[Description : une seule fenêtre pour gérer toute la ferme. Les champs et leurs prochains travaux, un assolement sur cinq ans, le calendrier cultural, les animaux, les productions, l'entreposage, les machines, les contrats, l'argent et les prix, avec une carte et un petit HUD.
 Raccourcis : Alt+C ouvre et ferme la fenêtre FarmOps. Manette : aucune touche par défaut, à définir dans Paramètres > Commandes (« FarmOps »).
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -129,23 +126,22 @@ Modules :
 - Contrats : contrats disponibles classés par bénéfice par heure, contrats en cours et terminés avec leur résultat net, le tableau des contrats
 - Économie : solde avec prévision de trésorerie, revenus et dépenses, historique mois par mois, rentabilité par domaine, budgets, prêt, valeur de la ferme
 - Marché : meilleurs prix et où vendre, un conseiller de vente (où et quand), la valeur de votre inventaire, historique et comparaison des prix, demandes spéciales
+- Conseiller : la marge par hectare de chaque culture (qui alimente les suggestions de cultures), les parcelles à vendre classées par amortissement, des conseils de prêt, des alertes de prix à votre prix cible
+- Rapports : un bulletin du matin chaque jour de jeu, le bilan de l'année comparé à l'année précédente, un pointage de santé de la ferme avec des conseils, une carte des champs par rendement, bénéfice ou jours sans travail, un classement des champs
 - Multijoueur : joueurs, fermes, un tableau des tâches partagé, activité, rôles et permissions, un aperçu du serveur pour les admins
 - Paramètres : dix thèmes et couleurs d'accent, HUD, notifications, menu, langue, les paramètres de jeu de la partie, les mods actifs, les paramètres de chaque module
 
 HUD : solde, l'alerte la plus urgente, le champ sur lequel vous êtes, ce que fait votre machine et le champ le plus proche qui a besoin d'un travail.
 Precision Farming : type de sol, pH et azote s'affichent dans la liste des champs, les détails du champ, la carte et le HUD quand le DLC est actif.
-Multijoueur : pris en charge. L'assolement, le tableau des tâches, les repères de carte, le plan de traitement, les rappels, les objectifs, les budgets et les surfaces des champs appartiennent à la ferme et sont enregistrés par le serveur ; seuls les joueurs de la ferme (ou un admin) peuvent les modifier. Le serveur conserve aussi les journaux d'argent, de récoltes, de machines et d'inventaire de la ferme, pour que chaque joueur de la ferme voie le même historique.
+Multijoueur : pris en charge. L'assolement, le tableau des tâches, les repères de carte, le plan de traitement, les rappels, les objectifs, les budgets, les alertes de prix et les surfaces des champs appartiennent à la ferme et sont enregistrés par le serveur ; seuls les joueurs de la ferme (ou un admin) peuvent les modifier. Le serveur conserve aussi les journaux d'argent, de récoltes, de machines et d'inventaire de la ferme, pour que chaque joueur de la ferme voie le même historique.
+
+Changelog 1.3.0.0:
+- Nouveau module Conseiller : marges brutes par hectare, achats de terres classés par amortissement, conseils de prêt, alertes de prix
+- Nouveau module Rapports : bulletin du matin, bilan de l'année, pointage de santé de la ferme avec conseils, carte des champs, classement des champs
+- Les suggestions de cultures sont classées par marge par hectare ; Accueil affiche la santé de la ferme ; les tuiles de résumé peuvent ouvrir leur onglet
 
 Changelog 1.2.0.0:
-- 25 langues de plus, 27 au total (nouvelles traductions : les corrections sont les bienvenues sur GitHub)
-
-Changelog 1.1.0.0:
-- 39 nouveaux onglets, 105 au total : statistiques, objectifs et recherche dans Accueil ; objets et surfaces des champs dans Carte ; année, rappels et météo dans Calendrier ; analyse des récoltes des champs ; plan de traitement, travaux faits, règles et intrants ; calendrier, raisons et paramètres de l'assolement ; productivité, historique et planificateur d'alimentation des animaux ; chaînes et analyse de production ; cuves, historique et prévisions de l'entreposage ; disponibilité, position et historique des machines ; contrats par bénéfice par heure et tableau des contrats ; historique, rentabilité et budgets de l'économie ; conseiller de vente et comparaison des prix ; rôles et admin en multijoueur ; paramètres du jeu, intégrations et paramètres des modules
-- Surfaces des champs : fusionner des champs, exclure des zones, dessiner vos propres champs, notes et étiquettes sur la carte
-- Journaux du serveur : l'argent, les récoltes, les machines, les animaux, les productions et l'inventaire sont enregistrés par le serveur pour toute la ferme
-- Carte : la légende bascule aussi les calques et filtre les champs ; couches Precision Farming et échantillonnage du sol ; outil de mesure
-- HUD : ce que fait votre machine et le travail le plus proche
-- Paramètre de langue propre à FarmOps]]></fc>
+- 25 langues de plus, 27 au total (nouvelles traductions : les corrections sont les bienvenues sur GitHub)]]></fc>
         <es><![CDATA[Descripción: Una sola ventana para gestionar toda la granja. Los campos y sus próximas labores, un plan de cultivos a cinco años, el calendario de cultivos, animales, producciones, almacén, máquinas, contratos, dinero y precios, con un mapa y un pequeño HUD.
 Teclas: Alt+C abre y cierra la ventana de FarmOps. Mando: ninguna por defecto, asígnala en Ajustes > Controles ("FarmOps").
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -164,23 +160,22 @@ Módulos:
 - Contratos: contratos disponibles ordenados por beneficio por hora, los activos y terminados con su resultado neto, el tablón de contratos
 - Economía: saldo con previsión de flujo de caja, ingresos y gastos, historial mes a mes, rentabilidad por área, presupuestos, préstamo, valor de la granja
 - Mercado: mejores precios y dónde vender, un asesor de ventas (dónde y cuándo), el valor de tus existencias, historial y comparación de precios, demandas especiales
+- Asesor: el margen por hectárea de cada cultivo (base de las sugerencias de cultivo), terrenos en venta ordenados por amortización, consejos sobre el préstamo, avisos de precio a tu precio objetivo
+- Informes: un resumen matutino cada día de juego, el balance del año frente al año anterior, una puntuación de salud de la granja con consejos, un mapa de campos por rendimiento, beneficio o días sin labores, un ranking de campos
 - Multijugador: jugadores, granjas, un tablón de tareas compartido, actividad, roles y permisos, un resumen del servidor para administradores
 - Ajustes: diez temas y colores de acento, HUD, notificaciones, menú, idioma, los ajustes de juego de la partida, mods activos, los ajustes de cada módulo
 
 HUD: saldo, el aviso más urgente, el campo en el que estás, lo que está haciendo tu máquina y el campo más cercano que necesita trabajo.
 Precision Farming: el tipo de suelo, el pH y el nitrógeno aparecen en la lista de campos, los detalles del campo, el mapa y el HUD cuando el DLC está activo.
-Multijugador: compatible. El plan de cultivos, el tablón de tareas, los marcadores del mapa, el plan de tratamientos, los recordatorios, los objetivos, los presupuestos y las zonas de campo pertenecen a la granja y los guarda el servidor; solo los jugadores de la granja (o un administrador) pueden cambiarlos. El servidor también guarda los registros de dinero, cosechas, máquinas y existencias de la granja, así que todos los jugadores de la granja ven el mismo historial.
+Multijugador: compatible. El plan de cultivos, el tablón de tareas, los marcadores del mapa, el plan de tratamientos, los recordatorios, los objetivos, los presupuestos, los avisos de precio y las zonas de campo pertenecen a la granja y los guarda el servidor; solo los jugadores de la granja (o un administrador) pueden cambiarlos. El servidor también guarda los registros de dinero, cosechas, máquinas y existencias de la granja, así que todos los jugadores de la granja ven el mismo historial.
+
+Changelog 1.3.0.0:
+- Nuevo módulo Asesor: márgenes de cultivo por hectárea, ofertas de terreno ordenadas por amortización, consejos sobre el préstamo, avisos de precio
+- Nuevo módulo Informes: resumen matutino, balance del año, puntuación de salud de la granja con consejos, mapa de campos, ranking de campos
+- Las sugerencias de cultivo se ordenan por margen por hectárea; Inicio muestra la salud de la granja; las fichas de resumen pueden abrir su pestaña
 
 Changelog 1.2.0.0:
-- 25 idiomas más, 27 en total (traducciones nuevas: las correcciones son bienvenidas en GitHub)
-
-Changelog 1.1.0.0:
-- 39 pestañas nuevas, 105 en total: estadísticas, objetivos y búsqueda en Inicio; objetos y zonas de campo en el Mapa; año, recordatorios y tiempo en el Calendario; análisis de cosecha de los campos; plan de tratamientos, labores hechas, reglas e insumos; calendario, motivos y ajustes del plan de cultivos; productividad, historial y planificador de alimento de los animales; cadenas y análisis de producción; depósitos, historial y previsión del almacén; disponibilidad, ubicación e historial de las máquinas; contratos por beneficio por hora y el tablón de contratos; historial, rentabilidad y presupuestos de la economía; asesor de ventas y comparación de precios; roles y administración en multijugador; ajustes de juego, integraciones y módulos
-- Zonas de campo: une campos, recorta zonas, dibuja tus propios campos, notas y etiquetas en el mapa
-- Registros del servidor: el servidor registra el dinero, las cosechas, las máquinas, los animales, las producciones y las existencias de toda la granja
-- Mapa: la leyenda también activa capas y filtra campos; capas de Precision Farming y muestreo del suelo; herramienta de medición
-- HUD: lo que está haciendo tu máquina y la labor de campo más cercana
-- Ajuste de idioma propio de FarmOps]]></es>
+- 25 idiomas más, 27 en total (traducciones nuevas: las correcciones son bienvenidas en GitHub)]]></es>
         <ea><![CDATA[Descripción: Una sola ventana para gestionar toda la granja. Los campos y sus próximas labores, un plan de cultivos a cinco años, el calendario de cultivos, animales, producciones, almacén, máquinas, contratos, dinero y precios, con un mapa y un pequeño HUD.
 Teclas: Alt+C abre y cierra la ventana de FarmOps. Control: ninguna por defecto, asígnala en Ajustes > Controles ("FarmOps").
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -199,23 +194,22 @@ Módulos:
 - Contratos: contratos disponibles ordenados por beneficio por hora, los activos y terminados con su resultado neto, el tablero de contratos
 - Economía: saldo con previsión de flujo de caja, ingresos y gastos, historial mes a mes, rentabilidad por área, presupuestos, préstamo, valor de la granja
 - Mercado: mejores precios y dónde vender, un asesor de ventas (dónde y cuándo), el valor de tus existencias, historial y comparación de precios, demandas especiales
+- Asesor: el margen por hectárea de cada cultivo (base de las sugerencias de cultivo), terrenos en venta ordenados por amortización, consejos sobre el préstamo, avisos de precio a tu precio objetivo
+- Reportes: un resumen matutino cada día de juego, el balance del año frente al año anterior, una puntuación de salud de la granja con consejos, un mapa de campos por rendimiento, beneficio o días sin labores, un ranking de campos
 - Multijugador: jugadores, granjas, un tablero de tareas compartido, actividad, roles y permisos, un resumen del servidor para administradores
 - Ajustes: diez temas y colores de acento, HUD, notificaciones, menú, idioma, los ajustes de juego de la partida, mods activos, los ajustes de cada módulo
 
 HUD: saldo, el aviso más urgente, el campo en el que estás, lo que está haciendo tu máquina y el campo más cercano que necesita trabajo.
 Precision Farming: el tipo de suelo, el pH y el nitrógeno aparecen en la lista de campos, los detalles del campo, el mapa y el HUD cuando el DLC está activo.
-Multijugador: compatible. El plan de cultivos, el tablero de tareas, los marcadores del mapa, el plan de tratamientos, los recordatorios, los objetivos, los presupuestos y las zonas de campo pertenecen a la granja y los guarda el servidor; solo los jugadores de la granja (o un administrador) pueden cambiarlos. El servidor también guarda los registros de dinero, cosechas, máquinas y existencias de la granja, así que todos los jugadores de la granja ven el mismo historial.
+Multijugador: compatible. El plan de cultivos, el tablero de tareas, los marcadores del mapa, el plan de tratamientos, los recordatorios, los objetivos, los presupuestos, los avisos de precio y las zonas de campo pertenecen a la granja y los guarda el servidor; solo los jugadores de la granja (o un administrador) pueden cambiarlos. El servidor también guarda los registros de dinero, cosechas, máquinas y existencias de la granja, así que todos los jugadores de la granja ven el mismo historial.
+
+Changelog 1.3.0.0:
+- Nuevo módulo Asesor: márgenes de cultivo por hectárea, ofertas de terreno ordenadas por amortización, consejos sobre el préstamo, avisos de precio
+- Nuevo módulo Reportes: resumen matutino, balance del año, puntuación de salud de la granja con consejos, mapa de campos, ranking de campos
+- Las sugerencias de cultivo se ordenan por margen por hectárea; Inicio muestra la salud de la granja; las fichas de resumen pueden abrir su pestaña
 
 Changelog 1.2.0.0:
-- 25 idiomas más, 27 en total (traducciones nuevas: las correcciones son bienvenidas en GitHub)
-
-Changelog 1.1.0.0:
-- 39 pestañas nuevas, 105 en total: estadísticas, objetivos y búsqueda en Inicio; objetos y zonas de campo en el Mapa; año, recordatorios y tiempo en el Calendario; análisis de cosecha de los campos; plan de tratamientos, labores hechas, reglas e insumos; calendario, motivos y ajustes del plan de cultivos; productividad, historial y planificador de alimento de los animales; cadenas y análisis de producción; tanques, historial y previsión del almacén; disponibilidad, ubicación e historial de las máquinas; contratos por beneficio por hora y el tablero de contratos; historial, rentabilidad y presupuestos de la economía; asesor de ventas y comparación de precios; roles y administración en multijugador; ajustes de juego, integraciones y módulos
-- Zonas de campo: une campos, recorta zonas, dibuja tus propios campos, notas y etiquetas en el mapa
-- Registros del servidor: el servidor registra el dinero, las cosechas, las máquinas, los animales, las producciones y las existencias de toda la granja
-- Mapa: la leyenda también activa capas y filtra campos; capas de Precision Farming y muestreo del suelo; herramienta de medición
-- HUD: lo que está haciendo tu máquina y la labor de campo más cercana
-- Ajuste de idioma propio de FarmOps]]></ea>
+- 25 idiomas más, 27 en total (traducciones nuevas: las correcciones son bienvenidas en GitHub)]]></ea>
         <it><![CDATA[Descrizione: una sola finestra per gestire tutta la fattoria. Campi e i loro prossimi lavori, un piano colture a cinque anni, il calendario colture, animali, produzioni, deposito, macchine, contratti, denaro e prezzi, con una mappa e un piccolo HUD.
 Tasti: Alt+C apre e chiude la finestra di FarmOps. Controller: nessun tasto predefinito, impostalo in Impostazioni > Comandi ("FarmOps").
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -234,23 +228,22 @@ Moduli:
 - Contratti: contratti disponibili classificati per profitto all'ora, quelli in corso e conclusi con il loro risultato netto, la bacheca dei contratti
 - Economia: saldo con previsione di cassa, entrate e uscite, storico mese per mese, redditività per settore, budget, prestito, valore della fattoria
 - Mercato: prezzi migliori e dove vendere, un consulente di vendita (dove e quando), il valore delle tue scorte, storico e confronto dei prezzi, domande speciali
+- Consulente: il margine per ettaro di ogni coltura (alla base dei suggerimenti colture), terreni in vendita classificati per tempo di rientro, consigli sul prestito, avvisi quando un prezzo raggiunge la tua soglia
+- Rapporti: un riepilogo del mattino ogni giorno di gioco, il bilancio dell'anno a confronto con l'anno scorso, un punteggio di salute della fattoria con consigli, una mappa dei campi per resa, profitto o giorni di inattività, una classifica dei campi
 - Multigiocatore: giocatori, fattorie, una bacheca compiti condivisa, attività, ruoli e permessi, una panoramica del server per gli admin
 - Impostazioni: dieci temi e colori d'accento, HUD, notifiche, menu, lingua, le impostazioni di gioco del salvataggio, mod attive, le impostazioni di ogni modulo
 
 HUD: saldo, l'avviso più urgente, il campo su cui ti trovi, cosa sta facendo la tua macchina e il campo più vicino che ha bisogno di lavoro.
 Precision Farming: tipo di suolo, pH e azoto compaiono nell'elenco dei campi, nei dettagli del campo, sulla mappa e nell'HUD quando il DLC è attivo.
-Multigiocatore: supportato. Piano colture, bacheca compiti, segnaposto, piano trattamenti, promemoria, obiettivi, budget e aree dei campi appartengono alla fattoria e vengono salvati dal server; solo i giocatori della fattoria (o un admin) possono modificarli. Il server tiene anche i registri di denaro, raccolti, macchine e scorte della fattoria, così ogni giocatore della fattoria vede lo stesso storico.
+Multigiocatore: supportato. Piano colture, bacheca compiti, segnaposto, piano trattamenti, promemoria, obiettivi, budget, avvisi prezzo e aree dei campi appartengono alla fattoria e vengono salvati dal server; solo i giocatori della fattoria (o un admin) possono modificarli. Il server tiene anche i registri di denaro, raccolti, macchine e scorte della fattoria, così ogni giocatore della fattoria vede lo stesso storico.
+
+Changelog 1.3.0.0:
+- Nuovo modulo Consulente: margini delle colture per ettaro, affari terreni classificati per rientro, consigli sul prestito, avvisi prezzo
+- Nuovo modulo Rapporti: riepilogo del mattino, bilancio dell'anno, punteggio di salute della fattoria con consigli, mappa dei campi, classifica dei campi
+- I suggerimenti colture sono classificati per margine per ettaro; Home mostra la salute della fattoria; i riquadri di riepilogo possono aprire la loro scheda
 
 Changelog 1.2.0.0:
-- 25 lingue in più, 27 in tutto (traduzioni nuove: le correzioni sono benvenute su GitHub)
-
-Changelog 1.1.0.0:
-- 39 nuove schede, 105 in tutto: statistiche, obiettivi e ricerca in Home; oggetti e aree dei campi nella Mappa; anno, promemoria e meteo nel Calendario; analisi dei raccolti dei campi; piano trattamenti, lavori fatti, regole e materiali; calendario, motivi e impostazioni del piano colture; produttività, storico e piano razioni degli animali; filiere e analisi della produzione; serbatoi, storico e previsione del deposito; disponibilità, posizione e storico delle macchine; contratti per profitto all'ora e la bacheca dei contratti; storico, redditività e budget dell'economia; consulente di vendita e confronto prezzi; ruoli e admin del multigiocatore; impostazioni di gioco, integrazioni e impostazioni dei moduli
-- Aree dei campi: unisci campi, ritaglia aree, disegna campi tuoi, note ed etichette sulla mappa
-- Registri del server: denaro, raccolti, macchine, animali, produzioni e scorte vengono registrati dal server per tutta la fattoria
-- Mappa: la legenda attiva anche le sovrapposizioni e filtra i campi; livelli di Precision Farming e campionamento del suolo; strumento di misura
-- HUD: cosa sta facendo la tua macchina e il lavoro più vicino su un campo
-- Impostazione della lingua propria di FarmOps]]></it>
+- 25 lingue in più, 27 in tutto (traduzioni nuove: le correzioni sono benvenute su GitHub)]]></it>
         <pt><![CDATA[Descrição: Uma janela para gerir toda a quinta. Campos e os seus próximos trabalhos, um plano de culturas a cinco anos, o calendário de culturas, animais, produções, armazenamento, máquinas, contratos, dinheiro e preços, com um mapa e um pequeno HUD.
 Atalhos: Alt+C abre e fecha a janela do FarmOps. Comando: nenhum por predefinição, defina-o em Definições > Controlos ("FarmOps").
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -269,23 +262,22 @@ Módulos:
 - Contratos: contratos disponíveis ordenados por lucro por hora, os em curso e os terminados com o resultado líquido, o quadro de contratos
 - Economia: saldo com previsão de tesouraria, receitas e despesas, histórico mês a mês, rentabilidade por área, orçamentos, empréstimo, valor da quinta
 - Mercado: melhores preços e onde vender, um conselheiro de venda (onde e quando), o valor do seu stock, histórico e comparação de preços, procuras especiais
+- Conselheiro: a margem por hectare de cada cultura (que alimenta as sugestões de culturas), terrenos à venda ordenados pelo retorno, conselhos sobre o empréstimo, alertas de preço no seu preço-alvo
+- Relatórios: um boletim matinal em cada dia de jogo, o balanço do ano face ao ano passado, uma pontuação de saúde da quinta com dicas, um mapa de campos por rendimento, lucro ou dias parado, um ranking de campos
 - Multijogador: jogadores, quintas, um quadro de tarefas partilhado, atividade, funções e permissões, uma visão geral do servidor para admins
 - Definições: dez temas e cores de destaque, HUD, notificações, menu, idioma, as definições de jogo do jogo guardado, mods ativos, as definições de cada módulo
 
 HUD: saldo, o alerta mais urgente, o campo onde está, o que a sua máquina está a fazer e o campo mais próximo que precisa de trabalho.
 Precision Farming: o tipo de solo, o pH e o azoto aparecem na lista de campos, nos detalhes do campo, no mapa e no HUD quando o DLC está ativo.
-Multijogador: suportado. O plano de culturas, o quadro de tarefas, os marcadores do mapa, o plano de tratamentos, os lembretes, os objetivos, os orçamentos e as áreas de campo pertencem à quinta e são guardados pelo servidor; só os jogadores da própria quinta (ou um admin) os podem alterar. O servidor também guarda os registos de dinheiro, colheitas, máquinas e stock da quinta, para que todos os jogadores da quinta vejam o mesmo histórico.
+Multijogador: suportado. O plano de culturas, o quadro de tarefas, os marcadores do mapa, o plano de tratamentos, os lembretes, os objetivos, os orçamentos, os alertas de preço e as áreas de campo pertencem à quinta e são guardados pelo servidor; só os jogadores da própria quinta (ou um admin) os podem alterar. O servidor também guarda os registos de dinheiro, colheitas, máquinas e stock da quinta, para que todos os jogadores da quinta vejam o mesmo histórico.
+
+Changelog 1.3.0.0:
+- Novo módulo Conselheiro: margens das culturas por hectare, terrenos ordenados pelo retorno, conselhos sobre o empréstimo, alertas de preço
+- Novo módulo Relatórios: boletim matinal, balanço do ano, pontuação de saúde da quinta com dicas, mapa de campos, ranking de campos
+- As sugestões de culturas são ordenadas pela margem por hectare; o Início mostra a saúde da quinta; os cartões de resumo podem abrir o seu separador
 
 Changelog 1.2.0.0:
-- Mais 25 idiomas, 27 no total (traduções novas: correções são bem-vindas no GitHub)
-
-Changelog 1.1.0.0:
-- 39 separadores novos, 105 no total: estatísticas, objetivos e pesquisa no Início; objetos e áreas de campo no Mapa; ano, lembretes e meteorologia no Calendário; análise de colheitas dos campos; plano de tratamentos, trabalho feito, regras e insumos; calendário, razões e definições do plano de culturas; produtividade, histórico e planeador de ração dos animais; cadeias e análise de produção; tanques, histórico e previsão do armazenamento; disponibilidade, localização e histórico das máquinas; contratos por lucro por hora e o quadro de contratos; histórico, rentabilidade e orçamentos da economia; conselheiro de venda e comparação de preços; funções e admin do multijogador; definições de jogo, integrações e módulos
-- Áreas de campo: unir campos, recortar áreas, desenhar os seus próprios campos, notas e etiquetas no mapa
-- Registos do servidor: dinheiro, colheitas, máquinas, animais, produções e stock são registados pelo servidor para toda a quinta
-- Mapa: a legenda também alterna camadas e filtra campos; camadas do Precision Farming e amostragem de solo; ferramenta de medição
-- HUD: o que a sua máquina está a fazer e o trabalho de campo mais próximo
-- Definição de idioma própria do FarmOps]]></pt>
+- Mais 25 idiomas, 27 no total (traduções novas: correções são bem-vindas no GitHub)]]></pt>
         <br><![CDATA[Descrição: Uma janela para administrar a fazenda inteira. Campos e os próximos trabalhos deles, um plano de cultivo de cinco anos, o calendário agrícola, animais, produções, estoque, máquinas, contratos, dinheiro e preços, com um mapa e um pequeno HUD.
 Atalhos: Alt+C abre e fecha a janela do FarmOps. Controle: nenhum por padrão, defina em Configurações > Controles ("FarmOps").
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -304,23 +296,22 @@ Módulos:
 - Contratos: contratos disponíveis classificados por lucro por hora, os em andamento e os encerrados com o resultado líquido, o quadro de contratos
 - Economia: saldo com previsão de fluxo de caixa, receitas e despesas, histórico mês a mês, rentabilidade por área, orçamentos, empréstimo, valor da fazenda
 - Mercado: melhores preços e onde vender, um conselheiro de venda (onde e quando), o valor do seu estoque, histórico e comparação de preços, demandas especiais
+- Conselheiro: a margem por hectare de cada cultura (que alimenta as sugestões de culturas), terrenos à venda classificados pelo retorno, conselhos sobre o empréstimo, alertas de preço no seu preço-alvo
+- Relatórios: um boletim matinal a cada dia do jogo, o balanço do ano comparado ao ano passado, uma pontuação de saúde da fazenda com dicas, um mapa de campos por rendimento, lucro ou dias parado, um ranking de campos
 - Multijogador: jogadores, fazendas, um quadro de tarefas compartilhado, atividade, funções e permissões, uma visão geral do servidor para admins
 - Configurações: dez temas e cores de destaque, HUD, notificações, menu, idioma, as configurações do jogo salvo, mods ativos, as configurações de cada módulo
 
 HUD: saldo, o alerta mais urgente, o campo em que você está, o que a sua máquina está fazendo e o campo mais próximo que precisa de trabalho.
 Precision Farming: tipo de solo, pH e nitrogênio aparecem na lista de campos, nos detalhes do campo, no mapa e no HUD quando o DLC está ativo.
-Multijogador: suportado. O plano de cultivo, o quadro de tarefas, os marcadores do mapa, o plano de trabalho, os lembretes, as metas, os orçamentos e as áreas de campo pertencem à fazenda e são salvos pelo servidor; só os jogadores da própria fazenda (ou um admin) podem mudá-los. O servidor também guarda os registros de dinheiro, colheita, máquinas e estoque da fazenda, então todos os jogadores da fazenda veem o mesmo histórico.
+Multijogador: suportado. O plano de cultivo, o quadro de tarefas, os marcadores do mapa, o plano de trabalho, os lembretes, as metas, os orçamentos, os alertas de preço e as áreas de campo pertencem à fazenda e são salvos pelo servidor; só os jogadores da própria fazenda (ou um admin) podem mudá-los. O servidor também guarda os registros de dinheiro, colheita, máquinas e estoque da fazenda, então todos os jogadores da fazenda veem o mesmo histórico.
+
+Changelog 1.3.0.0:
+- Novo módulo Conselheiro: margens das culturas por hectare, terrenos classificados pelo retorno, conselhos sobre o empréstimo, alertas de preço
+- Novo módulo Relatórios: boletim matinal, balanço do ano, pontuação de saúde da fazenda com dicas, mapa de campos, ranking de campos
+- As sugestões de culturas são classificadas pela margem por hectare; o Início mostra a saúde da fazenda; os cartões de resumo podem abrir a aba deles
 
 Changelog 1.2.0.0:
-- 25 idiomas a mais, 27 no total (traduções novas: correções são bem-vindas no GitHub)
-
-Changelog 1.1.0.0:
-- 39 abas novas, 105 no total: estatísticas, metas e pesquisa em Início; objetos e áreas de campo no Mapa; ano, lembretes e clima no Calendário; análise de colheita dos campos; plano de trabalho, trabalhos concluídos, regras e insumos; calendário, motivos e configurações do plano de cultivo; produtividade, histórico e planejador de ração dos animais; cadeias e análise de produção; tanques, histórico e previsão do estoque; disponibilidade, localização e histórico das máquinas; contratos por lucro por hora e o quadro de contratos; histórico, rentabilidade e orçamentos da economia; conselheiro de venda e comparação de preços; funções e admin do multijogador; configurações do jogo, integrações e configurações dos módulos
-- Áreas de campo: unir campos, recortar áreas, desenhar seus próprios campos, notas e rótulos no mapa
-- Logs do servidor: dinheiro, colheitas, máquinas, animais, produções e estoque são registrados pelo servidor para a fazenda inteira
-- Mapa: a legenda também alterna camadas e filtra campos; camadas do Precision Farming e amostragem de solo; ferramenta de medição
-- HUD: o que a sua máquina está fazendo e o trabalho de campo mais próximo
-- Configuração de idioma própria do FarmOps]]></br>
+- 25 idiomas a mais, 27 no total (traduções novas: correções são bem-vindas no GitHub)]]></br>
         <nl><![CDATA[Beschrijving: Eén venster om de hele boerderij te runnen. Velden en hun volgende klussen, een bouwplan voor vijf jaar, de teeltkalender, dieren, producties, opslag, machines, contracten, geld en prijzen, met een kaart en een kleine HUD.
 Sneltoetsen: Alt+C opent en sluit het FarmOps-venster. Controller: standaard geen, stel hem in onder Instellingen > Besturing ("FarmOps").
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -339,23 +330,22 @@ Modules:
 - Contracten: beschikbare contracten gerangschikt naar winst per uur, lopende en afgeronde met hun nettoresultaat, het prikbord met contracten
 - Economie: saldo met een kasstroomprognose, inkomsten en uitgaven, historie per maand, rendement per onderdeel, budgetten, lening, waarde van de boerderij
 - Markt: beste prijzen en waar je verkoopt, een verkoopadvies (waar en wanneer), de waarde van je voorraad, prijshistorie en vergelijking, grote vraag
+- Adviseur: de marge per hectare van elk gewas (de basis voor de gewassuggesties), percelen te koop gerangschikt naar terugverdientijd, leningadvies, prijsalarmen op je doelprijs
+- Rapporten: elke speldag een ochtendbriefing, het jaaroverzicht tegenover vorig jaar, een boerderijscore met tips, een veldkaart naar opbrengst, winst of rustdagen, een veldranglijst
 - Multiplayer: spelers, boerderijen, een gedeeld takenbord, activiteit, rollen en rechten, een serveroverzicht voor admins
 - Instellingen: tien thema's en accentkleuren, HUD, meldingen, menu, taal, de spelinstellingen van de savegame, actieve mods, de instellingen van elke module
 
 HUD: saldo, de dringendste waarschuwing, het veld waarop je staat, wat je machine doet en het dichtstbijzijnde veld dat werk nodig heeft.
 Precision Farming: grondsoort, pH en stikstof verschijnen in de veldlijst, de velddetails, de kaart en de HUD als de DLC actief is.
-Multiplayer: ondersteund. Het bouwplan, takenbord, kaartmarkers, behandelplan, herinneringen, doelen, budgetten en veldgebieden horen bij de boerderij en worden door de server opgeslagen; alleen de eigen spelers van de boerderij (of een admin) kunnen ze wijzigen. De server houdt ook de logboeken van geld, oogst, machines en voorraad van de boerderij bij, zodat elke speler van de boerderij dezelfde historie ziet.
+Multiplayer: ondersteund. Het bouwplan, takenbord, kaartmarkers, behandelplan, herinneringen, doelen, budgetten, prijsalarmen en veldgebieden horen bij de boerderij en worden door de server opgeslagen; alleen de eigen spelers van de boerderij (of een admin) kunnen ze wijzigen. De server houdt ook de logboeken van geld, oogst, machines en voorraad van de boerderij bij, zodat elke speler van de boerderij dezelfde historie ziet.
+
+Changelog 1.3.0.0:
+- Nieuwe module Adviseur: gewasmarges per hectare, landaankopen gerangschikt naar terugverdientijd, leningadvies, prijsalarmen
+- Nieuwe module Rapporten: ochtendbriefing, jaaroverzicht, boerderijscore met tips, veldkaart, veldranglijst
+- Gewassuggesties rangschikken naar marge per hectare; Start toont de boerderijscore; overzichtstegels kunnen hun tabblad openen
 
 Changelog 1.2.0.0:
-- 25 extra talen, 27 in totaal (nieuwe vertalingen: correcties zijn welkom op GitHub)
-
-Changelog 1.1.0.0:
-- 39 nieuwe tabbladen, 105 in totaal: statistieken, doelen en zoeken in Start; objecten en veldgebieden op de Kaart; jaar, herinneringen en weer in de Kalender; oogstanalyse per veld; behandelplan, gedaan werk, regels en middelen; kalender, redenen en instellingen van het bouwplan; productiviteit, historie en voerplanner voor dieren; productieketens en analyse; tanks, historie en prognose van de opslag; beschikbaarheid, locatie en historie van machines; contracten naar winst per uur en het prikbord; historie, rendement en budgetten in de economie; verkoopadvies en prijsvergelijking; rollen en admin in multiplayer; instellingen voor spel, integraties en modules
-- Veldgebieden: velden samenvoegen, gebieden uitsnijden, je eigen velden tekenen, notities en labels op de kaart
-- Serverlogs: geld, oogsten, machines, dieren, producties en voorraad worden door de server voor de hele boerderij vastgelegd
-- Kaart: de legenda schakelt ook lagen en filtert velden; Precision Farming-lagen en bodembemonstering; meetfunctie
-- HUD: wat je machine doet en de dichtstbijzijnde veldklus
-- Eigen taalinstelling van FarmOps]]></nl>
+- 25 extra talen, 27 in totaal (nieuwe vertalingen: correcties zijn welkom op GitHub)]]></nl>
         <pl><![CDATA[Opis: Jedno okno do prowadzenia całego gospodarstwa. Pola i ich kolejne prace, pięcioletni plan upraw, kalendarz upraw, zwierzęta, produkcje, magazyny, maszyny, zlecenia, pieniądze i ceny, a do tego mapa i mały HUD.
 Skróty klawiszowe: Alt+C otwiera i zamyka okno FarmOps. Kontroler: domyślnie brak, ustaw go w Ustawienia > Sterowanie („FarmOps”).
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -374,23 +364,22 @@ Moduły:
 - Zlecenia: dostępne zlecenia uszeregowane wg zysku na godzinę, trwające i zakończone z wynikiem netto, tablica zleceń
 - Finanse: saldo z prognozą przepływów pieniężnych, dochody i wydatki, historia miesiąc po miesiącu, rentowność wg obszaru, budżety, kredyt, wartość gospodarstwa
 - Rynek: najlepsze ceny i gdzie sprzedawać, doradca sprzedaży (gdzie i kiedy), wartość Twoich zapasów, historia i porównanie cen, specjalny popyt
+- Doradca: marża na hektar każdej uprawy (zasila sugestie upraw), działki na sprzedaż uszeregowane wg okresu zwrotu, porady kredytowe, alerty cenowe przy Twojej cenie docelowej
+- Raporty: poranny raport każdego dnia w grze, podsumowanie roku w porównaniu z poprzednim, wskaźnik kondycji gospodarstwa ze wskazówkami, mapa pól wg plonu, zysku lub dni bez pracy, ranking pól
 - Multiplayer: gracze, gospodarstwa, wspólna tablica zadań, aktywność, role i uprawnienia, przegląd serwera dla adminów
 - Ustawienia: dziesięć motywów i kolorów akcentu, HUD, powiadomienia, menu, język, ustawienia gry z zapisu, aktywne mody, ustawienia każdego modułu
 
 HUD: saldo, najpilniejszy alert, pole, na którym stoisz, co robi Twoja maszyna i najbliższe pole wymagające pracy.
 Precision Farming: rodzaj gleby, pH i azot są widoczne na liście pól, w szczegółach pola, na mapie i w HUD, gdy DLC jest aktywne.
-Multiplayer: obsługiwany. Plan upraw, tablica zadań, pinezki na mapie, plan zabiegów, przypomnienia, cele, budżety i obszary pól należą do gospodarstwa i są zapisywane przez serwer; zmieniać je mogą tylko gracze tego gospodarstwa (lub admin). Serwer prowadzi też dzienniki pieniędzy, zbiorów, maszyn i zapasów gospodarstwa, więc każdy gracz gospodarstwa widzi tę samą historię.
+Multiplayer: obsługiwany. Plan upraw, tablica zadań, pinezki na mapie, plan zabiegów, przypomnienia, cele, budżety, alerty cenowe i obszary pól należą do gospodarstwa i są zapisywane przez serwer; zmieniać je mogą tylko gracze tego gospodarstwa (lub admin). Serwer prowadzi też dzienniki pieniędzy, zbiorów, maszyn i zapasów gospodarstwa, więc każdy gracz gospodarstwa widzi tę samą historię.
+
+Changelog 1.3.0.0:
+- Nowy moduł Doradca: marże upraw na hektar, oferty działek uszeregowane wg okresu zwrotu, porady kredytowe, alerty cenowe
+- Nowy moduł Raporty: poranny raport, podsumowanie roku, wskaźnik kondycji gospodarstwa ze wskazówkami, mapa pól, ranking pól
+- Sugestie upraw są szeregowane wg marży na hektar; Start pokazuje kondycję gospodarstwa; kafelki podsumowania mogą otwierać swoją kartę
 
 Changelog 1.2.0.0:
-- 25 nowych języków, łącznie 27 (nowe tłumaczenia: poprawki mile widziane na GitHubie)
-
-Changelog 1.1.0.0:
-- 39 nowych kart, łącznie 105: statystyki, cele i wyszukiwanie w Start; obiekty i obszary pól na Mapie; rok, przypomnienia i pogoda w Kalendarzu; analiza zbiorów pól; plan zabiegów, wykonane prace, reguły i środki; kalendarz, uzasadnienia i ustawienia planu upraw; produktywność, historia i planer paszy zwierząt; łańcuchy i analiza produkcji; zbiorniki, historia i prognoza magazynów; dostępność, położenie i historia maszyn; zlecenia wg zysku na godzinę i tablica zleceń; historia, rentowność i budżety finansów; doradca sprzedaży i porównanie cen; role i panel admina w multiplayerze; ustawienia gry, integracje i ustawienia modułów
-- Obszary pól: łączenie pól, wycinanie obszarów, rysowanie własnych pól, notatki i etykiety na mapie
-- Dzienniki serwera: pieniądze, zbiory, maszyny, zwierzęta, produkcje i zapasy są zapisywane przez serwer dla całego gospodarstwa
-- Mapa: legenda przełącza też nakładki i filtruje pola; warstwy Precision Farming i pobieranie próbek gleby; narzędzie pomiaru
-- HUD: co robi Twoja maszyna i najbliższa praca na polu
-- Własne ustawienie języka FarmOps]]></pl>
+- 25 nowych języków, łącznie 27 (nowe tłumaczenia: poprawki mile widziane na GitHubie)]]></pl>
         <cz><![CDATA[Popis: Jedno okno pro řízení celé farmy. Pole a jejich další práce, pětiletý osevní plán, kalendář plodin, zvířata, výroba, sklady, stroje, zakázky, peníze a ceny, s mapou a malým HUD.
 Klávesy: Alt+C otevírá a zavírá okno FarmOps. Ovladač: ve výchozím stavu bez přiřazení, nastavte ho v Nastavení > Ovládání („FarmOps“).
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -409,23 +398,22 @@ Moduly:
 - Zakázky: dostupné zakázky seřazené podle zisku za hodinu, probíhající a dokončené s čistým výsledkem, nástěnka zakázek
 - Ekonomika: zůstatek s prognózou peněžních toků, příjmy a výdaje, historie po měsících, ziskovost podle oblastí, rozpočty, úvěr, hodnota farmy
 - Trh: nejlepší ceny a kde prodat, poradce prodeje (kde a kdy), hodnota vašich zásob, historie a srovnání cen, mimořádné poptávky
+- Poradce: marže na hektar každé plodiny (podle ní se řídí návrhy plodin), pozemky na prodej seřazené podle návratnosti, rady k úvěru, cenové alarmy při vaší cílové ceně
+- Zprávy: ranní zpráva každý herní den, roční přehled ve srovnání s minulým rokem, skóre zdraví farmy s tipy, mapa polí podle výnosu, zisku nebo dnů bez práce, žebříček polí
 - Multiplayer: hráči, farmy, sdílená nástěnka úkolů, aktivita, role a oprávnění, přehled serveru pro adminy
 - Nastavení: deset motivů a barvy zvýraznění, HUD, oznámení, menu, jazyk, herní nastavení uložené hry, aktivní mody, nastavení všech modulů
 
 HUD: zůstatek, nejnaléhavější upozornění, pole, na kterém stojíte, co dělá váš stroj a nejbližší pole, které potřebuje práci.
 Precision Farming: typ půdy, pH a dusík se zobrazují v seznamu polí, v podrobnostech pole, na mapě a v HUD, když je DLC aktivní.
-Multiplayer: podporován. Osevní plán, nástěnka úkolů, značky na mapě, plán ošetření, připomínky, cíle, rozpočty a plochy polí patří farmě a ukládá je server; měnit je mohou jen hráči dané farmy (nebo admin). Server také vede deníky peněz, sklizní, strojů a zásob farmy, takže všichni hráči farmy vidí stejnou historii.
+Multiplayer: podporován. Osevní plán, nástěnka úkolů, značky na mapě, plán ošetření, připomínky, cíle, rozpočty, cenové alarmy a plochy polí patří farmě a ukládá je server; měnit je mohou jen hráči dané farmy (nebo admin). Server také vede deníky peněz, sklizní, strojů a zásob farmy, takže všichni hráči farmy vidí stejnou historii.
+
+Changelog 1.3.0.0:
+- Nový modul Poradce: marže plodin na hektar, nabídky pozemků seřazené podle návratnosti, rady k úvěru, cenové alarmy
+- Nový modul Zprávy: ranní zpráva, roční přehled, skóre zdraví farmy s tipy, mapa polí, žebříček polí
+- Návrhy plodin se řadí podle marže na hektar; Domů ukazuje zdraví farmy; souhrnné dlaždice mohou otevřít svou kartu
 
 Changelog 1.2.0.0:
-- 25 dalších jazyků, celkem 27 (nové překlady: opravy jsou na GitHubu vítány)
-
-Changelog 1.1.0.0:
-- 39 nových karet, celkem 105: statistiky, cíle a hledání v Domů; objekty a plochy polí na Mapě; rok, připomínky a počasí v Kalendáři; analýza sklizní polí; plán ošetření, hotové práce, pravidla a vstupy; kalendář, zdůvodnění a nastavení osevního plánu; produktivita, historie a plánovač krmiva u zvířat; řetězce a analýza výroby; nádrže, historie a prognóza skladů; dostupnost, poloha a historie strojů; zakázky podle zisku za hodinu a nástěnka zakázek; historie, ziskovost a rozpočty v ekonomice; poradce prodeje a srovnání cen; role a admin v multiplayeru; nastavení hry, integrace a modulů
-- Plochy polí: slučování polí, vyřezávání ploch, kreslení vlastních polí, poznámky a popisky na mapě
-- Deníky serveru: peníze, sklizně, stroje, zvířata, výrobu a zásoby zaznamenává server pro celou farmu
-- Mapa: legenda také přepíná překryvy a filtruje pole; vrstvy Precision Farming a odběr půdních vzorků; nástroj na měření
-- HUD: co dělá váš stroj a nejbližší práce na poli
-- Vlastní nastavení jazyka FarmOps]]></cz>
+- 25 dalších jazyků, celkem 27 (nové překlady: opravy jsou na GitHubu vítány)]]></cz>
         <hu><![CDATA[Leírás: Egyetlen ablak az egész farm irányításához. Szántóföldek és a következő munkáik, ötéves vetésterv, terménynaptár, állatok, termelések, tárolás, gépek, szerződések, pénz és árak, térképpel és egy kis HUD-dal.
 Gyorsbillentyűk: az Alt+C nyitja meg és zárja be a FarmOps ablakot. Kontroller: alapból nincs, a Beállítások > Irányítás alatt állíthatod be („FarmOps”).
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -444,23 +432,22 @@ Modulok:
 - Szerződések: az elérhető szerződések óránkénti nyereség szerint rangsorolva, a futó és befejezett szerződések nettó eredménnyel, a hirdetőtábla
 - Pénzügyek: egyenleg pénzforgalmi előrejelzéssel, bevételek és kiadások, havi előzmények, jövedelmezőség ágazatonként, költségvetések, hitel, a farm értéke
 - Piac: legjobb árak és hol érdemes eladni, eladási tanácsadó (hol és mikor), a készleted értéke, ártörténet és összehasonlítás, különleges kereslet
+- Tanácsadó: minden termény hektáronkénti fedezete (erre épülnek a terményjavaslatok), eladó földterületek megtérülés szerint rangsorolva, hiteltanács, árfigyelők a célárnál
+- Jelentések: reggeli összefoglaló minden játékbeli napon, évértékelés az előző évhez képest, a farm egészségpontszáma tippekkel, szántóföld-térkép hozam, nyereség vagy tétlen napok szerint, szántóföld-rangsor
 - Többjátékos: játékosok, farmok, közös feladattábla, tevékenység, szerepek és jogosultságok, szerveráttekintés adminoknak
 - Beállítások: tíz téma és kiemelőszínek, HUD, értesítések, menü, nyelv, a játékállás játékbeállításai, aktív modok, minden modul beállításai
 
 HUD: egyenleg, a legsürgősebb figyelmeztetés, a szántóföld, amelyen állsz, mit csinál a géped, és a legközelebbi munkát igénylő szántóföld.
 Precision Farming: a talajtípus, a pH és a nitrogén megjelenik a szántóföldlistában, a szántóföld részleteiben, a térképen és a HUD-on, ha a DLC aktív.
-Többjátékos: támogatott. A vetésterv, a feladattábla, a térképjelölők, a kezelési terv, az emlékeztetők, a célok, a költségvetések és a szántóföld-területek a farmhoz tartoznak, és a szerver menti őket; csak a farm saját játékosai (vagy egy admin) módosíthatják őket. A szerver a farm pénz-, betakarítási, gép- és készletnaplóit is vezeti, így a farm minden játékosa ugyanazokat az előzményeket látja.
+Többjátékos: támogatott. A vetésterv, a feladattábla, a térképjelölők, a kezelési terv, az emlékeztetők, a célok, a költségvetések, az árfigyelők és a szántóföld-területek a farmhoz tartoznak, és a szerver menti őket; csak a farm saját játékosai (vagy egy admin) módosíthatják őket. A szerver a farm pénz-, betakarítási, gép- és készletnaplóit is vezeti, így a farm minden játékosa ugyanazokat az előzményeket látja.
+
+Changelog 1.3.0.0:
+- Új modul, Tanácsadó: terményfedezet hektáronként, földajánlatok megtérülés szerint rangsorolva, hiteltanács, árfigyelők
+- Új modul, Jelentések: reggeli összefoglaló, évértékelés, a farm egészségpontszáma tippekkel, szántóföld-térkép, szántóföld-rangsor
+- A terményjavaslatok a hektáronkénti fedezet szerint rangsorolnak; a Főoldal mutatja a farm egészségét; az összesítő csempékről megnyitható a lapjuk
 
 Changelog 1.2.0.0:
-- 25 további nyelv, összesen 27 (új fordítások: a javításokat szívesen fogadjuk a GitHubon)
-
-Changelog 1.1.0.0:
-- 39 új lap, összesen 105: Főoldal statisztikák, célok és keresés; Térkép objektumok és szántóföld-területek; Naptár év, emlékeztetők és időjárás; szántóföldi betakarítás-elemzés; kezelési terv, elvégzett munkák, szabályok és anyagok; vetésterv-naptár, indoklások és beállítások; állati termelékenység, előzmények és takarmánytervező; termelési láncok és elemzés; tárolási tartályok, előzmények és előrejelzés; gépek elérhetősége, helyzete és előzményei; szerződések óránkénti nyereség szerint és a hirdetőtábla; pénzügyi előzmények, jövedelmezőség és költségvetések; eladási tanácsadó és árösszehasonlítás; többjátékos szerepek és admin; játék-, integrációs és modulbeállítások
-- Szántóföld-területek: szántóföldek összevonása, területek kivágása, saját szántóföldek rajzolása, megjegyzések és címkék a térképen
-- Szervernaplók: a pénzt, a betakarításokat, a gépeket, az állatokat, a termeléseket és a készletet a szerver rögzíti az egész farmra
-- Térkép: a jelmagyarázat rétegeket is kapcsol és szántóföldeket szűr; Precision Farming rétegek és talajmintavétel; mérőeszköz
-- HUD: mit csinál a géped, és a legközelebbi szántóföldi munka
-- A FarmOps saját nyelvbeállítása]]></hu>
+- 25 további nyelv, összesen 27 (új fordítások: a javításokat szívesen fogadjuk a GitHubon)]]></hu>
         <ro><![CDATA[Descriere: O singură fereastră pentru a conduce toată ferma. Câmpurile și următoarele lor lucrări, un plan de culturi pe cinci ani, calendarul culturilor, animale, producții, depozitare, utilaje, contracte, bani și prețuri, cu o hartă și un HUD mic.
 Taste rapide: Alt+C deschide și închide fereastra FarmOps. Controller: implicit nicio tastă, seteaz-o în Setări > Comenzi („FarmOps”).
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -479,23 +466,22 @@ Module:
 - Contracte: contractele disponibile ordonate după profitul pe oră, cele în curs și cele încheiate cu rezultatul lor net, panoul de contracte
 - Economie: sold cu prognoză de numerar, venituri și cheltuieli, istoric lună de lună, rentabilitate pe zone, bugete, împrumut, valoarea fermei
 - Piață: cele mai bune prețuri și unde să vinzi, un consilier de vânzări (unde și când), valoarea stocului tău, istoric și comparație de prețuri, cereri speciale
+- Consilier: marja la hectar a fiecărei culturi (pe care se bazează sugestiile de culturi), terenurile de vânzare ordonate după amortizare, sfaturi de împrumut, alerte de preț la prețul tău țintă
+- Rapoarte: un buletin de dimineață în fiecare zi din joc, bilanțul anului față de anul trecut, un scor al stării fermei cu sfaturi, o hartă a câmpurilor după randament, profit sau zile fără lucru, un clasament al câmpurilor
 - Multiplayer: jucători, ferme, un panou comun de sarcini, activitate, roluri și permisiuni, o privire de ansamblu asupra serverului pentru admini
 - Setări: zece teme și culori de accent, HUD, notificări, meniu, limbă, setările de joc ale salvării, moduri active, setările fiecărui modul
 
 HUD: soldul, cea mai urgentă alertă, câmpul pe care stai, ce face utilajul tău și cel mai apropiat câmp care are nevoie de lucru.
 Precision Farming: tipul de sol, pH-ul și azotul apar în lista de câmpuri, în detaliile câmpului, pe hartă și în HUD când DLC-ul e activ.
-Multiplayer: suportat. Planul de culturi, panoul de sarcini, marcajele de pe hartă, planul de tratamente, mementourile, obiectivele, bugetele și zonele câmpurilor aparțin fermei și sunt salvate de server; doar jucătorii fermei (sau un admin) le pot schimba. Serverul păstrează și jurnalele de bani, recolte, utilaje și stocuri ale fermei, așa că fiecare jucător al fermei vede același istoric.
+Multiplayer: suportat. Planul de culturi, panoul de sarcini, marcajele de pe hartă, planul de tratamente, mementourile, obiectivele, bugetele, alertele de preț și zonele câmpurilor aparțin fermei și sunt salvate de server; doar jucătorii fermei (sau un admin) le pot schimba. Serverul păstrează și jurnalele de bani, recolte, utilaje și stocuri ale fermei, așa că fiecare jucător al fermei vede același istoric.
+
+Changelog 1.3.0.0:
+- Modul nou Consilier: marjele culturilor la hectar, oferte de teren ordonate după amortizare, sfaturi de împrumut, alerte de preț
+- Modul nou Rapoarte: buletin de dimineață, bilanțul anului, scorul stării fermei cu sfaturi, harta câmpurilor, clasamentul câmpurilor
+- Sugestiile de culturi se ordonează după marja la hectar; Acasă arată starea fermei; casetele de rezumat își pot deschide fila
 
 Changelog 1.2.0.0:
-- Încă 25 de limbi, 27 în total (traduceri noi: corecturile sunt binevenite pe GitHub)
-
-Changelog 1.1.0.0:
-- 39 de file noi, 105 în total: statistici, obiective și căutare în Acasă; obiecte și zone de câmp pe Hartă; an, mementouri și vreme în Calendar; analiza recoltelor pe câmpuri; plan de tratamente, lucrări făcute, reguli și consumabile; calendarul, motivele și setările planului de culturi; productivitatea, istoricul și planificatorul de hrană al animalelor; lanțuri și analiză de producție; rezervoare, istoric și prognoză la depozitare; disponibilitatea, locația și istoricul utilajelor; contracte după profitul pe oră și panoul de contracte; istoric, rentabilitate și bugete la economie; consilier de vânzări și comparație de prețuri; roluri și admin în multiplayer; setări de joc, integrări și setări ale modulelor
-- Zone de câmp: unește câmpuri, decupează zone, desenează propriile câmpuri, note și etichete pe hartă
-- Jurnale de server: banii, recoltele, utilajele, animalele, producțiile și stocurile sunt înregistrate de server pentru toată ferma
-- Hartă: legenda comută și straturile și filtrează câmpurile; straturi Precision Farming și prelevare de probe de sol; unealtă de măsurare
-- HUD: ce face utilajul tău și cea mai apropiată lucrare pe câmp
-- Setare proprie de limbă pentru FarmOps]]></ro>
+- Încă 25 de limbi, 27 în total (traduceri noi: corecturile sunt binevenite pe GitHub)]]></ro>
         <tr><![CDATA[Açıklama: Tüm çiftliği yönetmek için tek pencere. Tarlalar ve sonraki işleri, beş yıllık ekin planı, ekin takvimi, hayvanlar, üretimler, depolama, makineler, sözleşmeler, para ve fiyatlar; bir harita ve küçük bir HUD ile.
 Kısayol tuşları: Alt+C FarmOps penceresini açar ve kapatır. Oyun kumandası: varsayılan olarak yok, Ayarlar > Kontroller bölümünden atayın ("FarmOps").
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -514,23 +500,22 @@ Modüller:
 - Sözleşmeler: saatlik kâra göre sıralanmış mevcut sözleşmeler, net sonuçlarıyla süren ve biten sözleşmeler, sözleşme panosu
 - Ekonomi: nakit akışı tahminiyle bakiye, gelir ve giderler, ay ay geçmiş, bölüm başına kârlılık, bütçeler, kredi, çiftlik değeri
 - Piyasa: en iyi fiyatlar ve nerede satılacağı, bir satış danışmanı (nerede ve ne zaman), stoğunuzun değeri, fiyat geçmişi ve karşılaştırma, özel talepler
+- Danışman: her ekinin hektar başına marjı (ekin önerilerini besler), amorti süresine göre sıralanmış satılık araziler, kredi önerisi, hedef fiyatınızda fiyat alarmları
+- Raporlar: her oyun günü bir sabah özeti, geçen yılla karşılaştırmalı yıl özeti, ipuçlarıyla bir çiftlik sağlığı puanı, verim, kâr veya boş günlere göre bir tarla haritası, bir tarla sıralaması
 - Çok oyunculu: oyuncular, çiftlikler, paylaşılan bir görev panosu, etkinlik, roller ve izinler, yöneticiler için sunucu özeti
 - Ayarlar: on tema ve vurgu renkleri, HUD, bildirimler, menü, dil, kayıtlı oyunun oyun ayarları, etkin modlar, her modülün ayarları
 
 HUD: bakiye, en acil uyarı, üzerinde durduğunuz tarla, makinenizin ne yaptığı ve iş gerektiren en yakın tarla.
 Precision Farming: DLC etkin olduğunda toprak türü, pH ve azot tarla listesinde, tarla ayrıntılarında, haritada ve HUD'da görünür.
-Çok oyunculu: desteklenir. Ekin planı, görev panosu, harita işaretleri, uygulama planı, hatırlatıcılar, hedefler, bütçeler ve tarla alanları çiftliğe aittir ve sunucu tarafından kaydedilir; bunları yalnızca çiftliğin kendi oyuncuları (veya bir yönetici) değiştirebilir. Sunucu ayrıca çiftliğin para, hasat, makine ve stok günlüklerini tutar, böylece çiftliğin her oyuncusu aynı geçmişi görür.
+Çok oyunculu: desteklenir. Ekin planı, görev panosu, harita işaretleri, uygulama planı, hatırlatıcılar, hedefler, bütçeler, fiyat alarmları ve tarla alanları çiftliğe aittir ve sunucu tarafından kaydedilir; bunları yalnızca çiftliğin kendi oyuncuları (veya bir yönetici) değiştirebilir. Sunucu ayrıca çiftliğin para, hasat, makine ve stok günlüklerini tutar, böylece çiftliğin her oyuncusu aynı geçmişi görür.
+
+Changelog 1.3.0.0:
+- Yeni Danışman modülü: hektar başına ekin marjları, amorti süresine göre sıralanmış arazi fırsatları, kredi önerisi, fiyat alarmları
+- Yeni Raporlar modülü: sabah özeti, yıl özeti, ipuçlarıyla çiftlik sağlığı puanı, tarla haritası, tarla sıralaması
+- Ekin önerileri hektar başına marja göre sıralanır; Ana sayfa çiftlik sağlığını gösterir; özet kutucukları kendi sekmelerini açabilir
 
 Changelog 1.2.0.0:
-- 25 yeni dil, toplam 27 (yeni çeviriler: düzeltmelerinizi GitHub'da bekliyoruz)
-
-Changelog 1.1.0.0:
-- 39 yeni sekme, toplam 105: Ana sayfa istatistikleri, hedefler ve arama; Harita nesneleri ve tarla alanları; Takvim yılı, hatırlatıcılar ve hava durumu; tarla hasat analizi; uygulama planı, yapılan işler, kurallar ve girdiler; ekin planı takvimi, nedenler ve ayarlar; hayvan verimliliği, geçmişi ve yem planlayıcı; üretim zincirleri ve analiz; depolama tankları, geçmiş ve tahmin; makine uygunluğu, konumu ve geçmişi; saatlik kâra göre sözleşmeler ve sözleşme panosu; ekonomi geçmişi, kârlılık ve bütçeler; satış danışmanı ve fiyat karşılaştırması; çok oyunculu roller ve yönetici; oyun, entegrasyonlar ve modül ayarları
-- Tarla alanları: tarlaları birleştirin, alanları çıkarın, kendi tarlalarınızı çizin, haritada notlar ve etiketler
-- Sunucu günlükleri: para, hasatlar, makineler, hayvanlar, üretimler ve stok tüm çiftlik için sunucu tarafından kaydedilir
-- Harita: gösterge ayrıca katmanları açıp kapatır ve tarlaları filtreler; Precision Farming katmanları ve toprak numunesi alma; ölçüm aracı
-- HUD: makinenizin ne yaptığı ve en yakın tarla işi
-- FarmOps'un kendi dil ayarı]]></tr>
+- 25 yeni dil, toplam 27 (yeni çeviriler: düzeltmelerinizi GitHub'da bekliyoruz)]]></tr>
         <ru><![CDATA[Описание: одно окно для управления всей фермой. Поля и их следующие работы, план посевов на пять лет, календарь культур, животные, производства, хранилища, техника, контракты, деньги и цены, а также карта и небольшой HUD.
 Горячие клавиши: Alt+C открывает и закрывает окно FarmOps. Геймпад: по умолчанию не назначено, задайте в Настройки > Управление («FarmOps»).
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -549,23 +534,22 @@ GitHub: https://github.com/DTM-Mods/FS25_FarmOps
 - Контракты: доступные контракты по прибыли в час, активные и завершённые с чистым итогом, доска контрактов
 - Экономика: баланс с прогнозом движения денег, доходы и расходы, история по месяцам, рентабельность по разделам, бюджеты, кредит, стоимость фермы
 - Рынок: лучшие цены и где продавать, советник продаж (где и когда), стоимость ваших запасов, история и сравнение цен, особый спрос
+- Советник: маржа с гектара для каждой культуры (на ней строятся советы по культурам), участки на продажу по окупаемости, советы по кредиту, ценовые оповещения при вашей целевой цене
+- Отчёты: утренняя сводка каждый игровой день, итоги года в сравнении с прошлым годом, балл здоровья фермы с советами, карта полей по урожаю, прибыли или дням простоя, рейтинг полей
 - Мультиплеер: игроки, фермы, общая доска задач, активность, роли и права, обзор сервера для админов
 - Настройки: десять тем и цвета акцента, HUD, уведомления, меню, язык, игровые настройки сохранения, активные моды, настройки каждого модуля
 
 HUD: баланс, самое срочное оповещение, поле, на котором вы стоите, что делает ваша техника и ближайшее поле, которому нужна работа.
 Precision Farming: тип почвы, pH и азот показываются в списке полей, в подробностях поля, на карте и в HUD, когда DLC активно.
-Мультиплеер: поддерживается. План посевов, доска задач, метки на карте, план обработок, напоминания, цели, бюджеты и площади полей принадлежат ферме и сохраняются сервером; изменять их могут только игроки этой фермы (или админ). Сервер также ведёт журналы денег, урожая, техники и запасов фермы, поэтому все игроки фермы видят одну и ту же историю.
+Мультиплеер: поддерживается. План посевов, доска задач, метки на карте, план обработок, напоминания, цели, бюджеты, ценовые оповещения и площади полей принадлежат ферме и сохраняются сервером; изменять их могут только игроки этой фермы (или админ). Сервер также ведёт журналы денег, урожая, техники и запасов фермы, поэтому все игроки фермы видят одну и ту же историю.
+
+Changelog 1.3.0.0:
+- Новый модуль «Советник»: маржа культур с гектара, сделки с землёй по окупаемости, советы по кредиту, ценовые оповещения
+- Новый модуль «Отчёты»: утренняя сводка, итоги года, балл здоровья фермы с советами, карта полей, рейтинг полей
+- Советы по культурам ранжируются по марже с гектара; «Главная» показывает здоровье фермы; плитки показателей открывают свою вкладку
 
 Changelog 1.2.0.0:
-- Ещё 25 языков, всего 27 (новые переводы: исправления приветствуются на GitHub)
-
-Changelog 1.1.0.0:
-- 39 новых вкладок, всего 105: статистика, цели и поиск на главной; объекты и площади полей на карте; год, напоминания и погода в календаре; анализ урожая полей; план обработок, сделанные работы, правила и материалы; календарь, причины и настройки плана посевов; продуктивность, история и планировщик корма животных; цепочки и анализ производства; ёмкости, история и прогноз хранилищ; доступность, положение и история техники; контракты по прибыли в час и доска контрактов; история, рентабельность и бюджеты экономики; советник продаж и сравнение цен; роли и админ в мультиплеере; настройки игры, интеграции и настройки модулей
-- Площади полей: объединение полей, вырезание зон, рисование собственных полей, заметки и подписи на карте
-- Журналы сервера: деньги, урожаи, техника, животные, производства и запасы записываются сервером для всей фермы
-- Карта: легенда также переключает слои и фильтрует поля; слои Precision Farming и взятие проб почвы; инструмент измерения
-- HUD: что делает ваша техника и ближайшая полевая работа
-- Собственная настройка языка FarmOps]]></ru>
+- Ещё 25 языков, всего 27 (новые переводы: исправления приветствуются на GitHub)]]></ru>
         <uk><![CDATA[Опис: одне вікно, щоб керувати всією фермою. Поля та їхні наступні роботи, план посівів на п'ять років, календар культур, тварини, виробництва, склад, техніка, контракти, гроші й ціни, а також карта й невеликий HUD.
 Гарячі клавіші: Alt+C відкриває й закриває вікно FarmOps. Контролер: типово немає, призначте в Налаштування > Керування ("FarmOps").
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -584,23 +568,22 @@ GitHub: https://github.com/DTM-Mods/FS25_FarmOps
 - Контракти: доступні контракти, упорядковані за прибутком за годину, поточні й завершені з чистим результатом, дошка контрактів
 - Економіка: баланс із прогнозом грошового потоку, доходи й витрати, історія по місяцях, рентабельність за розділами, бюджети, кредит, вартість ферми
 - Ринок: найкращі ціни й де продати, порадник продажу (де й коли), вартість ваших запасів, історія й порівняння цін, підвищений попит
+- Порадник: маржа на гектар для кожної культури (основа для пропозицій культур), ділянки на продаж, упорядковані за окупністю, поради щодо кредиту, цінові сигнали на вашу цільову ціну
+- Звіти: ранкове зведення кожного ігрового дня, підсумки року порівняно з минулим роком, оцінка стану ферми з порадами, карта полів за врожаєм, прибутком чи днями простою, рейтинг полів
 - Мультиплеєр: гравці, ферми, спільна дошка завдань, активність, ролі й дозволи, огляд сервера для адмінів
 - Налаштування: десять тем і кольори акценту, HUD, сповіщення, меню, мова, ігрові налаштування збереження, активні моди, налаштування кожного модуля
 
 HUD: баланс, найтерміновіше попередження, поле, на якому ви стоїте, що робить ваша техніка, і найближче поле, яке потребує роботи.
 Precision Farming: тип ґрунту, pH і азот показуються у списку полів, подробицях поля, на карті й у HUD, коли DLC активний.
-Мультиплеєр: підтримується. План посівів, дошка завдань, мітки на карті, план обробок, нагадування, цілі, бюджети й зони полів належать фермі й зберігаються сервером; змінювати їх можуть лише гравці цієї ферми (або адмін). Сервер також веде журнали грошей, збирань, техніки й запасів ферми, тож кожен гравець ферми бачить ту саму історію.
+Мультиплеєр: підтримується. План посівів, дошка завдань, мітки на карті, план обробок, нагадування, цілі, бюджети, цінові сигнали й зони полів належать фермі й зберігаються сервером; змінювати їх можуть лише гравці цієї ферми (або адмін). Сервер також веде журнали грошей, збирань, техніки й запасів ферми, тож кожен гравець ферми бачить ту саму історію.
+
+Changelog 1.3.0.0:
+- Новий модуль Порадник: маржа культур на гектар, ділянки на продаж за окупністю, поради щодо кредиту, цінові сигнали
+- Новий модуль Звіти: ранкове зведення, підсумки року, оцінка стану ферми з порадами, карта полів, рейтинг полів
+- Пропозиції культур упорядковуються за маржею на гектар; Головна показує стан ферми; підсумкові плитки можуть відкривати свою вкладку
 
 Changelog 1.2.0.0:
-- Ще 25 мов, усього 27 (нові переклади: виправлення вітаються на GitHub)
-
-Changelog 1.1.0.0:
-- 39 нових вкладок, усього 105: статистика, цілі й пошук на Головній; об'єкти й зони полів на Карті; рік, нагадування й погода в Календарі; аналіз урожаю полів; план обробок, виконані роботи, правила й матеріали; календар, пояснення й налаштування плану посівів; продуктивність, історія й планувальник корму для тварин; ланцюжки й аналіз виробництва; баки, історія й прогноз складу; доступність, розташування й історія техніки; контракти за прибутком за годину й дошка контрактів; історія, рентабельність і бюджети економіки; порадник продажу й порівняння цін; ролі й адміністрування в мультиплеєрі; налаштування гри, інтеграцій і модулів
-- Зони полів: об'єднання полів, вирізання зон, малювання власних полів, примітки й підписи на карті
-- Журнали сервера: гроші, збирання, техніку, тварин, виробництва й запаси сервер записує для всієї ферми
-- Карта: легенда також перемикає шари й фільтрує поля; шари Precision Farming і відбір проб ґрунту; інструмент вимірювання
-- HUD: що робить ваша техніка й найближча польова робота
-- Власне налаштування мови FarmOps]]></uk>
+- Ще 25 мов, усього 27 (нові переклади: виправлення вітаються на GitHub)]]></uk>
         <da><![CDATA[Beskrivelse: Ét vindue til at drive hele gården. Marker og deres næste opgaver, en femårig afgrødeplan, afgrødekalenderen, dyr, produktioner, lager, maskiner, kontrakter, penge og priser, med et kort og en lille HUD.
 Genvejstaster: Alt+C åbner og lukker FarmOps-vinduet. Controller: ingen som standard, sæt den under Indstillinger > Styring ("FarmOps").
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -619,23 +602,22 @@ Moduler:
 - Kontrakter: ledige kontrakter rangeret efter fortjeneste pr. time, igangværende og afsluttede med deres nettoresultat, kontrakttavlen
 - Økonomi: saldo med likviditetsprognose, indtægter og udgifter, historik måned for måned, rentabilitet pr. område, budgetter, lån, gårdens værdi
 - Marked: bedste priser og hvor der kan sælges, en salgsrådgiver (hvor og hvornår), dit lagers værdi, prishistorik og sammenligning, særlig efterspørgsel
+- Rådgiver: marginen pr. hektar for hver afgrøde (bruges i afgrødeforslagene), grunde til salg rangeret efter tilbagebetalingstid, låneråd, prisalarmer ved din målpris
+- Rapporter: en morgenbriefing hver dag i spillet, årsoversigten mod sidste år, en sundhedsscore for gården med tips, et markkort efter udbytte, fortjeneste eller dage i ro, en markrangliste
 - Multiplayer: spillere, gårde, en delt opgavetavle, aktivitet, roller og rettigheder, et serveroverblik for admins
 - Indstillinger: ti temaer og accentfarver, HUD, beskeder, menu, sprog, spillets indstillinger for det gemte spil, aktive mods, alle modulers indstillinger
 
 HUD: saldo, den mest hastende advarsel, marken du står på, hvad din maskine laver, og den nærmeste mark, der har brug for arbejde.
 Precision Farming: jordtype, pH og kvælstof vises i marklisten, markdetaljerne, på kortet og i HUD'en, når DLC'en er aktiv.
-Multiplayer: understøttet. Afgrødeplanen, opgavetavlen, kortnålene, behandlingsplanen, påmindelser, mål, budgetter og markarealer tilhører gården og gemmes af serveren; kun gårdens egne spillere (eller en admin) kan ændre dem. Serveren gemmer også gårdens logge over penge, høst, maskiner og lager, så alle gårdens spillere ser den samme historik.
+Multiplayer: understøttet. Afgrødeplanen, opgavetavlen, kortnålene, behandlingsplanen, påmindelser, mål, budgetter, prisalarmer og markarealer tilhører gården og gemmes af serveren; kun gårdens egne spillere (eller en admin) kan ændre dem. Serveren gemmer også gårdens logge over penge, høst, maskiner og lager, så alle gårdens spillere ser den samme historik.
+
+Changelog 1.3.0.0:
+- Nyt modul Rådgiver: afgrødemarginer pr. hektar, grundkøb rangeret efter tilbagebetalingstid, låneråd, prisalarmer
+- Nyt modul Rapporter: morgenbriefing, årsoversigt, gårdens sundhedsscore med tips, markkort, markrangliste
+- Afgrødeforslag rangeres efter margin pr. hektar; Hjem viser gårdens sundhed; felterne med nøgletal kan åbne deres fane
 
 Changelog 1.2.0.0:
-- 25 sprog mere, 27 i alt (nye oversættelser: rettelser er velkomne på GitHub)
-
-Changelog 1.1.0.0:
-- 39 nye faner, 105 i alt: statistik, mål og søgning under Hjem; objekter og markarealer på Kort; år, påmindelser og vejr i Kalender; høstanalyse for marker; behandlingsplan, udført arbejde, regler og driftsmidler; afgrødeplanens kalender, begrundelser og indstillinger; dyrenes produktivitet, historik og foderplanlægger; produktionskæder og analyse; lagerets tanke, historik og prognose; maskiners tilgængelighed, placering og historik; kontrakter efter fortjeneste pr. time og kontrakttavlen; økonomihistorik, rentabilitet og budgetter; salgsrådgiver og prissammenligning; multiplayerroller og admin; spil-, integrations- og modulindstillinger
-- Markarealer: sammenlæg marker, skær områder ud, tegn dine egne marker, noter og etiketter på kortet
-- Serverlogge: penge, høst, maskiner, dyr, produktioner og lager registreres af serveren for hele gården
-- Kort: forklaringen slår også kortlag til og fra og filtrerer marker; Precision Farming-lag og jordprøver; måleværktøj
-- HUD: hvad din maskine laver, og den nærmeste markopgave
-- FarmOps' egen sprogindstilling]]></da>
+- 25 sprog mere, 27 i alt (nye oversættelser: rettelser er velkomne på GitHub)]]></da>
         <fi><![CDATA[Kuvaus: Yksi ikkuna koko tilan pyörittämiseen. Pellot ja niiden seuraavat työt, viisivuotinen viljelysuunnitelma, kasvikalenteri, eläimet, tuotannot, varasto, koneet, sopimukset, rahat ja hinnat sekä kartta ja pieni HUD.
 Pikanäppäimet: Alt+C avaa ja sulkee FarmOps-ikkunan. Ohjain: oletuksena ei mitään, aseta se kohdassa Asetukset > Ohjaimet ("FarmOps").
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -654,23 +636,22 @@ Moduulit:
 - Sopimukset: tarjolla olevat sopimukset tuntivoiton mukaan järjestettyinä, käynnissä olevat ja päättyneet nettotuloksineen, sopimustaulu
 - Talous: saldo ja kassavirtaennuste, tulot ja menot, kuukausittainen historia, kannattavuus alueittain, budjetit, laina, tilan arvo
 - Markkinat: parhaat hinnat ja missä myydä, myyntineuvoja (missä ja milloin), varastosi arvo, hintahistoria ja vertailu, erikoiskysynnät
+- Neuvoja: jokaisen kasvin kate hehtaarilta (kasviehdotusten pohjana), myytävät maa-alueet takaisinmaksuajan mukaan järjestettyinä, lainaneuvot, hintahälytykset tavoitehinnassasi
+- Raportit: aamukatsaus joka pelipäivä, vuosikatsaus edelliseen vuoteen verrattuna, tilan kuntopisteet vinkkeineen, peltokartta sadon, voiton tai joutopäivien mukaan, peltovertailu
 - Moninpeli: pelaajat, tilat, jaettu tehtävätaulu, tapahtumat, roolit ja oikeudet, palvelinkatsaus ylläpitäjille
 - Asetukset: kymmenen teemaa ja korostevärit, HUD, ilmoitukset, valikko, kieli, tallennuksen peliasetukset, aktiiviset modit, jokaisen moduulin asetukset
 
 HUD: saldo, kiireellisin hälytys, pelto, jolla seisot, mitä koneesi tekee ja lähin pelto, joka tarvitsee työtä.
 Precision Farming: maalaji, pH ja typpi näkyvät peltolistassa, pellon tiedoissa, kartalla ja HUDissa, kun DLC on käytössä.
-Moninpeli: tuettu. Viljelysuunnitelma, tehtävätaulu, karttamerkit, hoitosuunnitelma, muistutukset, tavoitteet, budjetit ja peltoalueet kuuluvat tilalle, ja palvelin tallentaa ne; vain tilan omat pelaajat (tai ylläpitäjä) voivat muuttaa niitä. Palvelin pitää myös tilan raha-, sato-, kone- ja varastolokeja, joten jokainen tilan pelaaja näkee saman historian.
+Moninpeli: tuettu. Viljelysuunnitelma, tehtävätaulu, karttamerkit, hoitosuunnitelma, muistutukset, tavoitteet, budjetit, hintahälytykset ja peltoalueet kuuluvat tilalle, ja palvelin tallentaa ne; vain tilan omat pelaajat (tai ylläpitäjä) voivat muuttaa niitä. Palvelin pitää myös tilan raha-, sato-, kone- ja varastolokeja, joten jokainen tilan pelaaja näkee saman historian.
+
+Changelog 1.3.0.0:
+- Uusi moduuli Neuvoja: kasvien katteet hehtaarilta, maakaupat takaisinmaksuajan mukaan, lainaneuvot, hintahälytykset
+- Uusi moduuli Raportit: aamukatsaus, vuosikatsaus, tilan kuntopisteet vinkkeineen, peltokartta, peltovertailu
+- Kasviehdotukset järjestetään hehtaarikatteen mukaan; Koti näyttää tilan kunnon; yhteenvetoruudut voivat avata välilehtensä
 
 Changelog 1.2.0.0:
-- 25 kieltä lisää, yhteensä 27 (uudet käännökset: korjaukset ovat tervetulleita GitHubissa)
-
-Changelog 1.1.0.0:
-- 39 uutta välilehteä, yhteensä 105: Kodin tilastot, tavoitteet ja haku; Kartan kohteet ja peltoalueet; Kalenterin vuosi, muistutukset ja sää; peltojen satoanalyysi; hoitosuunnitelma, tehdyt työt, säännöt ja panokset; viljelysuunnitelman kalenteri, perustelut ja asetukset; eläinten tuottavuus, historia ja ruokintasuunnittelu; tuotantoketjut ja analyysi; varaston säiliöt, historia ja ennuste; koneiden saatavuus, sijainti ja historia; sopimukset tuntivoiton mukaan ja sopimustaulu; talouden historia, kannattavuus ja budjetit; myyntineuvoja ja hintavertailu; moninpelin roolit ja ylläpito; peli-, integraatio- ja moduuliasetukset
-- Peltoalueet: yhdistä peltoja, rajaa alueita pois, piirrä omia peltoja, huomautukset ja nimikkeet kartalla
-- Palvelinlokit: palvelin kirjaa rahat, sadot, koneet, eläimet, tuotannot ja varastot koko tilalle
-- Kartta: selite kytkee myös karttatasoja ja suodattaa peltoja; Precision Farming -tasot ja maanäytteet; mittaustyökalu
-- HUD: mitä koneesi tekee ja lähin peltotyö
-- FarmOpsin oma kieliasetus]]></fi>
+- 25 kieltä lisää, yhteensä 27 (uudet käännökset: korjaukset ovat tervetulleita GitHubissa)]]></fi>
         <no><![CDATA[Beskrivelse: Ett vindu for å drive hele gården. Jordene og de neste jobbene deres, en femårig avlingsplan, avlingskalenderen, dyr, produksjoner, lager, maskiner, kontrakter, penger og priser, med et kart og en liten HUD.
 Hurtigtaster: Alt+C åpner og lukker FarmOps-vinduet. Kontroller: ingen som standard, sett den under Innstillinger > Kontroller («FarmOps»).
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -689,23 +670,22 @@ Moduler:
 - Kontrakter: tilgjengelige kontrakter rangert etter fortjeneste per time, pågående og avsluttede med nettoresultat, kontrakttavlen
 - Økonomi: saldo med likviditetsprognose, inntekter og utgifter, historikk måned for måned, lønnsomhet per område, budsjetter, lån, gårdens verdi
 - Marked: beste priser og hvor du selger, en salgsrådgiver (hvor og når), verdien av lageret ditt, prishistorikk og sammenligning, høy etterspørsel
+- Rådgiver: marginen per hektar for hver avling (brukes i avlingsforslagene), eiendommer til salgs rangert etter tilbakebetalingstid, låneråd, prisvarsler ved målprisen din
+- Rapporter: en morgenbriefing hver spilldag, årsoversikten mot fjoråret, en helsescore for gården med tips, et jordekart etter avling, fortjeneste eller dager uten arbeid, en jorderangliste
 - Flerspiller: spillere, gårder, en delt oppgavetavle, aktivitet, roller og rettigheter, en serveroversikt for administratorer
 - Innstillinger: ti temaer og aksentfarger, HUD, varsler, meny, språk, spillinnstillingene i det lagrede spillet, aktive modder, innstillingene til hver modul
 
 HUD: saldo, det mest presserende varselet, jordet du står på, hva maskinen din gjør og det nærmeste jordet som trenger arbeid.
 Precision Farming: jordtype, pH og nitrogen vises i jordlisten, jordedetaljene, på kartet og i HUD-en når DLC-en er aktiv.
-Flerspiller: støttet. Avlingsplanen, oppgavetavlen, kartmarkørene, behandlingsplanen, påminnelsene, målene, budsjettene og jordeområdene tilhører gården og lagres av serveren; bare gårdens egne spillere (eller en administrator) kan endre dem. Serveren fører også gårdens logger for penger, høsting, maskiner og lager, så alle spillere på gården ser den samme historikken.
+Flerspiller: støttet. Avlingsplanen, oppgavetavlen, kartmarkørene, behandlingsplanen, påminnelsene, målene, budsjettene, prisvarslene og jordeområdene tilhører gården og lagres av serveren; bare gårdens egne spillere (eller en administrator) kan endre dem. Serveren fører også gårdens logger for penger, høsting, maskiner og lager, så alle spillere på gården ser den samme historikken.
+
+Changelog 1.3.0.0:
+- Ny modul Rådgiver: avlingsmarginer per hektar, eiendomskjøp rangert etter tilbakebetalingstid, låneråd, prisvarsler
+- Ny modul Rapporter: morgenbriefing, årsoversikt, helsescore for gården med tips, jordekart, jorderangliste
+- Avlingsforslag rangeres etter margin per hektar; Hjem viser gårdshelsen; nøkkeltallsrutene kan åpne fanen sin
 
 Changelog 1.2.0.0:
-- 25 nye språk, 27 totalt (nye oversettelser: rettelser tas gjerne imot på GitHub)
-
-Changelog 1.1.0.0:
-- 39 nye faner, 105 totalt: statistikk, mål og søk i Hjem; objekter og jordeområder på Kart; år, påminnelser og vær i Kalender; høsteanalyse for jorder; behandlingsplan, utført arbeid, regler og innsatsvarer; kalender, begrunnelser og innstillinger for avlingsplanen; produktivitet, historikk og fôrplanlegger for dyr; produksjonskjeder og analyse; tanker, historikk og prognose for lager; tilgjengelighet, plassering og historikk for maskiner; kontrakter etter fortjeneste per time og kontrakttavlen; historikk, lønnsomhet og budsjetter i økonomi; salgsrådgiver og prissammenligning; roller og admin i flerspiller; spill-, integrasjons- og modulinnstillinger
-- Jordeområder: slå sammen jorder, skjær ut områder, tegn dine egne jorder, notater og etiketter på kartet
-- Serverlogger: penger, høstinger, maskiner, dyr, produksjoner og lager registreres av serveren for hele gården
-- Kart: tegnforklaringen slår også kartlag av og på og filtrerer jorder; Precision Farming-lag og jordprøver; måleverktøy
-- HUD: hva maskinen din gjør og nærmeste jordejobb
-- FarmOps' egen språkinnstilling]]></no>
+- 25 nye språk, 27 totalt (nye oversettelser: rettelser tas gjerne imot på GitHub)]]></no>
         <sv><![CDATA[Beskrivning: Ett fönster för att driva hela gården. Fält och deras nästa jobb, en femårig odlingsplan, odlingskalendern, djur, produktioner, lager, maskiner, kontrakt, pengar och priser, med en karta och en liten HUD.
 Snabbtangenter: Alt+C öppnar och stänger FarmOps-fönstret. Handkontroll: ingen som standard, ställ in den under Inställningar > Kontroller ("FarmOps").
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -724,23 +704,22 @@ Moduler:
 - Kontrakt: tillgängliga kontrakt rangordnade efter vinst per timme, pågående och avslutade med sitt nettoresultat, kontraktstavlan
 - Ekonomi: saldo med kassaflödesprognos, intäkter och utgifter, historik månad för månad, lönsamhet per område, budgetar, lån, gårdens värde
 - Marknad: bästa priser och var du ska sälja, en säljrådgivare (var och när), ditt lagers värde, prishistorik och jämförelse, specialefterfrågan
+- Rådgivare: marginalen per hektar för varje gröda (som grödförslagen bygger på), mark till salu rangordnad efter återbetalningstid, låneråd, prislarm vid ditt målpris
+- Rapporter: en morgonrapport varje speldag, årsöversikten mot förra året, gårdens hälsopoäng med tips, en fältkarta efter avkastning, vinst eller vilodagar, en fältrankning
 - Flerspelare: spelare, gårdar, en delad uppgiftstavla, aktivitet, roller och behörigheter, en serveröversikt för admins
 - Inställningar: tio teman och accentfärger, HUD, aviseringar, meny, språk, sparspelets spelinställningar, aktiva moddar, alla modulers inställningar
 
 HUD: saldo, den mest brådskande varningen, fältet du står på, vad din maskin gör och närmaste fält som behöver arbete.
 Precision Farming: jordart, pH och kväve visas i fältlistan, fältdetaljerna, kartan och HUD:en när DLC:n är aktiv.
-Flerspelare: stöds. Odlingsplanen, uppgiftstavlan, kartnålarna, åtgärdsplanen, påminnelserna, målen, budgetarna och fältområdena tillhör gården och sparas av servern; bara gårdens egna spelare (eller en admin) kan ändra dem. Servern sparar också gårdens loggar för pengar, skörd, maskiner och lager, så alla spelare på gården ser samma historik.
+Flerspelare: stöds. Odlingsplanen, uppgiftstavlan, kartnålarna, åtgärdsplanen, påminnelserna, målen, budgetarna, prislarmen och fältområdena tillhör gården och sparas av servern; bara gårdens egna spelare (eller en admin) kan ändra dem. Servern sparar också gårdens loggar för pengar, skörd, maskiner och lager, så alla spelare på gården ser samma historik.
+
+Changelog 1.3.0.0:
+- Ny modul Rådgivare: grödmarginaler per hektar, markaffärer rangordnade efter återbetalningstid, låneråd, prislarm
+- Ny modul Rapporter: morgonrapport, årsöversikt, gårdens hälsopoäng med tips, fältkarta, fältrankning
+- Grödförslagen rangordnas efter marginal per hektar; Hem visar gårdshälsan; sammanfattningsrutorna kan öppna sin flik
 
 Changelog 1.2.0.0:
-- 25 språk till, 27 totalt (nya översättningar: rättelser är välkomna på GitHub)
-
-Changelog 1.1.0.0:
-- 39 nya flikar, 105 totalt: Hem statistik, mål och sökning; Karta objekt och fältområden; Kalender år, påminnelser och väder; fältens skördeanalys; åtgärdsplan, utfört arbete, regler och insatsmedel; odlingsplanens kalender, orsaker och inställningar; djurens produktivitet, historik och foderplanerare; produktionskedjor och analys; lagertankar, historik och prognos; maskiners tillgänglighet, plats och historik; kontrakt efter vinst per timme och kontraktstavlan; ekonomins historik, lönsamhet och budgetar; säljrådgivare och prisjämförelse; flerspelarroller och admin; spel, integrationer och modulinställningar
-- Fältområden: slå ihop fält, skär ut områden, rita egna fält, anteckningar och etiketter på kartan
-- Serverloggar: pengar, skördar, maskiner, djur, produktioner och lager registreras av servern för hela gården
-- Karta: förklaringen växlar också kartlager och filtrerar fält; Precision Farming-lager och jordprovtagning; mätverktyg
-- HUD: vad din maskin gör och närmaste fältjobb
-- FarmOps egen språkinställning]]></sv>
+- 25 språk till, 27 totalt (nya översättningar: rättelser är välkomna på GitHub)]]></sv>
         <jp><![CDATA[説明：農場全体を1つのウィンドウで管理。畑と次の作業、5年間の作付計画、作物カレンダー、動物、生産施設、保管、機械、契約、お金と価格を、マップと小さなHUDとともに。
 ホットキー：Alt+C で FarmOps ウィンドウを開閉します。コントローラー：初期設定では割り当てなし。設定 > 操作（「FarmOps」）で設定できます。
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -759,23 +738,22 @@ GitHub: https://github.com/DTM-Mods/FS25_FarmOps
 - 契約：1時間あたりの利益順の受注可能な契約、進行中・終了した契約とその純収支、契約の掲示板
 - 経済：キャッシュフロー予測付きの残高、収入と支出、月ごとの履歴、分野別の収益性、予算、借入金、農場の価値
 - 市場：最高価格と売却先、売却助言（どこで・いつ）、在庫の価値、価格履歴と比較、特別需要
+- アドバイザー：全作物のhaあたり粗利（作物の提案に反映）、回収期間順の販売中の土地、借入金の助言、目標価格での価格アラート
+- レポート：ゲーム内の毎朝の日報、前年と比較した年間の振り返り、ヒント付きの農場の健全度スコア、収量・利益・未作業日数で色分けした畑マップ、畑ランキング
 - マルチプレイ：プレイヤー、農場、共有タスクボード、活動、役割と権限、管理者向けのサーバー概要
 - 設定：10種類のテーマとアクセントカラー、HUD、通知、メニュー、言語、セーブデータのゲーム設定、有効なMOD、各モジュールの設定
 
 HUD：残高、最も緊急の警告、足元の畑、運転中の機械の作業、作業が必要な最寄りの畑。
 Precision Farming：DLC が有効な場合、土壌タイプ、pH、窒素が畑の一覧、畑の詳細、マップ、HUDに表示されます。
-マルチプレイ：対応。作付計画、タスクボード、マップピン、管理計画、リマインダー、目標、予算、畑の区域は農場のもので、サーバーが保存します。変更できるのはその農場のプレイヤー（または管理者）だけです。サーバーは農場のお金、収穫、機械、在庫のログも保存するため、農場の全プレイヤーが同じ履歴を見られます。
+マルチプレイ：対応。作付計画、タスクボード、マップピン、管理計画、リマインダー、目標、予算、価格アラート、畑の区域は農場のもので、サーバーが保存します。変更できるのはその農場のプレイヤー（または管理者）だけです。サーバーは農場のお金、収穫、機械、在庫のログも保存するため、農場の全プレイヤーが同じ履歴を見られます。
+
+Changelog 1.3.0.0:
+- 新モジュール「アドバイザー」：haあたりの作物の粗利、回収期間順の土地取引、借入金の助言、価格アラート
+- 新モジュール「レポート」：毎朝の日報、年間の振り返り、ヒント付きの農場の健全度スコア、畑マップ、畑ランキング
+- 作物の提案はhaあたりの粗利順に。ホームに農場の健全度を表示。サマリータイルからそのタブを開けるように
 
 Changelog 1.2.0.0:
-- 25言語を追加、合計27言語（新しい翻訳です：GitHub での修正を歓迎します）
-
-Changelog 1.1.0.0:
-- 39の新しいタブ、合計105：ホームの統計、目標、検索。マップの施設と畑の区域。カレンダーの年間、リマインダー、天気。畑の収穫分析。管理計画、完了作業、ルール、資材。作付計画のカレンダー、理由、設定。動物の生産性、履歴、飼料計画。生産チェーンと分析。保管のタンク、履歴、予測。機械の空き状況、位置、履歴。時間あたり利益順の契約と契約の掲示板。経済の履歴、収益性、予算。売却助言と価格比較。マルチプレイの役割と管理者。ゲーム、連携、モジュールの設定
-- 畑の区域：畑の統合、区域の切り抜き、自分の畑の描画、マップ上のメモとラベル
-- サーバーログ：お金、収穫、機械、動物、生産、在庫をサーバーが農場全体について記録
-- マップ：凡例でオーバーレイの切り替えと畑のフィルターも可能に。Precision Farming のレイヤーと土壌サンプル採取。計測ツール
-- HUD：運転中の機械の作業と最寄りの畑作業
-- FarmOps 独自の言語設定]]></jp>
+- 25言語を追加、合計27言語（新しい翻訳です：GitHub での修正を歓迎します）]]></jp>
         <kr><![CDATA[설명: 농장 전체를 운영하는 하나의 창. 밭과 다음 작업, 5년 작물 계획, 작물 달력, 동물, 생산 시설, 저장, 기계, 계약, 자금과 가격, 그리고 지도와 작은 HUD.
 단축키: Alt+C로 FarmOps 창을 열고 닫습니다. 컨트롤러: 기본값 없음, 설정 > 조작 ("FarmOps")에서 지정하세요.
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -794,23 +772,22 @@ GitHub: https://github.com/DTM-Mods/FS25_FarmOps
 - 계약: 시간당 수익 순으로 정렬된 수주 가능 계약, 순수익이 포함된 진행 중 및 종료된 계약, 계약 게시판
 - 경제: 현금 흐름 예측이 포함된 잔액, 수입과 지출, 월별 기록, 영역별 수익성, 예산, 대출, 농장 가치
 - 시장: 최고가와 판매처, 판매 조언 (어디서, 언제), 내 재고 가치, 가격 기록과 비교, 특별 수요
+- 어드바이저: 모든 작물의 ha당 마진 (작물 추천에 반영), 회수 기간 순으로 정렬된 판매 중인 토지, 대출 조언, 목표 가격에 도달하면 알려 주는 가격 알림
+- 보고서: 게임 내 매일 아침 브리핑, 전년 대비 연간 결산, 팁이 포함된 농장 건강도 점수, 수확량·수익·유휴 일수별 밭 지도, 밭 순위
 - 멀티플레이: 플레이어, 농장, 공유 과제 게시판, 활동, 역할과 권한, 관리자용 서버 개요
 - 설정: 10가지 테마와 강조 색상, HUD, 알림, 메뉴, 언어, 세이브의 게임 설정, 활성 모드, 모든 모듈의 설정
 
 HUD: 잔액, 가장 긴급한 경고, 서 있는 밭, 내 기계가 하고 있는 작업, 작업이 필요한 가장 가까운 밭.
 Precision Farming: DLC가 활성화되어 있으면 토양 유형, pH, 질소가 밭 목록, 밭 상세, 지도, HUD에 표시됩니다.
-멀티플레이: 지원됩니다. 작물 계획, 과제 게시판, 지도 핀, 작업 계획, 미리 알림, 목표, 예산, 밭 구역은 농장에 속하며 서버에 저장됩니다. 그 농장의 플레이어 (또는 관리자)만 변경할 수 있습니다. 서버는 농장의 자금, 수확, 기계, 재고 기록도 보관하므로 농장의 모든 플레이어가 같은 기록을 봅니다.
+멀티플레이: 지원됩니다. 작물 계획, 과제 게시판, 지도 핀, 작업 계획, 미리 알림, 목표, 예산, 가격 알림, 밭 구역은 농장에 속하며 서버에 저장됩니다. 그 농장의 플레이어 (또는 관리자)만 변경할 수 있습니다. 서버는 농장의 자금, 수확, 기계, 재고 기록도 보관하므로 농장의 모든 플레이어가 같은 기록을 봅니다.
+
+Changelog 1.3.0.0:
+- 새 모듈 어드바이저: ha당 작물 마진, 회수 기간 순 토지 거래, 대출 조언, 가격 알림
+- 새 모듈 보고서: 아침 브리핑, 연간 결산, 팁이 포함된 농장 건강도 점수, 밭 지도, 밭 순위
+- 작물 추천은 ha당 마진 순으로 정렬; 홈에 농장 건강도 표시; 요약 타일에서 해당 탭을 열 수 있음
 
 Changelog 1.2.0.0:
-- 25개 언어 추가, 총 27개 (새 번역: GitHub에서 수정 제안을 환영합니다)
-
-Changelog 1.1.0.0:
-- 새 탭 39개, 총 105개: 홈 통계, 목표, 검색; 지도 시설과 밭 구역; 달력 연간 보기, 미리 알림, 날씨; 밭 수확 분석; 작업 계획, 완료 작업, 규칙, 투입물; 작물 계획 달력, 이유, 설정; 동물 생산성, 기록, 사료 계획; 생산 공급망과 분석; 저장 탱크, 기록, 예측; 기계 가용성, 위치, 기록; 시간당 수익별 계약과 계약 게시판; 경제 기록, 수익성, 예산; 판매 조언과 가격 비교; 멀티플레이 역할과 관리자; 게임, 연동, 모듈 설정
-- 밭 구역: 밭 병합, 구역 잘라내기, 직접 밭 그리기, 지도의 메모와 라벨
-- 서버 기록: 자금, 수확, 기계, 동물, 생산, 재고를 서버가 농장 전체에 대해 기록
-- 지도: 범례로 오버레이 전환과 밭 필터도 가능; Precision Farming 레이어와 토양 샘플 채취; 측정 도구
-- HUD: 내 기계가 하고 있는 작업과 가장 가까운 밭 작업
-- FarmOps 자체 언어 설정]]></kr>
+- 25개 언어 추가, 총 27개 (새 번역: GitHub에서 수정 제안을 환영합니다)]]></kr>
         <cs><![CDATA[简介：一个窗口管理整个农场。田地及其下一项作业、五年种植计划、作物日历、动物、生产、仓储、机械、合同、资金和价格，另有地图和小型 HUD。
 快捷键：Alt+C 打开和关闭 FarmOps 窗口。手柄：默认未绑定，可在“设置 > 控制”（“FarmOps”）中设置。
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -829,23 +806,22 @@ GitHub: https://github.com/DTM-Mods/FS25_FarmOps
 - 合同：按每小时利润排序的可接合同、进行中和已结束合同的净收益、合同公告板
 - 经济：余额与现金流预测、收入和支出、逐月历史、各板块盈利能力、预算、贷款、农场价值
 - 市场：最佳价格和出售地点、出售建议（在哪里、何时卖）、你的库存价值、价格历史和对比、特殊需求
+- 顾问：每种作物的每公顷毛利（用于作物建议）、按回本期排序的待售农田、贷款建议、达到目标价时的价格预警
+- 报告：每个游戏日的晨间简报、与上一年对比的年度回顾、附提示的农场健康度、按产量、利润或闲置天数着色的田地地图、田地排名
 - 多人游戏：玩家、农场、共享任务板、动态、角色和权限、面向管理员的服务器概览
 - 设置：十种主题和强调色、HUD、通知、菜单、语言、存档的游戏设置、已启用的模组、各模块的设置
 
 HUD：余额、最紧急的警告、你所站的田地、你的机械正在做什么，以及需要作业的最近田地。
 Precision Farming：DLC 启用时，土壤类型、pH 和氮含量会显示在田地列表、田地详情、地图和 HUD 中。
-多人游戏：支持。种植计划、任务板、地图标记、作业计划、提醒、目标、预算和田地区域属于农场，由服务器保存；只有本农场的玩家（或管理员）可以更改。服务器还会保存农场的资金、收获、机械和库存日志，因此农场的每位玩家看到的历史都相同。
+多人游戏：支持。种植计划、任务板、地图标记、作业计划、提醒、目标、预算、价格预警和田地区域属于农场，由服务器保存；只有本农场的玩家（或管理员）可以更改。服务器还会保存农场的资金、收获、机械和库存日志，因此农场的每位玩家看到的历史都相同。
+
+Changelog 1.3.0.0:
+- 新模块“顾问”：每公顷作物毛利、按回本期排序的购地机会、贷款建议、价格预警
+- 新模块“报告”：晨间简报、年度回顾、附提示的农场健康度、田地地图、田地排名
+- 作物建议按每公顷毛利排序；首页显示农场健康度；汇总卡片可打开对应的标签页
 
 Changelog 1.2.0.0:
-- 新增 25 种语言，共 27 种（新翻译：欢迎在 GitHub 上提出修正）
-
-Changelog 1.1.0.0:
-- 39 个新标签页，共 105 个：首页的统计、目标和搜索；地图的设施和田地区域；日历的年度、提醒和天气；田地收获分析；作业计划、已完成作业、规则和农资；种植计划的日历、原因和设置；动物生产力、历史和饲料规划；生产产业链和分析；仓储的储罐、历史和预测；机械的可用性、位置和历史；按每小时利润排序的合同和合同公告板；经济的历史、盈利能力和预算；出售建议和价格对比；多人游戏的角色和管理；游戏、集成和模块设置
-- 田地区域：合并田地、排除区域、绘制自己的田地、在地图上添加备注和标签
-- 服务器日志：资金、收获、机械、动物、生产和库存由服务器为整个农场记录
-- 地图：图例还可切换图层和筛选田地；Precision Farming 图层和土壤采样；测量工具
-- HUD：你的机械正在做什么，以及最近的田间作业
-- FarmOps 自己的语言设置]]></cs>
+- 新增 25 种语言，共 27 种（新翻译：欢迎在 GitHub 上提出修正）]]></cs>
         <ct><![CDATA[說明：用一個視窗經營整座農場。田地及其下一項作業、五年作物計畫、作物行事曆、動物、生產設施、倉儲、機具、合約、資金和價格，並附有地圖和小型 HUD。
 快捷鍵：Alt+C 開啟和關閉 FarmOps 視窗。控制器：預設無，可在 設定 > 控制（「FarmOps」）中設定。
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -864,23 +840,22 @@ GitHub: https://github.com/DTM-Mods/FS25_FarmOps
 - 合約：依每小時利潤排名的可接受合約、進行中和已結束的合約及其淨結果、合約板
 - 經濟：餘額與現金流預測、收入和支出、逐月歷史、各領域獲利能力、預算、貸款、農場價值
 - 市場：最佳價格和出售地點、出售建議（地點與時機）、你庫存的價值、價格歷史和比較、特殊需求
+- 顧問：每種作物的每公頃毛利（用於作物建議）、依回本期排名的出售中農地、貸款建議、達到目標價時的價格警示
+- 報告：每個遊戲日的晨間簡報、與前一年比較的年度回顧、附提示的農場健康度、依產量、利潤或閒置天數著色的田地地圖、田地排名
 - 多人遊戲：玩家、農場、共享任務板、動態、角色和權限、給管理員的伺服器總覽
 - 設定：十種主題和強調色、HUD、通知、選單、語言、存檔的遊戲設定、已啟用的模組、各模組的設定
 
 HUD：餘額、最緊急的警示、你所在的田地、你的機具正在做什麼，以及最近需要作業的田地。
 Precision Farming：DLC 啟用時，土壤類型、pH 和氮會顯示在田地清單、田地詳情、地圖和 HUD 中。
-多人遊戲：支援。作物計畫、任務板、地圖標記、處理計畫、提醒、目標、預算和田地區域屬於農場，由伺服器保存；只有該農場的玩家（或管理員）可以變更。伺服器也會保存農場的資金、收穫、機具和庫存紀錄，讓農場的每位玩家看到相同的歷史。
+多人遊戲：支援。作物計畫、任務板、地圖標記、處理計畫、提醒、目標、預算、價格警示和田地區域屬於農場，由伺服器保存；只有該農場的玩家（或管理員）可以變更。伺服器也會保存農場的資金、收穫、機具和庫存紀錄，讓農場的每位玩家看到相同的歷史。
+
+Changelog 1.3.0.0:
+- 新模組「顧問」：每公頃作物毛利、依回本期排名的購地機會、貸款建議、價格警示
+- 新模組「報告」：晨間簡報、年度回顧、附提示的農場健康度、田地地圖、田地排名
+- 作物建議依每公頃毛利排名；首頁顯示農場健康度；摘要卡片可開啟對應的分頁
 
 Changelog 1.2.0.0:
-- 新增 25 種語言，共 27 種（新的翻譯：歡迎在 GitHub 上提出修正）
-
-Changelog 1.1.0.0:
-- 39 個新分頁，共 105 個：首頁的統計、目標和搜尋；地圖的物件和田地區域；行事曆的年度、提醒和天氣；田地收穫分析；處理計畫、已完成作業、規則和資材；作物計畫的行事曆、原因和設定；動物生產力、歷史和飼料規劃；生產產業鏈和分析；倉儲的儲槽、歷史和預測；機具的可用性、位置和歷史；依每小時利潤排名的合約和合約板；經濟的歷史、獲利能力和預算；出售建議和價格比較；多人遊戲的角色和管理；遊戲、整合和模組設定
-- 田地區域：合併田地、排除區域、繪製自己的田地、地圖上的備註和標籤
-- 伺服器紀錄：伺服器會為整個農場記錄資金、收穫、機具、動物、生產和庫存
-- 地圖：圖例也能切換圖層和篩選田地；Precision Farming 圖層和土壤採樣；測量工具
-- HUD：你的機具正在做什麼，以及最近的田間作業
-- FarmOps 自己的語言設定]]></ct>
+- 新增 25 種語言，共 27 種（新的翻譯：歡迎在 GitHub 上提出修正）]]></ct>
         <id><![CDATA[Deskripsi: Satu jendela untuk menjalankan seluruh pertanian. Ladang dan pekerjaan berikutnya, rencana tanam lima tahun, kalender tanam, hewan, produksi, penyimpanan, mesin, kontrak, uang dan harga, dengan peta dan HUD kecil.
 Tombol pintas: Alt+C membuka dan menutup jendela FarmOps. Kontroler: tidak ada secara bawaan, atur di Pengaturan > Kontrol ("FarmOps").
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -899,23 +874,22 @@ Modul:
 - Kontrak: kontrak tersedia diurutkan menurut laba per jam, yang berjalan dan yang selesai beserta hasil netonya, papan kontrak
 - Ekonomi: saldo dengan prakiraan arus kas, pemasukan dan pengeluaran, riwayat bulan demi bulan, profitabilitas per bidang, anggaran, pinjaman, nilai pertanian
 - Pasar: harga terbaik dan tempat menjual, saran jual (di mana dan kapan), nilai stok Anda, riwayat dan perbandingan harga, permintaan khusus
+- Penasihat: margin per hektare setiap tanaman (dasar saran tanaman), lahan dijual diurutkan menurut masa balik modal, saran pinjaman, peringatan harga pada harga target Anda
+- Laporan: ringkasan pagi setiap hari dalam game, kilas balik tahun dibanding tahun lalu, skor kesehatan pertanian dengan tips, peta ladang menurut hasil, laba, atau hari tanpa kerja, peringkat ladang
 - Multiplayer: pemain, pertanian, papan tugas bersama, aktivitas, peran dan izin, ikhtisar server untuk admin
 - Pengaturan: sepuluh tema dan warna aksen, HUD, notifikasi, menu, bahasa, pengaturan game dari savegame, mod aktif, pengaturan setiap modul
 
 HUD: saldo, peringatan paling mendesak, ladang tempat Anda berdiri, apa yang dikerjakan mesin Anda, dan ladang terdekat yang perlu dikerjakan.
 Precision Farming: jenis tanah, pH, dan nitrogen tampil di daftar ladang, detail ladang, peta, dan HUD saat DLC aktif.
-Multiplayer: didukung. Rencana tanam, papan tugas, penanda peta, rencana perawatan, pengingat, target, anggaran, dan area ladang adalah milik pertanian dan disimpan oleh server; hanya pemain pertanian itu sendiri (atau admin) yang bisa mengubahnya. Server juga menyimpan log uang, panen, mesin, dan stok pertanian, sehingga setiap pemain pertanian melihat riwayat yang sama.
+Multiplayer: didukung. Rencana tanam, papan tugas, penanda peta, rencana perawatan, pengingat, target, anggaran, peringatan harga, dan area ladang adalah milik pertanian dan disimpan oleh server; hanya pemain pertanian itu sendiri (atau admin) yang bisa mengubahnya. Server juga menyimpan log uang, panen, mesin, dan stok pertanian, sehingga setiap pemain pertanian melihat riwayat yang sama.
+
+Changelog 1.3.0.0:
+- Modul baru Penasihat: margin tanaman per hektare, peluang lahan diurutkan menurut balik modal, saran pinjaman, peringatan harga
+- Modul baru Laporan: ringkasan pagi, kilas balik tahun, skor kesehatan pertanian dengan tips, peta ladang, peringkat ladang
+- Saran tanaman diurutkan menurut margin per hektare; Beranda menampilkan kesehatan pertanian; kotak ikhtisar bisa membuka tabnya
 
 Changelog 1.2.0.0:
-- 25 bahasa tambahan, total 27 (terjemahan baru: koreksi dipersilakan di GitHub)
-
-Changelog 1.1.0.0:
-- 39 tab baru, total 105: statistik, target, dan pencarian di Beranda; objek dan area ladang di Peta; tahun, pengingat, dan cuaca di Kalender; analisis panen ladang; rencana perawatan, pekerjaan selesai, aturan, dan bahan; kalender, alasan, dan pengaturan rencana tanam; produktivitas, riwayat, dan perencana pakan hewan; rantai dan analisis produksi; tangki, riwayat, dan prakiraan penyimpanan; ketersediaan, lokasi, dan riwayat mesin; kontrak menurut laba per jam dan papan kontrak; riwayat, profitabilitas, dan anggaran ekonomi; saran jual dan perbandingan harga; peran dan admin multiplayer; pengaturan game, integrasi, dan modul
-- Area ladang: gabungkan ladang, potong area, gambar ladang sendiri, catatan dan label di peta
-- Log server: uang, panen, mesin, hewan, produksi, dan stok dicatat oleh server untuk seluruh pertanian
-- Peta: legenda juga menyalakan lapisan dan memfilter ladang; lapisan Precision Farming dan pengambilan sampel tanah; alat ukur
-- HUD: apa yang dikerjakan mesin Anda dan pekerjaan ladang terdekat
-- Pengaturan bahasa FarmOps sendiri]]></id>
+- 25 bahasa tambahan, total 27 (terjemahan baru: koreksi dipersilakan di GitHub)]]></id>
         <vi><![CDATA[Mô tả: Một cửa sổ để điều hành cả trang trại. Ruộng và việc tiếp theo của chúng, kế hoạch trồng năm năm, lịch cây trồng, vật nuôi, sản xuất, kho, máy móc, hợp đồng, tiền và giá cả, cùng một bản đồ và một HUD nhỏ.
 Phím tắt: Alt+C mở và đóng cửa sổ FarmOps. Tay cầm: mặc định không có, hãy đặt trong Cài đặt > Điều khiển ("FarmOps").
 GitHub: https://github.com/DTM-Mods/FS25_FarmOps
@@ -934,23 +908,22 @@ Mô-đun:
 - Hợp đồng: các hợp đồng có thể nhận xếp theo lợi nhuận mỗi giờ, hợp đồng đang chạy và đã kết thúc cùng kết quả ròng, bảng tin hợp đồng
 - Kinh tế: số dư với dự báo dòng tiền, thu nhập và chi phí, lịch sử theo từng tháng, khả năng sinh lời theo lĩnh vực, ngân sách, khoản vay, giá trị trang trại
 - Thị trường: giá tốt nhất và nơi bán, tư vấn bán (ở đâu và khi nào), giá trị hàng trong kho, lịch sử và so sánh giá, nhu cầu đặc biệt
+- Tư vấn: lãi gộp mỗi héc-ta của mọi cây trồng (dùng cho gợi ý cây trồng), khu đất đang bán xếp theo thời gian hoàn vốn, lời khuyên vay, cảnh báo giá khi đạt giá mục tiêu của bạn
+- Báo cáo: bản tin buổi sáng mỗi ngày trong game, tổng kết năm so với năm trước, điểm sức khỏe trang trại kèm mẹo, bản đồ ruộng theo năng suất, lợi nhuận hoặc số ngày bỏ không, bảng xếp hạng ruộng
 - Nhiều người chơi: người chơi, trang trại, bảng nhiệm vụ chung, hoạt động, vai trò và quyền hạn, tổng quan máy chủ cho quản trị viên
 - Cài đặt: mười chủ đề và màu nhấn, HUD, thông báo, menu, ngôn ngữ, cài đặt game của bản lưu, các mod đang hoạt động, cài đặt của từng mô-đun
 
 HUD: số dư, cảnh báo gấp nhất, ruộng bạn đang đứng, máy của bạn đang làm gì và ruộng gần nhất cần làm việc.
 Precision Farming: loại đất, pH và nitơ hiện trong danh sách ruộng, chi tiết ruộng, bản đồ và HUD khi DLC đang hoạt động.
-Nhiều người chơi: được hỗ trợ. Kế hoạch trồng, bảng nhiệm vụ, ghim bản đồ, kế hoạch chăm sóc, lời nhắc, mục tiêu, ngân sách và vùng ruộng thuộc về trang trại và được máy chủ lưu lại; chỉ người chơi của trang trại (hoặc quản trị viên) mới có thể thay đổi chúng. Máy chủ cũng lưu nhật ký tiền, thu hoạch, máy móc và tồn kho của trang trại, nên mọi người chơi của trang trại đều thấy cùng một lịch sử.
+Nhiều người chơi: được hỗ trợ. Kế hoạch trồng, bảng nhiệm vụ, ghim bản đồ, kế hoạch chăm sóc, lời nhắc, mục tiêu, ngân sách, cảnh báo giá và vùng ruộng thuộc về trang trại và được máy chủ lưu lại; chỉ người chơi của trang trại (hoặc quản trị viên) mới có thể thay đổi chúng. Máy chủ cũng lưu nhật ký tiền, thu hoạch, máy móc và tồn kho của trang trại, nên mọi người chơi của trang trại đều thấy cùng một lịch sử.
+
+Changelog 1.3.0.0:
+- Mô-đun mới Tư vấn: lãi gộp cây trồng mỗi héc-ta, cơ hội mua đất xếp theo thời gian hoàn vốn, lời khuyên vay, cảnh báo giá
+- Mô-đun mới Báo cáo: bản tin buổi sáng, tổng kết năm, điểm sức khỏe trang trại kèm mẹo, bản đồ ruộng, xếp hạng ruộng
+- Gợi ý cây trồng xếp theo lãi gộp mỗi héc-ta; Trang chủ hiện sức khỏe trang trại; các ô tóm tắt có thể mở tab của chúng
 
 Changelog 1.2.0.0:
-- Thêm 25 ngôn ngữ, tổng cộng 27 (bản dịch mới: hoan nghênh mọi góp ý sửa lỗi trên GitHub)
-
-Changelog 1.1.0.0:
-- 39 tab mới, tổng cộng 105: thống kê, mục tiêu và tìm kiếm ở Trang chủ; đối tượng và vùng ruộng trên Bản đồ; năm, lời nhắc và thời tiết trong Lịch; phân tích thu hoạch của ruộng; kế hoạch chăm sóc, việc đã làm, quy tắc và vật tư; lịch, lý do và cài đặt của kế hoạch trồng; năng suất, lịch sử và lập kế hoạch thức ăn cho vật nuôi; chuỗi và phân tích sản xuất; bồn chứa, lịch sử và dự báo kho; tình trạng sẵn sàng, vị trí và lịch sử máy móc; hợp đồng theo lợi nhuận mỗi giờ và bảng tin hợp đồng; lịch sử, khả năng sinh lời và ngân sách kinh tế; tư vấn bán và so sánh giá; vai trò và quản trị nhiều người chơi; cài đặt game, tích hợp và cài đặt mô-đun
-- Vùng ruộng: gộp ruộng, cắt bỏ vùng, tự vẽ ruộng riêng, ghi chú và nhãn trên bản đồ
-- Nhật ký máy chủ: tiền, thu hoạch, máy móc, vật nuôi, sản xuất và tồn kho được máy chủ ghi lại cho cả trang trại
-- Bản đồ: chú giải còn bật tắt lớp phủ và lọc ruộng; các lớp Precision Farming và lấy mẫu đất; công cụ đo
-- HUD: máy của bạn đang làm gì và việc đồng áng gần nhất
-- Cài đặt ngôn ngữ riêng của FarmOps]]></vi>
+- Thêm 25 ngôn ngữ, tổng cộng 27 (bản dịch mới: hoan nghênh mọi góp ý sửa lỗi trên GitHub)]]></vi>
     </description>
     <iconFilename>icon_FarmOps.dds</iconFilename>
     <multiplayer supported="true"/>
@@ -982,6 +955,8 @@ Changelog 1.1.0.0:
         <sourceFile filename="scripts/data/FOFleetLog.lua"/>
         <sourceFile filename="scripts/data/FOReminders.lua"/>
         <sourceFile filename="scripts/data/FOIntegrations.lua"/>
+        <sourceFile filename="scripts/data/FOAdvisor.lua"/>
+        <sourceFile filename="scripts/data/FOReports.lua"/>
         <sourceFile filename="scripts/FOHistory.lua"/>
         <sourceFile filename="scripts/FONotify.lua"/>
         <sourceFile filename="scripts/FOHud.lua"/>
@@ -1001,6 +976,8 @@ Changelog 1.1.0.0:
         <sourceFile filename="scripts/views/FOViewContracts.lua"/>
         <sourceFile filename="scripts/views/FOViewEconomy.lua"/>
         <sourceFile filename="scripts/views/FOViewMarket.lua"/>
+        <sourceFile filename="scripts/views/FOViewAdvisor.lua"/>
+        <sourceFile filename="scripts/views/FOViewReports.lua"/>
         <sourceFile filename="scripts/views/FOViewMultiplayer.lua"/>
         <sourceFile filename="scripts/views/FOViewSettings.lua"/>
         <sourceFile filename="scripts/views/FOViewAreas.lua"/>

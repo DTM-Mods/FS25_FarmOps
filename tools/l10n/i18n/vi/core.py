@@ -61,6 +61,8 @@ TEXTS = {
     "module_contracts": ("Hợp đồng", "Contracts"),
     "module_economy": ("Kinh tế", "Economy"),
     "module_market": ("Thị trường", "Market"),
+    "module_advisor": ("Tư vấn", "Advisor"),
+    "module_reports": ("Báo cáo", "Reports"),
     "module_multiplayer": ("Nhiều người chơi", "Multiplayer"),
     "module_settings": ("Cài đặt", "Settings"),
     "tab_home_overview": ("Tổng quan", "Overview"),

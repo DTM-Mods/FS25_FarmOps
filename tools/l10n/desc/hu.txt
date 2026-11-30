@@ -16,20 +16,19 @@ Modulok:
 - Szerződések: az elérhető szerződések óránkénti nyereség szerint rangsorolva, a futó és befejezett szerződések nettó eredménnyel, a hirdetőtábla
 - Pénzügyek: egyenleg pénzforgalmi előrejelzéssel, bevételek és kiadások, havi előzmények, jövedelmezőség ágazatonként, költségvetések, hitel, a farm értéke
 - Piac: legjobb árak és hol érdemes eladni, eladási tanácsadó (hol és mikor), a készleted értéke, ártörténet és összehasonlítás, különleges kereslet
+- Tanácsadó: minden termény hektáronkénti fedezete (erre épülnek a terményjavaslatok), eladó földterületek megtérülés szerint rangsorolva, hiteltanács, árfigyelők a célárnál
+- Jelentések: reggeli összefoglaló minden játékbeli napon, évértékelés az előző évhez képest, a farm egészségpontszáma tippekkel, szántóföld-térkép hozam, nyereség vagy tétlen napok szerint, szántóföld-rangsor
 - Többjátékos: játékosok, farmok, közös feladattábla, tevékenység, szerepek és jogosultságok, szerveráttekintés adminoknak
 - Beállítások: tíz téma és kiemelőszínek, HUD, értesítések, menü, nyelv, a játékállás játékbeállításai, aktív modok, minden modul beállításai
 
 HUD: egyenleg, a legsürgősebb figyelmeztetés, a szántóföld, amelyen állsz, mit csinál a géped, és a legközelebbi munkát igénylő szántóföld.
 Precision Farming: a talajtípus, a pH és a nitrogén megjelenik a szántóföldlistában, a szántóföld részleteiben, a térképen és a HUD-on, ha a DLC aktív.
-Többjátékos: támogatott. A vetésterv, a feladattábla, a térképjelölők, a kezelési terv, az emlékeztetők, a célok, a költségvetések és a szántóföld-területek a farmhoz tartoznak, és a szerver menti őket; csak a farm saját játékosai (vagy egy admin) módosíthatják őket. A szerver a farm pénz-, betakarítási, gép- és készletnaplóit is vezeti, így a farm minden játékosa ugyanazokat az előzményeket látja.
+Többjátékos: támogatott. A vetésterv, a feladattábla, a térképjelölők, a kezelési terv, az emlékeztetők, a célok, a költségvetések, az árfigyelők és a szántóföld-területek a farmhoz tartoznak, és a szerver menti őket; csak a farm saját játékosai (vagy egy admin) módosíthatják őket. A szerver a farm pénz-, betakarítási, gép- és készletnaplóit is vezeti, így a farm minden játékosa ugyanazokat az előzményeket látja.
+
+Changelog 1.3.0.0:
+- Új modul, Tanácsadó: terményfedezet hektáronként, földajánlatok megtérülés szerint rangsorolva, hiteltanács, árfigyelők
+- Új modul, Jelentések: reggeli összefoglaló, évértékelés, a farm egészségpontszáma tippekkel, szántóföld-térkép, szántóföld-rangsor
+- A terményjavaslatok a hektáronkénti fedezet szerint rangsorolnak; a Főoldal mutatja a farm egészségét; az összesítő csempékről megnyitható a lapjuk
 
 Changelog 1.2.0.0:
 - 25 további nyelv, összesen 27 (új fordítások: a javításokat szívesen fogadjuk a GitHubon)
-
-Changelog 1.1.0.0:
-- 39 új lap, összesen 105: Főoldal statisztikák, célok és keresés; Térkép objektumok és szántóföld-területek; Naptár év, emlékeztetők és időjárás; szántóföldi betakarítás-elemzés; kezelési terv, elvégzett munkák, szabályok és anyagok; vetésterv-naptár, indoklások és beállítások; állati termelékenység, előzmények és takarmánytervező; termelési láncok és elemzés; tárolási tartályok, előzmények és előrejelzés; gépek elérhetősége, helyzete és előzményei; szerződések óránkénti nyereség szerint és a hirdetőtábla; pénzügyi előzmények, jövedelmezőség és költségvetések; eladási tanácsadó és árösszehasonlítás; többjátékos szerepek és admin; játék-, integrációs és modulbeállítások
-- Szántóföld-területek: szántóföldek összevonása, területek kivágása, saját szántóföldek rajzolása, megjegyzések és címkék a térképen
-- Szervernaplók: a pénzt, a betakarításokat, a gépeket, az állatokat, a termeléseket és a készletet a szerver rögzíti az egész farmra
-- Térkép: a jelmagyarázat rétegeket is kapcsol és szántóföldeket szűr; Precision Farming rétegek és talajmintavétel; mérőeszköz
-- HUD: mit csinál a géped, és a legközelebbi szántóföldi munka
-- A FarmOps saját nyelvbeállítása

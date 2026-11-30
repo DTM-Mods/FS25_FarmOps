@@ -144,8 +144,19 @@ local function buildOverview(ctx)
         end
         table.insert(kpis, {label = T("module_machines"), value = tostring(#fleet), sub = T("home_machinesSub", helpers), color = "accent", icon = "tractor"})
     end
-    table.insert(kpis, {label = T("home_alerts"), value = tostring(warnings), sub = T("home_alertsSub"),
-                        color = warnings > 0 and "warn" or "good", icon = "bell"})
+    -- Farm health (Reports): takes the last tile; the number of warnings goes into its second line (the list below
+    -- shows them). open = the tab the tile stands for (reports/health), for when tiles can be clicked.
+    local health = FOReports ~= nil and FOReports.getHealth ~= nil and FOReports.getHealth() or nil
+    if health ~= nil and health.score ~= nil then
+        local trend = FOReports.getHealthTrend ~= nil and FOReports.getHealthTrend(7) or nil
+        local trendText = trend ~= nil and T("rep_homeTrend", (trend >= 0 and "+" or "-") .. F.formatNumber(math.abs(trend), 0)) or T("rep_homeNoTrend")
+        table.insert(kpis, {label = T("rep_homeHealth"), value = T("rep_scoreValue", health.score),
+                            sub = trendText .. "  ·  " .. T("rep_homeWarnings", warnings), color = F.levelColor(health.score / 100),
+                            icon = "heart", progress = health.score / 100, open = {module = "reports", tab = "health"}})
+    else
+        table.insert(kpis, {label = T("home_alerts"), value = tostring(warnings), sub = T("home_alertsSub"),
+                            color = warnings > 0 and "warn" or "good", icon = "bell"})
+    end
     local rows = {}
     local byKey = {}
     for i, alert in ipairs(alerts) do

@@ -61,6 +61,8 @@ TEXTS = {
     "module_contracts": ("合同", "Contracts"),
     "module_economy": ("经济", "Economy"),
     "module_market": ("市场", "Market"),
+    "module_advisor": ("顾问", "Advisor"),
+    "module_reports": ("报告", "Reports"),
     "module_multiplayer": ("多人游戏", "Multiplayer"),
     "module_settings": ("设置", "Settings"),
     "tab_home_overview": ("概览", "Overview"),

@@ -16,20 +16,19 @@ Módulos:
 - Contratos: contratos disponíveis classificados por lucro por hora, os em andamento e os encerrados com o resultado líquido, o quadro de contratos
 - Economia: saldo com previsão de fluxo de caixa, receitas e despesas, histórico mês a mês, rentabilidade por área, orçamentos, empréstimo, valor da fazenda
 - Mercado: melhores preços e onde vender, um conselheiro de venda (onde e quando), o valor do seu estoque, histórico e comparação de preços, demandas especiais
+- Conselheiro: a margem por hectare de cada cultura (que alimenta as sugestões de culturas), terrenos à venda classificados pelo retorno, conselhos sobre o empréstimo, alertas de preço no seu preço-alvo
+- Relatórios: um boletim matinal a cada dia do jogo, o balanço do ano comparado ao ano passado, uma pontuação de saúde da fazenda com dicas, um mapa de campos por rendimento, lucro ou dias parado, um ranking de campos
 - Multijogador: jogadores, fazendas, um quadro de tarefas compartilhado, atividade, funções e permissões, uma visão geral do servidor para admins
 - Configurações: dez temas e cores de destaque, HUD, notificações, menu, idioma, as configurações do jogo salvo, mods ativos, as configurações de cada módulo
 
 HUD: saldo, o alerta mais urgente, o campo em que você está, o que a sua máquina está fazendo e o campo mais próximo que precisa de trabalho.
 Precision Farming: tipo de solo, pH e nitrogênio aparecem na lista de campos, nos detalhes do campo, no mapa e no HUD quando o DLC está ativo.
-Multijogador: suportado. O plano de cultivo, o quadro de tarefas, os marcadores do mapa, o plano de trabalho, os lembretes, as metas, os orçamentos e as áreas de campo pertencem à fazenda e são salvos pelo servidor; só os jogadores da própria fazenda (ou um admin) podem mudá-los. O servidor também guarda os registros de dinheiro, colheita, máquinas e estoque da fazenda, então todos os jogadores da fazenda veem o mesmo histórico.
+Multijogador: suportado. O plano de cultivo, o quadro de tarefas, os marcadores do mapa, o plano de trabalho, os lembretes, as metas, os orçamentos, os alertas de preço e as áreas de campo pertencem à fazenda e são salvos pelo servidor; só os jogadores da própria fazenda (ou um admin) podem mudá-los. O servidor também guarda os registros de dinheiro, colheita, máquinas e estoque da fazenda, então todos os jogadores da fazenda veem o mesmo histórico.
+
+Changelog 1.3.0.0:
+- Novo módulo Conselheiro: margens das culturas por hectare, terrenos classificados pelo retorno, conselhos sobre o empréstimo, alertas de preço
+- Novo módulo Relatórios: boletim matinal, balanço do ano, pontuação de saúde da fazenda com dicas, mapa de campos, ranking de campos
+- As sugestões de culturas são classificadas pela margem por hectare; o Início mostra a saúde da fazenda; os cartões de resumo podem abrir a aba deles
 
 Changelog 1.2.0.0:
 - 25 idiomas a mais, 27 no total (traduções novas: correções são bem-vindas no GitHub)
-
-Changelog 1.1.0.0:
-- 39 abas novas, 105 no total: estatísticas, metas e pesquisa em Início; objetos e áreas de campo no Mapa; ano, lembretes e clima no Calendário; análise de colheita dos campos; plano de trabalho, trabalhos concluídos, regras e insumos; calendário, motivos e configurações do plano de cultivo; produtividade, histórico e planejador de ração dos animais; cadeias e análise de produção; tanques, histórico e previsão do estoque; disponibilidade, localização e histórico das máquinas; contratos por lucro por hora e o quadro de contratos; histórico, rentabilidade e orçamentos da economia; conselheiro de venda e comparação de preços; funções e admin do multijogador; configurações do jogo, integrações e configurações dos módulos
-- Áreas de campo: unir campos, recortar áreas, desenhar seus próprios campos, notas e rótulos no mapa
-- Logs do servidor: dinheiro, colheitas, máquinas, animais, produções e estoque são registrados pelo servidor para a fazenda inteira
-- Mapa: a legenda também alterna camadas e filtra campos; camadas do Precision Farming e amostragem de solo; ferramenta de medição
-- HUD: o que a sua máquina está fazendo e o trabalho de campo mais próximo
-- Configuração de idioma própria do FarmOps

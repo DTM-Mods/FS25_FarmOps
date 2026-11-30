@@ -12,6 +12,258 @@
         <text name="fo_accent_violet" text="바이올렛"/>
         <text name="fo_act_harvested" text="%s: %s 수확"/>
         <text name="fo_act_sown" text="%s: %s 파종"/>
+        <text name="fo_adv_above" text="이상"/>
+        <text name="fo_adv_addAbove" text="이상 알림"/>
+        <text name="fo_adv_addAlert" text="알림 추가"/>
+        <text name="fo_adv_addBelow" text="이하 알림"/>
+        <text name="fo_adv_addRefused" text="알림을 추가할 수 없습니다 (가득 찼거나 내 농장이 아님)."/>
+        <text name="fo_adv_added" text="%s 가격 알림 추가됨"/>
+        <text name="fo_adv_adviceBorrow" text="%s 대출: 12개월 예측이 안전 여유분 %s 아래로 떨어집니다."/>
+        <text name="fo_adv_adviceKeep" text="지금은 대출을 유지하세요: 안전 여유분 %s 이상을 유지하려면 예측상 그 돈이 필요합니다."/>
+        <text name="fo_adv_adviceNone" text="대출이 없으며, 예측은 안전 여유분 위에 머뭅니다."/>
+        <text name="fo_adv_adviceRepay" text="%s 상환: 예측상 그 돈은 필요하지 않으며, 안전 여유분 %s도 유지됩니다."/>
+        <text name="fo_adv_adviceTight" text="12개월 예측이 안전 여유분 %s 아래로 떨어지고, 게임은 더 이상 대출해 주지 않습니다: 비용을 줄이거나 제때 재고를 판매하세요."/>
+        <text name="fo_adv_alertNote" text="농장은 가격 알림을 공유합니다: 농장의 모든 플레이어가 보고 변경할 수 있습니다. 가격은 1000 l당, 최고 판매처 기준입니다."/>
+        <text name="fo_adv_alertReached" text="가격 알림: %s"/>
+        <text name="fo_adv_alertReachedAbove" text="1000 l당 %s (%s): 목표 %s 이상입니다."/>
+        <text name="fo_adv_alertReachedBelow" text="1000 l당 %s (%s): 목표 %s 이하입니다."/>
+        <text name="fo_adv_alertSubAbove" text="%s 이상"/>
+        <text name="fo_adv_alertSubBelow" text="%s 이하"/>
+        <text name="fo_adv_alertsForGood" text="이 제품의 알림"/>
+        <text name="fo_adv_alertsHelp" text="아직 가격 알림이 없습니다. Extra 2로 추가하세요: 제품을 고르고 목표 가격을 설정합니다. 가격이 목표에 도달하면 알림을 받습니다 (하루 최대 한 번)."/>
+        <text name="fo_adv_askTarget" text="%s의 새 1000 l당 목표"/>
+        <text name="fo_adv_askTargetAbove" text="%s이(가) 1000 l당 이 가격 이상이 되면 알림"/>
+        <text name="fo_adv_askTargetBelow" text="%s이(가) 1000 l당 이 가격 이하로 떨어지면 알림"/>
+        <text name="fo_adv_backToAlerts" text="알림 목록으로"/>
+        <text name="fo_adv_badAmount" text="가격이 아닙니다. 숫자를 입력하세요 (예: 450)."/>
+        <text name="fo_adv_basisAverageN" text="%d일 평균"/>
+        <text name="fo_adv_basisButton" text="가격: %s"/>
+        <text name="fo_adv_basisFallback" text="선택한 기준의 데이터 없음"/>
+        <text name="fo_adv_basisSeasonMonth" text="최고의 달: %s"/>
+        <text name="fo_adv_basis_average" text="기록 평균"/>
+        <text name="fo_adv_basis_best" text="현재 최고가"/>
+        <text name="fo_adv_basis_season" text="최고의 달"/>
+        <text name="fo_adv_below" text="이하"/>
+        <text name="fo_adv_bestNow" text="현재 최고가"/>
+        <text name="fo_adv_borrowNotPays" text="추가 대출은 이득이 아닙니다: 최고 거래의 수익률은 %s, 대출 비용은 연 %s입니다."/>
+        <text name="fo_adv_borrowNotPaysShort" text="추가 대출은 이득 아님"/>
+        <text name="fo_adv_borrowPays" text="추가 대출이 이득일 수 있습니다: 최고 거래의 수익률은 %s, 대출 비용은 연 %s입니다."/>
+        <text name="fo_adv_borrowPaysShort" text="추가 대출이 이득일 수 있음"/>
+        <text name="fo_adv_borrowUnknown" text="추가 대출이 이득인지는 FarmOps가 작물 마진이나 토지 거래를 알게 되면 표시됩니다."/>
+        <text name="fo_adv_borrowUnknownShort" text="아직 비교할 거래 없음"/>
+        <text name="fo_adv_bufferNote" text="%s개월 × 월 운영비 %s"/>
+        <text name="fo_adv_buyLand" text="구매 (밭)"/>
+        <text name="fo_adv_changeTarget" text="목표 변경"/>
+        <text name="fo_adv_chartForecast" text="잔액 예측"/>
+        <text name="fo_adv_colAlerts" text="알림"/>
+        <text name="fo_adv_colArea" text="면적"/>
+        <text name="fo_adv_colBestNow" text="현재 최고"/>
+        <text name="fo_adv_colCosts" text="비용/ha"/>
+        <text name="fo_adv_colCrop" text="작물"/>
+        <text name="fo_adv_colDirection" text="조건"/>
+        <text name="fo_adv_colDistance" text="거리"/>
+        <text name="fo_adv_colFieldArea" text="밭"/>
+        <text name="fo_adv_colGap" text="차이"/>
+        <text name="fo_adv_colGood" text="제품"/>
+        <text name="fo_adv_colHours" text="h/ha"/>
+        <text name="fo_adv_colItem" text="항목"/>
+        <text name="fo_adv_colKind" text="조언"/>
+        <text name="fo_adv_colLand" text="토지"/>
+        <text name="fo_adv_colLandPrice" text="가격"/>
+        <text name="fo_adv_colLast" text="마지막"/>
+        <text name="fo_adv_colMargin" text="마진/ha"/>
+        <text name="fo_adv_colMarginYear" text="마진/년"/>
+        <text name="fo_adv_colNote" text="비고"/>
+        <text name="fo_adv_colPayback" text="회수 기간"/>
+        <text name="fo_adv_colPerHa" text="가격/ha"/>
+        <text name="fo_adv_colPerHour" text="시간당"/>
+        <text name="fo_adv_colPotential" text="잠재력"/>
+        <text name="fo_adv_colPrice" text="가격/1000 l"/>
+        <text name="fo_adv_colRevenue" text="매출/ha"/>
+        <text name="fo_adv_colState" text="상태"/>
+        <text name="fo_adv_colTarget" text="목표"/>
+        <text name="fo_adv_colValue" text="값"/>
+        <text name="fo_adv_colWhere" text="위치"/>
+        <text name="fo_adv_colYield" text="수확량"/>
+        <text name="fo_adv_confirmDelete" text="%s 가격 알림을 삭제할까요?"/>
+        <text name="fo_adv_costFert" text="비료"/>
+        <text name="fo_adv_costFuel" text="연료"/>
+        <text name="fo_adv_costHerbicide" text="제초제"/>
+        <text name="fo_adv_costLime" text="석회"/>
+        <text name="fo_adv_costSeed" text="종자"/>
+        <text name="fo_adv_costWage" text="일꾼 임금"/>
+        <text name="fo_adv_costs" text="비용"/>
+        <text name="fo_adv_cropMargins" text="작물 마진"/>
+        <text name="fo_adv_daysAgo" text="%d일 전"/>
+        <text name="fo_adv_delete" text="삭제"/>
+        <text name="fo_adv_direction" text="발동 조건"/>
+        <text name="fo_adv_economyLoan" text="경제: 대출"/>
+        <text name="fo_adv_estimate" text="추정"/>
+        <text name="fo_adv_farmland" text="토지 %s"/>
+        <text name="fo_adv_financesPage" text="게임 재무"/>
+        <text name="fo_adv_fuelAuto" text="기계 기준"/>
+        <text name="fo_adv_fuelFrom_fallback" text="추정 사용량"/>
+        <text name="fo_adv_fuelFrom_machine" text="기계 사용량"/>
+        <text name="fo_adv_fuelFrom_setting" text="내 설정"/>
+        <text name="fo_adv_gap" text="가격 - 목표"/>
+        <text name="fo_adv_helpAvailable" text="게임이 지금 내 농장에 추가로 대출해 주는 금액입니다."/>
+        <text name="fo_adv_helpBuffer" text="상환 가능액은 예측 최저 잔액에서 안전 여유분 (내 설정: 운영비 개월 수)을 빼고 내림한 금액입니다."/>
+        <text name="fo_adv_helpForecast" text="앞으로 게임 내 12개월의 현금 흐름 예측입니다 (경제): 예상 수확과 농장의 운영 수입 및 비용. 추정치입니다."/>
+        <text name="fo_adv_helpInterest" text="그 이자율에 따른 대출 이자입니다 (추정치). 대출과 상환은 게임의 재무 페이지에서 합니다."/>
+        <text name="fo_adv_helpLoan" text="농장이 지금 갚아야 할 금액: 게임의 대출, 또는 Enhanced Loan System이 실행 중이면 그 대출들."/>
+        <text name="fo_adv_helpRate" text="게임은 모드에 이자율을 보여주지 않으므로, FarmOps는 최근 온전한 날들에 게임이 부과한 이자를 대출액으로 나누고 게임 내 1년으로 환산해 계산합니다. 대출이 없으면 이자율을 가정합니다."/>
+        <text name="fo_adv_helpReturn" text="토지: 연간 마진을 가격으로 나눈 값. 작물: 시즌당 마진을 비용으로 나눈 값. 둘 중 하나가 이자율보다 높으면 그것을 위한 대출이 이득일 수 있습니다."/>
+        <text name="fo_adv_hours" text="작업 시간"/>
+        <text name="fo_adv_hoursGuessed" text="일부 추정"/>
+        <text name="fo_adv_kindAlert" text="가격 알림"/>
+        <text name="fo_adv_kindCrop" text="작물 %d위"/>
+        <text name="fo_adv_kindLand" text="토지"/>
+        <text name="fo_adv_kindLoan" text="대출"/>
+        <text name="fo_adv_kpiAdvice" text="대출 조언"/>
+        <text name="fo_adv_kpiAlerts" text="가격 알림"/>
+        <text name="fo_adv_kpiAlertsMax" text="최대 %d개"/>
+        <text name="fo_adv_kpiAvailable" text="대출 가능"/>
+        <text name="fo_adv_kpiAvailableSub" text="게임에서 추가 가능"/>
+        <text name="fo_adv_kpiBalance" text="잔액"/>
+        <text name="fo_adv_kpiBalanceSub" text="계좌 잔액"/>
+        <text name="fo_adv_kpiBasis" text="가격 기준"/>
+        <text name="fo_adv_kpiBasisSub" text="Extra 2로 전환"/>
+        <text name="fo_adv_kpiBestDeal" text="최고 토지 거래"/>
+        <text name="fo_adv_kpiBestHour" text="시간당 최고"/>
+        <text name="fo_adv_kpiBestMargin" text="최고 마진"/>
+        <text name="fo_adv_kpiCheapest" text="최저가"/>
+        <text name="fo_adv_kpiCrops" text="작물"/>
+        <text name="fo_adv_kpiCropsSub" text="자체 수확량 %d개"/>
+        <text name="fo_adv_kpiEstimates" text="모든 수치는 추정치"/>
+        <text name="fo_adv_kpiForSale" text="판매 중"/>
+        <text name="fo_adv_kpiForSaleSub" text="토지"/>
+        <text name="fo_adv_kpiFuel" text="연료 사용"/>
+        <text name="fo_adv_kpiFuelSub" text="디젤 1000 l당 %s"/>
+        <text name="fo_adv_kpiHowPick" text="새 알림"/>
+        <text name="fo_adv_kpiHowPickSub" text="그다음 목표 설정"/>
+        <text name="fo_adv_kpiHowPickValue" text="제품 선택"/>
+        <text name="fo_adv_kpiInterestMonth" text="이자 / 월"/>
+        <text name="fo_adv_kpiInterestMonthSub" text="일 %s"/>
+        <text name="fo_adv_kpiLandCrop" text="계산 작물"/>
+        <text name="fo_adv_kpiLoan" text="대출"/>
+        <text name="fo_adv_kpiLoanSub" text="농장의 채무"/>
+        <text name="fo_adv_kpiNotify" text="팝업"/>
+        <text name="fo_adv_kpiNotifySub" text="설정 &gt; 모듈 &gt; 어드바이저"/>
+        <text name="fo_adv_kpiPick" text="제품"/>
+        <text name="fo_adv_kpiPickSub" text="판매처가 사는 제품"/>
+        <text name="fo_adv_kpiRate" text="이자율"/>
+        <text name="fo_adv_kpiRateSub" text="연 이자율 %s"/>
+        <text name="fo_adv_kpiReached" text="목표 도달 알림"/>
+        <text name="fo_adv_kpiReachedSub" text="지금 도달한 가격 알림"/>
+        <text name="fo_adv_landArea" text="총 면적"/>
+        <text name="fo_adv_landCrop" text="최고의 작물"/>
+        <text name="fo_adv_landDistance" text="가장 가까운 내 밭까지"/>
+        <text name="fo_adv_landFieldArea" text="밭 면적"/>
+        <text name="fo_adv_landMarginHa" text="ha당 마진"/>
+        <text name="fo_adv_landMarginYear" text="연간 마진"/>
+        <text name="fo_adv_landNoFieldNote" text="이 토지에는 밭이 없습니다: 게임 지도에서 구매하세요."/>
+        <text name="fo_adv_landNote" text="추정치입니다: 최고 작물의 ha당 마진 × 밭 면적이 연간 마진이고, 가격을 그것으로 나누면 회수 기간 (년)이 됩니다. 밭이 없는 토지는 여기서 아무것도 벌지 않습니다."/>
+        <text name="fo_adv_landNotePf" text="Precision Farming의 토지 수확 잠재력이 매출에 반영됩니다."/>
+        <text name="fo_adv_landPayback" text="회수 기간"/>
+        <text name="fo_adv_landPerFieldHa" text="밭 ha당 가격"/>
+        <text name="fo_adv_landPerHa" text="ha당 가격"/>
+        <text name="fo_adv_landPotential" text="수확 잠재력 (PF)"/>
+        <text name="fo_adv_landPrice" text="가격"/>
+        <text name="fo_adv_landReturn" text="수익률"/>
+        <text name="fo_adv_landSub" text="%s  ·  %s"/>
+        <text name="fo_adv_lastFired" text="마지막 도달"/>
+        <text name="fo_adv_leftOut" text="제외됨"/>
+        <text name="fo_adv_limeNone" text="필요 없음"/>
+        <text name="fo_adv_limeShare" text="석회 살포 1회의 %s"/>
+        <text name="fo_adv_litersPerHour" text="%s l/h"/>
+        <text name="fo_adv_loanEls" text="Enhanced Loan System"/>
+        <text name="fo_adv_loanOfMax" text="최대 %s 중"/>
+        <text name="fo_adv_lowestNow" text="지금"/>
+        <text name="fo_adv_makeAbove" text="이상일 때 발동"/>
+        <text name="fo_adv_makeBelow" text="이하일 때 발동"/>
+        <text name="fo_adv_margin" text="마진"/>
+        <text name="fo_adv_marginHour" text="작업 시간당"/>
+        <text name="fo_adv_marginNote" text="1시즌, 1 ha 기준 추정치입니다: 예상 수확량 × 가격에서 종자, 비료, 석회, 제초제, 연료 (최적 기계의 작업 시간 × 디젤)를 뺀 값입니다. 기계 유지비는 포함되지 않습니다."/>
+        <text name="fo_adv_marginSub" text="ha·시즌당 마진 %s"/>
+        <text name="fo_adv_monthsN" text="운영비 %s개월분"/>
+        <text name="fo_adv_never" text="없음"/>
+        <text name="fo_adv_noAlerts" text="아직 가격 알림이 없습니다: Extra 2로 추가하세요."/>
+        <text name="fo_adv_noBuyer" text="구매처 없음"/>
+        <text name="fo_adv_noCrops" text="농장이 파종할 수 있는 작물이 없습니다."/>
+        <text name="fo_adv_noField" text="밭 없음"/>
+        <text name="fo_adv_noGoods" text="지금 아무것도 사들이는 판매처가 없습니다."/>
+        <text name="fo_adv_noLand" text="지금 판매 중인 토지가 없습니다."/>
+        <text name="fo_adv_noLandPayback" text="밭이 있는 판매 토지 없음"/>
+        <text name="fo_adv_noLandShort" text="판매 중인 토지 없음"/>
+        <text name="fo_adv_noSeed" text="없음: 다시 자람"/>
+        <text name="fo_adv_noneReached" text="목표 도달 알림 없음 (%d개 설정)"/>
+        <text name="fo_adv_notCounted" text="미포함 (설정)"/>
+        <text name="fo_adv_noteCrop" text="작업 시간당 %s  ·  %s"/>
+        <text name="fo_adv_noteLoan" text="이자율 %s  ·  월 이자 %s"/>
+        <text name="fo_adv_notePayback" text="회수 기간 %s  ·  연 %s"/>
+        <text name="fo_adv_openTab" text="%s 열기"/>
+        <text name="fo_adv_orInvest" text="또는 투자: 최고 거래의 수익률이 더 높음"/>
+        <text name="fo_adv_overviewNote" text="조언을 한눈에 봅니다. 모든 수치는 내 농장 데이터와 오늘 가격에 기반한 추정치입니다. 행을 선택하고 해당 탭을 열면 자세한 내용과 계산 방법을 볼 수 있습니다."/>
+        <text name="fo_adv_passes" text="%s회"/>
+        <text name="fo_adv_perDayNote" text="게임 내 1년은 %d일"/>
+        <text name="fo_adv_perHour" text="%s/h"/>
+        <text name="fo_adv_perSeason" text="시즌당 %s"/>
+        <text name="fo_adv_perYear" text="연 %s"/>
+        <text name="fo_adv_pickNote" text="가격이 목표까지 오르면 알릴지, 내려가면 알릴지 고른 다음 1000 l당 가격을 입력하세요."/>
+        <text name="fo_adv_pickSub" text="이 제품을 가격 알림에 선택"/>
+        <text name="fo_adv_planBasisMargin" text="작물은 ha당 마진 순으로 정렬됩니다 (어드바이저 추정: 매출에서 종자, 비료, 석회, 제초제, 연료를 뺀 값)."/>
+        <text name="fo_adv_planBasisValue" text="작물은 오늘의 ha당 가치 순으로 정렬됩니다 (예상 수확량 × 최고가)."/>
+        <text name="fo_adv_planColMargin" text="마진"/>
+        <text name="fo_adv_planColMarginHa" text="마진 / ha"/>
+        <text name="fo_adv_planCrops" text="작물 추천"/>
+        <text name="fo_adv_planHowMargin" text="마진 / ha"/>
+        <text name="fo_adv_planHowMarginSub" text="어드바이저 추정, 동점 시 윤작"/>
+        <text name="fo_adv_planRankingSub" text="ha당 마진, 윤작"/>
+        <text name="fo_adv_planStepBetter" text="ha당 마진으로는 %s 쪽이 더 좋습니다 (ha당 %s)."/>
+        <text name="fo_adv_price" text="가격"/>
+        <text name="fo_adv_priceAlert" text="가격 알림"/>
+        <text name="fo_adv_rateAssumed" text="가정값: 최근 부과된 이자 없음"/>
+        <text name="fo_adv_rateEls" text="내 대출들의 이자율"/>
+        <text name="fo_adv_rateFrom" text="이자율 출처"/>
+        <text name="fo_adv_rateMeasured" text="게임이 %d일간 부과한 이자"/>
+        <text name="fo_adv_reached" text="도달"/>
+        <text name="fo_adv_recorded" text="기록 (%d일)"/>
+        <text name="fo_adv_repayNote" text="%s 단위로 내림"/>
+        <text name="fo_adv_revenue" text="매출"/>
+        <text name="fo_adv_rowAdvice" text="조언"/>
+        <text name="fo_adv_rowAvailable" text="최대 대출 가능액"/>
+        <text name="fo_adv_rowBalance" text="현재 잔액"/>
+        <text name="fo_adv_rowBuffer" text="안전 여유분"/>
+        <text name="fo_adv_rowCropReturn" text="최고 작물 수익률"/>
+        <text name="fo_adv_rowLandReturn" text="최고 토지 거래 수익률"/>
+        <text name="fo_adv_rowLoan" text="대출"/>
+        <text name="fo_adv_rowLowest" text="최저 잔액 (12개월)"/>
+        <text name="fo_adv_rowPerDay" text="일 이자"/>
+        <text name="fo_adv_rowPerMonth" text="월 이자"/>
+        <text name="fo_adv_rowPerYear" text="연 이자"/>
+        <text name="fo_adv_rowRate" text="이자율"/>
+        <text name="fo_adv_rowRepay" text="상환 가능액"/>
+        <text name="fo_adv_rowShortfall" text="여유분 부족액"/>
+        <text name="fo_adv_setBy" text="설정한 사람"/>
+        <text name="fo_adv_shortBorrow" text="%s 대출"/>
+        <text name="fo_adv_shortKeep" text="대출 유지"/>
+        <text name="fo_adv_shortNone" text="대출 불필요"/>
+        <text name="fo_adv_shortRepay" text="%s 상환"/>
+        <text name="fo_adv_shortTight" text="자금 부족 우려"/>
+        <text name="fo_adv_shortfallNote" text="예측이 안전 여유분 아래로 떨어집니다"/>
+        <text name="fo_adv_skippedNote" text="내 농장은 이 작물을 추천에서 제외합니다 (작물 계획 &gt; 설정)."/>
+        <text name="fo_adv_target" text="1000 l당 목표"/>
+        <text name="fo_adv_toGo" text="%s 남음"/>
+        <text name="fo_adv_today" text="오늘"/>
+        <text name="fo_adv_whenAbove" text="목표 이상일 때"/>
+        <text name="fo_adv_whenBelow" text="목표 이하일 때"/>
+        <text name="fo_adv_where" text="위치"/>
+        <text name="fo_adv_years" text="%s년"/>
+        <text name="fo_adv_yield" text="예상 수확량"/>
+        <text name="fo_adv_yieldBase" text="기본 수확량"/>
+        <text name="fo_adv_yieldNoteBase" text="이 작물의 수확 기록이 아직 없으므로 작물의 기본 수확량을 사용합니다."/>
+        <text name="fo_adv_yieldNoteOwn" text="수확량은 기록된 수확 %d회의 내 평균입니다."/>
+        <text name="fo_adv_yieldOwn" text="자체 %s (수확 %d회)"/>
         <text name="fo_alert_fieldReady" text="%s 수확 가능"/>
         <text name="fo_alert_fieldReadyText" text="%s: %s에서 지금 수확할 수 있습니다."/>
         <text name="fo_alert_fieldWithered" text="%s 작물이 시들었습니다"/>
@@ -2284,6 +2536,7 @@
         <text name="fo_mkt_trend" text="추세, %d일"/>
         <text name="fo_mkt_vsBase" text="최고가 대 기본가"/>
         <text name="fo_mkt_where" text="위치"/>
+        <text name="fo_module_advisor" text="어드바이저"/>
         <text name="fo_module_animals" text="동물"/>
         <text name="fo_module_calendar" text="달력"/>
         <text name="fo_module_contracts" text="계약"/>
@@ -2296,6 +2549,7 @@
         <text name="fo_module_multiplayer" text="멀티플레이"/>
         <text name="fo_module_plan" text="작물 계획"/>
         <text name="fo_module_production" text="생산"/>
+        <text name="fo_module_reports" text="보고서"/>
         <text name="fo_module_settings" text="설정"/>
         <text name="fo_module_storage" text="저장"/>
         <text name="fo_module_work" text="밭 작업"/>
@@ -2911,6 +3165,328 @@
         <text name="fo_prod_value" text="가치"/>
         <text name="fo_prod_viewChart" text="차트로 보기"/>
         <text name="fo_prod_viewTable" text="표로 보기"/>
+        <text name="fo_rep_agoToday" text="오늘"/>
+        <text name="fo_rep_agoYesterday" text="어제"/>
+        <text name="fo_rep_amount" text="양"/>
+        <text name="fo_rep_animalsText" text="출생: %d  ·  판매, 폐사 또는 이동: %d"/>
+        <text name="fo_rep_area" text="면적"/>
+        <text name="fo_rep_avgProfit" text="수확 %d회 평균"/>
+        <text name="fo_rep_bestCrop" text="여기서 최고의 작물"/>
+        <text name="fo_rep_bestField" text="최고의 밭 (기본 대비 수확량)"/>
+        <text name="fo_rep_bestMonth" text="최고의 달"/>
+        <text name="fo_rep_births" text="출생"/>
+        <text name="fo_rep_briefingNone" text="이 날의 브리핑이 없습니다: 이 PC에 저장된 것이 없고 서버 기록에도 해당 내용이 없습니다."/>
+        <text name="fo_rep_briefingStatus" text="브리핑은 게임 내 매일 %s에 발송됩니다 (설정 &gt; 모듈 &gt; 보고서)"/>
+        <text name="fo_rep_brokeText" text="%s 심하게 손상됨 (%s)"/>
+        <text name="fo_rep_byMonth" text="월별 결과"/>
+        <text name="fo_rep_chartLegend" text="왼쪽 막대: %s  ·  오른쪽 막대: %s"/>
+        <text name="fo_rep_chartProfit" text="수확별 ha당 수익"/>
+        <text name="fo_rep_chartSub" text="%s 대비"/>
+        <text name="fo_rep_chartTitle" text="월별 결과, %s"/>
+        <text name="fo_rep_colBest" text="최고의 작물"/>
+        <text name="fo_rep_colChange" text="변화"/>
+        <text name="fo_rep_colField" text="밭"/>
+        <text name="fo_rep_colItem" text="항목"/>
+        <text name="fo_rep_colKind" text="종류"/>
+        <text name="fo_rep_colLast" text="마지막 작물"/>
+        <text name="fo_rep_colNote" text="이유 / 위치"/>
+        <text name="fo_rep_colProfit" text="ha당 수익 (평균)"/>
+        <text name="fo_rep_colRank" text="#"/>
+        <text name="fo_rep_colScore" text="점수 / 상승"/>
+        <text name="fo_rep_colSeasons" text="수확"/>
+        <text name="fo_rep_colSection" text="구분"/>
+        <text name="fo_rep_colTopic" text="분야"/>
+        <text name="fo_rep_colTrend" text="수확량 추세"/>
+        <text name="fo_rep_colValue" text="값"/>
+        <text name="fo_rep_colWhat" text="내용"/>
+        <text name="fo_rep_colWhen" text="시기"/>
+        <text name="fo_rep_colYearSoFar" text="%d년차 현재까지"/>
+        <text name="fo_rep_contractsPaid" text="보상 받은 계약"/>
+        <text name="fo_rep_costBasis" text="비용 출처"/>
+        <text name="fo_rep_costsAdvisor" text="투입 비용 (어드바이저)"/>
+        <text name="fo_rep_costsEstimate" text="투입 비용 (추정)"/>
+        <text name="fo_rep_costsFromAdvisor" text="어드바이저"/>
+        <text name="fo_rep_costsHa" text="ha당 투입 비용"/>
+        <text name="fo_rep_costsOwnEstimate" text="추정"/>
+        <text name="fo_rep_cropArea" text="%s  ·  밭: %d"/>
+        <text name="fo_rep_cropProfit" text="%s  ·  %s/ha"/>
+        <text name="fo_rep_day" text="날짜"/>
+        <text name="fo_rep_dayButton" text="날짜: %s"/>
+        <text name="fo_rep_daysAgo" text="%d일 전"/>
+        <text name="fo_rep_daysValue" text="%s일"/>
+        <text name="fo_rep_earnings" text="수입"/>
+        <text name="fo_rep_expenses" text="지출"/>
+        <text name="fo_rep_fieldSub" text="%s  ·  %s"/>
+        <text name="fo_rep_fieldmapNote" text="하나의 수치로 색칠한 내 밭: Extra 2로 수확량, ha당 수익, 마지막 밭 작업 이후 일수 (유휴 일수) 사이를 전환합니다. 밭을 클릭하면 수치가 표시됩니다."/>
+        <text name="fo_rep_fieldmapStatus" text="ha당 수익은 추정치  ·  마지막 밭 작업은 내 기록, 계획, 수확 기록 기준"/>
+        <text name="fo_rep_fleetValue" text="보유 기계 가치"/>
+        <text name="fo_rep_goThere" text="이동"/>
+        <text name="fo_rep_harvestText" text="%s  ·  밭: %d  ·  %s"/>
+        <text name="fo_rep_headCount" text="%s마리"/>
+        <text name="fo_rep_headEnd" text="연말 마릿수"/>
+        <text name="fo_rep_headNow" text="현재 동물 수"/>
+        <text name="fo_rep_headStart" text="연초 마릿수"/>
+        <text name="fo_rep_healthHow" text="점수는 각각 0~100인 다섯 부문으로 만든 추정치입니다: 밭 30, 동물 20, 기계 15, 저장 15, 재무 20. 내 농장에 없는 부문은 제외됩니다. 팁의 점수는 그것을 하면 점수가 얼마나 오르는지입니다."/>
+        <text name="fo_rep_healthNone" text="아직 평가할 것이 없습니다: 내 농장에 밭, 동물, 기계 또는 자금 기록이 필요합니다."/>
+        <text name="fo_rep_healthStatus" text="점수 가중치: 밭 30, 동물 20, 기계 15, 저장 15, 재무 20"/>
+        <text name="fo_rep_highest" text="최고"/>
+        <text name="fo_rep_hlJob" text="밭 작업 1건"/>
+        <text name="fo_rep_hlJobs" text="밭 작업 %d건"/>
+        <text name="fo_rep_hlMoney" text="어제 %s"/>
+        <text name="fo_rep_hlPrices" text="가격 알림: %d"/>
+        <text name="fo_rep_hlQuiet" text="조용한 하루"/>
+        <text name="fo_rep_hlReminder" text="미리 알림 1개"/>
+        <text name="fo_rep_hlReminders" text="미리 알림 %d개"/>
+        <text name="fo_rep_homeHealth" text="농장 건강도"/>
+        <text name="fo_rep_homeNoTrend" text="보고서 &gt; 농장 건강도"/>
+        <text name="fo_rep_homeTrend" text="7일간 %s"/>
+        <text name="fo_rep_homeWarnings" text="경고 %d개"/>
+        <text name="fo_rep_hours" text="가동 시간"/>
+        <text name="fo_rep_how_animals" text="건물별로 계산하며 모든 건물은 같은 비중입니다: 생산성이 절반, 7일 이상의 사료가 30%, 3일 이상의 물이 20%."/>
+        <text name="fo_rep_how_fields" text="긴급 작업이 없는 밭 면적의 비율입니다: 석회, 비료, 잡초, 시든 작물, 또는 수확할 수 있는 마지막 달에 있는 익은 작물."/>
+        <text name="fo_rep_how_finances" text="다가오는 운영비 대비 현금 여유분이 60% (비용 3개월분 = 만점, 예측이 0 아래로 내려가면 낮아짐), 최근 끝난 3개월의 결과가 40%."/>
+        <text name="fo_rep_how_machines" text="기계별: 손상이 70% (손상 10%까지 만점, 60%부터 0점), 연료가 30% (탱크 20%부터 만점)."/>
+        <text name="fo_rep_how_storage" text="100에서 다음을 뺀 점수: 바닥난 제품 (25), 저장의 재고 소진 일수 안에 떨어질 제품 (20) 또는 1주일 안에 떨어질 제품 (8), 가득 찬 사일로 (15) 또는 거의 가득 찬 사일로 (5)."/>
+        <text name="fo_rep_income" text="수입"/>
+        <text name="fo_rep_investments" text="투자"/>
+        <text name="fo_rep_jobText" text="%s  ·  %s"/>
+        <text name="fo_rep_jobsNone" text="지금 작업이 필요한 밭 없음"/>
+        <text name="fo_rep_jobsOne" text="밭 1곳에 작업 필요"/>
+        <text name="fo_rep_jobsText" text="밭 %d곳에 작업 필요"/>
+        <text name="fo_rep_kindPart" text="부문"/>
+        <text name="fo_rep_kindTip" text="팁"/>
+        <text name="fo_rep_kpiAnimals" text="연말 동물 수"/>
+        <text name="fo_rep_kpiAnimalsSub" text="출생 +%d  ·  감소 -%d"/>
+        <text name="fo_rep_kpiAt" text="%s 발송 예정"/>
+        <text name="fo_rep_kpiAverage" text="평균"/>
+        <text name="fo_rep_kpiAverageSub" text="데이터 있는 밭 %d개"/>
+        <text name="fo_rep_kpiBestField" text="최고의 밭"/>
+        <text name="fo_rep_kpiContracts" text="보상 받은 계약"/>
+        <text name="fo_rep_kpiCosts" text="비용 출처"/>
+        <text name="fo_rep_kpiCostsSub" text="수익은 추정치"/>
+        <text name="fo_rep_kpiCrops" text="작물: %d"/>
+        <text name="fo_rep_kpiDay" text="브리핑"/>
+        <text name="fo_rep_kpiEarnings" text="수입 %s"/>
+        <text name="fo_rep_kpiFarmAvg" text="농장 평균"/>
+        <text name="fo_rep_kpiFarmAvgSub" text="ha당 수익, 모든 밭"/>
+        <text name="fo_rep_kpiHarvest" text="수확"/>
+        <text name="fo_rep_kpiHarvestSub" text="작물: %d  ·  수확: %d"/>
+        <text name="fo_rep_kpiHarvested" text="수확량"/>
+        <text name="fo_rep_kpiHealth" text="농장 건강도"/>
+        <text name="fo_rep_kpiHealthSub" text="%d개 부문 기반 추정치"/>
+        <text name="fo_rep_kpiInOut" text="수입 %s  ·  지출 %s"/>
+        <text name="fo_rep_kpiJobs" text="밭 작업"/>
+        <text name="fo_rep_kpiJobsNone" text="모든 밭 양호"/>
+        <text name="fo_rep_kpiLogsOnly" text="서버 기록 기준"/>
+        <text name="fo_rep_kpiMetric" text="색상 기준"/>
+        <text name="fo_rep_kpiMetricSub" text="Extra 2로 전환"/>
+        <text name="fo_rep_kpiNoAnimals" text="기록된 동물 없음"/>
+        <text name="fo_rep_kpiNoHarvest" text="어제 수확 없음"/>
+        <text name="fo_rep_kpiNoMoney" text="기록된 자금 변동 없음"/>
+        <text name="fo_rep_kpiNoPrev" text="전년 기록 없음"/>
+        <text name="fo_rep_kpiNotKept" text="이 PC에 저장 안 됨"/>
+        <text name="fo_rep_kpiNothing" text="기록 없음"/>
+        <text name="fo_rep_kpiPrevYear" text="%s: %s"/>
+        <text name="fo_rep_kpiRecorded" text="기록된 일수"/>
+        <text name="fo_rep_kpiRecordedSub" text="서버의 일별 점수"/>
+        <text name="fo_rep_kpiResult" text="%s 결과"/>
+        <text name="fo_rep_kpiSeasons" text="기록된 수확"/>
+        <text name="fo_rep_kpiSeasonsSub" text="밭 %d/%d개"/>
+        <text name="fo_rep_kpiSent" text="%s 발송"/>
+        <text name="fo_rep_kpiTips" text="팁"/>
+        <text name="fo_rep_kpiTipsSub" text="최대 +%d점"/>
+        <text name="fo_rep_kpiTrend" text="추세"/>
+        <text name="fo_rep_kpiTrendNone" text="아직 기록된 날 없음"/>
+        <text name="fo_rep_kpiTrendSub" text="%s 이후"/>
+        <text name="fo_rep_kpiVsPrev" text="전년 대비 %s"/>
+        <text name="fo_rep_kpiWeakest" text="가장 약한 부문"/>
+        <text name="fo_rep_kpiWeather" text="날씨"/>
+        <text name="fo_rep_kpiWithData" text="데이터 있는 밭"/>
+        <text name="fo_rep_kpiWithDataSub" text="내 밭 중"/>
+        <text name="fo_rep_kpiWorstField" text="가장 약한 밭"/>
+        <text name="fo_rep_kpiYesterday" text="어제"/>
+        <text name="fo_rep_lastHarvest" text="마지막 수확"/>
+        <text name="fo_rep_lastWork" text="마지막 밭 작업"/>
+        <text name="fo_rep_lastWorkWhen" text="시기"/>
+        <text name="fo_rep_leftText" text="%s 남음"/>
+        <text name="fo_rep_legAbove" text="%s 이상"/>
+        <text name="fo_rep_legBelow" text="%s 미만"/>
+        <text name="fo_rep_legCount" text="%s  (%d)"/>
+        <text name="fo_rep_legDaysOver" text="%d일 초과"/>
+        <text name="fo_rep_legDaysRange" text="%d ~ %d일"/>
+        <text name="fo_rep_legDaysUpTo" text="최대 %d일"/>
+        <text name="fo_rep_legLoss" text="손실"/>
+        <text name="fo_rep_legMoney" text="ha당 %s ~ %s"/>
+        <text name="fo_rep_legMoneyAbove" text="ha당 %s 이상"/>
+        <text name="fo_rep_legNoHarvest" text="기록된 수확 없음"/>
+        <text name="fo_rep_legNoProfit" text="수익을 낸 밭 없음"/>
+        <text name="fo_rep_legNoWork" text="기록된 작업 없음"/>
+        <text name="fo_rep_legRange" text="%s ~ %s"/>
+        <text name="fo_rep_losses" text="감소"/>
+        <text name="fo_rep_lowest" text="최저"/>
+        <text name="fo_rep_made" text="생산량"/>
+        <text name="fo_rep_madeValue" text="생산 가치"/>
+        <text name="fo_rep_metricButton" text="색상: %s"/>
+        <text name="fo_rep_metric_days" text="유휴 일수"/>
+        <text name="fo_rep_metric_profit" text="ha당 수익"/>
+        <text name="fo_rep_metric_yield" text="기본 대비 수확량"/>
+        <text name="fo_rep_moneyInvest" text="투자 %s"/>
+        <text name="fo_rep_moneyText" text="수입 %s  ·  지출 %s"/>
+        <text name="fo_rep_monthsCounted" text="기록된 개월"/>
+        <text name="fo_rep_needLastMonth" text="%s (마지막 달)"/>
+        <text name="fo_rep_needsRepair" text="수리 필요"/>
+        <text name="fo_rep_noCrop" text="자라는 작물 없음"/>
+        <text name="fo_rep_noFields" text="내 농장은 아직 밭이 없습니다."/>
+        <text name="fo_rep_noHarvest" text="기록된 수확 없음"/>
+        <text name="fo_rep_noRecord" text="기록 없음"/>
+        <text name="fo_rep_notKeptText" text='이 PC에는 이 날의 "오늘" 부분이 저장되지 않았습니다 (브리핑 시각에 게임이 실행 중이 아니었음). 어제 부분은 서버 기록에서 가져옵니다.'/>
+        <text name="fo_rep_note_animals" text="서버의 일별 동물 수 기준. 감소는 판매, 폐사 또는 이동한 동물입니다."/>
+        <text name="fo_rep_note_contracts" text="수입은 자금 기록 기준입니다. 보상 받은 계약은 지급 횟수를 셉니다: 같은 게임 내 시각에 지급된 두 계약은 하나로 셉니다."/>
+        <text name="fo_rep_note_harvest" text="서버의 수확 기록 기준: 콤바인, 수집 왜건, 곤포기가 내 밭에서 거둔 양입니다. ha당 수확량은 리터를 수확 면적으로 나눈 값입니다."/>
+        <text name="fo_rep_note_machines" text="가동 시간과 수리는 서버의 기계 기록 기준입니다. 보유 기계 가치는 연말에 대리점이 지불할 금액입니다."/>
+        <text name="fo_rep_note_money" text="서버가 보관하는 자금 기록 기준: 내 농장의 모든 수입과 지출을 게임 내 월별로 집계합니다. 기계, 토지, 건물의 구매와 판매도 포함됩니다."/>
+        <text name="fo_rep_note_production" text="게임은 기록을 남기지 않으므로 FarmOps가 내 생산 시설의 생산량을 직접 셉니다. 따라서 이 수치는 추정치입니다."/>
+        <text name="fo_rep_notifyText" text="%s 아침 브리핑입니다. 자세한 내용은 보고서 &gt; 브리핑에서 확인하세요."/>
+        <text name="fo_rep_now" text="현재"/>
+        <text name="fo_rep_ofArea" text="%s / %s"/>
+        <text name="fo_rep_ofCount" text="%d/%d"/>
+        <text name="fo_rep_partSub" text="가중치 %d  ·  점수의 %s 반영"/>
+        <text name="fo_rep_part_animals" text="동물"/>
+        <text name="fo_rep_part_fields" text="밭"/>
+        <text name="fo_rep_part_finances" text="재무"/>
+        <text name="fo_rep_part_machines" text="기계"/>
+        <text name="fo_rep_part_storage" text="저장"/>
+        <text name="fo_rep_perMonth" text="월 %s"/>
+        <text name="fo_rep_point1" text="+1점"/>
+        <text name="fo_rep_points" text="+%d점"/>
+        <text name="fo_rep_priceAbove" text="목표 %s 이상"/>
+        <text name="fo_rep_priceBelow" text="목표 %s 이하"/>
+        <text name="fo_rep_priceText" text="%s: %s"/>
+        <text name="fo_rep_prodText" text="생산된 제품 가치 %s (추정치)"/>
+        <text name="fo_rep_profit" text="수익"/>
+        <text name="fo_rep_profitHa" text="ha당 수익"/>
+        <text name="fo_rep_profitNoteAdvisor" text="ha당 수익은 추정치입니다: 오늘 최고가 기준 수확에서 어드바이저 모듈의 ha당 투입 비용 (종자, 비료, 석회, 제초제, 연료, 임금)을 뺀 값입니다."/>
+        <text name="fo_rep_profitNoteEstimate" text="ha당 수익은 추정치입니다: 오늘 최고가 기준 수확에서 게임 가격으로 종자, 비료 2회 살포, 제초제 1회 살포, 3년마다 석회를 뺀 값입니다. 연료, 임금, 기계는 포함되지 않습니다."/>
+        <text name="fo_rep_quietText" text="아직 어제 기록된 것이 없습니다. 멀티플레이에서는 서버 기록이 아직 오는 중일 수 있습니다."/>
+        <text name="fo_rep_rankingStatus" text="ha당 수익은 추정치  ·  수확량 추세: 마지막 수확을 그 이전 수확들과 비교"/>
+        <text name="fo_rep_remLate" text="%d일 지남"/>
+        <text name="fo_rep_remToday" text="오늘 기한"/>
+        <text name="fo_rep_repaintText" text="%s 재도색됨"/>
+        <text name="fo_rep_repairText" text="%s 수리됨"/>
+        <text name="fo_rep_repairs" text="수리"/>
+        <text name="fo_rep_repairsValue" text="%d  ·  %s"/>
+        <text name="fo_rep_result" text="결과"/>
+        <text name="fo_rep_reviewNone" text="이 연도에는 아직 기록된 것이 없습니다."/>
+        <text name="fo_rep_reviewStatus" text="서버 기록 기반 연간 결산  ·  Extra 2로 연도 선택"/>
+        <text name="fo_rep_reviewStatusRunning" text="올해는 아직 진행 중입니다: 지금까지의 달을 전년 전체와 비교합니다"/>
+        <text name="fo_rep_rsnBalance" text="잔액"/>
+        <text name="fo_rep_rsnBuffer" text="현금 여유분"/>
+        <text name="fo_rep_rsnCostsForecast" text="운영비 (예측)"/>
+        <text name="fo_rep_rsnCostsLog" text="운영비 (최근 몇 달)"/>
+        <text name="fo_rep_rsnCount" text="%s (%d)"/>
+        <text name="fo_rep_rsnDamage" text="손상 %s"/>
+        <text name="fo_rep_rsnDamaged" text="손상 10% 초과"/>
+        <text name="fo_rep_rsnFieldsOk" text="긴급 작업이 있는 밭 없음"/>
+        <text name="fo_rep_rsnFood" text="사료 %s일분"/>
+        <text name="fo_rep_rsnFreeArea" text="긴급 작업 없는 면적"/>
+        <text name="fo_rep_rsnFuel" text="연료 %s"/>
+        <text name="fo_rep_rsnFull" text="충전 %s"/>
+        <text name="fo_rep_rsnLowFuel" text="연료 20% 미만"/>
+        <text name="fo_rep_rsnLowest" text="앞으로의 최저 잔액 (%s)"/>
+        <text name="fo_rep_rsnMachines" text="계산된 기계"/>
+        <text name="fo_rep_rsnMonths" text="비용 %s개월분"/>
+        <text name="fo_rep_rsnNoFood" text="사료 없음"/>
+        <text name="fo_rep_rsnNoTrend" text="아직 기록된 끝난 달 없음"/>
+        <text name="fo_rep_rsnNoWater" text="물 없음"/>
+        <text name="fo_rep_rsnOk" text="모두 양호"/>
+        <text name="fo_rep_rsnOut" text="재고 없음"/>
+        <text name="fo_rep_rsnProd" text="생산성 %s"/>
+        <text name="fo_rep_rsnStorageOk" text="곧 떨어질 것 없음, 가득 찬 사일로 없음"/>
+        <text name="fo_rep_rsnTrend" text="월별 결과 (최근 %d개월)"/>
+        <text name="fo_rep_rsnWater" text="물 %s일분"/>
+        <text name="fo_rep_sameMonths" text="%s 이번 달까지"/>
+        <text name="fo_rep_scoreValue" text="%d / 100"/>
+        <text name="fo_rep_secToday" text="오늘"/>
+        <text name="fo_rep_secYesterday" text="어제"/>
+        <text name="fo_rep_sec_animals" text="동물"/>
+        <text name="fo_rep_sec_contracts" text="계약"/>
+        <text name="fo_rep_sec_harvest" text="수확"/>
+        <text name="fo_rep_sec_machines" text="기계"/>
+        <text name="fo_rep_sec_money" text="자금"/>
+        <text name="fo_rep_sec_production" text="생산"/>
+        <text name="fo_rep_sendsAt" text="발송 시각"/>
+        <text name="fo_rep_showList" text="목록으로"/>
+        <text name="fo_rep_showParts" text="부문 보기"/>
+        <text name="fo_rep_showTrend" text="추세 보기"/>
+        <text name="fo_rep_stockText" text="%s 곧 소진"/>
+        <text name="fo_rep_tipBuffer" text="비용 3개월분의 현금 여유분 확보 (%s 더)"/>
+        <text name="fo_rep_tipDip" text="%s 대비: 예상 잔액이 0 아래로 내려갑니다"/>
+        <text name="fo_rep_tipEmpty" text="%s 보충: 바닥났습니다"/>
+        <text name="fo_rep_tipField" text="%s (%s)"/>
+        <text name="fo_rep_tipFieldMore" text="%s (%s 외 %d곳)"/>
+        <text name="fo_rep_tipFood" text="%s에 사료 채우기"/>
+        <text name="fo_rep_tipFull" text="%s에서 제품을 판매하거나 옮기기"/>
+        <text name="fo_rep_tipNote" text="점수는 이 일을 하면 농장 건강도 점수가 얼마나 오르는지를 나타냅니다: 오늘 수치를 기준으로 한 추정치입니다."/>
+        <text name="fo_rep_tipPoints" text="점수 상승"/>
+        <text name="fo_rep_tipProd" text="%s의 생산성 높이기"/>
+        <text name="fo_rep_tipRefuel" text="%s 주유"/>
+        <text name="fo_rep_tipRepair" text="%s 수리"/>
+        <text name="fo_rep_tipStock" text="%s 보충"/>
+        <text name="fo_rep_tipSub" text="%s 팁"/>
+        <text name="fo_rep_tipTrend" text="비용을 줄이거나 더 판매하세요: 최근 몇 달이 적자였습니다"/>
+        <text name="fo_rep_tipWater" text="%s에 물 채우기"/>
+        <text name="fo_rep_tipWhere" text="위치"/>
+        <text name="fo_rep_today" text="오늘"/>
+        <text name="fo_rep_topicAnimals" text="동물"/>
+        <text name="fo_rep_topicContract" text="계약"/>
+        <text name="fo_rep_topicFieldWork" text="밭 작업"/>
+        <text name="fo_rep_topicHarvest" text="수확"/>
+        <text name="fo_rep_topicJob" text="작업"/>
+        <text name="fo_rep_topicMachines" text="기계"/>
+        <text name="fo_rep_topicMoney" text="자금"/>
+        <text name="fo_rep_topicPrice" text="가격 알림"/>
+        <text name="fo_rep_topicProduction" text="생산"/>
+        <text name="fo_rep_topicReminder" text="미리 알림"/>
+        <text name="fo_rep_topicStock" text="재고"/>
+        <text name="fo_rep_topicWeather" text="날씨"/>
+        <text name="fo_rep_topicYesterday" text="어제"/>
+        <text name="fo_rep_trendLegend" text="게임 내 하루마다 막대 하나"/>
+        <text name="fo_rep_trendTitle" text="일별 농장 건강도"/>
+        <text name="fo_rep_valueHa" text="ha당 수확 가치"/>
+        <text name="fo_rep_viewButton" text="보기: %s"/>
+        <text name="fo_rep_view_parts" text="부문과 팁"/>
+        <text name="fo_rep_view_trend" text="추세"/>
+        <text name="fo_rep_vsBase" text="기본 수확량 대비"/>
+        <text name="fo_rep_win_harvestAll" text="종일 수확 가능"/>
+        <text name="fo_rep_win_harvestNone" text="지금 수확 불가"/>
+        <text name="fo_rep_win_harvestUntil" text="%s까지 수확 가능"/>
+        <text name="fo_rep_win_sprayAll" text="종일 분무 가능"/>
+        <text name="fo_rep_win_sprayNone" text="지금 분무 불가"/>
+        <text name="fo_rep_win_sprayUntil" text="%s까지 분무 가능"/>
+        <text name="fo_rep_workBaled" text="곤포 작업 또는 수집"/>
+        <text name="fo_rep_worstField" text="최악의 밭 (기본 대비 수확량)"/>
+        <text name="fo_rep_worstMonth" text="최악의 달"/>
+        <text name="fo_rep_wxDry" text="종일 건조"/>
+        <text name="fo_rep_wxHarvest" text="수확"/>
+        <text name="fo_rep_wxNext" text="앞으로 24시간"/>
+        <text name="fo_rep_wxNow" text="지금"/>
+        <text name="fo_rep_wxRainFrom" text="%s부터 비"/>
+        <text name="fo_rep_wxSnowFrom" text="%s부터 눈"/>
+        <text name="fo_rep_wxSpray" text="분무"/>
+        <text name="fo_rep_wxStormFrom" text="%s부터 폭풍"/>
+        <text name="fo_rep_wxUnknown" text="날씨 알 수 없음"/>
+        <text name="fo_rep_wxWetNow" text="지금 젖음"/>
+        <text name="fo_rep_wx_cloudy" text="흐림"/>
+        <text name="fo_rep_wx_fog" text="안개"/>
+        <text name="fo_rep_wx_rain" text="비"/>
+        <text name="fo_rep_wx_snow" text="눈"/>
+        <text name="fo_rep_wx_storm" text="폭풍"/>
+        <text name="fo_rep_wx_sun" text="맑음"/>
+        <text name="fo_rep_wx_unknown" text="알 수 없음"/>
+        <text name="fo_rep_yearBefore" text="전년"/>
+        <text name="fo_rep_yearButton" text="연도: %d"/>
+        <text name="fo_rep_yieldPerHa" text="ha당 수확량"/>
+        <text name="fo_rep_yieldTrend" text="수확량 추세 (최근 대 이전)"/>
         <text name="fo_rot_afterCatch" text="녹비 작물 후: 좋은 토양"/>
         <text name="fo_rot_afterGrass" text="목초 후: 비옥한 시작"/>
         <text name="fo_rot_afterLegume" text="콩과 작물 후: 토양에 질소 공급됨"/>
@@ -2929,6 +3505,14 @@
         <text name="fo_set_accent" text="강조 색상"/>
         <text name="fo_set_accent_desc" text="버튼, 막대, 배지의 강조 색상입니다. 테마 색상을 고르면 테마 자체의 색상을 유지합니다."/>
         <text name="fo_set_active" text="활성"/>
+        <text name="fo_set_advCountWage" text="일꾼 임금 포함"/>
+        <text name="fo_set_advCountWage_desc" text="작업 시간에 대한 일꾼 임금을 작물 비용에 더합니다. 일꾼이 밭 작업을 한다면 켜세요."/>
+        <text name="fo_set_advFuelPerHour" text="작업 시간당 연료"/>
+        <text name="fo_set_advFuelPerHour_desc" text="작물 비용에 들어가는 작업 시간당 디젤 리터 수입니다. 기계 기준: 각 작업에 그 작업을 할 기계에 대해 FarmOps가 아는 값 (측정값 또는 추정값)을 쓰고, 없으면 추정치를 씁니다."/>
+        <text name="fo_set_advLoanSafety" text="대출 안전 여유분"/>
+        <text name="fo_set_advLoanSafety_desc" text="대출 탭이 상환을 제안할 때 농장 운영비 몇 개월분을 은행에 남겨 둘지 정합니다."/>
+        <text name="fo_set_advPriceBasis" text="가격 기준"/>
+        <text name="fo_set_advPriceBasis_desc" text="작물 마진 계산의 시작 가격입니다: 현재 최고가, 이 PC가 기록한 가격의 평균, 또는 게임의 계절 가격 기준 앞으로 최고의 달. 작물 마진 탭에서 Extra 2로 잠시 전환할 수 있습니다."/>
         <text name="fo_set_calRainAlert" text="수확기 비 경고"/>
         <text name="fo_set_calRainAlert_desc" text="수확 가능한 밭이 있을 때 6시간 이내에 비 예보가 있으면 경고합니다."/>
         <text name="fo_set_calSprayWind" text="분무 최대 풍속"/>
@@ -3197,6 +3781,8 @@
         <text name="fo_set_notify" text="팝업 알림"/>
         <text name="fo_set_notifyAnimals" text="동물"/>
         <text name="fo_set_notifyAnimals_desc" text="내 동물과 축사에 대한 팝업."/>
+        <text name="fo_set_notifyBriefing" text="아침 브리핑"/>
+        <text name="fo_set_notifyBriefing_desc" text="게임 내 매일 아침 알림 하나로 어제와 오늘을 요약합니다: 자금, 밭 작업, 날씨. 이 설정과 관계없이 보고서 &gt; 브리핑에 브리핑이 남습니다."/>
         <text name="fo_set_notifyContracts" text="계약"/>
         <text name="fo_set_notifyContracts_desc" text="내 계약에 대한 팝업."/>
         <text name="fo_set_notifyEconomy" text="예산 경고"/>
@@ -3210,6 +3796,8 @@
         <text name="fo_set_notifyMarket" text="시장"/>
         <text name="fo_set_notifyMarket_desc" text="판매처의 가격과 수요에 대한 팝업."/>
         <text name="fo_set_notifyMasterOff" text="팝업 알림이 꺼져 있어 지금은 이 스위치가 효과가 없습니다."/>
+        <text name="fo_set_notifyPriceAlerts" text="가격 알림"/>
+        <text name="fo_set_notifyPriceAlerts_desc" text="내 농장의 가격 알림이 목표에 도달하면 팝업으로 알립니다 (알림마다 하루 최대 한 번)."/>
         <text name="fo_set_notifyProduction" text="생산"/>
         <text name="fo_set_notifyProduction_desc" text="내 생산 시설에 대한 팝업."/>
         <text name="fo_set_notifyReminders" text="미리 알림"/>
@@ -3231,6 +3819,8 @@
         <text name="fo_set_refresh_desc" text="열린 탭이 게임을 다시 읽는 주기입니다. 길게 하면 느린 PC에 부담이 적습니다."/>
         <text name="fo_set_rememberTab" text="마지막 탭 기억"/>
         <text name="fo_set_rememberTab_desc" text="마지막으로 보던 곳에서 창을 엽니다. 끄면 항상 홈에서 시작합니다."/>
+        <text name="fo_set_repBriefingHour" text="브리핑 시간"/>
+        <text name="fo_set_repBriefingHour_desc" text="아침 브리핑이 발송되는 게임 내 시각입니다. 그보다 늦게 접속하면 접속할 때 표시됩니다."/>
         <text name="fo_set_reset" text="기본값으로"/>
         <text name="fo_set_selected" text="선택됨"/>
         <text name="fo_set_serviceAnywhere" text="어디서나 수리"/>
@@ -3514,6 +4104,11 @@
         <text name="fo_store_viewTable" text="표로 보기"/>
         <text name="fo_store_where" text="위치"/>
         <text name="fo_store_wrapped" text="랩핑됨"/>
+        <text name="fo_tab_advisor_alerts" text="가격 알림"/>
+        <text name="fo_tab_advisor_land" text="토지 거래"/>
+        <text name="fo_tab_advisor_loan" text="대출"/>
+        <text name="fo_tab_advisor_margins" text="작물 마진"/>
+        <text name="fo_tab_advisor_overview" text="개요"/>
         <text name="fo_tab_animals_barns" text="축사"/>
         <text name="fo_tab_animals_breeding" text="번식"/>
         <text name="fo_tab_animals_feed" text="사료"/>
@@ -3597,6 +4192,11 @@
         <text name="fo_tab_production_profit" text="수익"/>
         <text name="fo_tab_production_recipes" text="레시피"/>
         <text name="fo_tab_production_stock" text="재고"/>
+        <text name="fo_tab_reports_briefing" text="브리핑"/>
+        <text name="fo_tab_reports_fieldmap" text="밭 지도"/>
+        <text name="fo_tab_reports_health" text="농장 건강도"/>
+        <text name="fo_tab_reports_ranking" text="밭 순위"/>
+        <text name="fo_tab_reports_review" text="연간 결산"/>
         <text name="fo_tab_settings_data" text="데이터"/>
         <text name="fo_tab_settings_game" text="게임"/>
         <text name="fo_tab_settings_hud" text="HUD"/>

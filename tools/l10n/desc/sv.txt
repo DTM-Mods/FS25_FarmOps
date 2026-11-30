@@ -16,20 +16,19 @@ Moduler:
 - Kontrakt: tillgängliga kontrakt rangordnade efter vinst per timme, pågående och avslutade med sitt nettoresultat, kontraktstavlan
 - Ekonomi: saldo med kassaflödesprognos, intäkter och utgifter, historik månad för månad, lönsamhet per område, budgetar, lån, gårdens värde
 - Marknad: bästa priser och var du ska sälja, en säljrådgivare (var och när), ditt lagers värde, prishistorik och jämförelse, specialefterfrågan
+- Rådgivare: marginalen per hektar för varje gröda (som grödförslagen bygger på), mark till salu rangordnad efter återbetalningstid, låneråd, prislarm vid ditt målpris
+- Rapporter: en morgonrapport varje speldag, årsöversikten mot förra året, gårdens hälsopoäng med tips, en fältkarta efter avkastning, vinst eller vilodagar, en fältrankning
 - Flerspelare: spelare, gårdar, en delad uppgiftstavla, aktivitet, roller och behörigheter, en serveröversikt för admins
 - Inställningar: tio teman och accentfärger, HUD, aviseringar, meny, språk, sparspelets spelinställningar, aktiva moddar, alla modulers inställningar
 
 HUD: saldo, den mest brådskande varningen, fältet du står på, vad din maskin gör och närmaste fält som behöver arbete.
 Precision Farming: jordart, pH och kväve visas i fältlistan, fältdetaljerna, kartan och HUD:en när DLC:n är aktiv.
-Flerspelare: stöds. Odlingsplanen, uppgiftstavlan, kartnålarna, åtgärdsplanen, påminnelserna, målen, budgetarna och fältområdena tillhör gården och sparas av servern; bara gårdens egna spelare (eller en admin) kan ändra dem. Servern sparar också gårdens loggar för pengar, skörd, maskiner och lager, så alla spelare på gården ser samma historik.
+Flerspelare: stöds. Odlingsplanen, uppgiftstavlan, kartnålarna, åtgärdsplanen, påminnelserna, målen, budgetarna, prislarmen och fältområdena tillhör gården och sparas av servern; bara gårdens egna spelare (eller en admin) kan ändra dem. Servern sparar också gårdens loggar för pengar, skörd, maskiner och lager, så alla spelare på gården ser samma historik.
+
+Changelog 1.3.0.0:
+- Ny modul Rådgivare: grödmarginaler per hektar, markaffärer rangordnade efter återbetalningstid, låneråd, prislarm
+- Ny modul Rapporter: morgonrapport, årsöversikt, gårdens hälsopoäng med tips, fältkarta, fältrankning
+- Grödförslagen rangordnas efter marginal per hektar; Hem visar gårdshälsan; sammanfattningsrutorna kan öppna sin flik
 
 Changelog 1.2.0.0:
 - 25 språk till, 27 totalt (nya översättningar: rättelser är välkomna på GitHub)
-
-Changelog 1.1.0.0:
-- 39 nya flikar, 105 totalt: Hem statistik, mål och sökning; Karta objekt och fältområden; Kalender år, påminnelser och väder; fältens skördeanalys; åtgärdsplan, utfört arbete, regler och insatsmedel; odlingsplanens kalender, orsaker och inställningar; djurens produktivitet, historik och foderplanerare; produktionskedjor och analys; lagertankar, historik och prognos; maskiners tillgänglighet, plats och historik; kontrakt efter vinst per timme och kontraktstavlan; ekonomins historik, lönsamhet och budgetar; säljrådgivare och prisjämförelse; flerspelarroller och admin; spel, integrationer och modulinställningar
-- Fältområden: slå ihop fält, skär ut områden, rita egna fält, anteckningar och etiketter på kartan
-- Serverloggar: pengar, skördar, maskiner, djur, produktioner och lager registreras av servern för hela gården
-- Karta: förklaringen växlar också kartlager och filtrerar fält; Precision Farming-lager och jordprovtagning; mätverktyg
-- HUD: vad din maskin gör och närmaste fältjobb
-- FarmOps egen språkinställning

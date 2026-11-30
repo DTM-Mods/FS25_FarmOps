@@ -12,6 +12,258 @@
         <text name="fo_accent_violet" text="Violet"/>
         <text name="fo_act_harvested" text="%s: %s geoogst"/>
         <text name="fo_act_sown" text="%s: %s gezaaid"/>
+        <text name="fo_adv_above" text="op of boven"/>
+        <text name="fo_adv_addAbove" text="Alarm op of boven"/>
+        <text name="fo_adv_addAlert" text="Alarm toevoegen"/>
+        <text name="fo_adv_addBelow" text="Alarm op of onder"/>
+        <text name="fo_adv_addRefused" text="Het alarm kon niet worden toegevoegd (vol, of niet je boerderij)."/>
+        <text name="fo_adv_added" text="Prijsalarm voor %s toegevoegd"/>
+        <text name="fo_adv_adviceBorrow" text="Leen %s: de prognose voor 12 maanden zakt onder je veiligheidsmarge van %s."/>
+        <text name="fo_adv_adviceKeep" text="Houd de lening voorlopig: de prognose heeft het geld nodig om boven je veiligheidsmarge van %s te blijven."/>
+        <text name="fo_adv_adviceNone" text="Je hebt geen lening en de prognose blijft boven je veiligheidsmarge."/>
+        <text name="fo_adv_adviceRepay" text="Los %s af: de prognose heeft dat geld nooit nodig en houdt nog steeds %s als je veiligheidsmarge."/>
+        <text name="fo_adv_adviceTight" text="De prognose voor 12 maanden zakt onder je veiligheidsmarge van %s en het spel leent je niets meer: houd de kosten laag of verkoop op tijd voorraad."/>
+        <text name="fo_adv_alertNote" text="De boerderij deelt haar prijsalarmen: elke speler van de boerderij ziet ze en kan ze wijzigen. Prijzen zijn per 1000 l, bij het beste verkooppunt."/>
+        <text name="fo_adv_alertReached" text="Prijsalarm: %s"/>
+        <text name="fo_adv_alertReachedAbove" text="%s per 1000 l bij %s: op of boven je doel van %s."/>
+        <text name="fo_adv_alertReachedBelow" text="%s per 1000 l bij %s: op of onder je doel van %s."/>
+        <text name="fo_adv_alertSubAbove" text="op of boven %s"/>
+        <text name="fo_adv_alertSubBelow" text="op of onder %s"/>
+        <text name="fo_adv_alertsForGood" text="Alarmen hiervoor"/>
+        <text name="fo_adv_alertsHelp" text="Nog geen prijsalarmen. Extra 2 voegt er een toe: kies een product en stel je doelprijs in. Je krijgt een melding als de prijs daar komt, hoogstens eenmaal per dag."/>
+        <text name="fo_adv_askTarget" text="Nieuw doel per 1000 l voor %s"/>
+        <text name="fo_adv_askTargetAbove" text="Alarm als %s deze prijs per 1000 l of meer bereikt"/>
+        <text name="fo_adv_askTargetBelow" text="Alarm als %s daalt tot deze prijs per 1000 l of minder"/>
+        <text name="fo_adv_backToAlerts" text="Terug naar de alarmen"/>
+        <text name="fo_adv_badAmount" text="Dat is geen prijs. Typ een getal, bijvoorbeeld 450."/>
+        <text name="fo_adv_basisAverageN" text="gemiddelde van %d dagen"/>
+        <text name="fo_adv_basisButton" text="Prijzen: %s"/>
+        <text name="fo_adv_basisFallback" text="geen gegevens voor de gekozen basis"/>
+        <text name="fo_adv_basisSeasonMonth" text="beste maand: %s"/>
+        <text name="fo_adv_basis_average" text="Vastgelegd gemiddelde"/>
+        <text name="fo_adv_basis_best" text="Beste prijs nu"/>
+        <text name="fo_adv_basis_season" text="Beste maand"/>
+        <text name="fo_adv_below" text="op of onder"/>
+        <text name="fo_adv_bestNow" text="Beste prijs nu"/>
+        <text name="fo_adv_borrowNotPays" text="Meer lenen loont niet: je beste deal rendeert %s, de lening kost %s per jaar."/>
+        <text name="fo_adv_borrowNotPaysShort" text="meer lenen loont niet"/>
+        <text name="fo_adv_borrowPays" text="Meer lenen kan lonen: je beste deal rendeert %s, de lening kost %s per jaar."/>
+        <text name="fo_adv_borrowPaysShort" text="meer lenen kan lonen"/>
+        <text name="fo_adv_borrowUnknown" text="Of lenen loont, zie je zodra FarmOps een gewasmarge of een landaankoop kent."/>
+        <text name="fo_adv_borrowUnknownShort" text="nog geen deal om te vergelijken"/>
+        <text name="fo_adv_bufferNote" text="%s × bedrijfskosten van %s per maand"/>
+        <text name="fo_adv_buyLand" text="Kopen (Velden)"/>
+        <text name="fo_adv_changeTarget" text="Doel wijzigen"/>
+        <text name="fo_adv_chartForecast" text="Saldoprognose"/>
+        <text name="fo_adv_colAlerts" text="Alarmen"/>
+        <text name="fo_adv_colArea" text="Oppervlak"/>
+        <text name="fo_adv_colBestNow" text="Beste nu"/>
+        <text name="fo_adv_colCosts" text="Kosten/ha"/>
+        <text name="fo_adv_colCrop" text="Gewas"/>
+        <text name="fo_adv_colDirection" text="Wanneer"/>
+        <text name="fo_adv_colDistance" text="Afstand"/>
+        <text name="fo_adv_colFieldArea" text="Veld"/>
+        <text name="fo_adv_colGap" text="Verschil"/>
+        <text name="fo_adv_colGood" text="Product"/>
+        <text name="fo_adv_colHours" text="h/ha"/>
+        <text name="fo_adv_colItem" text="Wat"/>
+        <text name="fo_adv_colKind" text="Advies"/>
+        <text name="fo_adv_colLand" text="Perceel"/>
+        <text name="fo_adv_colLandPrice" text="Prijs"/>
+        <text name="fo_adv_colLast" text="Laatste"/>
+        <text name="fo_adv_colMargin" text="Marge/ha"/>
+        <text name="fo_adv_colMarginYear" text="Marge/jaar"/>
+        <text name="fo_adv_colNote" text="Details"/>
+        <text name="fo_adv_colPayback" text="Terugverdientijd"/>
+        <text name="fo_adv_colPerHa" text="Prijs/ha"/>
+        <text name="fo_adv_colPerHour" text="Per uur"/>
+        <text name="fo_adv_colPotential" text="Potentieel"/>
+        <text name="fo_adv_colPrice" text="Prijs/1000 l"/>
+        <text name="fo_adv_colRevenue" text="Omzet/ha"/>
+        <text name="fo_adv_colState" text="Status"/>
+        <text name="fo_adv_colTarget" text="Doel"/>
+        <text name="fo_adv_colValue" text="Waarde"/>
+        <text name="fo_adv_colWhere" text="Waar"/>
+        <text name="fo_adv_colYield" text="Opbrengst"/>
+        <text name="fo_adv_confirmDelete" text="Het prijsalarm voor %s verwijderen?"/>
+        <text name="fo_adv_costFert" text="Kunstmest"/>
+        <text name="fo_adv_costFuel" text="Brandstof"/>
+        <text name="fo_adv_costHerbicide" text="Herbicide"/>
+        <text name="fo_adv_costLime" text="Kalk"/>
+        <text name="fo_adv_costSeed" text="Zaad"/>
+        <text name="fo_adv_costWage" text="Helperloon"/>
+        <text name="fo_adv_costs" text="Kosten"/>
+        <text name="fo_adv_cropMargins" text="Gewasmarges"/>
+        <text name="fo_adv_daysAgo" text="%d dagen geleden"/>
+        <text name="fo_adv_delete" text="Verwijderen"/>
+        <text name="fo_adv_direction" text="Gaat af"/>
+        <text name="fo_adv_economyLoan" text="Economie: lening"/>
+        <text name="fo_adv_estimate" text="Schatting"/>
+        <text name="fo_adv_farmland" text="Perceel %s"/>
+        <text name="fo_adv_financesPage" text="Financiën spel"/>
+        <text name="fo_adv_fuelAuto" text="Van de machines"/>
+        <text name="fo_adv_fuelFrom_fallback" text="geschat verbruik"/>
+        <text name="fo_adv_fuelFrom_machine" text="verbruik machines"/>
+        <text name="fo_adv_fuelFrom_setting" text="je instelling"/>
+        <text name="fo_adv_gap" text="Prijs min doel"/>
+        <text name="fo_adv_helpAvailable" text="Hoeveel meer het spel je boerderij op dit moment leent."/>
+        <text name="fo_adv_helpBuffer" text="Wat je kunt aflossen is het laagste verwachte saldo min de veiligheidsmarge (je instelling: maanden bedrijfskosten), naar beneden afgerond."/>
+        <text name="fo_adv_helpForecast" text="De kasstroomprognose van de komende 12 spelmaanden (Economie): verwachte oogsten en de lopende inkomsten en kosten van de boerderij. Het is een schatting."/>
+        <text name="fo_adv_helpInterest" text="De rente op de lening tegen die rentevoet (een schatting). Lenen en aflossen doe je op de financiënpagina van het spel."/>
+        <text name="fo_adv_helpLoan" text="Wat de boerderij nu schuldig is: de lening van het spel, of de leningen van het Enhanced Loan System als dat draait."/>
+        <text name="fo_adv_helpRate" text="Het spel laat mods zijn rentevoet niet zien, dus berekent FarmOps hem uit de rente die het spel over de laatste hele dagen rekende, gedeeld door de lening, omgerekend naar een speljaar. Zonder lening neemt het een rentevoet aan."/>
+        <text name="fo_adv_helpReturn" text="Land: de marge per jaar gedeeld door de prijs. Gewas: de marge per seizoen gedeeld door de kosten ervan. Als een van beide boven de rentevoet ligt, kan lenen ervoor lonen."/>
+        <text name="fo_adv_hours" text="Werktijd"/>
+        <text name="fo_adv_hoursGuessed" text="deels geschat"/>
+        <text name="fo_adv_kindAlert" text="Prijsalarm"/>
+        <text name="fo_adv_kindCrop" text="Gewas #%d"/>
+        <text name="fo_adv_kindLand" text="Land"/>
+        <text name="fo_adv_kindLoan" text="Lening"/>
+        <text name="fo_adv_kpiAdvice" text="Leningadvies"/>
+        <text name="fo_adv_kpiAlerts" text="Prijsalarmen"/>
+        <text name="fo_adv_kpiAlertsMax" text="van maximaal %d"/>
+        <text name="fo_adv_kpiAvailable" text="Te lenen"/>
+        <text name="fo_adv_kpiAvailableSub" text="extra van het spel"/>
+        <text name="fo_adv_kpiBalance" text="Saldo"/>
+        <text name="fo_adv_kpiBalanceSub" text="geld op de rekening"/>
+        <text name="fo_adv_kpiBasis" text="Prijsbasis"/>
+        <text name="fo_adv_kpiBasisSub" text="Extra 2 wisselt hem"/>
+        <text name="fo_adv_kpiBestDeal" text="Beste landaankoop"/>
+        <text name="fo_adv_kpiBestHour" text="Beste per uur"/>
+        <text name="fo_adv_kpiBestMargin" text="Beste marge"/>
+        <text name="fo_adv_kpiCheapest" text="Goedkoopst"/>
+        <text name="fo_adv_kpiCrops" text="Gewassen"/>
+        <text name="fo_adv_kpiCropsSub" text="%d met eigen opbrengsten"/>
+        <text name="fo_adv_kpiEstimates" text="alle cijfers zijn schattingen"/>
+        <text name="fo_adv_kpiForSale" text="Te koop"/>
+        <text name="fo_adv_kpiForSaleSub" text="percelen"/>
+        <text name="fo_adv_kpiFuel" text="Brandstof"/>
+        <text name="fo_adv_kpiFuelSub" text="diesel %s per 1000 l"/>
+        <text name="fo_adv_kpiHowPick" text="Nieuw alarm"/>
+        <text name="fo_adv_kpiHowPickSub" text="stel dan het doel in"/>
+        <text name="fo_adv_kpiHowPickValue" text="Kies een product"/>
+        <text name="fo_adv_kpiInterestMonth" text="Rente / maand"/>
+        <text name="fo_adv_kpiInterestMonthSub" text="%s per dag"/>
+        <text name="fo_adv_kpiLandCrop" text="Gerekend gewas"/>
+        <text name="fo_adv_kpiLoan" text="Lening"/>
+        <text name="fo_adv_kpiLoanSub" text="wat de boerderij schuldig is"/>
+        <text name="fo_adv_kpiNotify" text="Pop-ups"/>
+        <text name="fo_adv_kpiNotifySub" text="Instellingen &gt; Modules &gt; Adviseur"/>
+        <text name="fo_adv_kpiPick" text="Producten"/>
+        <text name="fo_adv_kpiPickSub" text="die verkooppunten kopen"/>
+        <text name="fo_adv_kpiRate" text="Rentevoet"/>
+        <text name="fo_adv_kpiRateSub" text="rentevoet %s per jaar"/>
+        <text name="fo_adv_kpiReached" text="Alarmen op doel"/>
+        <text name="fo_adv_kpiReachedSub" text="prijsalarmen nu bereikt"/>
+        <text name="fo_adv_landArea" text="Totaal oppervlak"/>
+        <text name="fo_adv_landCrop" text="Beste gewas"/>
+        <text name="fo_adv_landDistance" text="Tot je dichtstbijzijnde veld"/>
+        <text name="fo_adv_landFieldArea" text="Veldoppervlak"/>
+        <text name="fo_adv_landMarginHa" text="Marge per ha"/>
+        <text name="fo_adv_landMarginYear" text="Marge per jaar"/>
+        <text name="fo_adv_landNoFieldNote" text="Er ligt geen veld op dit land: koop het op de kaart van het spel."/>
+        <text name="fo_adv_landNote" text="Een schatting: de marge per ha van het beste gewas × het veldoppervlak geeft de marge per jaar; de prijs gedeeld daardoor geeft de terugverdientijd in jaren. Land zonder veld levert hier niets op."/>
+        <text name="fo_adv_landNotePf" text="Het opbrengstpotentieel van het land uit Precision Farming schaalt de omzet."/>
+        <text name="fo_adv_landPayback" text="Terugverdiend in"/>
+        <text name="fo_adv_landPerFieldHa" text="Prijs per ha veld"/>
+        <text name="fo_adv_landPerHa" text="Prijs per ha"/>
+        <text name="fo_adv_landPotential" text="Opbrengstpotentieel (PF)"/>
+        <text name="fo_adv_landPrice" text="Prijs"/>
+        <text name="fo_adv_landReturn" text="Rendement"/>
+        <text name="fo_adv_landSub" text="%s  ·  %s"/>
+        <text name="fo_adv_lastFired" text="Laatst bereikt"/>
+        <text name="fo_adv_leftOut" text="weggelaten"/>
+        <text name="fo_adv_limeNone" text="niet nodig"/>
+        <text name="fo_adv_limeShare" text="%s van een bekalking"/>
+        <text name="fo_adv_litersPerHour" text="%s l/h"/>
+        <text name="fo_adv_loanEls" text="Enhanced Loan System"/>
+        <text name="fo_adv_loanOfMax" text="van maximaal %s"/>
+        <text name="fo_adv_lowestNow" text="nu"/>
+        <text name="fo_adv_makeAbove" text="Afgaan op of boven"/>
+        <text name="fo_adv_makeBelow" text="Afgaan op of onder"/>
+        <text name="fo_adv_margin" text="Marge"/>
+        <text name="fo_adv_marginHour" text="Per werkuur"/>
+        <text name="fo_adv_marginNote" text="Een schatting voor één seizoen en hectare: verwachte opbrengst × prijs, min zaad, kunstmest, kalk, herbicide en brandstof (werkuren van je beste machines × diesel). Onderhoud van machines telt niet mee."/>
+        <text name="fo_adv_marginSub" text="Marge %s per ha en seizoen"/>
+        <text name="fo_adv_monthsN" text="%s × maandkosten"/>
+        <text name="fo_adv_never" text="nooit"/>
+        <text name="fo_adv_noAlerts" text="Nog geen prijsalarmen: Extra 2 voegt er een toe."/>
+        <text name="fo_adv_noBuyer" text="niemand koopt het"/>
+        <text name="fo_adv_noCrops" text="Geen gewassen gevonden die de boerderij kan zaaien."/>
+        <text name="fo_adv_noField" text="geen veld erop"/>
+        <text name="fo_adv_noGoods" text="Geen verkooppunt koopt op dit moment iets."/>
+        <text name="fo_adv_noLand" text="Er is nu geen perceel te koop."/>
+        <text name="fo_adv_noLandPayback" text="Geen perceel met een veld te koop"/>
+        <text name="fo_adv_noLandShort" text="Geen perceel te koop"/>
+        <text name="fo_adv_noSeed" text="geen: het groeit terug"/>
+        <text name="fo_adv_noneReached" text="Geen alarm op zijn doel (%d ingesteld)"/>
+        <text name="fo_adv_notCounted" text="niet meegeteld (instelling)"/>
+        <text name="fo_adv_noteCrop" text="%s per werkuur  ·  %s"/>
+        <text name="fo_adv_noteLoan" text="rentevoet %s  ·  rente %s per maand"/>
+        <text name="fo_adv_notePayback" text="terugverdiend in %s  ·  %s per jaar"/>
+        <text name="fo_adv_openTab" text="%s openen"/>
+        <text name="fo_adv_orInvest" text="of investeer het: je beste deal rendeert meer"/>
+        <text name="fo_adv_overviewNote" text="Het advies in één oogopslag. Elk cijfer is een schatting uit de gegevens van je boerderij en de prijzen van vandaag; kies een rij en open het tabblad ervan voor de details en hoe het berekend is."/>
+        <text name="fo_adv_passes" text="werkgangen: %s"/>
+        <text name="fo_adv_perDayNote" text="een speljaar heeft %d dagen"/>
+        <text name="fo_adv_perHour" text="%s/h"/>
+        <text name="fo_adv_perSeason" text="%s per seizoen"/>
+        <text name="fo_adv_perYear" text="%s per jaar"/>
+        <text name="fo_adv_pickNote" text="Kies of het alarm afgaat als de prijs tot je doel stijgt of daalt, en typ dan de prijs per 1000 l."/>
+        <text name="fo_adv_pickSub" text="Kies dit product voor een prijsalarm"/>
+        <text name="fo_adv_planBasisMargin" text="De gewassen zijn gerangschikt naar hun marge per hectare (schatting van Adviseur: omzet min zaad, kunstmest, kalk, herbicide en brandstof)."/>
+        <text name="fo_adv_planBasisValue" text="De gewassen zijn gerangschikt naar de waarde per hectare van vandaag (verwachte opbrengst × beste prijs)."/>
+        <text name="fo_adv_planColMargin" text="Marge"/>
+        <text name="fo_adv_planColMarginHa" text="Marge / ha"/>
+        <text name="fo_adv_planCrops" text="Gewassuggesties"/>
+        <text name="fo_adv_planHowMargin" text="Marge / ha"/>
+        <text name="fo_adv_planHowMarginSub" text="schatting van Adviseur, rotatie bij gelijke stand"/>
+        <text name="fo_adv_planRankingSub" text="marge per ha, rotatie"/>
+        <text name="fo_adv_planStepBetter" text="Naar marge per hectare zou %s beter zijn (%s per ha)."/>
+        <text name="fo_adv_price" text="Prijs"/>
+        <text name="fo_adv_priceAlert" text="Prijsalarm"/>
+        <text name="fo_adv_rateAssumed" text="aangenomen: de laatste tijd geen rente gerekend"/>
+        <text name="fo_adv_rateEls" text="de rentes van je leningen"/>
+        <text name="fo_adv_rateFrom" text="Rentevoet uit"/>
+        <text name="fo_adv_rateMeasured" text="wat het spel over %d dagen rekende"/>
+        <text name="fo_adv_reached" text="Bereikt"/>
+        <text name="fo_adv_recorded" text="Vastgelegd (%d dagen)"/>
+        <text name="fo_adv_repayNote" text="naar beneden afgerond op stappen van %s"/>
+        <text name="fo_adv_revenue" text="Omzet"/>
+        <text name="fo_adv_rowAdvice" text="Advies"/>
+        <text name="fo_adv_rowAvailable" text="Maximaal te lenen"/>
+        <text name="fo_adv_rowBalance" text="Saldo nu"/>
+        <text name="fo_adv_rowBuffer" text="Veiligheidsmarge"/>
+        <text name="fo_adv_rowCropReturn" text="Rendement beste gewas"/>
+        <text name="fo_adv_rowLandReturn" text="Rendement beste landaankoop"/>
+        <text name="fo_adv_rowLoan" text="Lening"/>
+        <text name="fo_adv_rowLowest" text="Laagste saldo (12 maanden)"/>
+        <text name="fo_adv_rowPerDay" text="Rente per dag"/>
+        <text name="fo_adv_rowPerMonth" text="Rente per maand"/>
+        <text name="fo_adv_rowPerYear" text="Rente per jaar"/>
+        <text name="fo_adv_rowRate" text="Rentevoet"/>
+        <text name="fo_adv_rowRepay" text="Je kunt aflossen"/>
+        <text name="fo_adv_rowShortfall" text="Tekort voor de veiligheidsmarge"/>
+        <text name="fo_adv_setBy" text="Ingesteld door"/>
+        <text name="fo_adv_shortBorrow" text="%s lenen"/>
+        <text name="fo_adv_shortKeep" text="Lening houden"/>
+        <text name="fo_adv_shortNone" text="Geen lening nodig"/>
+        <text name="fo_adv_shortRepay" text="%s aflossen"/>
+        <text name="fo_adv_shortTight" text="Geld wordt krap"/>
+        <text name="fo_adv_shortfallNote" text="de prognose zakt onder je veiligheidsmarge"/>
+        <text name="fo_adv_skippedNote" text="Je boerderij laat dit gewas weg uit de suggesties (Bouwplan &gt; Instellingen)."/>
+        <text name="fo_adv_target" text="Doel per 1000 l"/>
+        <text name="fo_adv_toGo" text="nog %s"/>
+        <text name="fo_adv_today" text="vandaag"/>
+        <text name="fo_adv_whenAbove" text="op of boven het doel"/>
+        <text name="fo_adv_whenBelow" text="op of onder het doel"/>
+        <text name="fo_adv_where" text="Waar"/>
+        <text name="fo_adv_years" text="%s jaar"/>
+        <text name="fo_adv_yield" text="Verwachte opbrengst"/>
+        <text name="fo_adv_yieldBase" text="basisopbrengst"/>
+        <text name="fo_adv_yieldNoteBase" text="Er is nog geen oogst van dit gewas vastgelegd, dus wordt de basisopbrengst van het gewas gebruikt."/>
+        <text name="fo_adv_yieldNoteOwn" text="De opbrengst is je eigen gemiddelde van %d vastgelegde oogsten."/>
+        <text name="fo_adv_yieldOwn" text="eigen %s uit %d oogsten"/>
         <text name="fo_alert_fieldReady" text="%s is oogstklaar"/>
         <text name="fo_alert_fieldReadyText" text="%s op %s kan nu geoogst worden."/>
         <text name="fo_alert_fieldWithered" text="%s is verdord"/>
@@ -2284,6 +2536,7 @@
         <text name="fo_mkt_trend" text="Trend, %d dagen"/>
         <text name="fo_mkt_vsBase" text="Beste t.o.v. basisprijs"/>
         <text name="fo_mkt_where" text="Waar"/>
+        <text name="fo_module_advisor" text="Adviseur"/>
         <text name="fo_module_animals" text="Dieren"/>
         <text name="fo_module_calendar" text="Kalender"/>
         <text name="fo_module_contracts" text="Contracten"/>
@@ -2296,6 +2549,7 @@
         <text name="fo_module_multiplayer" text="Multiplayer"/>
         <text name="fo_module_plan" text="Bouwplan"/>
         <text name="fo_module_production" text="Productie"/>
+        <text name="fo_module_reports" text="Rapporten"/>
         <text name="fo_module_settings" text="Instellingen"/>
         <text name="fo_module_storage" text="Opslag"/>
         <text name="fo_module_work" text="Veldwerk"/>
@@ -2911,6 +3165,328 @@
         <text name="fo_prod_value" text="Waarde"/>
         <text name="fo_prod_viewChart" text="Als grafiek tonen"/>
         <text name="fo_prod_viewTable" text="Als tabel tonen"/>
+        <text name="fo_rep_agoToday" text="vandaag"/>
+        <text name="fo_rep_agoYesterday" text="gisteren"/>
+        <text name="fo_rep_amount" text="Hoeveelheid"/>
+        <text name="fo_rep_animalsText" text="Geboren: %d  ·  verkocht, gestorven of vertrokken: %d"/>
+        <text name="fo_rep_area" text="Oppervlak"/>
+        <text name="fo_rep_avgProfit" text="Gemiddelde van %d oogsten"/>
+        <text name="fo_rep_bestCrop" text="Beste gewas hier"/>
+        <text name="fo_rep_bestField" text="Beste veld (opbrengst t.o.v. basis)"/>
+        <text name="fo_rep_bestMonth" text="Beste maand"/>
+        <text name="fo_rep_births" text="Geboorten"/>
+        <text name="fo_rep_briefingNone" text="Geen briefing voor deze dag: deze pc heeft er geen bewaard en de gegevens van de server hebben er niets voor."/>
+        <text name="fo_rep_briefingStatus" text="De briefing verschijnt elke speldag om %s (Instellingen &gt; Modules &gt; Rapporten)"/>
+        <text name="fo_rep_brokeText" text="%s is zwaar beschadigd (%s)"/>
+        <text name="fo_rep_byMonth" text="Resultaat per maand"/>
+        <text name="fo_rep_chartLegend" text="Linker balk: %s  ·  rechter balk: %s"/>
+        <text name="fo_rep_chartProfit" text="Winst per ha per oogst"/>
+        <text name="fo_rep_chartSub" text="tegenover %s"/>
+        <text name="fo_rep_chartTitle" text="Resultaat per maand, %s"/>
+        <text name="fo_rep_colBest" text="Beste gewas"/>
+        <text name="fo_rep_colChange" text="Verschil"/>
+        <text name="fo_rep_colField" text="Veld"/>
+        <text name="fo_rep_colItem" text="Wat"/>
+        <text name="fo_rep_colKind" text="Soort"/>
+        <text name="fo_rep_colLast" text="Laatste gewas"/>
+        <text name="fo_rep_colNote" text="Waarom / waar"/>
+        <text name="fo_rep_colProfit" text="Winst per ha (gem.)"/>
+        <text name="fo_rep_colRank" text="#"/>
+        <text name="fo_rep_colScore" text="Score / punten"/>
+        <text name="fo_rep_colSeasons" text="Oogsten"/>
+        <text name="fo_rep_colSection" text="Rubriek"/>
+        <text name="fo_rep_colTopic" text="Onderwerp"/>
+        <text name="fo_rep_colTrend" text="Opbrengsttrend"/>
+        <text name="fo_rep_colValue" text="Waarde"/>
+        <text name="fo_rep_colWhat" text="Wat"/>
+        <text name="fo_rep_colWhen" text="Wanneer"/>
+        <text name="fo_rep_colYearSoFar" text="Jaar %d tot nu"/>
+        <text name="fo_rep_contractsPaid" text="Uitbetaalde contracten"/>
+        <text name="fo_rep_costBasis" text="Kosten uit"/>
+        <text name="fo_rep_costsAdvisor" text="Teeltkosten (Adviseur)"/>
+        <text name="fo_rep_costsEstimate" text="Teeltkosten (schatting)"/>
+        <text name="fo_rep_costsFromAdvisor" text="Adviseur"/>
+        <text name="fo_rep_costsHa" text="Teeltkosten per ha"/>
+        <text name="fo_rep_costsOwnEstimate" text="Schatting"/>
+        <text name="fo_rep_cropArea" text="%s  ·  velden: %d"/>
+        <text name="fo_rep_cropProfit" text="%s  ·  %s/ha"/>
+        <text name="fo_rep_day" text="Dag"/>
+        <text name="fo_rep_dayButton" text="Dag: %s"/>
+        <text name="fo_rep_daysAgo" text="%d dagen geleden"/>
+        <text name="fo_rep_daysValue" text="%s dagen"/>
+        <text name="fo_rep_earnings" text="Verdiensten"/>
+        <text name="fo_rep_expenses" text="Uitgaven"/>
+        <text name="fo_rep_fieldSub" text="%s  ·  %s"/>
+        <text name="fo_rep_fieldmapNote" text="Je velden gekleurd naar één getal: Extra 2 wisselt tussen opbrengst, winst per ha en de dagen sinds het laatste veldwerk (rustdagen). Klik op een veld om zijn cijfers te zien."/>
+        <text name="fo_rep_fieldmapStatus" text="Winst per ha is een schatting  ·  laatste veldwerk uit je historie, het plan en het oogstlogboek"/>
+        <text name="fo_rep_fleetValue" text="Waarde wagenpark"/>
+        <text name="fo_rep_goThere" text="Ga erheen"/>
+        <text name="fo_rep_harvestText" text="%s  ·  velden: %d  ·  %s"/>
+        <text name="fo_rep_headCount" text="%s dieren"/>
+        <text name="fo_rep_headEnd" text="Aantal dieren aan het einde"/>
+        <text name="fo_rep_headNow" text="Dieren nu"/>
+        <text name="fo_rep_headStart" text="Aantal dieren aan het begin"/>
+        <text name="fo_rep_healthHow" text="De score is een schatting uit vijf onderdelen, elk van 0 tot 100: velden 30, dieren 20, machines 15, opslag 15 en financiën 20. Onderdelen die je boerderij niet heeft, vallen weg. De punten van een tip zijn hoeveel de score stijgt als dat gedaan is."/>
+        <text name="fo_rep_healthNone" text="Nog niets te beoordelen: je boerderij heeft velden, dieren, machines of geldgegevens nodig."/>
+        <text name="fo_rep_healthStatus" text="Gewichten van de score: velden 30, dieren 20, machines 15, opslag 15, financiën 20"/>
+        <text name="fo_rep_highest" text="Hoogste"/>
+        <text name="fo_rep_hlJob" text="1 veldklus"/>
+        <text name="fo_rep_hlJobs" text="%d veldklussen"/>
+        <text name="fo_rep_hlMoney" text="%s gisteren"/>
+        <text name="fo_rep_hlPrices" text="prijsalarmen: %d"/>
+        <text name="fo_rep_hlQuiet" text="Een rustige dag"/>
+        <text name="fo_rep_hlReminder" text="1 herinnering"/>
+        <text name="fo_rep_hlReminders" text="%d herinneringen"/>
+        <text name="fo_rep_homeHealth" text="Boerderijscore"/>
+        <text name="fo_rep_homeNoTrend" text="Rapporten &gt; Boerderijscore"/>
+        <text name="fo_rep_homeTrend" text="%s in 7 dagen"/>
+        <text name="fo_rep_homeWarnings" text="%d waarschuwingen"/>
+        <text name="fo_rep_hours" text="Bedrijfsuren"/>
+        <text name="fo_rep_how_animals" text="Per stal, elke stal telt even zwaar: productiviteit telt voor de helft, voer voor 7 dagen of meer 30 %, water voor 3 dagen of meer 20 %."/>
+        <text name="fo_rep_how_fields" text="Het aandeel van je veldoppervlak zonder dringende klus: kalk, bemesting, onkruid, een verdord gewas, of een rijp gewas in de laatste maand waarin het geoogst kan worden."/>
+        <text name="fo_rep_how_finances" text="De kasbuffer tegenover de komende bedrijfskosten telt 60 % (3 maanden kosten = vol, lager als de prognose onder nul zakt), het resultaat van de laatste 3 afgeronde maanden 40 %."/>
+        <text name="fo_rep_how_machines" text="Per machine: schade telt 70 % (vol tot een schade van 10 %, niets vanaf 60 %), brandstof 30 % (vol vanaf een tankinhoud van 20 %)."/>
+        <text name="fo_rep_how_storage" text="100 min punten: een product dat op is (25), dat opraakt binnen de dagen van de opraakwaarschuwing van Opslag (20) of binnen een week (8), een silo die vol is (15) of bijna vol (5)."/>
+        <text name="fo_rep_income" text="Inkomsten"/>
+        <text name="fo_rep_investments" text="Investeringen"/>
+        <text name="fo_rep_jobText" text="%s  ·  %s"/>
+        <text name="fo_rep_jobsNone" text="Geen veld heeft nu werk nodig"/>
+        <text name="fo_rep_jobsOne" text="Eén veld heeft werk nodig"/>
+        <text name="fo_rep_jobsText" text="%d velden hebben werk nodig"/>
+        <text name="fo_rep_kindPart" text="Onderdeel"/>
+        <text name="fo_rep_kindTip" text="Tip"/>
+        <text name="fo_rep_kpiAnimals" text="Dieren aan het einde"/>
+        <text name="fo_rep_kpiAnimalsSub" text="+%d geboren  ·  -%d weg"/>
+        <text name="fo_rep_kpiAt" text="verschijnt om %s"/>
+        <text name="fo_rep_kpiAverage" text="Gemiddeld"/>
+        <text name="fo_rep_kpiAverageSub" text="van %d velden met gegevens"/>
+        <text name="fo_rep_kpiBestField" text="Beste veld"/>
+        <text name="fo_rep_kpiContracts" text="Uitbetaalde contracten"/>
+        <text name="fo_rep_kpiCosts" text="Kosten uit"/>
+        <text name="fo_rep_kpiCostsSub" text="winst is een schatting"/>
+        <text name="fo_rep_kpiCrops" text="gewassen: %d"/>
+        <text name="fo_rep_kpiDay" text="Briefing"/>
+        <text name="fo_rep_kpiEarnings" text="%s verdiend"/>
+        <text name="fo_rep_kpiFarmAvg" text="Gemiddeld"/>
+        <text name="fo_rep_kpiFarmAvgSub" text="winst per ha, alle velden"/>
+        <text name="fo_rep_kpiHarvest" text="Oogst"/>
+        <text name="fo_rep_kpiHarvestSub" text="gewassen: %d  ·  oogsten: %d"/>
+        <text name="fo_rep_kpiHarvested" text="Geoogst"/>
+        <text name="fo_rep_kpiHealth" text="Boerderijscore"/>
+        <text name="fo_rep_kpiHealthSub" text="een schatting uit %d onderdelen"/>
+        <text name="fo_rep_kpiInOut" text="in %s  ·  uit %s"/>
+        <text name="fo_rep_kpiJobs" text="Veldklussen"/>
+        <text name="fo_rep_kpiJobsNone" text="alle velden zijn in orde"/>
+        <text name="fo_rep_kpiLogsOnly" text="uit de gegevens van de server"/>
+        <text name="fo_rep_kpiMetric" text="Kleur naar"/>
+        <text name="fo_rep_kpiMetricSub" text="Extra 2 wisselt"/>
+        <text name="fo_rep_kpiNoAnimals" text="geen dieren vastgelegd"/>
+        <text name="fo_rep_kpiNoHarvest" text="gisteren geen oogst"/>
+        <text name="fo_rep_kpiNoMoney" text="geen geldwijzigingen vastgelegd"/>
+        <text name="fo_rep_kpiNoPrev" text="geen vorig jaar vastgelegd"/>
+        <text name="fo_rep_kpiNotKept" text="niet bewaard op deze pc"/>
+        <text name="fo_rep_kpiNothing" text="niets vastgelegd"/>
+        <text name="fo_rep_kpiPrevYear" text="%s: %s"/>
+        <text name="fo_rep_kpiRecorded" text="Dagen vastgelegd"/>
+        <text name="fo_rep_kpiRecordedSub" text="dagscores van de server"/>
+        <text name="fo_rep_kpiResult" text="Resultaat %s"/>
+        <text name="fo_rep_kpiSeasons" text="Vastgelegde oogsten"/>
+        <text name="fo_rep_kpiSeasonsSub" text="op %d van %d velden"/>
+        <text name="fo_rep_kpiSent" text="verstuurd om %s"/>
+        <text name="fo_rep_kpiTips" text="Tips"/>
+        <text name="fo_rep_kpiTipsSub" text="tot +%d punten"/>
+        <text name="fo_rep_kpiTrend" text="Trend"/>
+        <text name="fo_rep_kpiTrendNone" text="nog geen dagen vastgelegd"/>
+        <text name="fo_rep_kpiTrendSub" text="sinds %s"/>
+        <text name="fo_rep_kpiVsPrev" text="%s t.o.v. het jaar ervoor"/>
+        <text name="fo_rep_kpiWeakest" text="Zwakste onderdeel"/>
+        <text name="fo_rep_kpiWeather" text="Weer"/>
+        <text name="fo_rep_kpiWithData" text="Velden met gegevens"/>
+        <text name="fo_rep_kpiWithDataSub" text="van je eigen velden"/>
+        <text name="fo_rep_kpiWorstField" text="Zwakste veld"/>
+        <text name="fo_rep_kpiYesterday" text="Gisteren"/>
+        <text name="fo_rep_lastHarvest" text="Laatste oogst"/>
+        <text name="fo_rep_lastWork" text="Laatste veldwerk"/>
+        <text name="fo_rep_lastWorkWhen" text="Wanneer"/>
+        <text name="fo_rep_leftText" text="nog %s"/>
+        <text name="fo_rep_legAbove" text="%s en meer"/>
+        <text name="fo_rep_legBelow" text="onder %s"/>
+        <text name="fo_rep_legCount" text="%s  (%d)"/>
+        <text name="fo_rep_legDaysOver" text="meer dan %d dagen"/>
+        <text name="fo_rep_legDaysRange" text="%d tot %d dagen"/>
+        <text name="fo_rep_legDaysUpTo" text="tot %d dagen"/>
+        <text name="fo_rep_legLoss" text="verlies"/>
+        <text name="fo_rep_legMoney" text="%s tot %s per ha"/>
+        <text name="fo_rep_legMoneyAbove" text="%s per ha en meer"/>
+        <text name="fo_rep_legNoHarvest" text="geen oogst vastgelegd"/>
+        <text name="fo_rep_legNoProfit" text="geen veld maakte winst"/>
+        <text name="fo_rep_legNoWork" text="geen werk vastgelegd"/>
+        <text name="fo_rep_legRange" text="%s tot %s"/>
+        <text name="fo_rep_losses" text="Verliezen"/>
+        <text name="fo_rep_lowest" text="Laagste"/>
+        <text name="fo_rep_made" text="Gemaakte hoeveelheid"/>
+        <text name="fo_rep_madeValue" text="Gemaakte waarde"/>
+        <text name="fo_rep_metricButton" text="Kleur: %s"/>
+        <text name="fo_rep_metric_days" text="Rustdagen"/>
+        <text name="fo_rep_metric_profit" text="Winst per ha"/>
+        <text name="fo_rep_metric_yield" text="Opbrengst t.o.v. basis"/>
+        <text name="fo_rep_moneyInvest" text="investeringen %s"/>
+        <text name="fo_rep_moneyText" text="Inkomsten %s  ·  uitgaven %s"/>
+        <text name="fo_rep_monthsCounted" text="Vastgelegde maanden"/>
+        <text name="fo_rep_needLastMonth" text="%s (laatste maand)"/>
+        <text name="fo_rep_needsRepair" text="reparatie nodig"/>
+        <text name="fo_rep_noCrop" text="er groeit niets"/>
+        <text name="fo_rep_noFields" text="Je boerderij heeft nog geen velden."/>
+        <text name="fo_rep_noHarvest" text="Geen oogst vastgelegd"/>
+        <text name="fo_rep_noRecord" text="Niets vastgelegd"/>
+        <text name="fo_rep_notKeptText" text='Deze pc heeft voor deze dag geen deel "vandaag" bewaard (het spel draaide niet op het tijdstip van de briefing). Gisteren komt uit de gegevens van de server.'/>
+        <text name="fo_rep_note_animals" text="Uit de dagelijkse diertelling van de server. Verliezen zijn dieren die verkocht zijn, gestorven of vertrokken."/>
+        <text name="fo_rep_note_contracts" text="Verdiensten uit het geldlogboek. Uitbetaalde contracten telt de uitbetalingen: twee contracten die in hetzelfde speluur zijn uitbetaald, tellen als één."/>
+        <text name="fo_rep_note_harvest" text="Uit het oogstlogboek van de server: wat maaidorsers, opraapwagens en balenpersen op je eigen velden binnenbrachten. Opbrengst per ha is liters gedeeld door het geoogste oppervlak."/>
+        <text name="fo_rep_note_machines" text="Bedrijfsuren en reparaties uit het machinelogboek van de server. De waarde van het wagenpark is wat de dealer aan het einde van het jaar zou betalen."/>
+        <text name="fo_rep_note_money" text="Uit het geldlogboek van de server: elke inkomst en uitgave van je boerderij, per spelmaand. Aankopen en verkopen van machines, land en gebouwen tellen ook mee."/>
+        <text name="fo_rep_note_production" text="FarmOps telt wat je producties maken (het spel houdt geen historie bij), dus deze cijfers zijn een schatting."/>
+        <text name="fo_rep_notifyText" text="Je ochtendbriefing voor %s. De details staan in Rapporten &gt; Briefing."/>
+        <text name="fo_rep_now" text="Nu"/>
+        <text name="fo_rep_ofArea" text="%s van %s"/>
+        <text name="fo_rep_ofCount" text="%d van %d"/>
+        <text name="fo_rep_partSub" text="Gewicht %d  ·  telt voor %s van de score"/>
+        <text name="fo_rep_part_animals" text="Dieren"/>
+        <text name="fo_rep_part_fields" text="Velden"/>
+        <text name="fo_rep_part_finances" text="Financiën"/>
+        <text name="fo_rep_part_machines" text="Machines"/>
+        <text name="fo_rep_part_storage" text="Opslag"/>
+        <text name="fo_rep_perMonth" text="%s per maand"/>
+        <text name="fo_rep_point1" text="+1 punt"/>
+        <text name="fo_rep_points" text="+%d punten"/>
+        <text name="fo_rep_priceAbove" text="doel %s of meer"/>
+        <text name="fo_rep_priceBelow" text="doel %s of minder"/>
+        <text name="fo_rep_priceText" text="%s voor %s"/>
+        <text name="fo_rep_prodText" text="Gemaakte producten ter waarde van %s (een schatting)"/>
+        <text name="fo_rep_profit" text="Winst"/>
+        <text name="fo_rep_profitHa" text="Winst per ha"/>
+        <text name="fo_rep_profitNoteAdvisor" text="Winst per ha is een schatting: de oogst tegen de beste prijs van vandaag min de teeltkosten per ha van de module Adviseur (zaad, kunstmest, kalk, herbicide, brandstof en lonen)."/>
+        <text name="fo_rep_profitNoteEstimate" text="Winst per ha is een schatting: de oogst tegen de beste prijs van vandaag min zaad, twee werkgangen kunstmest, één werkgang herbicide en eens per drie jaar kalk, tegen de prijzen van het spel. Brandstof, lonen en machines tellen niet mee."/>
+        <text name="fo_rep_quietText" text="Nog niets vastgelegd voor gisteren. In multiplayer kunnen de gegevens van de server nog onderweg zijn."/>
+        <text name="fo_rep_rankingStatus" text="Winst per ha is een schatting  ·  opbrengsttrend: de laatste oogst tegenover de oogsten ervoor"/>
+        <text name="fo_rep_remLate" text="%d dagen te laat"/>
+        <text name="fo_rep_remToday" text="vandaag aan de beurt"/>
+        <text name="fo_rep_repaintText" text="%s is overgespoten"/>
+        <text name="fo_rep_repairText" text="%s is gerepareerd"/>
+        <text name="fo_rep_repairs" text="Reparaties"/>
+        <text name="fo_rep_repairsValue" text="%d  ·  %s"/>
+        <text name="fo_rep_result" text="Resultaat"/>
+        <text name="fo_rep_reviewNone" text="Nog niets vastgelegd voor dit jaar."/>
+        <text name="fo_rep_reviewStatus" text="Jaaroverzicht uit de gegevens van de server  ·  Extra 2 kiest het jaar"/>
+        <text name="fo_rep_reviewStatusRunning" text="Dit jaar loopt nog: de maanden tot nu worden afgezet tegen het hele vorige jaar"/>
+        <text name="fo_rep_rsnBalance" text="Saldo"/>
+        <text name="fo_rep_rsnBuffer" text="Kasbuffer"/>
+        <text name="fo_rep_rsnCostsForecast" text="Bedrijfskosten (prognose)"/>
+        <text name="fo_rep_rsnCostsLog" text="Bedrijfskosten (laatste maanden)"/>
+        <text name="fo_rep_rsnCount" text="%s (%d)"/>
+        <text name="fo_rep_rsnDamage" text="schade %s"/>
+        <text name="fo_rep_rsnDamaged" text="Schade boven 10 %"/>
+        <text name="fo_rep_rsnFieldsOk" text="Geen veld heeft dringend werk"/>
+        <text name="fo_rep_rsnFood" text="voer voor %s dagen"/>
+        <text name="fo_rep_rsnFreeArea" text="Oppervlak zonder dringend werk"/>
+        <text name="fo_rep_rsnFuel" text="brandstof %s"/>
+        <text name="fo_rep_rsnFull" text="%s vol"/>
+        <text name="fo_rep_rsnLowFuel" text="Brandstof onder 20 %"/>
+        <text name="fo_rep_rsnLowest" text="Laagste verwachte saldo (%s)"/>
+        <text name="fo_rep_rsnMachines" text="Getelde machines"/>
+        <text name="fo_rep_rsnMonths" text="%s maanden kosten"/>
+        <text name="fo_rep_rsnNoFood" text="geen voer"/>
+        <text name="fo_rep_rsnNoTrend" text="Nog geen afgeronde maanden vastgelegd"/>
+        <text name="fo_rep_rsnNoWater" text="geen water"/>
+        <text name="fo_rep_rsnOk" text="alles goed"/>
+        <text name="fo_rep_rsnOut" text="niet meer op voorraad"/>
+        <text name="fo_rep_rsnProd" text="productiviteit %s"/>
+        <text name="fo_rep_rsnStorageOk" text="Niets raakt binnenkort op, geen silo is vol"/>
+        <text name="fo_rep_rsnTrend" text="Resultaat per maand (laatste %d)"/>
+        <text name="fo_rep_rsnWater" text="water voor %s dagen"/>
+        <text name="fo_rep_sameMonths" text="%s tot deze maand"/>
+        <text name="fo_rep_scoreValue" text="%d / 100"/>
+        <text name="fo_rep_secToday" text="Vandaag"/>
+        <text name="fo_rep_secYesterday" text="Gisteren"/>
+        <text name="fo_rep_sec_animals" text="Dieren"/>
+        <text name="fo_rep_sec_contracts" text="Contracten"/>
+        <text name="fo_rep_sec_harvest" text="Oogst"/>
+        <text name="fo_rep_sec_machines" text="Machines"/>
+        <text name="fo_rep_sec_money" text="Geld"/>
+        <text name="fo_rep_sec_production" text="Productie"/>
+        <text name="fo_rep_sendsAt" text="Verschijnt om"/>
+        <text name="fo_rep_showList" text="Terug naar de lijst"/>
+        <text name="fo_rep_showParts" text="Onderdelen tonen"/>
+        <text name="fo_rep_showTrend" text="Trend tonen"/>
+        <text name="fo_rep_stockText" text="%s raakt binnenkort op"/>
+        <text name="fo_rep_tipBuffer" text="Bouw een kasbuffer van 3 maanden kosten op (nog %s)"/>
+        <text name="fo_rep_tipDip" text="Houd rekening met %s: het verwachte saldo zakt onder nul"/>
+        <text name="fo_rep_tipEmpty" text="Vul %s aan: het is op"/>
+        <text name="fo_rep_tipField" text="%s op %s"/>
+        <text name="fo_rep_tipFieldMore" text="%s op %s (en nog %d)"/>
+        <text name="fo_rep_tipFood" text="Vul het voer aan in %s"/>
+        <text name="fo_rep_tipFull" text="Verkoop producten uit %s of verplaats ze"/>
+        <text name="fo_rep_tipNote" text="De punten zijn hoeveel de boerderijscore stijgt als dit gedaan is: een schatting uit de cijfers van vandaag."/>
+        <text name="fo_rep_tipPoints" text="Verhoogt de score"/>
+        <text name="fo_rep_tipProd" text="Verhoog de productiviteit in %s"/>
+        <text name="fo_rep_tipRefuel" text="%s tanken"/>
+        <text name="fo_rep_tipRepair" text="%s repareren"/>
+        <text name="fo_rep_tipStock" text="Vul %s aan"/>
+        <text name="fo_rep_tipSub" text="Tip voor %s"/>
+        <text name="fo_rep_tipTrend" text="Verlaag de kosten of verkoop meer: de laatste maanden waren verliesgevend"/>
+        <text name="fo_rep_tipWater" text="Vul het water aan in %s"/>
+        <text name="fo_rep_tipWhere" text="Waar"/>
+        <text name="fo_rep_today" text="Vandaag"/>
+        <text name="fo_rep_topicAnimals" text="Dieren"/>
+        <text name="fo_rep_topicContract" text="Contract"/>
+        <text name="fo_rep_topicFieldWork" text="Veldwerk"/>
+        <text name="fo_rep_topicHarvest" text="Oogst"/>
+        <text name="fo_rep_topicJob" text="Veldklus"/>
+        <text name="fo_rep_topicMachines" text="Machines"/>
+        <text name="fo_rep_topicMoney" text="Geld"/>
+        <text name="fo_rep_topicPrice" text="Prijsalarm"/>
+        <text name="fo_rep_topicProduction" text="Productie"/>
+        <text name="fo_rep_topicReminder" text="Herinnering"/>
+        <text name="fo_rep_topicStock" text="Voorraad"/>
+        <text name="fo_rep_topicWeather" text="Weer"/>
+        <text name="fo_rep_topicYesterday" text="Gisteren"/>
+        <text name="fo_rep_trendLegend" text="Eén balk per speldag"/>
+        <text name="fo_rep_trendTitle" text="Boerderijscore per dag"/>
+        <text name="fo_rep_valueHa" text="Oogstwaarde per ha"/>
+        <text name="fo_rep_viewButton" text="Weergave: %s"/>
+        <text name="fo_rep_view_parts" text="onderdelen en tips"/>
+        <text name="fo_rep_view_trend" text="trend"/>
+        <text name="fo_rep_vsBase" text="Tegenover de basisopbrengst"/>
+        <text name="fo_rep_win_harvestAll" text="de hele dag oogsten"/>
+        <text name="fo_rep_win_harvestNone" text="nu niet oogsten"/>
+        <text name="fo_rep_win_harvestUntil" text="oogsten tot %s"/>
+        <text name="fo_rep_win_sprayAll" text="de hele dag spuiten"/>
+        <text name="fo_rep_win_sprayNone" text="nu niet spuiten"/>
+        <text name="fo_rep_win_sprayUntil" text="spuiten tot %s"/>
+        <text name="fo_rep_workBaled" text="Geperst of opgeraapt"/>
+        <text name="fo_rep_worstField" text="Slechtste veld (opbrengst t.o.v. basis)"/>
+        <text name="fo_rep_worstMonth" text="Slechtste maand"/>
+        <text name="fo_rep_wxDry" text="de hele dag droog"/>
+        <text name="fo_rep_wxHarvest" text="Oogsten"/>
+        <text name="fo_rep_wxNext" text="Komende 24 uur"/>
+        <text name="fo_rep_wxNow" text="Nu"/>
+        <text name="fo_rep_wxRainFrom" text="regen vanaf %s"/>
+        <text name="fo_rep_wxSnowFrom" text="sneeuw vanaf %s"/>
+        <text name="fo_rep_wxSpray" text="Spuiten"/>
+        <text name="fo_rep_wxStormFrom" text="storm vanaf %s"/>
+        <text name="fo_rep_wxUnknown" text="weer onbekend"/>
+        <text name="fo_rep_wxWetNow" text="nu nat"/>
+        <text name="fo_rep_wx_cloudy" text="Bewolkt"/>
+        <text name="fo_rep_wx_fog" text="Mist"/>
+        <text name="fo_rep_wx_rain" text="Regen"/>
+        <text name="fo_rep_wx_snow" text="Sneeuw"/>
+        <text name="fo_rep_wx_storm" text="Storm"/>
+        <text name="fo_rep_wx_sun" text="Zonnig"/>
+        <text name="fo_rep_wx_unknown" text="Onbekend"/>
+        <text name="fo_rep_yearBefore" text="Vorig jaar"/>
+        <text name="fo_rep_yearButton" text="Jaar: %d"/>
+        <text name="fo_rep_yieldPerHa" text="Opbrengst per ha"/>
+        <text name="fo_rep_yieldTrend" text="Opbrengsttrend (laatste t.o.v. eerder)"/>
         <text name="fo_rot_afterCatch" text="Na een vanggewas: goede bodem"/>
         <text name="fo_rot_afterGrass" text="Na gras: een rijke start"/>
         <text name="fo_rot_afterLegume" text="Na een peulvrucht: de bodem kreeg stikstof"/>
@@ -2929,6 +3505,14 @@
         <text name="fo_set_accent" text="Accentkleur"/>
         <text name="fo_set_accent_desc" text="De markeerkleur van knoppen, balken en badges; Van het thema houdt die van het thema."/>
         <text name="fo_set_active" text="Actief"/>
+        <text name="fo_set_advCountWage" text="Helperlonen meetellen"/>
+        <text name="fo_set_advCountWage_desc" text="Telt het loon van de helper voor de werkuren bij de gewaskosten op. Zet het aan als helpers je veldwerk doen."/>
+        <text name="fo_set_advFuelPerHour" text="Brandstof per werkuur"/>
+        <text name="fo_set_advFuelPerHour_desc" text="Liters diesel per werkuur in de gewaskosten. Van de machines: elke klus gebruikt wat FarmOps weet over de machines die hem zouden doen (gemeten of geschat), anders een schatting."/>
+        <text name="fo_set_advLoanSafety" text="Veiligheidsmarge lening"/>
+        <text name="fo_set_advLoanSafety_desc" text="Hoeveel maanden aan bedrijfskosten van de boerderij op de bank blijven als het tabblad Lening een aflossing voorstelt."/>
+        <text name="fo_set_advPriceBasis" text="Prijsbasis"/>
+        <text name="fo_set_advPriceBasis_desc" text="Van welke prijs de gewasmarges uitgaan: de beste prijs nu, het gemiddelde van de prijzen die deze pc heeft vastgelegd, of de beste komende maand volgens de seizoensprijzen van het spel. Extra 2 in Gewasmarges wisselt hem even."/>
         <text name="fo_set_calRainAlert" text="Waarschuwen voor regen bij oogst"/>
         <text name="fo_set_calRainAlert_desc" text="Een waarschuwing als de verwachting binnen 6 uur regen geeft terwijl velden oogstklaar zijn."/>
         <text name="fo_set_calSprayWind" text="Maximale wind voor spuiten"/>
@@ -3197,6 +3781,8 @@
         <text name="fo_set_notify" text="Pop-upmeldingen"/>
         <text name="fo_set_notifyAnimals" text="Dieren"/>
         <text name="fo_set_notifyAnimals_desc" text="Pop-ups over je dieren en hun stallen."/>
+        <text name="fo_set_notifyBriefing" text="Ochtendbriefing"/>
+        <text name="fo_set_notifyBriefing_desc" text="Elke spelochtend vat één melding gisteren en vandaag samen: geld, veldklussen en het weer. Rapporten &gt; Briefing bewaart de briefing hoe dan ook."/>
         <text name="fo_set_notifyContracts" text="Contracten"/>
         <text name="fo_set_notifyContracts_desc" text="Pop-ups over je contracten."/>
         <text name="fo_set_notifyEconomy" text="Budgetwaarschuwingen"/>
@@ -3210,6 +3796,8 @@
         <text name="fo_set_notifyMarket" text="Markt"/>
         <text name="fo_set_notifyMarket_desc" text="Pop-ups over prijzen en vraag bij de verkooppunten."/>
         <text name="fo_set_notifyMasterOff" text="Pop-upmeldingen staat uit, dus deze schakelaar heeft nu geen effect."/>
+        <text name="fo_set_notifyPriceAlerts" text="Prijsalarmen"/>
+        <text name="fo_set_notifyPriceAlerts_desc" text="Een pop-up als een prijsalarm van je boerderij zijn doel bereikt, hoogstens eenmaal per dag per alarm."/>
         <text name="fo_set_notifyProduction" text="Productie"/>
         <text name="fo_set_notifyProduction_desc" text="Pop-ups over je productiepunten."/>
         <text name="fo_set_notifyReminders" text="Herinneringen"/>
@@ -3231,6 +3819,8 @@
         <text name="fo_set_refresh_desc" text="Hoe vaak een open tabblad het spel opnieuw leest; een langere tijd is lichter voor trage pc's."/>
         <text name="fo_set_rememberTab" text="Laatste tabblad onthouden"/>
         <text name="fo_set_rememberTab_desc" text="Opent het venster waar je het verliet; als dit uit staat, begint het altijd bij Start."/>
+        <text name="fo_set_repBriefingHour" text="Tijdstip briefing"/>
+        <text name="fo_set_repBriefingHour_desc" text="Het speluur waarop de ochtendbriefing verschijnt. Doe je later mee, dan komt hij zodra je meedoet."/>
         <text name="fo_set_reset" text="Terug naar standaard"/>
         <text name="fo_set_selected" text="gekozen"/>
         <text name="fo_set_serviceAnywhere" text="Overal repareren"/>
@@ -3514,6 +4104,11 @@
         <text name="fo_store_viewTable" text="Als tabel tonen"/>
         <text name="fo_store_where" text="Waar"/>
         <text name="fo_store_wrapped" text="Gewikkeld"/>
+        <text name="fo_tab_advisor_alerts" text="Prijsalarmen"/>
+        <text name="fo_tab_advisor_land" text="Landaankoop"/>
+        <text name="fo_tab_advisor_loan" text="Lening"/>
+        <text name="fo_tab_advisor_margins" text="Gewasmarges"/>
+        <text name="fo_tab_advisor_overview" text="Overzicht"/>
         <text name="fo_tab_animals_barns" text="Stallen"/>
         <text name="fo_tab_animals_breeding" text="Fokken"/>
         <text name="fo_tab_animals_feed" text="Voer"/>
@@ -3597,6 +4192,11 @@
         <text name="fo_tab_production_profit" text="Winst"/>
         <text name="fo_tab_production_recipes" text="Recepten"/>
         <text name="fo_tab_production_stock" text="Voorraad"/>
+        <text name="fo_tab_reports_briefing" text="Briefing"/>
+        <text name="fo_tab_reports_fieldmap" text="Veldkaart"/>
+        <text name="fo_tab_reports_health" text="Boerderijscore"/>
+        <text name="fo_tab_reports_ranking" text="Veldranglijst"/>
+        <text name="fo_tab_reports_review" text="Jaaroverzicht"/>
         <text name="fo_tab_settings_data" text="Gegevens"/>
         <text name="fo_tab_settings_game" text="Spel"/>
         <text name="fo_tab_settings_hud" text="HUD"/>

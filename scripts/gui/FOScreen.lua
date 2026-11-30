@@ -3,7 +3,8 @@
 -- draws it. Nothing here knows about fields or animals.
 --
 -- view = {
---   kpis    = {{label, value, sub, color, icon, progress = 0..1}, ...}                     up to 5 tiles
+--   kpis    = {{label, value, sub, color, icon, progress = 0..1, open = {module, tab, key}}, ...}  up to 5 tiles;
+--             a tile with open is clickable and goes there (module defaults to this one)
 --   main    = "table" (default) | "map" | "chart"
 --   columns = {{key, title, w = px | nil (shares the rest), align = "left"|"center"|"right",
 --               kind = "text" (default) | "bar" | "badge" | "months", sort = false}, ...}
@@ -762,9 +763,12 @@ function FOScreen:renderView()
 end
 
 function FOScreen:renderKpis(kpis)
+    self.kpiTargets = {}
     for i = 1, GEO.kpi.count do
         local kpi = kpis[i]
         local visible = kpi ~= nil
+        self.kpiTargets[i] = visible and kpi.open or nil
+        show(self["kpiButton" .. i], visible and kpi.open ~= nil)
         for _, prefix in ipairs({"kpiBg", "kpiBar", "kpiIcon", "kpiLabel", "kpiValue", "kpiSub", "kpiTrack", "kpiFill"}) do
             show(self[prefix .. i], visible)
         end
@@ -1187,6 +1191,20 @@ function FOScreen:onListSelectionChanged(list, section, index)
     end
 end
 
+for i = 1, GEO.kpi.count do
+    FOScreen["onClickKpi" .. i] = function(self)
+        local open = self.kpiTargets ~= nil and self.kpiTargets[i] or nil
+        if open == nil then
+            return
+        end
+        local moduleId = open.module or (self.module ~= nil and self.module.id) or nil
+        local index = moduleId ~= nil and self:findModuleIndex(moduleId) or nil
+        if index ~= nil then
+            self:selectModule(index, open.tab, open.key)
+        end
+    end
+end
+
 for i = 1, GEO.table.headers do
     FOScreen["onClickHeader" .. i] = function(self)
         local item = self.layout ~= nil and self.layout[i] or nil
@@ -1302,10 +1320,15 @@ function FOScreen:renderDetail(detail)
             end
         end
     end
-    -- mini chart or notes
+    -- mini chart or notes: right below the lines shown, above the action buttons
+    local top = g.rowY + math.min(#lines, g.rows) * g.rowH + 8
+    local bottom = (GEO.actions.y or (g.rowY + g.rows * g.rowH + 100)) - 8
     local chart = detail.chart
     local hasChart = chart ~= nil and chart.bars ~= nil and #chart.bars > 0
     show(self.detailNotes, not hasChart and detail.notes ~= nil)
+    if not hasChart and detail.notes ~= nil then
+        self:place(self.detailNotes, g.x + 20, top, g.w - 40, math.max(bottom - top, 20))
+    end
     setText(self.detailNotes, detail.notes)
     show(self.miniTitle, hasChart)
     for i = 1, GEO.mini.slots do
@@ -1313,7 +1336,10 @@ function FOScreen:renderDetail(detail)
         show(self["miniLabel" .. i], false)
     end
     if hasChart then
+        self:place(self.miniTitle, g.x + 20, top, g.w - 40, 18)
         setText(self.miniTitle, chart.title)
+        local barsTop = top + 20
+        local barsH = FarmOps.clamp(bottom - 20 - barsTop, 12, GEO.mini.h)
         local maxV = 0
         for _, bar in ipairs(chart.bars) do
             maxV = math.max(maxV, math.abs(tonumber(bar.value) or 0))
@@ -1326,9 +1352,10 @@ function FOScreen:renderDetail(detail)
             if bar ~= nil then
                 local el, label = self["miniBar" .. i], self["miniLabel" .. i]
                 local v = maxV > 0 and math.abs(tonumber(bar.value) or 0) / maxV or 0
-                local h = math.max(GEO.mini.h * v, 1)
+                local h = math.max(barsH * v, 1)
                 local x = g.x + 20 + (i - 1) * slotW
-                self:place(el, x + slotW * 0.2, GEO.mini.y + GEO.mini.h - h, slotW * 0.6, h)
+                self:place(el, x + slotW * 0.2, barsTop + barsH - h, slotW * 0.6, h)
+                self:place(label, x, barsTop + barsH + 2, slotW, 16)
                 FOScreen.setColor(el, bar.color or ((tonumber(bar.value) or 0) < 0 and "bad" or "accent"))
                 show(el, true)
                 show(label, true)
@@ -1535,7 +1562,8 @@ function FOScreen:renderChart(chart)
     local zeroY = g.y + g.h * (maxV / range)
     self:place(self.chartBase, g.x, zeroY, g.w, 1)
     local slots = g.slots
-    local slotW = g.w / slots
+    -- up to 12 bars share the full width, more get narrower slots (at most g.slots)
+    local slotW = g.w / math.max(math.min(#bars, slots), 12)
     local first = math.max(1, #bars - slots + 1)
     for i = 1, slots do
         local bar = bars[first + i - 1]
@@ -1551,14 +1579,15 @@ function FOScreen:renderChart(chart)
             local h = math.max(math.abs(v) / range * g.h, 1)
             local top = v >= 0 and zeroY - h or zeroY
             local twoSeries = bar.value2 ~= nil
-            local w1 = twoSeries and slotW * 0.36 or slotW * 0.64
-            self:place(el, x + slotW * 0.18, top, w1, h)
+            local w1 = math.min(twoSeries and slotW * 0.36 or slotW * 0.64, twoSeries and 30 or 56)
+            local pad = (slotW - (twoSeries and 2 * w1 + 2 or w1)) / 2
+            self:place(el, x + pad, top, w1, h)
             FOScreen.setColor(el, bar.color or (v < 0 and "bad" or "accent"))
             if twoSeries then
                 local v2 = tonumber(bar.value2) or 0
                 local h2 = math.max(math.abs(v2) / range * g.h, 1)
                 local top2 = v2 >= 0 and zeroY - h2 or zeroY
-                self:place(el2, x + slotW * 0.18 + w1 + 2, top2, w1, h2)
+                self:place(el2, x + pad + w1 + 2, top2, w1, h2)
                 FOScreen.setColor(el2, bar.color2 or "info")
             end
             if bar.text ~= nil then

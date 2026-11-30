@@ -61,6 +61,8 @@ TEXTS = {
     "module_contracts": ("Kontrakt", "Contracts"),
     "module_economy": ("Ekonomi", "Economy"),
     "module_market": ("Marknad", "Market"),
+    "module_advisor": ("Rådgivare", "Advisor"),
+    "module_reports": ("Rapporter", "Reports"),
     "module_multiplayer": ("Flerspelare", "Multiplayer"),
     "module_settings": ("Inställningar", "Settings"),
     "tab_home_overview": ("Översikt", "Overview"),

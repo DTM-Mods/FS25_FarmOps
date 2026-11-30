@@ -14,7 +14,8 @@
 --
 -- Weather API (VS = game source scratchpad/gs, MOD = other mods use it so, UNV = unverified, read with nil checks):
 --   environment.weather:getCurrentWeatherType()                     MOD (ExtendedGameInfoDisplay, DigitalDTM)
---   environment.weather:getNextWeatherType(dayTime, day) after environment:getDayAndDayTime(dayTime, day)
+--   environment.weather:getNextWeatherType(day, dayTime) with day, dayTime = environment:getDayAndDayTime(dayTime, day)
+--     (returns day first: VS AbstractMission.lua:774; ExtendedGameInfoDisplay passes the pair on in that order)
 --                                                                   MOD (ExtendedGameInfoDisplay.lua:52-55)
 --   environment.weather:getCurrentTemperature()                     VS Enterable.lua:416, Washable.lua:295
 --   environment.weather:getCurrentMinMaxTemperatures()              MOD (ExtendedGameInfoDisplay.lua:102)
@@ -979,7 +980,8 @@ local function weatherAhead(weather, env, hours, days)
         dayTime = dayTime + hours * HOUR_MS
     end
     if env.getDayAndDayTime ~= nil then
-        local t, d = env:getDayAndDayTime(dayTime, day)
+        -- returns (day, dayTime): AbstractMission.lua:774 names them endDay, endDayTime
+        local d, t = env:getDayAndDayTime(dayTime, day)
         if t ~= nil and d ~= nil then
             dayTime, day = t, d
         end
@@ -1007,7 +1009,7 @@ local function weatherAhead(weather, env, hours, days)
     end
     w.typeName = w.typeName or weatherName(data.weatherType)
     if w.typeName == nil and weather.getNextWeatherType ~= nil then
-        w.typeName = weatherName(weather:getNextWeatherType(dayTime, day))
+        w.typeName = weatherName(weather:getNextWeatherType(day, dayTime))
     end
     w.temp = number(data.temperature)
     w.tempMin = number(data.lowTemp) or number(data.minTemperature) or number(data.temperatureMin)

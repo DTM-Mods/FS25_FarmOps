@@ -12,6 +12,258 @@
         <text name="fo_accent_violet" text="バイオレット"/>
         <text name="fo_act_harvested" text="%s：%sを収穫"/>
         <text name="fo_act_sown" text="%s：%sを種まき"/>
+        <text name="fo_adv_above" text="以上"/>
+        <text name="fo_adv_addAbove" text="以上で通知"/>
+        <text name="fo_adv_addAlert" text="アラートを追加"/>
+        <text name="fo_adv_addBelow" text="以下で通知"/>
+        <text name="fo_adv_addRefused" text="アラートを追加できませんでした（上限に達したか、自分の農場ではありません）。"/>
+        <text name="fo_adv_added" text="%sの価格アラートを追加しました"/>
+        <text name="fo_adv_adviceBorrow" text="%s を借入：12か月の予測が予備資金 %s を下回ります。"/>
+        <text name="fo_adv_adviceKeep" text="今はローンを維持：予備資金 %s を上回るために、予測ではこのお金が必要です。"/>
+        <text name="fo_adv_adviceNone" text="ローンはなく、予測は予備資金を上回ったままです。"/>
+        <text name="fo_adv_adviceRepay" text="%s を返済：予測ではそのお金は必要なく、予備資金 %s も残ります。"/>
+        <text name="fo_adv_adviceTight" text="12か月の予測が予備資金 %s を下回り、ゲームはこれ以上貸してくれません：費用を抑えるか、早めに在庫を売却してください。"/>
+        <text name="fo_adv_alertNote" text="価格アラートは農場で共有されます：農場の全プレイヤーが確認・変更できます。価格は1000 l あたりで、最高の販売所のものです。"/>
+        <text name="fo_adv_alertReached" text="価格アラート：%s"/>
+        <text name="fo_adv_alertReachedAbove" text="1000 l あたり %s（%s）：目標の %s 以上です。"/>
+        <text name="fo_adv_alertReachedBelow" text="1000 l あたり %s（%s）：目標の %s 以下です。"/>
+        <text name="fo_adv_alertSubAbove" text="%s 以上"/>
+        <text name="fo_adv_alertSubBelow" text="%s 以下"/>
+        <text name="fo_adv_alertsForGood" text="この品目のアラート"/>
+        <text name="fo_adv_alertsHelp" text="まだ価格アラートはありません。Extra 2 で追加できます：品目を選び、目標価格を設定してください。価格がそこに達すると通知が届きます（1日1回まで）。"/>
+        <text name="fo_adv_askTarget" text="%sの新しい目標（1000 l あたり）"/>
+        <text name="fo_adv_askTargetAbove" text="%sがこの価格（1000 l あたり）以上になったら通知"/>
+        <text name="fo_adv_askTargetBelow" text="%sがこの価格（1000 l あたり）以下になったら通知"/>
+        <text name="fo_adv_backToAlerts" text="アラートに戻る"/>
+        <text name="fo_adv_badAmount" text="価格ではありません。450 のように数字を入力してください。"/>
+        <text name="fo_adv_basisAverageN" text="%d 日間の平均"/>
+        <text name="fo_adv_basisButton" text="価格：%s"/>
+        <text name="fo_adv_basisFallback" text="選択した価格のデータなし"/>
+        <text name="fo_adv_basisSeasonMonth" text="最良の月：%s"/>
+        <text name="fo_adv_basis_average" text="記録の平均"/>
+        <text name="fo_adv_basis_best" text="現在の最高価格"/>
+        <text name="fo_adv_basis_season" text="最良の月"/>
+        <text name="fo_adv_below" text="以下"/>
+        <text name="fo_adv_bestNow" text="現在の最高価格"/>
+        <text name="fo_adv_borrowNotPays" text="追加の借入は得になりません：最良の取引の利回りは %s、ローンの費用は年 %s です。"/>
+        <text name="fo_adv_borrowNotPaysShort" text="追加借入は得にならない"/>
+        <text name="fo_adv_borrowPays" text="追加の借入は得になる可能性があります：最良の取引の利回りは %s、ローンの費用は年 %s です。"/>
+        <text name="fo_adv_borrowPaysShort" text="追加借入は得かも"/>
+        <text name="fo_adv_borrowUnknown" text="借入が得かどうかは、FarmOps が作物の粗利か土地取引を把握すると表示されます。"/>
+        <text name="fo_adv_borrowUnknownShort" text="比較する取引はまだなし"/>
+        <text name="fo_adv_bufferNote" text="%s か月分（月間運転費 %s）"/>
+        <text name="fo_adv_buyLand" text="購入（畑）"/>
+        <text name="fo_adv_changeTarget" text="目標を変更"/>
+        <text name="fo_adv_chartForecast" text="残高予測"/>
+        <text name="fo_adv_colAlerts" text="アラート"/>
+        <text name="fo_adv_colArea" text="面積"/>
+        <text name="fo_adv_colBestNow" text="現在の最高"/>
+        <text name="fo_adv_colCosts" text="費用/ha"/>
+        <text name="fo_adv_colCrop" text="作物"/>
+        <text name="fo_adv_colDirection" text="条件"/>
+        <text name="fo_adv_colDistance" text="距離"/>
+        <text name="fo_adv_colFieldArea" text="畑面積"/>
+        <text name="fo_adv_colGap" text="差"/>
+        <text name="fo_adv_colGood" text="品目"/>
+        <text name="fo_adv_colHours" text="h/ha"/>
+        <text name="fo_adv_colItem" text="項目"/>
+        <text name="fo_adv_colKind" text="助言"/>
+        <text name="fo_adv_colLand" text="土地"/>
+        <text name="fo_adv_colLandPrice" text="価格"/>
+        <text name="fo_adv_colLast" text="前回"/>
+        <text name="fo_adv_colMargin" text="粗利/ha"/>
+        <text name="fo_adv_colMarginYear" text="粗利/年"/>
+        <text name="fo_adv_colNote" text="備考"/>
+        <text name="fo_adv_colPayback" text="回収期間"/>
+        <text name="fo_adv_colPerHa" text="価格/ha"/>
+        <text name="fo_adv_colPerHour" text="時間あたり"/>
+        <text name="fo_adv_colPotential" text="ポテンシャル"/>
+        <text name="fo_adv_colPrice" text="価格/1000 l"/>
+        <text name="fo_adv_colRevenue" text="売上/ha"/>
+        <text name="fo_adv_colState" text="状態"/>
+        <text name="fo_adv_colTarget" text="目標"/>
+        <text name="fo_adv_colValue" text="数値"/>
+        <text name="fo_adv_colWhere" text="場所"/>
+        <text name="fo_adv_colYield" text="収量"/>
+        <text name="fo_adv_confirmDelete" text="%sの価格アラートを削除しますか？"/>
+        <text name="fo_adv_costFert" text="肥料"/>
+        <text name="fo_adv_costFuel" text="燃料"/>
+        <text name="fo_adv_costHerbicide" text="除草剤"/>
+        <text name="fo_adv_costLime" text="石灰"/>
+        <text name="fo_adv_costSeed" text="種子"/>
+        <text name="fo_adv_costWage" text="ヘルパー賃金"/>
+        <text name="fo_adv_costs" text="費用"/>
+        <text name="fo_adv_cropMargins" text="作物別粗利"/>
+        <text name="fo_adv_daysAgo" text="%d 日前"/>
+        <text name="fo_adv_delete" text="削除"/>
+        <text name="fo_adv_direction" text="通知条件"/>
+        <text name="fo_adv_economyLoan" text="経済：借入金"/>
+        <text name="fo_adv_estimate" text="推定"/>
+        <text name="fo_adv_farmland" text="土地 %s"/>
+        <text name="fo_adv_financesPage" text="ゲームの財務"/>
+        <text name="fo_adv_fuelAuto" text="機械から算出"/>
+        <text name="fo_adv_fuelFrom_fallback" text="推定消費量"/>
+        <text name="fo_adv_fuelFrom_machine" text="機械の消費量"/>
+        <text name="fo_adv_fuelFrom_setting" text="自分の設定"/>
+        <text name="fo_adv_gap" text="価格 − 目標"/>
+        <text name="fo_adv_helpAvailable" text="ゲームが現在、農場にあといくら貸してくれるか。"/>
+        <text name="fo_adv_helpBuffer" text="返済可能額は、予測の最低残高から予備資金（自分の設定：運転費の何か月分か）を引いて切り捨てた額です。"/>
+        <text name="fo_adv_helpForecast" text="ゲーム内の今後12か月のキャッシュフロー予測（経済）：予想収穫と、農場の経常的な収入と費用。推定です。"/>
+        <text name="fo_adv_helpInterest" text="その利率でのローンの利息（推定）。借入と返済はゲームの財務ページで行います。"/>
+        <text name="fo_adv_helpLoan" text="農場の現在の借入残高：ゲームのローン、または Enhanced Loan System が動作している場合はそのローン。"/>
+        <text name="fo_adv_helpRate" text="ゲームは利率を MOD に公開していないため、FarmOps は直近の丸1日ごとにゲームが課した利息をローン額で割り、ゲーム内の1年分に換算して求めます。ローンがない場合は利率を仮定します。"/>
+        <text name="fo_adv_helpReturn" text="土地：年間粗利 ÷ 価格。作物：1シーズンの粗利 ÷ その費用。どちらかが利率を上回れば、そのための借入は得になる可能性があります。"/>
+        <text name="fo_adv_hours" text="作業時間"/>
+        <text name="fo_adv_hoursGuessed" text="一部推定"/>
+        <text name="fo_adv_kindAlert" text="価格アラート"/>
+        <text name="fo_adv_kindCrop" text="作物 %d位"/>
+        <text name="fo_adv_kindLand" text="土地"/>
+        <text name="fo_adv_kindLoan" text="借入金"/>
+        <text name="fo_adv_kpiAdvice" text="借入金の助言"/>
+        <text name="fo_adv_kpiAlerts" text="価格アラート"/>
+        <text name="fo_adv_kpiAlertsMax" text="最大 %d 件中"/>
+        <text name="fo_adv_kpiAvailable" text="借入可能"/>
+        <text name="fo_adv_kpiAvailableSub" text="ゲームから追加で"/>
+        <text name="fo_adv_kpiBalance" text="残高"/>
+        <text name="fo_adv_kpiBalanceSub" text="口座の資金"/>
+        <text name="fo_adv_kpiBasis" text="使用価格"/>
+        <text name="fo_adv_kpiBasisSub" text="Extra 2 で切替"/>
+        <text name="fo_adv_kpiBestDeal" text="最良の土地取引"/>
+        <text name="fo_adv_kpiBestHour" text="時間あたり最高"/>
+        <text name="fo_adv_kpiBestMargin" text="最高の粗利"/>
+        <text name="fo_adv_kpiCheapest" text="最安"/>
+        <text name="fo_adv_kpiCrops" text="作物"/>
+        <text name="fo_adv_kpiCropsSub" text="自分の収量あり %d"/>
+        <text name="fo_adv_kpiEstimates" text="すべての数値は推定"/>
+        <text name="fo_adv_kpiForSale" text="販売中"/>
+        <text name="fo_adv_kpiForSaleSub" text="土地"/>
+        <text name="fo_adv_kpiFuel" text="燃料消費"/>
+        <text name="fo_adv_kpiFuelSub" text="ディーゼル 1000 l あたり %s"/>
+        <text name="fo_adv_kpiHowPick" text="新しいアラート"/>
+        <text name="fo_adv_kpiHowPickSub" text="その後に目標を設定"/>
+        <text name="fo_adv_kpiHowPickValue" text="品目を選択"/>
+        <text name="fo_adv_kpiInterestMonth" text="利息 / 月"/>
+        <text name="fo_adv_kpiInterestMonthSub" text="1日 %s"/>
+        <text name="fo_adv_kpiLandCrop" text="計算対象の作物"/>
+        <text name="fo_adv_kpiLoan" text="借入金"/>
+        <text name="fo_adv_kpiLoanSub" text="農場の借入残高"/>
+        <text name="fo_adv_kpiNotify" text="ポップアップ"/>
+        <text name="fo_adv_kpiNotifySub" text="設定 &gt; モジュール &gt; アドバイザー"/>
+        <text name="fo_adv_kpiPick" text="品目"/>
+        <text name="fo_adv_kpiPickSub" text="販売所が買い取る品目"/>
+        <text name="fo_adv_kpiRate" text="利率"/>
+        <text name="fo_adv_kpiRateSub" text="年利 %s"/>
+        <text name="fo_adv_kpiReached" text="目標到達"/>
+        <text name="fo_adv_kpiReachedSub" text="現在目標に達した価格アラート"/>
+        <text name="fo_adv_landArea" text="総面積"/>
+        <text name="fo_adv_landCrop" text="最良の作物"/>
+        <text name="fo_adv_landDistance" text="最寄りの自分の畑まで"/>
+        <text name="fo_adv_landFieldArea" text="畑面積"/>
+        <text name="fo_adv_landMarginHa" text="haあたり粗利"/>
+        <text name="fo_adv_landMarginYear" text="年間粗利"/>
+        <text name="fo_adv_landNoFieldNote" text="この土地には畑がありません：ゲームのマップで購入してください。"/>
+        <text name="fo_adv_landNote" text="推定です：最良の作物のhaあたり粗利 × 畑面積 = 年間粗利、価格 ÷ 年間粗利 = 回収年数。畑のない土地はここでは何も稼ぎません。"/>
+        <text name="fo_adv_landNotePf" text="Precision Farming による土地の収量ポテンシャルで売上を補正します。"/>
+        <text name="fo_adv_landPayback" text="回収期間"/>
+        <text name="fo_adv_landPerFieldHa" text="畑haあたり価格"/>
+        <text name="fo_adv_landPerHa" text="haあたり価格"/>
+        <text name="fo_adv_landPotential" text="収量ポテンシャル（PF）"/>
+        <text name="fo_adv_landPrice" text="価格"/>
+        <text name="fo_adv_landReturn" text="利回り"/>
+        <text name="fo_adv_landSub" text="%s  ·  %s"/>
+        <text name="fo_adv_lastFired" text="前回の到達"/>
+        <text name="fo_adv_leftOut" text="対象外"/>
+        <text name="fo_adv_limeNone" text="不要"/>
+        <text name="fo_adv_limeShare" text="石灰散布1回の %s"/>
+        <text name="fo_adv_litersPerHour" text="%s l/h"/>
+        <text name="fo_adv_loanEls" text="Enhanced Loan System"/>
+        <text name="fo_adv_loanOfMax" text="最大 %s 中"/>
+        <text name="fo_adv_lowestNow" text="現在"/>
+        <text name="fo_adv_makeAbove" text="以上で通知"/>
+        <text name="fo_adv_makeBelow" text="以下で通知"/>
+        <text name="fo_adv_margin" text="粗利"/>
+        <text name="fo_adv_marginHour" text="作業1時間あたり"/>
+        <text name="fo_adv_marginNote" text="1シーズン・1haあたりの推定です：予想収量 × 価格 から、種子、肥料、石灰、除草剤、燃料（最適な機械の作業時間 × ディーゼル）を差し引いたもの。機械の維持費は含みません。"/>
+        <text name="fo_adv_marginSub" text="粗利：1シーズン・haあたり %s"/>
+        <text name="fo_adv_monthsN" text="月間費用の %s か月分"/>
+        <text name="fo_adv_never" text="なし"/>
+        <text name="fo_adv_noAlerts" text="まだ価格アラートはありません：Extra 2 で追加できます。"/>
+        <text name="fo_adv_noBuyer" text="買い手なし"/>
+        <text name="fo_adv_noCrops" text="農場が種まきできる作物が見つかりません。"/>
+        <text name="fo_adv_noField" text="畑なし"/>
+        <text name="fo_adv_noGoods" text="今、何かを買い取っている販売所はありません。"/>
+        <text name="fo_adv_noLand" text="現在販売中の土地はありません。"/>
+        <text name="fo_adv_noLandPayback" text="畑付きの販売中の土地なし"/>
+        <text name="fo_adv_noLandShort" text="販売中の土地なし"/>
+        <text name="fo_adv_noSeed" text="なし：再生します"/>
+        <text name="fo_adv_noneReached" text="目標に達したアラートなし（設定 %d 件）"/>
+        <text name="fo_adv_notCounted" text="計上しない（設定）"/>
+        <text name="fo_adv_noteCrop" text="作業1時間あたり %s  ·  %s"/>
+        <text name="fo_adv_noteLoan" text="利率 %s  ·  利息 月 %s"/>
+        <text name="fo_adv_notePayback" text="%s で回収  ·  年 %s"/>
+        <text name="fo_adv_openTab" text="%sを開く"/>
+        <text name="fo_adv_orInvest" text="または投資：最良の取引の方が利回りが高い"/>
+        <text name="fo_adv_overviewNote" text="助言をひと目で。すべての数値は農場のデータと本日の価格からの推定です。行を選択してそのタブを開くと、詳細と計算方法が表示されます。"/>
+        <text name="fo_adv_passes" text="散布回数：%s"/>
+        <text name="fo_adv_perDayNote" text="ゲーム内の1年は %d 日"/>
+        <text name="fo_adv_perHour" text="%s/時"/>
+        <text name="fo_adv_perSeason" text="1シーズン %s"/>
+        <text name="fo_adv_perYear" text="年 %s"/>
+        <text name="fo_adv_pickNote" text="価格が目標まで上がったときに通知するか、下がったときに通知するかを選び、1000 l あたりの価格を入力してください。"/>
+        <text name="fo_adv_pickSub" text="この品目を価格アラートに選択"/>
+        <text name="fo_adv_planBasisMargin" text="作物はhaあたりの粗利順に並んでいます（アドバイザーの推定：売上から種子、肥料、石灰、除草剤、燃料を差し引いたもの）。"/>
+        <text name="fo_adv_planBasisValue" text="作物は本日のhaあたり価値順に並んでいます（予想収量 × 最高価格）。"/>
+        <text name="fo_adv_planColMargin" text="粗利"/>
+        <text name="fo_adv_planColMarginHa" text="粗利 / ha"/>
+        <text name="fo_adv_planCrops" text="作物の提案"/>
+        <text name="fo_adv_planHowMargin" text="粗利 / ha"/>
+        <text name="fo_adv_planHowMarginSub" text="アドバイザーの推定、同点なら輪作"/>
+        <text name="fo_adv_planRankingSub" text="haあたり粗利、輪作"/>
+        <text name="fo_adv_planStepBetter" text="haあたりの粗利では%sの方が良いです（haあたり %s）。"/>
+        <text name="fo_adv_price" text="価格"/>
+        <text name="fo_adv_priceAlert" text="価格アラート"/>
+        <text name="fo_adv_rateAssumed" text="仮定：最近利息の請求なし"/>
+        <text name="fo_adv_rateEls" text="自分のローンの利率"/>
+        <text name="fo_adv_rateFrom" text="利率の出典"/>
+        <text name="fo_adv_rateMeasured" text="%d 日間にゲームが課した利息から"/>
+        <text name="fo_adv_reached" text="到達"/>
+        <text name="fo_adv_recorded" text="記録（%d 日間）"/>
+        <text name="fo_adv_repayNote" text="%s 単位で切り捨て"/>
+        <text name="fo_adv_revenue" text="売上"/>
+        <text name="fo_adv_rowAdvice" text="助言"/>
+        <text name="fo_adv_rowAvailable" text="最大借入可能額"/>
+        <text name="fo_adv_rowBalance" text="現在の残高"/>
+        <text name="fo_adv_rowBuffer" text="予備資金"/>
+        <text name="fo_adv_rowCropReturn" text="最良の作物の利回り"/>
+        <text name="fo_adv_rowLandReturn" text="最良の土地取引の利回り"/>
+        <text name="fo_adv_rowLoan" text="借入金"/>
+        <text name="fo_adv_rowLowest" text="最低残高（12か月）"/>
+        <text name="fo_adv_rowPerDay" text="1日の利息"/>
+        <text name="fo_adv_rowPerMonth" text="1か月の利息"/>
+        <text name="fo_adv_rowPerYear" text="1年の利息"/>
+        <text name="fo_adv_rowRate" text="利率"/>
+        <text name="fo_adv_rowRepay" text="返済可能額"/>
+        <text name="fo_adv_rowShortfall" text="予備資金の不足額"/>
+        <text name="fo_adv_setBy" text="設定者"/>
+        <text name="fo_adv_shortBorrow" text="%s を借入"/>
+        <text name="fo_adv_shortKeep" text="ローンを維持"/>
+        <text name="fo_adv_shortNone" text="借入不要"/>
+        <text name="fo_adv_shortRepay" text="%s を返済"/>
+        <text name="fo_adv_shortTight" text="資金が逼迫"/>
+        <text name="fo_adv_shortfallNote" text="予測が予備資金を下回ります"/>
+        <text name="fo_adv_skippedNote" text="農場はこの作物を提案の対象外にしています（作付計画 &gt; 設定）。"/>
+        <text name="fo_adv_target" text="目標（1000 l あたり）"/>
+        <text name="fo_adv_toGo" text="あと %s"/>
+        <text name="fo_adv_today" text="今日"/>
+        <text name="fo_adv_whenAbove" text="目標以上"/>
+        <text name="fo_adv_whenBelow" text="目標以下"/>
+        <text name="fo_adv_where" text="場所"/>
+        <text name="fo_adv_years" text="%s 年"/>
+        <text name="fo_adv_yield" text="予想収量"/>
+        <text name="fo_adv_yieldBase" text="基準収量"/>
+        <text name="fo_adv_yieldNoteBase" text="この作物の収穫はまだ記録されていないため、作物の基準収量を使います。"/>
+        <text name="fo_adv_yieldNoteOwn" text="収量は記録された %d 回の収穫の自分の平均です。"/>
+        <text name="fo_adv_yieldOwn" text="自分の値 %s（収穫 %d 回）"/>
         <text name="fo_alert_fieldReady" text="%sが収穫可能です"/>
         <text name="fo_alert_fieldReadyText" text="%s（%s）は今収穫できます。"/>
         <text name="fo_alert_fieldWithered" text="%sが枯れました"/>
@@ -2284,6 +2536,7 @@
         <text name="fo_mkt_trend" text="傾向（%d 日）"/>
         <text name="fo_mkt_vsBase" text="最高 対 基準価格"/>
         <text name="fo_mkt_where" text="場所"/>
+        <text name="fo_module_advisor" text="アドバイザー"/>
         <text name="fo_module_animals" text="動物"/>
         <text name="fo_module_calendar" text="カレンダー"/>
         <text name="fo_module_contracts" text="契約"/>
@@ -2296,6 +2549,7 @@
         <text name="fo_module_multiplayer" text="マルチプレイ"/>
         <text name="fo_module_plan" text="作付計画"/>
         <text name="fo_module_production" text="生産"/>
+        <text name="fo_module_reports" text="レポート"/>
         <text name="fo_module_settings" text="設定"/>
         <text name="fo_module_storage" text="保管"/>
         <text name="fo_module_work" text="畑作業"/>
@@ -2911,6 +3165,328 @@
         <text name="fo_prod_value" text="価値"/>
         <text name="fo_prod_viewChart" text="グラフで表示"/>
         <text name="fo_prod_viewTable" text="表で表示"/>
+        <text name="fo_rep_agoToday" text="今日"/>
+        <text name="fo_rep_agoYesterday" text="昨日"/>
+        <text name="fo_rep_amount" text="量"/>
+        <text name="fo_rep_animalsText" text="誕生：%d  ·  売却・死亡・移出：%d"/>
+        <text name="fo_rep_area" text="面積"/>
+        <text name="fo_rep_avgProfit" text="%d 回の収穫の平均"/>
+        <text name="fo_rep_bestCrop" text="ここでの最良の作物"/>
+        <text name="fo_rep_bestField" text="最良の畑（基準比の収量）"/>
+        <text name="fo_rep_bestMonth" text="最良の月"/>
+        <text name="fo_rep_births" text="誕生"/>
+        <text name="fo_rep_briefingNone" text="この日の日報はありません：このPCには保存されておらず、サーバーの記録にもありません。"/>
+        <text name="fo_rep_briefingStatus" text="日報はゲーム内の毎日 %s に届きます（設定 &gt; モジュール &gt; レポート）"/>
+        <text name="fo_rep_brokeText" text="%sの損傷がひどい（%s）"/>
+        <text name="fo_rep_byMonth" text="月別の収支"/>
+        <text name="fo_rep_chartLegend" text="左のバー：%s  ·  右のバー：%s"/>
+        <text name="fo_rep_chartProfit" text="収穫ごとのhaあたり利益"/>
+        <text name="fo_rep_chartSub" text="%s との比較"/>
+        <text name="fo_rep_chartTitle" text="%sの月別収支"/>
+        <text name="fo_rep_colBest" text="最良の作物"/>
+        <text name="fo_rep_colChange" text="変化"/>
+        <text name="fo_rep_colField" text="畑"/>
+        <text name="fo_rep_colItem" text="項目"/>
+        <text name="fo_rep_colKind" text="種類"/>
+        <text name="fo_rep_colLast" text="前回の作物"/>
+        <text name="fo_rep_colNote" text="理由 / 場所"/>
+        <text name="fo_rep_colProfit" text="haあたり利益（平均）"/>
+        <text name="fo_rep_colRank" text="#"/>
+        <text name="fo_rep_colScore" text="スコア / 点"/>
+        <text name="fo_rep_colSeasons" text="収穫回数"/>
+        <text name="fo_rep_colSection" text="区分"/>
+        <text name="fo_rep_colTopic" text="分類"/>
+        <text name="fo_rep_colTrend" text="収量の傾向"/>
+        <text name="fo_rep_colValue" text="数値"/>
+        <text name="fo_rep_colWhat" text="内容"/>
+        <text name="fo_rep_colWhen" text="時期"/>
+        <text name="fo_rep_colYearSoFar" text="%d年目（途中）"/>
+        <text name="fo_rep_contractsPaid" text="報酬を受けた契約"/>
+        <text name="fo_rep_costBasis" text="費用の出典"/>
+        <text name="fo_rep_costsAdvisor" text="資材費（アドバイザー）"/>
+        <text name="fo_rep_costsEstimate" text="資材費（推定）"/>
+        <text name="fo_rep_costsFromAdvisor" text="アドバイザー"/>
+        <text name="fo_rep_costsHa" text="haあたり資材費"/>
+        <text name="fo_rep_costsOwnEstimate" text="推定"/>
+        <text name="fo_rep_cropArea" text="%s  ·  畑：%d"/>
+        <text name="fo_rep_cropProfit" text="%s  ·  %s/ha"/>
+        <text name="fo_rep_day" text="日"/>
+        <text name="fo_rep_dayButton" text="日：%s"/>
+        <text name="fo_rep_daysAgo" text="%d 日前"/>
+        <text name="fo_rep_daysValue" text="%s 日"/>
+        <text name="fo_rep_earnings" text="獲得額"/>
+        <text name="fo_rep_expenses" text="支出"/>
+        <text name="fo_rep_fieldSub" text="%s  ·  %s"/>
+        <text name="fo_rep_fieldmapNote" text="自分の畑を1つの数値で色分けします：Extra 2 で収量、haあたり利益、最後の畑作業からの日数（未作業日数）を切り替えます。畑をクリックするとその数値が表示されます。"/>
+        <text name="fo_rep_fieldmapStatus" text="haあたり利益は推定  ·  最後の畑作業は自分の履歴、計画、収穫ログより"/>
+        <text name="fo_rep_fleetValue" text="保有機械の価値"/>
+        <text name="fo_rep_goThere" text="移動"/>
+        <text name="fo_rep_harvestText" text="%s  ·  畑：%d  ·  %s"/>
+        <text name="fo_rep_headCount" text="%s 頭"/>
+        <text name="fo_rep_headEnd" text="期末の頭数"/>
+        <text name="fo_rep_headNow" text="現在の頭数"/>
+        <text name="fo_rep_headStart" text="期首の頭数"/>
+        <text name="fo_rep_healthHow" text="スコアは5つの要素からなる推定で、それぞれ 0～100 です：畑 30、動物 20、機械 15、保管 15、財務 20。農場にない要素は除外されます。ヒントの点数は、それを行ったときにスコアが上がる量です。"/>
+        <text name="fo_rep_healthNone" text="まだ評価できるものがありません：農場には畑、動物、機械、またはお金の記録が必要です。"/>
+        <text name="fo_rep_healthStatus" text="スコアの重み：畑 30、動物 20、機械 15、保管 15、財務 20"/>
+        <text name="fo_rep_highest" text="最高"/>
+        <text name="fo_rep_hlJob" text="畑作業 1 件"/>
+        <text name="fo_rep_hlJobs" text="畑作業 %d 件"/>
+        <text name="fo_rep_hlMoney" text="昨日 %s"/>
+        <text name="fo_rep_hlPrices" text="価格アラート：%d"/>
+        <text name="fo_rep_hlQuiet" text="穏やかな1日"/>
+        <text name="fo_rep_hlReminder" text="リマインダー 1 件"/>
+        <text name="fo_rep_hlReminders" text="リマインダー %d 件"/>
+        <text name="fo_rep_homeHealth" text="農場の健全度"/>
+        <text name="fo_rep_homeNoTrend" text="レポート &gt; 農場の健全度"/>
+        <text name="fo_rep_homeTrend" text="7日間で %s"/>
+        <text name="fo_rep_homeWarnings" text="警告 %d 件"/>
+        <text name="fo_rep_hours" text="稼働時間"/>
+        <text name="fo_rep_how_animals" text="建物ごとに評価し、どの建物も同じ重みです：生産性が半分、飼料（7日分以上）が 30 %、水（3日分以上）が 20 %。"/>
+        <text name="fo_rep_how_fields" text="緊急の作業がない畑面積の割合。緊急の作業とは、石灰、肥料、雑草、枯れた作物、または収穫できる最後の月を迎えた収穫可能な作物です。"/>
+        <text name="fo_rep_how_finances" text="今後の運転費に対する手元資金が 60 %（費用3か月分＝満点、予測がマイナスになると減点）、直近の完了した3か月の収支が 40 %。"/>
+        <text name="fo_rep_how_machines" text="機械ごと：損傷が 70 %（損傷 0～10 %＝満点、60 %～＝0）、燃料が 30 %（タンク 20 %～＝満点）。"/>
+        <text name="fo_rep_how_storage" text="100 から減点：在庫切れの品目（25）、保管の在庫切れ警告の日数以内に尽きる品目（20）または1週間以内に尽きる品目（8）、満杯のサイロ（15）またはほぼ満杯のサイロ（5）。"/>
+        <text name="fo_rep_income" text="収入"/>
+        <text name="fo_rep_investments" text="投資"/>
+        <text name="fo_rep_jobText" text="%s  ·  %s"/>
+        <text name="fo_rep_jobsNone" text="今、作業が必要な畑はありません"/>
+        <text name="fo_rep_jobsOne" text="作業が必要な畑が1枚あります"/>
+        <text name="fo_rep_jobsText" text="作業が必要な畑が %d 枚あります"/>
+        <text name="fo_rep_kindPart" text="要素"/>
+        <text name="fo_rep_kindTip" text="ヒント"/>
+        <text name="fo_rep_kpiAnimals" text="期末の動物"/>
+        <text name="fo_rep_kpiAnimalsSub" text="誕生 +%d  ·  減少 -%d"/>
+        <text name="fo_rep_kpiAt" text="%s に配信予定"/>
+        <text name="fo_rep_kpiAverage" text="平均"/>
+        <text name="fo_rep_kpiAverageSub" text="データのある畑 %d 枚"/>
+        <text name="fo_rep_kpiBestField" text="最良の畑"/>
+        <text name="fo_rep_kpiContracts" text="報酬を受けた契約"/>
+        <text name="fo_rep_kpiCosts" text="費用の出典"/>
+        <text name="fo_rep_kpiCostsSub" text="利益は推定"/>
+        <text name="fo_rep_kpiCrops" text="作物：%d"/>
+        <text name="fo_rep_kpiDay" text="日報"/>
+        <text name="fo_rep_kpiEarnings" text="獲得 %s"/>
+        <text name="fo_rep_kpiFarmAvg" text="農場の平均"/>
+        <text name="fo_rep_kpiFarmAvgSub" text="haあたり利益、全畑"/>
+        <text name="fo_rep_kpiHarvest" text="収穫"/>
+        <text name="fo_rep_kpiHarvestSub" text="作物：%d  ·  収穫：%d"/>
+        <text name="fo_rep_kpiHarvested" text="収穫量"/>
+        <text name="fo_rep_kpiHealth" text="農場の健全度"/>
+        <text name="fo_rep_kpiHealthSub" text="%d 要素からの推定"/>
+        <text name="fo_rep_kpiInOut" text="収入 %s  ·  支出 %s"/>
+        <text name="fo_rep_kpiJobs" text="畑作業"/>
+        <text name="fo_rep_kpiJobsNone" text="すべての畑が良好"/>
+        <text name="fo_rep_kpiLogsOnly" text="サーバーの記録より"/>
+        <text name="fo_rep_kpiMetric" text="色分け"/>
+        <text name="fo_rep_kpiMetricSub" text="Extra 2 で切替"/>
+        <text name="fo_rep_kpiNoAnimals" text="動物の記録なし"/>
+        <text name="fo_rep_kpiNoHarvest" text="昨日の収穫なし"/>
+        <text name="fo_rep_kpiNoMoney" text="お金の動きの記録なし"/>
+        <text name="fo_rep_kpiNoPrev" text="前年の記録なし"/>
+        <text name="fo_rep_kpiNotKept" text="このPCに保存なし"/>
+        <text name="fo_rep_kpiNothing" text="記録なし"/>
+        <text name="fo_rep_kpiPrevYear" text="%s: %s"/>
+        <text name="fo_rep_kpiRecorded" text="記録日数"/>
+        <text name="fo_rep_kpiRecordedSub" text="サーバーの日別スコア"/>
+        <text name="fo_rep_kpiResult" text="%sの収支"/>
+        <text name="fo_rep_kpiSeasons" text="記録した収穫"/>
+        <text name="fo_rep_kpiSeasonsSub" text="%d / %d 枚の畑で"/>
+        <text name="fo_rep_kpiSent" text="%s に配信"/>
+        <text name="fo_rep_kpiTips" text="ヒント"/>
+        <text name="fo_rep_kpiTipsSub" text="最大 +%d 点"/>
+        <text name="fo_rep_kpiTrend" text="傾向"/>
+        <text name="fo_rep_kpiTrendNone" text="まだ記録日なし"/>
+        <text name="fo_rep_kpiTrendSub" text="%s から"/>
+        <text name="fo_rep_kpiVsPrev" text="前年比 %s"/>
+        <text name="fo_rep_kpiWeakest" text="最も弱い要素"/>
+        <text name="fo_rep_kpiWeather" text="天気"/>
+        <text name="fo_rep_kpiWithData" text="データのある畑"/>
+        <text name="fo_rep_kpiWithDataSub" text="自分の畑のうち"/>
+        <text name="fo_rep_kpiWorstField" text="最も弱い畑"/>
+        <text name="fo_rep_kpiYesterday" text="昨日"/>
+        <text name="fo_rep_lastHarvest" text="前回の収穫"/>
+        <text name="fo_rep_lastWork" text="最後の畑作業"/>
+        <text name="fo_rep_lastWorkWhen" text="時期"/>
+        <text name="fo_rep_leftText" text="残り %s"/>
+        <text name="fo_rep_legAbove" text="%s 以上"/>
+        <text name="fo_rep_legBelow" text="%s 未満"/>
+        <text name="fo_rep_legCount" text="%s  (%d)"/>
+        <text name="fo_rep_legDaysOver" text="%d 日超"/>
+        <text name="fo_rep_legDaysRange" text="%d～%d 日"/>
+        <text name="fo_rep_legDaysUpTo" text="%d 日まで"/>
+        <text name="fo_rep_legLoss" text="赤字"/>
+        <text name="fo_rep_legMoney" text="haあたり %s～%s"/>
+        <text name="fo_rep_legMoneyAbove" text="haあたり %s 以上"/>
+        <text name="fo_rep_legNoHarvest" text="収穫の記録なし"/>
+        <text name="fo_rep_legNoProfit" text="利益を出した畑なし"/>
+        <text name="fo_rep_legNoWork" text="作業の記録なし"/>
+        <text name="fo_rep_legRange" text="%s～%s"/>
+        <text name="fo_rep_losses" text="減少"/>
+        <text name="fo_rep_lowest" text="最低"/>
+        <text name="fo_rep_made" text="生産量"/>
+        <text name="fo_rep_madeValue" text="生産価値"/>
+        <text name="fo_rep_metricButton" text="色：%s"/>
+        <text name="fo_rep_metric_days" text="未作業日数"/>
+        <text name="fo_rep_metric_profit" text="haあたり利益"/>
+        <text name="fo_rep_metric_yield" text="基準比の収量"/>
+        <text name="fo_rep_moneyInvest" text="投資 %s"/>
+        <text name="fo_rep_moneyText" text="収入 %s  ·  支出 %s"/>
+        <text name="fo_rep_monthsCounted" text="記録した月数"/>
+        <text name="fo_rep_needLastMonth" text="%s（最終月）"/>
+        <text name="fo_rep_needsRepair" text="要修理"/>
+        <text name="fo_rep_noCrop" text="生育中の作物なし"/>
+        <text name="fo_rep_noFields" text="農場はまだ畑を所有していません。"/>
+        <text name="fo_rep_noHarvest" text="収穫の記録なし"/>
+        <text name="fo_rep_noRecord" text="記録なし"/>
+        <text name="fo_rep_notKeptText" text="このPCにはこの日の「今日」の部分が保存されていません（日報の時刻にゲームが起動していませんでした）。昨日の部分はサーバーの記録からです。"/>
+        <text name="fo_rep_note_animals" text="サーバーの毎日の動物数より。減少は、売却・死亡・移出した動物です。"/>
+        <text name="fo_rep_note_contracts" text="獲得額は入出金ログより。報酬を受けた契約は支払いの回数を数えます：ゲーム内の同じ1時間に支払われた2件の契約は1件と数えます。"/>
+        <text name="fo_rep_note_harvest" text="サーバーの収穫ログより：自分の畑でコンバイン、フォレージワゴン、ベーラーが収穫したもの。haあたり収量 = リットル ÷ 収穫面積。"/>
+        <text name="fo_rep_note_machines" text="稼働時間と修理はサーバーの機械ログより。保有機械の価値は、年末に販売店が支払う額です。"/>
+        <text name="fo_rep_note_money" text="サーバーが保存する入出金ログより：農場のすべての収入と支出を、ゲーム内の月別に集計しています。機械、土地、建物の購入と売却も含みます。"/>
+        <text name="fo_rep_note_production" text="FarmOps は生産施設が作ったものを数えています（ゲームには履歴がありません）。そのため、これらの数値は推定です。"/>
+        <text name="fo_rep_notifyText" text="%s の日報です。詳細は レポート &gt; 日報 で確認できます。"/>
+        <text name="fo_rep_now" text="現在"/>
+        <text name="fo_rep_ofArea" text="%s / %s"/>
+        <text name="fo_rep_ofCount" text="%d / %d"/>
+        <text name="fo_rep_partSub" text="重み %d  ·  スコアの %s"/>
+        <text name="fo_rep_part_animals" text="動物"/>
+        <text name="fo_rep_part_fields" text="畑"/>
+        <text name="fo_rep_part_finances" text="財務"/>
+        <text name="fo_rep_part_machines" text="機械"/>
+        <text name="fo_rep_part_storage" text="保管"/>
+        <text name="fo_rep_perMonth" text="月 %s"/>
+        <text name="fo_rep_point1" text="+1 点"/>
+        <text name="fo_rep_points" text="+%d 点"/>
+        <text name="fo_rep_priceAbove" text="目標 %s 以上"/>
+        <text name="fo_rep_priceBelow" text="目標 %s 以下"/>
+        <text name="fo_rep_priceText" text="%s：%s"/>
+        <text name="fo_rep_prodText" text="生産した品目の価値 %s（推定）"/>
+        <text name="fo_rep_profit" text="利益"/>
+        <text name="fo_rep_profitHa" text="haあたり利益"/>
+        <text name="fo_rep_profitNoteAdvisor" text="haあたり利益は推定です：本日の最高価格での収穫から、アドバイザーモジュールのhaあたり資材費（種子、肥料、石灰、除草剤、燃料、賃金）を差し引いたもの。"/>
+        <text name="fo_rep_profitNoteEstimate" text="haあたり利益は推定です：本日の最高価格での収穫から、ゲームの価格での種子、肥料散布2回、除草剤散布1回、3年ごとの石灰を差し引いたもの。燃料、賃金、機械は含みません。"/>
+        <text name="fo_rep_quietText" text="昨日の記録はまだありません。マルチプレイでは、サーバーの記録がまだ届いていない可能性があります。"/>
+        <text name="fo_rep_rankingStatus" text="haあたり利益は推定  ·  収量の傾向：前回の収穫とそれ以前の比較"/>
+        <text name="fo_rep_remLate" text="%d 日遅れ"/>
+        <text name="fo_rep_remToday" text="今日が期日"/>
+        <text name="fo_rep_repaintText" text="%sを再塗装しました"/>
+        <text name="fo_rep_repairText" text="%sを修理しました"/>
+        <text name="fo_rep_repairs" text="修理"/>
+        <text name="fo_rep_repairsValue" text="%d  ·  %s"/>
+        <text name="fo_rep_result" text="収支"/>
+        <text name="fo_rep_reviewNone" text="今年の記録はまだありません。"/>
+        <text name="fo_rep_reviewStatus" text="サーバーの記録による年間の振り返り  ·  Extra 2 で年を選択"/>
+        <text name="fo_rep_reviewStatusRunning" text="今年はまだ進行中です：これまでの月を前年全体と比較しています"/>
+        <text name="fo_rep_rsnBalance" text="残高"/>
+        <text name="fo_rep_rsnBuffer" text="手元資金"/>
+        <text name="fo_rep_rsnCostsForecast" text="運転費（予測）"/>
+        <text name="fo_rep_rsnCostsLog" text="運転費（直近の月）"/>
+        <text name="fo_rep_rsnCount" text="%s (%d)"/>
+        <text name="fo_rep_rsnDamage" text="損傷 %s"/>
+        <text name="fo_rep_rsnDamaged" text="損傷 &gt; 10 %"/>
+        <text name="fo_rep_rsnFieldsOk" text="緊急の作業がある畑はありません"/>
+        <text name="fo_rep_rsnFood" text="飼料 %s 日分"/>
+        <text name="fo_rep_rsnFreeArea" text="緊急作業のない面積"/>
+        <text name="fo_rep_rsnFuel" text="燃料 %s"/>
+        <text name="fo_rep_rsnFull" text="充填 %s"/>
+        <text name="fo_rep_rsnLowFuel" text="燃料 &lt; 20 %"/>
+        <text name="fo_rep_rsnLowest" text="今後の最低残高（%s）"/>
+        <text name="fo_rep_rsnMachines" text="対象の機械"/>
+        <text name="fo_rep_rsnMonths" text="費用 %s か月分"/>
+        <text name="fo_rep_rsnNoFood" text="飼料なし"/>
+        <text name="fo_rep_rsnNoTrend" text="完了した月の記録はまだありません"/>
+        <text name="fo_rep_rsnNoWater" text="水なし"/>
+        <text name="fo_rep_rsnOk" text="すべて良好"/>
+        <text name="fo_rep_rsnOut" text="在庫切れ"/>
+        <text name="fo_rep_rsnProd" text="生産性 %s"/>
+        <text name="fo_rep_rsnStorageOk" text="まもなく尽きるものはなく、満杯のサイロもありません"/>
+        <text name="fo_rep_rsnTrend" text="月別の収支（直近 %d か月）"/>
+        <text name="fo_rep_rsnWater" text="水 %s 日分"/>
+        <text name="fo_rep_sameMonths" text="%s（今月まで）"/>
+        <text name="fo_rep_scoreValue" text="%d / 100"/>
+        <text name="fo_rep_secToday" text="今日"/>
+        <text name="fo_rep_secYesterday" text="昨日"/>
+        <text name="fo_rep_sec_animals" text="動物"/>
+        <text name="fo_rep_sec_contracts" text="契約"/>
+        <text name="fo_rep_sec_harvest" text="収穫"/>
+        <text name="fo_rep_sec_machines" text="機械"/>
+        <text name="fo_rep_sec_money" text="お金"/>
+        <text name="fo_rep_sec_production" text="生産"/>
+        <text name="fo_rep_sendsAt" text="配信時刻"/>
+        <text name="fo_rep_showList" text="一覧に戻る"/>
+        <text name="fo_rep_showParts" text="要素を表示"/>
+        <text name="fo_rep_showTrend" text="傾向を表示"/>
+        <text name="fo_rep_stockText" text="%sがまもなく尽きます"/>
+        <text name="fo_rep_tipBuffer" text="費用3か月分の手元資金を確保（あと %s）"/>
+        <text name="fo_rep_tipDip" text="%sに備える：予測残高がマイナスになります"/>
+        <text name="fo_rep_tipEmpty" text="%sを補充：在庫切れです"/>
+        <text name="fo_rep_tipField" text="%s（%s）"/>
+        <text name="fo_rep_tipFieldMore" text="%s（%s、他 %d 枚）"/>
+        <text name="fo_rep_tipFood" text="%sに飼料を補充"/>
+        <text name="fo_rep_tipFull" text="%sの品目を売却または移動"/>
+        <text name="fo_rep_tipNote" text="点数は、これを行うと農場の健全度スコアがどれだけ上がるかを示します：本日の数値からの推定です。"/>
+        <text name="fo_rep_tipPoints" text="スコアへの加点"/>
+        <text name="fo_rep_tipProd" text="%sの生産性を上げる"/>
+        <text name="fo_rep_tipRefuel" text="%sに給油"/>
+        <text name="fo_rep_tipRepair" text="%sを修理"/>
+        <text name="fo_rep_tipStock" text="%sを補充"/>
+        <text name="fo_rep_tipSub" text="%sのヒント"/>
+        <text name="fo_rep_tipTrend" text="費用を削減するか売上を増やす：直近の月は赤字でした"/>
+        <text name="fo_rep_tipWater" text="%sに水を補充"/>
+        <text name="fo_rep_tipWhere" text="場所"/>
+        <text name="fo_rep_today" text="今日"/>
+        <text name="fo_rep_topicAnimals" text="動物"/>
+        <text name="fo_rep_topicContract" text="契約"/>
+        <text name="fo_rep_topicFieldWork" text="畑作業"/>
+        <text name="fo_rep_topicHarvest" text="収穫"/>
+        <text name="fo_rep_topicJob" text="畑作業"/>
+        <text name="fo_rep_topicMachines" text="機械"/>
+        <text name="fo_rep_topicMoney" text="お金"/>
+        <text name="fo_rep_topicPrice" text="価格アラート"/>
+        <text name="fo_rep_topicProduction" text="生産"/>
+        <text name="fo_rep_topicReminder" text="リマインダー"/>
+        <text name="fo_rep_topicStock" text="在庫"/>
+        <text name="fo_rep_topicWeather" text="天気"/>
+        <text name="fo_rep_topicYesterday" text="昨日"/>
+        <text name="fo_rep_trendLegend" text="ゲーム内の1日につきバー1本"/>
+        <text name="fo_rep_trendTitle" text="日別の農場の健全度"/>
+        <text name="fo_rep_valueHa" text="haあたり収穫価値"/>
+        <text name="fo_rep_viewButton" text="表示：%s"/>
+        <text name="fo_rep_view_parts" text="要素とヒント"/>
+        <text name="fo_rep_view_trend" text="傾向"/>
+        <text name="fo_rep_vsBase" text="基準収量との比較"/>
+        <text name="fo_rep_win_harvestAll" text="終日収穫可"/>
+        <text name="fo_rep_win_harvestNone" text="現在収穫不可"/>
+        <text name="fo_rep_win_harvestUntil" text="%s まで収穫可"/>
+        <text name="fo_rep_win_sprayAll" text="終日散布可"/>
+        <text name="fo_rep_win_sprayNone" text="現在散布不可"/>
+        <text name="fo_rep_win_sprayUntil" text="%s まで散布可"/>
+        <text name="fo_rep_workBaled" text="ベール作成または回収"/>
+        <text name="fo_rep_worstField" text="最も弱い畑（基準比の収量）"/>
+        <text name="fo_rep_worstMonth" text="最悪の月"/>
+        <text name="fo_rep_wxDry" text="終日乾燥"/>
+        <text name="fo_rep_wxHarvest" text="収穫"/>
+        <text name="fo_rep_wxNext" text="今後24時間"/>
+        <text name="fo_rep_wxNow" text="現在"/>
+        <text name="fo_rep_wxRainFrom" text="%s から雨"/>
+        <text name="fo_rep_wxSnowFrom" text="%s から雪"/>
+        <text name="fo_rep_wxSpray" text="散布"/>
+        <text name="fo_rep_wxStormFrom" text="%s から雷雨"/>
+        <text name="fo_rep_wxUnknown" text="天気不明"/>
+        <text name="fo_rep_wxWetNow" text="現在濡れている"/>
+        <text name="fo_rep_wx_cloudy" text="曇り"/>
+        <text name="fo_rep_wx_fog" text="霧"/>
+        <text name="fo_rep_wx_rain" text="雨"/>
+        <text name="fo_rep_wx_snow" text="雪"/>
+        <text name="fo_rep_wx_storm" text="雷雨"/>
+        <text name="fo_rep_wx_sun" text="晴れ"/>
+        <text name="fo_rep_wx_unknown" text="不明"/>
+        <text name="fo_rep_yearBefore" text="前年"/>
+        <text name="fo_rep_yearButton" text="年：%d"/>
+        <text name="fo_rep_yieldPerHa" text="haあたり収量"/>
+        <text name="fo_rep_yieldTrend" text="収量の傾向（前回 対 それ以前）"/>
         <text name="fo_rot_afterCatch" text="緑肥作物の後：良い土壌"/>
         <text name="fo_rot_afterGrass" text="牧草の後：肥沃なスタート"/>
         <text name="fo_rot_afterLegume" text="マメ科の後：土壌に窒素が増えています"/>
@@ -2929,6 +3505,14 @@
         <text name="fo_set_accent" text="アクセントカラー"/>
         <text name="fo_set_accent_desc" text="ボタン、バー、バッジの強調色です。「テーマに合わせる」はテーマ本来の色を使います。"/>
         <text name="fo_set_active" text="有効"/>
+        <text name="fo_set_advCountWage" text="ヘルパー賃金を計上"/>
+        <text name="fo_set_advCountWage_desc" text="作業時間分のヘルパー賃金を作物の費用に加えます。畑作業をヘルパーに任せている場合はオンにしてください。"/>
+        <text name="fo_set_advFuelPerHour" text="作業1時間あたりの燃料"/>
+        <text name="fo_set_advFuelPerHour_desc" text="作物の費用に含める、作業1時間あたりのディーゼルのリットル数。「機械から算出」：各作業で、その作業を行う機械について FarmOps が把握している値（実測または推定）を使い、なければ推定値を使います。"/>
+        <text name="fo_set_advLoanSafety" text="返済時の予備資金"/>
+        <text name="fo_set_advLoanSafety_desc" text="借入金タブが返済を提案するときに、農場の運転費の何か月分を口座に残すか。"/>
+        <text name="fo_set_advPriceBasis" text="使用価格"/>
+        <text name="fo_set_advPriceBasis_desc" text="作物別粗利の計算に使う価格：現在の最高価格、このPCで記録した価格の平均、またはゲームの季節価格による今後の最良の月。作物別粗利タブで Extra 2 を押すと一時的に切り替わります。"/>
         <text name="fo_set_calRainAlert" text="収穫時の雨を警告"/>
         <text name="fo_set_calRainAlert_desc" text="収穫可能な畑があり、6時間以内に雨の予報があるときに警告します。"/>
         <text name="fo_set_calSprayWind" text="散布可能な最大風速"/>
@@ -3197,6 +3781,8 @@
         <text name="fo_set_notify" text="ポップアップ通知"/>
         <text name="fo_set_notifyAnimals" text="動物"/>
         <text name="fo_set_notifyAnimals_desc" text="動物とその畜舎に関するポップアップ。"/>
+        <text name="fo_set_notifyBriefing" text="毎朝の日報"/>
+        <text name="fo_set_notifyBriefing_desc" text="ゲーム内の毎朝、1件の通知で昨日と今日をまとめます：お金、畑作業、天気。この設定に関係なく、日報は レポート &gt; 日報 に残ります。"/>
         <text name="fo_set_notifyContracts" text="契約"/>
         <text name="fo_set_notifyContracts_desc" text="契約に関するポップアップ。"/>
         <text name="fo_set_notifyEconomy" text="予算の警告"/>
@@ -3210,6 +3796,8 @@
         <text name="fo_set_notifyMarket" text="市場"/>
         <text name="fo_set_notifyMarket_desc" text="販売所の価格と需要に関するポップアップ。"/>
         <text name="fo_set_notifyMasterOff" text="ポップアップ通知がオフのため、このスイッチは現在効果がありません。"/>
+        <text name="fo_set_notifyPriceAlerts" text="価格アラート"/>
+        <text name="fo_set_notifyPriceAlerts_desc" text="農場の価格アラートが目標に達したときのポップアップ。1件につき1日1回まで。"/>
         <text name="fo_set_notifyProduction" text="生産"/>
         <text name="fo_set_notifyProduction_desc" text="生産施設に関するポップアップ。"/>
         <text name="fo_set_notifyReminders" text="リマインダー"/>
@@ -3231,6 +3819,8 @@
         <text name="fo_set_refresh_desc" text="開いているタブがゲームを再読み込みする頻度です。長くすると遅いPCでの負荷が軽くなります。"/>
         <text name="fo_set_rememberTab" text="最後のタブを記憶"/>
         <text name="fo_set_rememberTab_desc" text="前回閉じた場所でウィンドウを開きます。オフにすると常にホームから始まります。"/>
+        <text name="fo_set_repBriefingHour" text="日報の時刻"/>
+        <text name="fo_set_repBriefingHour_desc" text="毎朝の日報が届くゲーム内の時刻。その時刻より後に参加した場合は、参加時に届きます。"/>
         <text name="fo_set_reset" text="初期値に戻す"/>
         <text name="fo_set_selected" text="選択中"/>
         <text name="fo_set_serviceAnywhere" text="どこでも修理"/>
@@ -3514,6 +4104,11 @@
         <text name="fo_store_viewTable" text="表で表示"/>
         <text name="fo_store_where" text="場所"/>
         <text name="fo_store_wrapped" text="ラップ済み"/>
+        <text name="fo_tab_advisor_alerts" text="価格アラート"/>
+        <text name="fo_tab_advisor_land" text="土地取引"/>
+        <text name="fo_tab_advisor_loan" text="借入金"/>
+        <text name="fo_tab_advisor_margins" text="作物別粗利"/>
+        <text name="fo_tab_advisor_overview" text="概要"/>
         <text name="fo_tab_animals_barns" text="畜舎"/>
         <text name="fo_tab_animals_breeding" text="繁殖"/>
         <text name="fo_tab_animals_feed" text="飼料"/>
@@ -3597,6 +4192,11 @@
         <text name="fo_tab_production_profit" text="利益"/>
         <text name="fo_tab_production_recipes" text="レシピ"/>
         <text name="fo_tab_production_stock" text="在庫"/>
+        <text name="fo_tab_reports_briefing" text="日報"/>
+        <text name="fo_tab_reports_fieldmap" text="畑マップ"/>
+        <text name="fo_tab_reports_health" text="農場の健全度"/>
+        <text name="fo_tab_reports_ranking" text="畑ランキング"/>
+        <text name="fo_tab_reports_review" text="年間の振り返り"/>
         <text name="fo_tab_settings_data" text="データ"/>
         <text name="fo_tab_settings_game" text="ゲーム"/>
         <text name="fo_tab_settings_hud" text="HUD"/>

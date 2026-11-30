@@ -23,7 +23,7 @@
   <img src="https://raw.githubusercontent.com/DTM-Mods/.github/main/assets/features.jpg" alt="Features" width="100%">
 </p>
 
-Press **Alt+C** and FarmOps opens over the game: fifteen modules down the side, each with its own tabs, summary
+Press **Alt+C** and FarmOps opens over the game: seventeen modules down the side, each with its own tabs, summary
 tiles on top, a sortable list and a details card with buttons. It reads your savegame as it is right now (fields,
 crops, animals, productions, storage, machines, contracts, money, prices) and turns it into a to-do list.
 
@@ -50,6 +50,8 @@ crops, animals, productions, storage, machines, contracts, money, prices) and tu
 | Contracts | Available (accept), Best per hour (expected profit per hour), Active, Finished, Profit, Board (contracts per farm, admins set the limit) |
 | Economy | Overview (with a 12-month cash-flow forecast), Income, Expenses, History (month by month), Profitability (per area), Budget (monthly limits, shared), Loan, Farm value |
 | Market | Best prices and where to sell, the value of your stock, Sell advisor (where and when), selling points, price history, Comparison, special demands |
+| Advisor | Overview, Crop margins (seed, fertilizer, lime, herbicide and fuel per ha against yield x price; the crop suggestions rank by it), Land deals (farmland for sale ranked by payback), Loan (repay or borrow, keeping a cash buffer), Price alerts (the farm's target prices, a notification when one is reached) |
+| Reports | Briefing (each in-game morning: yesterday's money, harvests, animals, machines; today's weather, jobs, reminders, contracts), Year review (against last year), Farm health (a score from 0 to 100 with tips), Field map (fields by yield, profit or idle days), Field ranking |
 | Multiplayer | Players, Farms, a shared Task board, Activity, Roles (farm permissions), Admin (server overview for admins) |
 | Settings | Look (10 themes, accent colours, language), HUD, Notifications, Menu (hide modules), Data, Game (the savegame's settings), Integrations (known mods and DLCs), Modules (every module's own settings) |
 

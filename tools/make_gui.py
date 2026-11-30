@@ -169,21 +169,21 @@ M.text(60, 146, 212, 20, "small", ident="farmSub", text="Year 1 · Spring")
 M.text(60, 164, 212, 20, "small", ident="farmSub2", text="4 players online", role="faint")
 
 # sidebar: module list (SmoothList)
-NAV_Y, NAV_ITEM, NAV_GAP, NAV_COUNT = 204, 46, 2, 15
+NAV_Y, NAV_ITEM, NAV_GAP, NAV_COUNT = 204, 42, 2, 17
 nav = []
-M.bitmap(0, 0, 240, 46, cell="round", role="navBg", alpha=0, name="navBg", profile="foNavBg", into=nav)
-M.bitmap(0, 9, 4, 28, role="accent", name="navBar", into=nav)
-M.bitmap(14, 11, 24, 24, cell="home", role="dim", name="navIcon", into=nav)
-M.text(48, 0, 150, 46, "nav", name="navLabel", text="Home", into=nav)
-M.bitmap(198, 13, 32, 20, cell="round", role="bad", name="navBadgeBg", into=nav)
-M.text(198, 13, 32, 20, "tiny", name="navBadge", text="2", into=nav, role="text")
+M.bitmap(0, 0, 240, 42, cell="round", role="navBg", alpha=0, name="navBg", profile="foNavBg", into=nav)
+M.bitmap(0, 7, 4, 28, role="accent", name="navBar", into=nav)
+M.bitmap(14, 9, 24, 24, cell="home", role="dim", name="navIcon", into=nav)
+M.text(48, 0, 150, 42, "nav", name="navLabel", text="Home", into=nav)
+M.bitmap(198, 11, 32, 20, cell="round", role="bad", name="navBadgeBg", into=nav)
+M.text(198, 11, 32, 20, "tiny", name="navBadge", text="2", into=nav, role="text")
 nav_h = NAV_COUNT * NAV_ITEM + (NAV_COUNT - 1) * NAV_GAP
 M.root.append(f'<SmoothList profile="foNavList" id="moduleList" position="40px {-NAV_Y}px" size="240px {nav_h}px" '
               f'listItemSpacing="{NAV_GAP}px">'
               f'<ListItem profile="foNavItem">' + "".join(nav) + "</ListItem></SmoothList>")
 GEO["nav"] = dict(y=NAV_Y, item=NAV_ITEM, gap=NAV_GAP, count=NAV_COUNT)
 
-M.text(40, 1000, 240, 20, "small", ident="versionText", text="FarmOps 1.2.0.0", role="faint")
+M.text(40, 1000, 240, 20, "small", ident="versionText", text="FarmOps 1.3.0.0", role="faint")
 M.text(40, 1022, 240, 20, "small", ident="hotkeyText", text="Alt+F opens and closes", role="faint")
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -214,6 +214,8 @@ for i in range(KPIS):
     M.text(x + 20, KPI_Y + 66, KPI_W - 36, 20, "small", ident=f"kpiSub{n}", text="sub line")
     M.bitmap(x + 20, KPI_Y + 86, KPI_W - 40, 3, role="line", ident=f"kpiTrack{n}")
     M.bitmap(x + 20, KPI_Y + 86, KPI_W - 40, 3, role="accent", ident=f"kpiFill{n}")
+    # a tile with kpi.open is clickable: it opens that module / tab / row
+    M.button(x, KPI_Y, KPI_W, KPI_H, f"kpiButton{n}", f"onClickKpi{n}")
 
 # ---------------------------------------------------------------------------------------------------------------------
 # table panel (left) with header, list, slider; the map and the big chart share this panel
@@ -351,7 +353,7 @@ for i in range(ACTIONS):
     M.bitmap(x, ACT_Y, ACT_W, ACT_H, cell="round", role="accent", ident=f"actionBg{n}")
     M.text(x + 6, ACT_Y, ACT_W - 12, ACT_H, "action", ident=f"actionText{n}", text=f"Action {n}")
     M.button(x, ACT_Y, ACT_W, ACT_H, f"actionButton{n}", f"onClickAction{n}")
-GEO["actions"] = dict(count=ACTIONS)
+GEO["actions"] = dict(count=ACTIONS, y=ACT_Y)
 M.text(DX + 20, BY + 300, DW - 40, 60, "empty", ident="detailEmpty", text="Select a row")
 
 # ---------------------------------------------------------------------------------------------------------------------

@@ -12,6 +12,258 @@
         <text name="fo_accent_violet" text="Fiolett"/>
         <text name="fo_act_harvested" text="%s: %s høstet"/>
         <text name="fo_act_sown" text="%s: %s sådd"/>
+        <text name="fo_adv_above" text="på eller over"/>
+        <text name="fo_adv_addAbove" text="Varsel på eller over"/>
+        <text name="fo_adv_addAlert" text="Legg til et varsel"/>
+        <text name="fo_adv_addBelow" text="Varsel på eller under"/>
+        <text name="fo_adv_addRefused" text="Varselet kunne ikke legges til (fullt, eller ikke gården din)."/>
+        <text name="fo_adv_added" text="Prisvarsel for %s lagt til"/>
+        <text name="fo_adv_adviceBorrow" text="Lån %s: 12-månedersprognosen faller under sikkerhetsmarginen din på %s."/>
+        <text name="fo_adv_adviceKeep" text="Behold lånet inntil videre: prognosen trenger pengene for å holde seg over sikkerhetsmarginen din på %s."/>
+        <text name="fo_adv_adviceNone" text="Du har ikke noe lån, og prognosen holder seg over sikkerhetsmarginen din."/>
+        <text name="fo_adv_adviceRepay" text="Betal ned %s: prognosen trenger aldri de pengene og beholder likevel %s som sikkerhetsmargin."/>
+        <text name="fo_adv_adviceTight" text="12-månedersprognosen faller under sikkerhetsmarginen din på %s, og spillet låner deg ikke mer: hold kostnadene nede eller selg lager i tide."/>
+        <text name="fo_adv_alertNote" text="Gården deler prisvarslene sine: alle spillere på gården ser dem og kan endre dem. Prisene er per 1000 l, på det beste salgsstedet."/>
+        <text name="fo_adv_alertReached" text="Prisvarsel: %s"/>
+        <text name="fo_adv_alertReachedAbove" text="%s per 1000 l hos %s: på eller over målet ditt på %s."/>
+        <text name="fo_adv_alertReachedBelow" text="%s per 1000 l hos %s: på eller under målet ditt på %s."/>
+        <text name="fo_adv_alertSubAbove" text="på eller over %s"/>
+        <text name="fo_adv_alertSubBelow" text="på eller under %s"/>
+        <text name="fo_adv_alertsForGood" text="Varsler for den"/>
+        <text name="fo_adv_alertsHelp" text="Ingen prisvarsler ennå. Extra 2 legger til et: velg en vare og sett målprisen din. Du får et varsel når prisen kommer dit, høyst én gang om dagen."/>
+        <text name="fo_adv_askTarget" text="Nytt mål per 1000 l for %s"/>
+        <text name="fo_adv_askTargetAbove" text="Varsle når %s når denne prisen per 1000 l eller mer"/>
+        <text name="fo_adv_askTargetBelow" text="Varsle når %s faller til denne prisen per 1000 l eller mindre"/>
+        <text name="fo_adv_backToAlerts" text="Tilbake til varslene"/>
+        <text name="fo_adv_badAmount" text="Det er ikke en pris. Skriv et tall, for eksempel 450."/>
+        <text name="fo_adv_basisAverageN" text="snitt av %d dager"/>
+        <text name="fo_adv_basisButton" text="Priser: %s"/>
+        <text name="fo_adv_basisFallback" text="ingen data for valgt grunnlag"/>
+        <text name="fo_adv_basisSeasonMonth" text="beste måned: %s"/>
+        <text name="fo_adv_basis_average" text="Registrert snitt"/>
+        <text name="fo_adv_basis_best" text="Beste pris nå"/>
+        <text name="fo_adv_basis_season" text="Beste måned"/>
+        <text name="fo_adv_below" text="på eller under"/>
+        <text name="fo_adv_bestNow" text="Beste pris nå"/>
+        <text name="fo_adv_borrowNotPays" text="Det lønner seg ikke å låne mer: det beste alternativet ditt gir %s i avkastning, lånet koster %s per år."/>
+        <text name="fo_adv_borrowNotPaysShort" text="mer lån lønner seg ikke"/>
+        <text name="fo_adv_borrowPays" text="Det kan lønne seg å låne mer: det beste alternativet ditt gir %s i avkastning, lånet koster %s per år."/>
+        <text name="fo_adv_borrowPaysShort" text="mer lån kan lønne seg"/>
+        <text name="fo_adv_borrowUnknown" text="Om det lønner seg å låne, vises så snart FarmOps kjenner en avlingsmargin eller et eiendomskjøp."/>
+        <text name="fo_adv_borrowUnknownShort" text="ingenting å sammenligne med ennå"/>
+        <text name="fo_adv_bufferNote" text="%s × driftskostnader på %s per måned"/>
+        <text name="fo_adv_buyLand" text="Kjøp (Jorder)"/>
+        <text name="fo_adv_changeTarget" text="Endre mål"/>
+        <text name="fo_adv_chartForecast" text="Saldoprognose"/>
+        <text name="fo_adv_colAlerts" text="Varsler"/>
+        <text name="fo_adv_colArea" text="Areal"/>
+        <text name="fo_adv_colBestNow" text="Best nå"/>
+        <text name="fo_adv_colCosts" text="Kostnad/ha"/>
+        <text name="fo_adv_colCrop" text="Avling"/>
+        <text name="fo_adv_colDirection" text="Når"/>
+        <text name="fo_adv_colDistance" text="Avstand"/>
+        <text name="fo_adv_colFieldArea" text="Jorde"/>
+        <text name="fo_adv_colGap" text="Avvik"/>
+        <text name="fo_adv_colGood" text="Vare"/>
+        <text name="fo_adv_colHours" text="h/ha"/>
+        <text name="fo_adv_colItem" text="Hva"/>
+        <text name="fo_adv_colKind" text="Råd"/>
+        <text name="fo_adv_colLand" text="Eiendom"/>
+        <text name="fo_adv_colLandPrice" text="Pris"/>
+        <text name="fo_adv_colLast" text="Sist"/>
+        <text name="fo_adv_colMargin" text="Margin/ha"/>
+        <text name="fo_adv_colMarginYear" text="Margin/år"/>
+        <text name="fo_adv_colNote" text="Notat"/>
+        <text name="fo_adv_colPayback" text="Tjent inn"/>
+        <text name="fo_adv_colPerHa" text="Pris/ha"/>
+        <text name="fo_adv_colPerHour" text="Per time"/>
+        <text name="fo_adv_colPotential" text="Potensial"/>
+        <text name="fo_adv_colPrice" text="Pris/1000 l"/>
+        <text name="fo_adv_colRevenue" text="Inntekt/ha"/>
+        <text name="fo_adv_colState" text="Tilstand"/>
+        <text name="fo_adv_colTarget" text="Mål"/>
+        <text name="fo_adv_colValue" text="Verdi"/>
+        <text name="fo_adv_colWhere" text="Hvor"/>
+        <text name="fo_adv_colYield" text="Avling/ha"/>
+        <text name="fo_adv_confirmDelete" text="Slette prisvarselet for %s?"/>
+        <text name="fo_adv_costFert" text="Gjødsel"/>
+        <text name="fo_adv_costFuel" text="Drivstoff"/>
+        <text name="fo_adv_costHerbicide" text="Ugressmiddel"/>
+        <text name="fo_adv_costLime" text="Kalk"/>
+        <text name="fo_adv_costSeed" text="Såfrø"/>
+        <text name="fo_adv_costWage" text="Medhjelperlønn"/>
+        <text name="fo_adv_costs" text="Kostnader"/>
+        <text name="fo_adv_cropMargins" text="Avlingsmarginer"/>
+        <text name="fo_adv_daysAgo" text="for %d dager siden"/>
+        <text name="fo_adv_delete" text="Slett"/>
+        <text name="fo_adv_direction" text="Utløses"/>
+        <text name="fo_adv_economyLoan" text="Økonomi: lån"/>
+        <text name="fo_adv_estimate" text="Anslag"/>
+        <text name="fo_adv_farmland" text="Eiendom %s"/>
+        <text name="fo_adv_financesPage" text="Spillets økonomi"/>
+        <text name="fo_adv_fuelAuto" text="Fra maskinene"/>
+        <text name="fo_adv_fuelFrom_fallback" text="anslått forbruk"/>
+        <text name="fo_adv_fuelFrom_machine" text="maskinenes forbruk"/>
+        <text name="fo_adv_fuelFrom_setting" text="innstillingen din"/>
+        <text name="fo_adv_gap" text="Pris minus mål"/>
+        <text name="fo_adv_helpAvailable" text="Hvor mye mer spillet låner gården din akkurat nå."/>
+        <text name="fo_adv_helpBuffer" text="Det du kan betale ned, er den laveste saldoen i prognosen minus sikkerhetsmarginen (innstillingen din: måneder med driftskostnader), rundet ned."/>
+        <text name="fo_adv_helpForecast" text="Likviditetsprognosen for de neste 12 spillmånedene (Økonomi): forventede høstinger og gårdens løpende inntekter og kostnader. Den er et anslag."/>
+        <text name="fo_adv_helpInterest" text="Lånets rente med den satsen (et anslag). Opptak og nedbetaling skjer på spillets økonomiside."/>
+        <text name="fo_adv_helpLoan" text="Det gården skylder nå: spillets lån, eller lånene i Enhanced Loan System når den kjører."/>
+        <text name="fo_adv_helpRate" text="Spillet viser ikke rentesatsen sin til modder, så FarmOps regner den ut fra renten spillet belastet de siste hele dagene, delt på lånet, for et spillår. Uten lån antar den en rentesats."/>
+        <text name="fo_adv_helpReturn" text="Eiendom: marginen per år delt på prisen. Avling: marginen per sesong delt på kostnadene. Når en av dem slår rentesatsen, kan det lønne seg å låne til den."/>
+        <text name="fo_adv_hours" text="Arbeidstid"/>
+        <text name="fo_adv_hoursGuessed" text="delvis anslått"/>
+        <text name="fo_adv_kindAlert" text="Prisvarsel"/>
+        <text name="fo_adv_kindCrop" text="Avling nr. %d"/>
+        <text name="fo_adv_kindLand" text="Eiendom"/>
+        <text name="fo_adv_kindLoan" text="Lån"/>
+        <text name="fo_adv_kpiAdvice" text="Låneråd"/>
+        <text name="fo_adv_kpiAlerts" text="Prisvarsler"/>
+        <text name="fo_adv_kpiAlertsMax" text="av høyst %d"/>
+        <text name="fo_adv_kpiAvailable" text="Kan låne"/>
+        <text name="fo_adv_kpiAvailableSub" text="mer fra spillet"/>
+        <text name="fo_adv_kpiBalance" text="Saldo"/>
+        <text name="fo_adv_kpiBalanceSub" text="penger på kontoen"/>
+        <text name="fo_adv_kpiBasis" text="Prisgrunnlag"/>
+        <text name="fo_adv_kpiBasisSub" text="Extra 2 bytter det"/>
+        <text name="fo_adv_kpiBestDeal" text="Beste eiendomskjøp"/>
+        <text name="fo_adv_kpiBestHour" text="Best per time"/>
+        <text name="fo_adv_kpiBestMargin" text="Beste margin"/>
+        <text name="fo_adv_kpiCheapest" text="Billigst"/>
+        <text name="fo_adv_kpiCrops" text="Avlinger"/>
+        <text name="fo_adv_kpiCropsSub" text="%d med egne avlinger"/>
+        <text name="fo_adv_kpiEstimates" text="alle tall er anslag"/>
+        <text name="fo_adv_kpiForSale" text="Til salgs"/>
+        <text name="fo_adv_kpiForSaleSub" text="eiendommer"/>
+        <text name="fo_adv_kpiFuel" text="Drivstoff"/>
+        <text name="fo_adv_kpiFuelSub" text="diesel %s per 1000 l"/>
+        <text name="fo_adv_kpiHowPick" text="Nytt varsel"/>
+        <text name="fo_adv_kpiHowPickSub" text="sett så målet"/>
+        <text name="fo_adv_kpiHowPickValue" text="Velg en vare"/>
+        <text name="fo_adv_kpiInterestMonth" text="Rente / måned"/>
+        <text name="fo_adv_kpiInterestMonthSub" text="%s per dag"/>
+        <text name="fo_adv_kpiLandCrop" text="Avling brukt"/>
+        <text name="fo_adv_kpiLoan" text="Lån"/>
+        <text name="fo_adv_kpiLoanSub" text="det gården skylder"/>
+        <text name="fo_adv_kpiNotify" text="Varsler"/>
+        <text name="fo_adv_kpiNotifySub" text="Innstillinger &gt; Moduler &gt; Rådgiver"/>
+        <text name="fo_adv_kpiPick" text="Varer"/>
+        <text name="fo_adv_kpiPickSub" text="salgssteder kjøper dem"/>
+        <text name="fo_adv_kpiRate" text="Rentesats"/>
+        <text name="fo_adv_kpiRateSub" text="rente %s per år"/>
+        <text name="fo_adv_kpiReached" text="Varsler ved mål"/>
+        <text name="fo_adv_kpiReachedSub" text="prisvarsler nådd nå"/>
+        <text name="fo_adv_landArea" text="Totalt areal"/>
+        <text name="fo_adv_landCrop" text="Beste avling"/>
+        <text name="fo_adv_landDistance" text="Til nærmeste jorde"/>
+        <text name="fo_adv_landFieldArea" text="Jordeareal"/>
+        <text name="fo_adv_landMarginHa" text="Margin per ha"/>
+        <text name="fo_adv_landMarginYear" text="Margin per år"/>
+        <text name="fo_adv_landNoFieldNote" text="Det er ikke noe jorde på denne eiendommen: kjøp den på spillets kart."/>
+        <text name="fo_adv_landNote" text="Et anslag: den beste avlingens margin per ha × jordearealet gir marginen per år; prisen delt på den gir tilbakebetalingstiden i år. Eiendom uten jorde tjener ingenting her."/>
+        <text name="fo_adv_landNotePf" text="Avlingspotensialet til jorda fra Precision Farming skalerer inntekten."/>
+        <text name="fo_adv_landPayback" text="Tjent inn på"/>
+        <text name="fo_adv_landPerFieldHa" text="Pris per ha jorde"/>
+        <text name="fo_adv_landPerHa" text="Pris per ha"/>
+        <text name="fo_adv_landPotential" text="Avlingspotensial (PF)"/>
+        <text name="fo_adv_landPrice" text="Pris"/>
+        <text name="fo_adv_landReturn" text="Avkastning"/>
+        <text name="fo_adv_landSub" text="%s  ·  %s"/>
+        <text name="fo_adv_lastFired" text="Sist nådd"/>
+        <text name="fo_adv_leftOut" text="utelatt"/>
+        <text name="fo_adv_limeNone" text="trengs ikke"/>
+        <text name="fo_adv_limeShare" text="%s av en kalking"/>
+        <text name="fo_adv_litersPerHour" text="%s l/h"/>
+        <text name="fo_adv_loanEls" text="Enhanced Loan System"/>
+        <text name="fo_adv_loanOfMax" text="av høyst %s"/>
+        <text name="fo_adv_lowestNow" text="nå"/>
+        <text name="fo_adv_makeAbove" text="Utløs på eller over"/>
+        <text name="fo_adv_makeBelow" text="Utløs på eller under"/>
+        <text name="fo_adv_margin" text="Margin"/>
+        <text name="fo_adv_marginHour" text="Per arbeidstime"/>
+        <text name="fo_adv_marginNote" text="Et anslag for én sesong og hektar: forventet avling × pris, minus såfrø, gjødsel, kalk, ugressmiddel og drivstoff (arbeidstimer med de beste maskinene dine × diesel). Vedlikehold av maskiner er ikke medregnet."/>
+        <text name="fo_adv_marginSub" text="Margin %s per ha og sesong"/>
+        <text name="fo_adv_monthsN" text="%s × månedskostnader"/>
+        <text name="fo_adv_never" text="aldri"/>
+        <text name="fo_adv_noAlerts" text="Ingen prisvarsler ennå: Extra 2 legger til et."/>
+        <text name="fo_adv_noBuyer" text="ingen kjøper den"/>
+        <text name="fo_adv_noCrops" text="Fant ingen avlinger som gården kan så."/>
+        <text name="fo_adv_noField" text="ikke noe jorde på den"/>
+        <text name="fo_adv_noGoods" text="Ingen salgssteder kjøper noe akkurat nå."/>
+        <text name="fo_adv_noLand" text="Ingen eiendommer er til salgs akkurat nå."/>
+        <text name="fo_adv_noLandPayback" text="Ingen eiendommer med jorde til salgs"/>
+        <text name="fo_adv_noLandShort" text="Ingen eiendommer til salgs"/>
+        <text name="fo_adv_noSeed" text="ingen: den vokser igjen"/>
+        <text name="fo_adv_noneReached" text="Ingen varsler har nådd målet (%d satt)"/>
+        <text name="fo_adv_notCounted" text="ikke medregnet (innstilling)"/>
+        <text name="fo_adv_noteCrop" text="%s per arbeidstime  ·  %s"/>
+        <text name="fo_adv_noteLoan" text="rentesats %s  ·  rente %s per måned"/>
+        <text name="fo_adv_notePayback" text="tjent inn på %s  ·  %s per år"/>
+        <text name="fo_adv_openTab" text="Åpne %s"/>
+        <text name="fo_adv_orInvest" text="eller invester pengene: det beste alternativet ditt gir mer"/>
+        <text name="fo_adv_overviewNote" text="Rådene på et øyeblikk. Hvert tall er et anslag ut fra gårdens data og dagens priser; velg en rad og åpne fanen for å se detaljene og hvordan tallet er beregnet."/>
+        <text name="fo_adv_passes" text="overkjøringer: %s"/>
+        <text name="fo_adv_perDayNote" text="et spillår har %d dager"/>
+        <text name="fo_adv_perHour" text="%s/h"/>
+        <text name="fo_adv_perSeason" text="%s per sesong"/>
+        <text name="fo_adv_perYear" text="%s per år"/>
+        <text name="fo_adv_pickNote" text="Velg om varselet utløses når prisen stiger til målet ditt eller faller til det, og skriv så inn prisen per 1000 l."/>
+        <text name="fo_adv_pickSub" text="Velg denne varen for et prisvarsel"/>
+        <text name="fo_adv_planBasisMargin" text="Avlingene rangeres etter marginen per hektar (Rådgiverens anslag: inntekt minus såfrø, gjødsel, kalk, ugressmiddel og drivstoff)."/>
+        <text name="fo_adv_planBasisValue" text="Avlingene rangeres etter dagens verdi per hektar (forventet avling × beste pris)."/>
+        <text name="fo_adv_planColMargin" text="Margin"/>
+        <text name="fo_adv_planColMarginHa" text="Margin / ha"/>
+        <text name="fo_adv_planCrops" text="Avlingsforslag"/>
+        <text name="fo_adv_planHowMargin" text="Margin / ha"/>
+        <text name="fo_adv_planHowMarginSub" text="Rådgiverens anslag, vekstskifte ved likhet"/>
+        <text name="fo_adv_planRankingSub" text="margin per ha, vekstskifte"/>
+        <text name="fo_adv_planStepBetter" text="Etter margin per hektar ville %s vært bedre (%s per ha)."/>
+        <text name="fo_adv_price" text="Pris"/>
+        <text name="fo_adv_priceAlert" text="Prisvarsel"/>
+        <text name="fo_adv_rateAssumed" text="antatt: ingen rente belastet i det siste"/>
+        <text name="fo_adv_rateEls" text="rentesatsene på lånene dine"/>
+        <text name="fo_adv_rateFrom" text="Rentesats fra"/>
+        <text name="fo_adv_rateMeasured" text="det spillet belastet på %d dager"/>
+        <text name="fo_adv_reached" text="Nådd"/>
+        <text name="fo_adv_recorded" text="Registrert (%d dager)"/>
+        <text name="fo_adv_repayNote" text="rundet ned til trinn på %s"/>
+        <text name="fo_adv_revenue" text="Inntekt"/>
+        <text name="fo_adv_rowAdvice" text="Råd"/>
+        <text name="fo_adv_rowAvailable" text="Du kan låne høyst"/>
+        <text name="fo_adv_rowBalance" text="Saldo nå"/>
+        <text name="fo_adv_rowBuffer" text="Sikkerhetsmargin"/>
+        <text name="fo_adv_rowCropReturn" text="Beste avling gir"/>
+        <text name="fo_adv_rowLandReturn" text="Beste eiendomskjøp gir"/>
+        <text name="fo_adv_rowLoan" text="Lån"/>
+        <text name="fo_adv_rowLowest" text="Laveste saldo (12 måneder)"/>
+        <text name="fo_adv_rowPerDay" text="Rente per dag"/>
+        <text name="fo_adv_rowPerMonth" text="Rente per måned"/>
+        <text name="fo_adv_rowPerYear" text="Rente per år"/>
+        <text name="fo_adv_rowRate" text="Rentesats"/>
+        <text name="fo_adv_rowRepay" text="Du kan betale ned"/>
+        <text name="fo_adv_rowShortfall" text="Mangler til sikkerhetsmarginen"/>
+        <text name="fo_adv_setBy" text="Satt av"/>
+        <text name="fo_adv_shortBorrow" text="Lån %s"/>
+        <text name="fo_adv_shortKeep" text="Behold lånet"/>
+        <text name="fo_adv_shortNone" text="Trenger ikke lån"/>
+        <text name="fo_adv_shortRepay" text="Betal ned %s"/>
+        <text name="fo_adv_shortTight" text="Pengene blir knappe"/>
+        <text name="fo_adv_shortfallNote" text="prognosen faller under sikkerhetsmarginen din"/>
+        <text name="fo_adv_skippedNote" text="Gården din utelater denne avlingen fra forslagene (Avlingsplan &gt; Innstillinger)."/>
+        <text name="fo_adv_target" text="Mål per 1000 l"/>
+        <text name="fo_adv_toGo" text="%s igjen"/>
+        <text name="fo_adv_today" text="i dag"/>
+        <text name="fo_adv_whenAbove" text="på eller over målet"/>
+        <text name="fo_adv_whenBelow" text="på eller under målet"/>
+        <text name="fo_adv_where" text="Hvor"/>
+        <text name="fo_adv_years" text="%s år"/>
+        <text name="fo_adv_yield" text="Forventet avling"/>
+        <text name="fo_adv_yieldBase" text="grunnavling"/>
+        <text name="fo_adv_yieldNoteBase" text="Ingen høsting av denne avlingen er registrert ennå, så avlingens grunnavling brukes."/>
+        <text name="fo_adv_yieldNoteOwn" text="Avlingen er ditt eget snitt av %d registrerte høstinger."/>
+        <text name="fo_adv_yieldOwn" text="egen %s fra %d høstinger"/>
         <text name="fo_alert_fieldReady" text="%s er klar til høsting"/>
         <text name="fo_alert_fieldReadyText" text="%s på %s kan høstes nå."/>
         <text name="fo_alert_fieldWithered" text="%s har visnet"/>
@@ -2284,6 +2536,7 @@
         <text name="fo_mkt_trend" text="Trend, %d dager"/>
         <text name="fo_mkt_vsBase" text="Beste mot grunnpris"/>
         <text name="fo_mkt_where" text="Hvor"/>
+        <text name="fo_module_advisor" text="Rådgiver"/>
         <text name="fo_module_animals" text="Dyr"/>
         <text name="fo_module_calendar" text="Kalender"/>
         <text name="fo_module_contracts" text="Kontrakter"/>
@@ -2296,6 +2549,7 @@
         <text name="fo_module_multiplayer" text="Flerspiller"/>
         <text name="fo_module_plan" text="Avlingsplan"/>
         <text name="fo_module_production" text="Produksjon"/>
+        <text name="fo_module_reports" text="Rapporter"/>
         <text name="fo_module_settings" text="Innstillinger"/>
         <text name="fo_module_storage" text="Lager"/>
         <text name="fo_module_work" text="Markarbeid"/>
@@ -2911,6 +3165,328 @@
         <text name="fo_prod_value" text="Verdi"/>
         <text name="fo_prod_viewChart" text="Vis som diagram"/>
         <text name="fo_prod_viewTable" text="Vis som tabell"/>
+        <text name="fo_rep_agoToday" text="i dag"/>
+        <text name="fo_rep_agoYesterday" text="i går"/>
+        <text name="fo_rep_amount" text="Mengde"/>
+        <text name="fo_rep_animalsText" text="Født: %d  ·  solgt, døde eller flyttet ut: %d"/>
+        <text name="fo_rep_area" text="Areal"/>
+        <text name="fo_rep_avgProfit" text="Snitt av %d høstinger"/>
+        <text name="fo_rep_bestCrop" text="Beste avling her"/>
+        <text name="fo_rep_bestField" text="Beste jorde (avling mot grunn)"/>
+        <text name="fo_rep_bestMonth" text="Beste måned"/>
+        <text name="fo_rep_births" text="Fødsler"/>
+        <text name="fo_rep_briefingNone" text="Ingen briefing for denne dagen: denne PC-en tok ikke vare på noen, og serverens registreringer har ingenting for den."/>
+        <text name="fo_rep_briefingStatus" text="Briefingen sendes kl. %s hver spilldag (Innstillinger &gt; Moduler &gt; Rapporter)"/>
+        <text name="fo_rep_brokeText" text="%s er hardt skadet (%s)"/>
+        <text name="fo_rep_byMonth" text="Resultat per måned"/>
+        <text name="fo_rep_chartLegend" text="Venstre stolpe: %s  ·  høyre stolpe: %s"/>
+        <text name="fo_rep_chartProfit" text="Fortjeneste per ha per høsting"/>
+        <text name="fo_rep_chartSub" text="mot %s"/>
+        <text name="fo_rep_chartTitle" text="Resultat per måned, %s"/>
+        <text name="fo_rep_colBest" text="Beste avling"/>
+        <text name="fo_rep_colChange" text="Endring"/>
+        <text name="fo_rep_colField" text="Jorde"/>
+        <text name="fo_rep_colItem" text="Hva"/>
+        <text name="fo_rep_colKind" text="Type"/>
+        <text name="fo_rep_colLast" text="Siste avling"/>
+        <text name="fo_rep_colNote" text="Hvorfor / hvor"/>
+        <text name="fo_rep_colProfit" text="Fortjeneste/ha (snitt)"/>
+        <text name="fo_rep_colRank" text="#"/>
+        <text name="fo_rep_colScore" text="Score / poeng"/>
+        <text name="fo_rep_colSeasons" text="Høstinger"/>
+        <text name="fo_rep_colSection" text="Seksjon"/>
+        <text name="fo_rep_colTopic" text="Emne"/>
+        <text name="fo_rep_colTrend" text="Avlingstrend"/>
+        <text name="fo_rep_colValue" text="Verdi"/>
+        <text name="fo_rep_colWhat" text="Hva"/>
+        <text name="fo_rep_colWhen" text="Når"/>
+        <text name="fo_rep_colYearSoFar" text="År %d så langt"/>
+        <text name="fo_rep_contractsPaid" text="Betalte kontrakter"/>
+        <text name="fo_rep_costBasis" text="Kostnader fra"/>
+        <text name="fo_rep_costsAdvisor" text="Innsatskostnader (Rådgiver)"/>
+        <text name="fo_rep_costsEstimate" text="Innsatskostnader (anslag)"/>
+        <text name="fo_rep_costsFromAdvisor" text="Rådgiver"/>
+        <text name="fo_rep_costsHa" text="Innsatskostnader per ha"/>
+        <text name="fo_rep_costsOwnEstimate" text="Anslag"/>
+        <text name="fo_rep_cropArea" text="%s  ·  jorder: %d"/>
+        <text name="fo_rep_cropProfit" text="%s  ·  %s/ha"/>
+        <text name="fo_rep_day" text="Dag"/>
+        <text name="fo_rep_dayButton" text="Dag: %s"/>
+        <text name="fo_rep_daysAgo" text="for %d dager siden"/>
+        <text name="fo_rep_daysValue" text="%s dager"/>
+        <text name="fo_rep_earnings" text="Inntjening"/>
+        <text name="fo_rep_expenses" text="Utgifter"/>
+        <text name="fo_rep_fieldSub" text="%s  ·  %s"/>
+        <text name="fo_rep_fieldmapNote" text="Jordene dine farget etter ett tall: Extra 2 bytter mellom avling, fortjeneste per ha og dagene siden siste markarbeid (dager uten arbeid). Klikk på et jorde for å se tallene."/>
+        <text name="fo_rep_fieldmapStatus" text="Fortjeneste per ha er et anslag  ·  siste markarbeid fra historikken din, planen og høsteloggen"/>
+        <text name="fo_rep_fleetValue" text="Verdi av maskinparken"/>
+        <text name="fo_rep_goThere" text="Gå dit"/>
+        <text name="fo_rep_harvestText" text="%s  ·  jorder: %d  ·  %s"/>
+        <text name="fo_rep_headCount" text="%s dyr"/>
+        <text name="fo_rep_headEnd" text="Antall dyr ved slutt"/>
+        <text name="fo_rep_headNow" text="Dyr nå"/>
+        <text name="fo_rep_headStart" text="Antall dyr ved start"/>
+        <text name="fo_rep_healthHow" text="Scoren er et anslag satt sammen av fem deler, hver fra 0 til 100: jorder 30, dyr 20, maskiner 15, lager 15 og økonomi 20. Deler gården din ikke har, utelates. Poengene for et tips er hvor mye scoren stiger når det er gjort."/>
+        <text name="fo_rep_healthNone" text="Ingenting å vurdere ennå: gården din trenger jorder, dyr, maskiner eller pengeregistreringer."/>
+        <text name="fo_rep_healthStatus" text="Vekting av scoren: jorder 30, dyr 20, maskiner 15, lager 15, økonomi 20"/>
+        <text name="fo_rep_highest" text="Høyest"/>
+        <text name="fo_rep_hlJob" text="1 jordejobb"/>
+        <text name="fo_rep_hlJobs" text="%d jordejobber"/>
+        <text name="fo_rep_hlMoney" text="%s i går"/>
+        <text name="fo_rep_hlPrices" text="prisvarsler: %d"/>
+        <text name="fo_rep_hlQuiet" text="En rolig dag"/>
+        <text name="fo_rep_hlReminder" text="1 påminnelse"/>
+        <text name="fo_rep_hlReminders" text="%d påminnelser"/>
+        <text name="fo_rep_homeHealth" text="Gårdshelse"/>
+        <text name="fo_rep_homeNoTrend" text="Rapporter &gt; Gårdshelse"/>
+        <text name="fo_rep_homeTrend" text="%s på 7 dager"/>
+        <text name="fo_rep_homeWarnings" text="%d advarsler"/>
+        <text name="fo_rep_hours" text="Driftstimer"/>
+        <text name="fo_rep_how_animals" text="Per bygning, hver bygning teller likt: produktivitet teller halvparten, fôr for 7 dager eller mer 30 %, vann for 3 dager eller mer 20 %."/>
+        <text name="fo_rep_how_fields" text="Andelen av jordearealet ditt uten en jobb som haster: kalk, gjødsel, ugress, en visnet avling, eller en moden avling i den siste måneden den kan høstes."/>
+        <text name="fo_rep_how_finances" text="Kontantbufferen mot de kommende driftskostnadene teller 60 % (3 måneder med kostnader = fullt, lavere når prognosen går under null), resultatet av de siste 3 avsluttede månedene 40 %."/>
+        <text name="fo_rep_how_machines" text="Per maskin: skade teller 70 % (fullt ved skade opptil 10 %, ingenting fra 60 %), drivstoff 30 % (fullt fra en tank på 20 %)."/>
+        <text name="fo_rep_how_storage" text="100 minus poeng: en vare som er tom (25), tar slutt innen dagene for tomt lager i Lager (20) eller innen en uke (8), en silo som er full (15) eller nesten full (5)."/>
+        <text name="fo_rep_income" text="Inntekter"/>
+        <text name="fo_rep_investments" text="Investeringer"/>
+        <text name="fo_rep_jobText" text="%s  ·  %s"/>
+        <text name="fo_rep_jobsNone" text="Ingen jorder trenger arbeid akkurat nå"/>
+        <text name="fo_rep_jobsOne" text="Ett jorde trenger arbeid"/>
+        <text name="fo_rep_jobsText" text="%d jorder trenger arbeid"/>
+        <text name="fo_rep_kindPart" text="Del"/>
+        <text name="fo_rep_kindTip" text="Tips"/>
+        <text name="fo_rep_kpiAnimals" text="Dyr ved slutten"/>
+        <text name="fo_rep_kpiAnimalsSub" text="+%d født  ·  -%d borte"/>
+        <text name="fo_rep_kpiAt" text="sendes kl. %s"/>
+        <text name="fo_rep_kpiAverage" text="Snitt"/>
+        <text name="fo_rep_kpiAverageSub" text="av %d jorder med data"/>
+        <text name="fo_rep_kpiBestField" text="Beste jorde"/>
+        <text name="fo_rep_kpiContracts" text="Betalte kontrakter"/>
+        <text name="fo_rep_kpiCosts" text="Kostnader fra"/>
+        <text name="fo_rep_kpiCostsSub" text="fortjenesten er et anslag"/>
+        <text name="fo_rep_kpiCrops" text="avlinger: %d"/>
+        <text name="fo_rep_kpiDay" text="Briefing"/>
+        <text name="fo_rep_kpiEarnings" text="tjent %s"/>
+        <text name="fo_rep_kpiFarmAvg" text="Gårdens snitt"/>
+        <text name="fo_rep_kpiFarmAvgSub" text="fortjeneste per ha, alle jorder"/>
+        <text name="fo_rep_kpiHarvest" text="Høsting"/>
+        <text name="fo_rep_kpiHarvestSub" text="avlinger: %d  ·  høstinger: %d"/>
+        <text name="fo_rep_kpiHarvested" text="Høstet"/>
+        <text name="fo_rep_kpiHealth" text="Gårdshelse"/>
+        <text name="fo_rep_kpiHealthSub" text="et anslag ut fra %d deler"/>
+        <text name="fo_rep_kpiInOut" text="inn %s  ·  ut %s"/>
+        <text name="fo_rep_kpiJobs" text="Jordejobber"/>
+        <text name="fo_rep_kpiJobsNone" text="alle jorder er i orden"/>
+        <text name="fo_rep_kpiLogsOnly" text="fra serverens registreringer"/>
+        <text name="fo_rep_kpiMetric" text="Farge etter"/>
+        <text name="fo_rep_kpiMetricSub" text="Extra 2 bytter"/>
+        <text name="fo_rep_kpiNoAnimals" text="ingen dyr registrert"/>
+        <text name="fo_rep_kpiNoHarvest" text="ingen høsting i går"/>
+        <text name="fo_rep_kpiNoMoney" text="ingen pengeendringer registrert"/>
+        <text name="fo_rep_kpiNoPrev" text="ikke noe år før registrert"/>
+        <text name="fo_rep_kpiNotKept" text="ikke lagret på denne PC-en"/>
+        <text name="fo_rep_kpiNothing" text="ingenting registrert"/>
+        <text name="fo_rep_kpiPrevYear" text="%s: %s"/>
+        <text name="fo_rep_kpiRecorded" text="Dager registrert"/>
+        <text name="fo_rep_kpiRecordedSub" text="daglige scorer fra serveren"/>
+        <text name="fo_rep_kpiResult" text="Resultat %s"/>
+        <text name="fo_rep_kpiSeasons" text="Høstinger registrert"/>
+        <text name="fo_rep_kpiSeasonsSub" text="på %d av %d jorder"/>
+        <text name="fo_rep_kpiSent" text="sendt kl. %s"/>
+        <text name="fo_rep_kpiTips" text="Tips"/>
+        <text name="fo_rep_kpiTipsSub" text="opptil +%d poeng"/>
+        <text name="fo_rep_kpiTrend" text="Trend"/>
+        <text name="fo_rep_kpiTrendNone" text="ingen dager registrert ennå"/>
+        <text name="fo_rep_kpiTrendSub" text="siden %s"/>
+        <text name="fo_rep_kpiVsPrev" text="%s mot året før"/>
+        <text name="fo_rep_kpiWeakest" text="Svakeste del"/>
+        <text name="fo_rep_kpiWeather" text="Vær"/>
+        <text name="fo_rep_kpiWithData" text="Jorder med data"/>
+        <text name="fo_rep_kpiWithDataSub" text="av dine egne jorder"/>
+        <text name="fo_rep_kpiWorstField" text="Svakeste jorde"/>
+        <text name="fo_rep_kpiYesterday" text="I går"/>
+        <text name="fo_rep_lastHarvest" text="Siste høsting"/>
+        <text name="fo_rep_lastWork" text="Siste markarbeid"/>
+        <text name="fo_rep_lastWorkWhen" text="Når"/>
+        <text name="fo_rep_leftText" text="%s igjen"/>
+        <text name="fo_rep_legAbove" text="%s og mer"/>
+        <text name="fo_rep_legBelow" text="under %s"/>
+        <text name="fo_rep_legCount" text="%s  (%d)"/>
+        <text name="fo_rep_legDaysOver" text="mer enn %d dager"/>
+        <text name="fo_rep_legDaysRange" text="%d til %d dager"/>
+        <text name="fo_rep_legDaysUpTo" text="opptil %d dager"/>
+        <text name="fo_rep_legLoss" text="et tap"/>
+        <text name="fo_rep_legMoney" text="%s til %s per ha"/>
+        <text name="fo_rep_legMoneyAbove" text="%s per ha og mer"/>
+        <text name="fo_rep_legNoHarvest" text="ingen høsting registrert"/>
+        <text name="fo_rep_legNoProfit" text="ingen jorder ga fortjeneste"/>
+        <text name="fo_rep_legNoWork" text="ikke noe arbeid registrert"/>
+        <text name="fo_rep_legRange" text="%s til %s"/>
+        <text name="fo_rep_losses" text="Avgang"/>
+        <text name="fo_rep_lowest" text="Lavest"/>
+        <text name="fo_rep_made" text="Produsert mengde"/>
+        <text name="fo_rep_madeValue" text="Produsert verdi"/>
+        <text name="fo_rep_metricButton" text="Farge: %s"/>
+        <text name="fo_rep_metric_days" text="Dager uten arbeid"/>
+        <text name="fo_rep_metric_profit" text="Fortjeneste per ha"/>
+        <text name="fo_rep_metric_yield" text="Avling mot grunn"/>
+        <text name="fo_rep_moneyInvest" text="investeringer %s"/>
+        <text name="fo_rep_moneyText" text="Inntekter %s  ·  utgifter %s"/>
+        <text name="fo_rep_monthsCounted" text="Måneder registrert"/>
+        <text name="fo_rep_needLastMonth" text="%s (siste måned)"/>
+        <text name="fo_rep_needsRepair" text="trenger reparasjon"/>
+        <text name="fo_rep_noCrop" text="ingenting vokser"/>
+        <text name="fo_rep_noFields" text="Gården din har ingen jorder ennå."/>
+        <text name="fo_rep_noHarvest" text="Ingen høsting registrert"/>
+        <text name="fo_rep_noRecord" text="Ingenting registrert"/>
+        <text name="fo_rep_notKeptText" text="Denne PC-en tok ikke vare på noen «i dag»-del for denne dagen (spillet kjørte ikke ved briefingtidspunktet). Delen om i går kommer fra serverens registreringer."/>
+        <text name="fo_rep_note_animals" text="Fra serverens daglige telling av dyr. Avgang er dyr som ble solgt, døde eller flyttet ut."/>
+        <text name="fo_rep_note_contracts" text="Inntjening fra pengeloggen. Betalte kontrakter teller utbetalingene: to kontrakter betalt i samme spilltime teller som én."/>
+        <text name="fo_rep_note_harvest" text="Fra serverens høstelogg: det skurtreskere, opplastervogner og ballepresser hentet inn på dine egne jorder. Avling per ha er liter delt på høstet areal."/>
+        <text name="fo_rep_note_machines" text="Driftstimer og reparasjoner fra serverens maskinlogg. Verdien av maskinparken er det forhandleren ville betalt ved slutten av året."/>
+        <text name="fo_rep_note_money" text="Fra pengeloggen serveren fører: hver inntekt og utgift på gården din, per spillmåned. Kjøp og salg av maskiner, eiendommer og bygninger teller også."/>
+        <text name="fo_rep_note_production" text="FarmOps teller det produksjonene dine lager (spillet fører ingen historikk), så disse tallene er et anslag."/>
+        <text name="fo_rep_notifyText" text="Morgenbriefingen din for %s. Rapporter &gt; Briefing har detaljene."/>
+        <text name="fo_rep_now" text="Nå"/>
+        <text name="fo_rep_ofArea" text="%s av %s"/>
+        <text name="fo_rep_ofCount" text="%d av %d"/>
+        <text name="fo_rep_partSub" text="Vekt %d  ·  teller %s av scoren"/>
+        <text name="fo_rep_part_animals" text="Dyr"/>
+        <text name="fo_rep_part_fields" text="Jorder"/>
+        <text name="fo_rep_part_finances" text="Økonomi"/>
+        <text name="fo_rep_part_machines" text="Maskiner"/>
+        <text name="fo_rep_part_storage" text="Lager"/>
+        <text name="fo_rep_perMonth" text="%s per måned"/>
+        <text name="fo_rep_point1" text="+1 poeng"/>
+        <text name="fo_rep_points" text="+%d poeng"/>
+        <text name="fo_rep_priceAbove" text="mål %s eller mer"/>
+        <text name="fo_rep_priceBelow" text="mål %s eller mindre"/>
+        <text name="fo_rep_priceText" text="%s til %s"/>
+        <text name="fo_rep_prodText" text="Varer laget for %s (et anslag)"/>
+        <text name="fo_rep_profit" text="Fortjeneste"/>
+        <text name="fo_rep_profitHa" text="Fortjeneste per ha"/>
+        <text name="fo_rep_profitNoteAdvisor" text="Fortjeneste per ha er et anslag: høstingen til dagens beste pris minus innsatskostnadene per ha fra Rådgiver-modulen (såfrø, gjødsel, kalk, ugressmiddel, drivstoff og lønn)."/>
+        <text name="fo_rep_profitNoteEstimate" text="Fortjeneste per ha er et anslag: høstingen til dagens beste pris minus såfrø, to gjødselsoverkjøringer, én overkjøring med ugressmiddel og kalk hvert tredje år til spillets priser. Drivstoff, lønn og maskiner er ikke medregnet."/>
+        <text name="fo_rep_quietText" text="Ingenting registrert for i går ennå. I flerspiller kan serverens registreringer fortsatt være på vei."/>
+        <text name="fo_rep_rankingStatus" text="Fortjeneste per ha er et anslag  ·  avlingstrend: siste høsting mot de tidligere"/>
+        <text name="fo_rep_remLate" text="%d dager forsinket"/>
+        <text name="fo_rep_remToday" text="forfaller i dag"/>
+        <text name="fo_rep_repaintText" text="%s ble lakkert"/>
+        <text name="fo_rep_repairText" text="%s ble reparert"/>
+        <text name="fo_rep_repairs" text="Reparasjoner"/>
+        <text name="fo_rep_repairsValue" text="%d  ·  %s"/>
+        <text name="fo_rep_result" text="Resultat"/>
+        <text name="fo_rep_reviewNone" text="Ingenting registrert for dette året ennå."/>
+        <text name="fo_rep_reviewStatus" text="Årsoversikt fra serverens registreringer  ·  Extra 2 velger året"/>
+        <text name="fo_rep_reviewStatusRunning" text="Dette året pågår fortsatt: det sammenligner månedene så langt med hele året før"/>
+        <text name="fo_rep_rsnBalance" text="Saldo"/>
+        <text name="fo_rep_rsnBuffer" text="Kontantbuffer"/>
+        <text name="fo_rep_rsnCostsForecast" text="Driftskostnader (prognose)"/>
+        <text name="fo_rep_rsnCostsLog" text="Driftskostnader (siste måneder)"/>
+        <text name="fo_rep_rsnCount" text="%s (%d)"/>
+        <text name="fo_rep_rsnDamage" text="skade %s"/>
+        <text name="fo_rep_rsnDamaged" text="Skadet mer enn 10 %"/>
+        <text name="fo_rep_rsnFieldsOk" text="Ingen jorder har arbeid som haster"/>
+        <text name="fo_rep_rsnFood" text="fôr for %s dager"/>
+        <text name="fo_rep_rsnFreeArea" text="Areal uten arbeid som haster"/>
+        <text name="fo_rep_rsnFuel" text="drivstoff %s"/>
+        <text name="fo_rep_rsnFull" text="%s full"/>
+        <text name="fo_rep_rsnLowFuel" text="Drivstoff under 20 %"/>
+        <text name="fo_rep_rsnLowest" text="Laveste saldo framover (%s)"/>
+        <text name="fo_rep_rsnMachines" text="Maskiner medregnet"/>
+        <text name="fo_rep_rsnMonths" text="%s måneder med kostnader"/>
+        <text name="fo_rep_rsnNoFood" text="ikke noe fôr"/>
+        <text name="fo_rep_rsnNoTrend" text="Ingen avsluttede måneder registrert ennå"/>
+        <text name="fo_rep_rsnNoWater" text="ikke noe vann"/>
+        <text name="fo_rep_rsnOk" text="alt i orden"/>
+        <text name="fo_rep_rsnOut" text="tomt på lager"/>
+        <text name="fo_rep_rsnProd" text="produktivitet %s"/>
+        <text name="fo_rep_rsnStorageOk" text="Ingenting tar snart slutt, ingen siloer er fulle"/>
+        <text name="fo_rep_rsnTrend" text="Resultat per måned (siste %d)"/>
+        <text name="fo_rep_rsnWater" text="vann for %s dager"/>
+        <text name="fo_rep_sameMonths" text="%s fram til denne måneden"/>
+        <text name="fo_rep_scoreValue" text="%d / 100"/>
+        <text name="fo_rep_secToday" text="I dag"/>
+        <text name="fo_rep_secYesterday" text="I går"/>
+        <text name="fo_rep_sec_animals" text="Dyr"/>
+        <text name="fo_rep_sec_contracts" text="Kontrakter"/>
+        <text name="fo_rep_sec_harvest" text="Høsting"/>
+        <text name="fo_rep_sec_machines" text="Maskiner"/>
+        <text name="fo_rep_sec_money" text="Penger"/>
+        <text name="fo_rep_sec_production" text="Produksjon"/>
+        <text name="fo_rep_sendsAt" text="Sendes kl."/>
+        <text name="fo_rep_showList" text="Tilbake til listen"/>
+        <text name="fo_rep_showParts" text="Vis delene"/>
+        <text name="fo_rep_showTrend" text="Vis trenden"/>
+        <text name="fo_rep_stockText" text="%s tar snart slutt"/>
+        <text name="fo_rep_tipBuffer" text="Bygg en kontantbuffer på 3 måneder med kostnader (%s til)"/>
+        <text name="fo_rep_tipDip" text="Planlegg for %s: saldoen i prognosen går under null"/>
+        <text name="fo_rep_tipEmpty" text="Fyll på %s: lageret er tomt"/>
+        <text name="fo_rep_tipField" text="%s på %s"/>
+        <text name="fo_rep_tipFieldMore" text="%s på %s (og %d til)"/>
+        <text name="fo_rep_tipFood" text="Fyll på fôr i %s"/>
+        <text name="fo_rep_tipFull" text="Selg eller flytt varer ut av %s"/>
+        <text name="fo_rep_tipNote" text="Poengene er hvor mye gårdens helsescore stiger når dette er gjort: et anslag ut fra dagens tall."/>
+        <text name="fo_rep_tipPoints" text="Øker scoren med"/>
+        <text name="fo_rep_tipProd" text="Øk produktiviteten i %s"/>
+        <text name="fo_rep_tipRefuel" text="Fyll drivstoff på %s"/>
+        <text name="fo_rep_tipRepair" text="Reparer %s"/>
+        <text name="fo_rep_tipStock" text="Fyll på %s"/>
+        <text name="fo_rep_tipSub" text="Tips for %s"/>
+        <text name="fo_rep_tipTrend" text="Kutt kostnader eller selg mer: de siste månedene gikk med tap"/>
+        <text name="fo_rep_tipWater" text="Fyll på vann i %s"/>
+        <text name="fo_rep_tipWhere" text="Hvor"/>
+        <text name="fo_rep_today" text="I dag"/>
+        <text name="fo_rep_topicAnimals" text="Dyr"/>
+        <text name="fo_rep_topicContract" text="Kontrakt"/>
+        <text name="fo_rep_topicFieldWork" text="Markarbeid"/>
+        <text name="fo_rep_topicHarvest" text="Høsting"/>
+        <text name="fo_rep_topicJob" text="Jordejobb"/>
+        <text name="fo_rep_topicMachines" text="Maskiner"/>
+        <text name="fo_rep_topicMoney" text="Penger"/>
+        <text name="fo_rep_topicPrice" text="Prisvarsel"/>
+        <text name="fo_rep_topicProduction" text="Produksjon"/>
+        <text name="fo_rep_topicReminder" text="Påminnelse"/>
+        <text name="fo_rep_topicStock" text="Lager"/>
+        <text name="fo_rep_topicWeather" text="Vær"/>
+        <text name="fo_rep_topicYesterday" text="I går"/>
+        <text name="fo_rep_trendLegend" text="Én stolpe per spilldag"/>
+        <text name="fo_rep_trendTitle" text="Gårdshelse per dag"/>
+        <text name="fo_rep_valueHa" text="Høsteverdi per ha"/>
+        <text name="fo_rep_viewButton" text="Visning: %s"/>
+        <text name="fo_rep_view_parts" text="deler og tips"/>
+        <text name="fo_rep_view_trend" text="trend"/>
+        <text name="fo_rep_vsBase" text="Mot grunnavlingen"/>
+        <text name="fo_rep_win_harvestAll" text="høsting hele dagen"/>
+        <text name="fo_rep_win_harvestNone" text="ingen høsting nå"/>
+        <text name="fo_rep_win_harvestUntil" text="høsting til %s"/>
+        <text name="fo_rep_win_sprayAll" text="sprøyting hele dagen"/>
+        <text name="fo_rep_win_sprayNone" text="ingen sprøyting nå"/>
+        <text name="fo_rep_win_sprayUntil" text="sprøyting til %s"/>
+        <text name="fo_rep_workBaled" text="Presset eller plukket opp"/>
+        <text name="fo_rep_worstField" text="Dårligste jorde (avling mot grunn)"/>
+        <text name="fo_rep_worstMonth" text="Dårligste måned"/>
+        <text name="fo_rep_wxDry" text="tørt hele dagen"/>
+        <text name="fo_rep_wxHarvest" text="Høsting"/>
+        <text name="fo_rep_wxNext" text="Neste 24 timer"/>
+        <text name="fo_rep_wxNow" text="Nå"/>
+        <text name="fo_rep_wxRainFrom" text="regn fra %s"/>
+        <text name="fo_rep_wxSnowFrom" text="snø fra %s"/>
+        <text name="fo_rep_wxSpray" text="Sprøyting"/>
+        <text name="fo_rep_wxStormFrom" text="storm fra %s"/>
+        <text name="fo_rep_wxUnknown" text="været er ukjent"/>
+        <text name="fo_rep_wxWetNow" text="vått nå"/>
+        <text name="fo_rep_wx_cloudy" text="Skyet"/>
+        <text name="fo_rep_wx_fog" text="Tåke"/>
+        <text name="fo_rep_wx_rain" text="Regn"/>
+        <text name="fo_rep_wx_snow" text="Snø"/>
+        <text name="fo_rep_wx_storm" text="Storm"/>
+        <text name="fo_rep_wx_sun" text="Sol"/>
+        <text name="fo_rep_wx_unknown" text="Ukjent"/>
+        <text name="fo_rep_yearBefore" text="Året før"/>
+        <text name="fo_rep_yearButton" text="År: %d"/>
+        <text name="fo_rep_yieldPerHa" text="Avling per ha"/>
+        <text name="fo_rep_yieldTrend" text="Avlingstrend (siste mot tidligere)"/>
         <text name="fo_rot_afterCatch" text="Etter en fangvekst: god jord"/>
         <text name="fo_rot_afterGrass" text="Etter gress: en rik start"/>
         <text name="fo_rot_afterLegume" text="Etter en belgvekst: jorda har fått nitrogen"/>
@@ -2929,6 +3505,14 @@
         <text name="fo_set_accent" text="Aksentfarge"/>
         <text name="fo_set_accent_desc" text="Fremhevingsfargen på knapper, stolper og merker; Fra temaet beholder temaets egen."/>
         <text name="fo_set_active" text="Aktiv"/>
+        <text name="fo_set_advCountWage" text="Medregn medhjelperlønn"/>
+        <text name="fo_set_advCountWage_desc" text="Legger medhjelperens lønn for arbeidstimene til avlingskostnadene. Slå det på når medhjelpere gjør markarbeidet ditt."/>
+        <text name="fo_set_advFuelPerHour" text="Drivstoff per arbeidstime"/>
+        <text name="fo_set_advFuelPerHour_desc" text="Liter diesel per arbeidstime i avlingskostnadene. Fra maskinene: hver jobb bruker det FarmOps vet om maskinene som ville gjort den (målt eller anslått), ellers et anslag."/>
+        <text name="fo_set_advLoanSafety" text="Sikkerhetsmargin for lån"/>
+        <text name="fo_set_advLoanSafety_desc" text="Hvor mange måneder med driftskostnader for gården som skal bli stående i banken når Lån-fanen foreslår en nedbetaling."/>
+        <text name="fo_set_advPriceBasis" text="Prisgrunnlag"/>
+        <text name="fo_set_advPriceBasis_desc" text="Hvilken pris avlingsmarginene tar utgangspunkt i: den beste prisen nå, snittet av prisene denne PC-en har registrert, eller den beste måneden framover etter spillets sesongpriser. Extra 2 i Avlingsmarginer bytter den midlertidig."/>
         <text name="fo_set_calRainAlert" text="Varsle om regn ved høsting"/>
         <text name="fo_set_calRainAlert_desc" text="En advarsel når prognosen har regn innen 6 timer mens jorder er klare til høsting."/>
         <text name="fo_set_calSprayWind" text="Maks vind for sprøyting"/>
@@ -3197,6 +3781,8 @@
         <text name="fo_set_notify" text="Popup-varsler"/>
         <text name="fo_set_notifyAnimals" text="Dyr"/>
         <text name="fo_set_notifyAnimals_desc" text="Popup-varsler om dyrene dine og fjøsene deres."/>
+        <text name="fo_set_notifyBriefing" text="Morgenbriefing"/>
+        <text name="fo_set_notifyBriefing_desc" text="Hver spillmorgen oppsummerer ett varsel i går og i dag: penger, jordejobber og været. Rapporter &gt; Briefing tar vare på briefingen uansett."/>
         <text name="fo_set_notifyContracts" text="Kontrakter"/>
         <text name="fo_set_notifyContracts_desc" text="Popup-varsler om kontraktene dine."/>
         <text name="fo_set_notifyEconomy" text="Budsjettvarsler"/>
@@ -3210,6 +3796,8 @@
         <text name="fo_set_notifyMarket" text="Marked"/>
         <text name="fo_set_notifyMarket_desc" text="Popup-varsler om priser og etterspørsel på salgsstedene."/>
         <text name="fo_set_notifyMasterOff" text="Popup-varsler er slått av, så denne bryteren har ingen virkning akkurat nå."/>
+        <text name="fo_set_notifyPriceAlerts" text="Prisvarsler"/>
+        <text name="fo_set_notifyPriceAlerts_desc" text="Et popup-varsel når et av gårdens prisvarsler når målet sitt, høyst én gang om dagen per varsel."/>
         <text name="fo_set_notifyProduction" text="Produksjon"/>
         <text name="fo_set_notifyProduction_desc" text="Popup-varsler om produksjonsstedene dine."/>
         <text name="fo_set_notifyReminders" text="Påminnelser"/>
@@ -3231,6 +3819,8 @@
         <text name="fo_set_refresh_desc" text="Hvor ofte en åpen fane leser spillet på nytt; lengre tid er lettere for trege PC-er."/>
         <text name="fo_set_rememberTab" text="Husk siste fane"/>
         <text name="fo_set_rememberTab_desc" text="Åpner vinduet der du forlot det; når av, starter det alltid på Hjem."/>
+        <text name="fo_set_repBriefingHour" text="Tidspunkt for briefing"/>
+        <text name="fo_set_repBriefingHour_desc" text="Spilltimen da morgenbriefingen sendes ut. Blir du med senere, kommer den når du blir med."/>
         <text name="fo_set_reset" text="Tilbake til standard"/>
         <text name="fo_set_selected" text="valgt"/>
         <text name="fo_set_serviceAnywhere" text="Reparer hvor som helst"/>
@@ -3514,6 +4104,11 @@
         <text name="fo_store_viewTable" text="Vis som tabell"/>
         <text name="fo_store_where" text="Hvor"/>
         <text name="fo_store_wrapped" text="Pakket"/>
+        <text name="fo_tab_advisor_alerts" text="Prisvarsler"/>
+        <text name="fo_tab_advisor_land" text="Eiendomskjøp"/>
+        <text name="fo_tab_advisor_loan" text="Lån"/>
+        <text name="fo_tab_advisor_margins" text="Avlingsmarginer"/>
+        <text name="fo_tab_advisor_overview" text="Oversikt"/>
         <text name="fo_tab_animals_barns" text="Bygninger"/>
         <text name="fo_tab_animals_breeding" text="Avl"/>
         <text name="fo_tab_animals_feed" text="Fôr"/>
@@ -3597,6 +4192,11 @@
         <text name="fo_tab_production_profit" text="Fortjeneste"/>
         <text name="fo_tab_production_recipes" text="Oppskrifter"/>
         <text name="fo_tab_production_stock" text="Lager"/>
+        <text name="fo_tab_reports_briefing" text="Briefing"/>
+        <text name="fo_tab_reports_fieldmap" text="Jordekart"/>
+        <text name="fo_tab_reports_health" text="Gårdshelse"/>
+        <text name="fo_tab_reports_ranking" text="Jorderangliste"/>
+        <text name="fo_tab_reports_review" text="Årsoversikt"/>
         <text name="fo_tab_settings_data" text="Data"/>
         <text name="fo_tab_settings_game" text="Spill"/>
         <text name="fo_tab_settings_hud" text="HUD"/>

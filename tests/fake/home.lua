@@ -29,7 +29,7 @@ if env.getDayAndDayTime == nil then
         while dayTime >= 86400000 do
             dayTime, day = dayTime - 86400000, day + 1
         end
-        return dayTime, day
+        return day, dayTime  -- day first, as the game (AbstractMission.lua:774)
     end
 end
 
@@ -53,7 +53,7 @@ end
 local weather = env.weather
 if weather.getNextWeatherType == nil then
     function weather:getCurrentWeatherType() return W.SUN end
-    function weather:getNextWeatherType(dayTime, day) return typeAt(hoursAhead(dayTime, day)) end
+    function weather:getNextWeatherType(day, dayTime) return typeAt(hoursAhead(dayTime, day)) end
     function weather:getCurrentMinMaxTemperatures() return 11, 22 end
     function weather:getRainFallScale() return 0 end
     function weather:getTimeSinceLastRain() return 300 end

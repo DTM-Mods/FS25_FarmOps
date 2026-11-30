@@ -283,7 +283,18 @@ local function buildPrices(ctx)
         rows = rows,
         sort = {key = "good"},
         empty = total == 0 and T("mkt_noStations") or T("mkt_noMatch"),
-        detail = function(row) return goodDetail(goods[row.key], stock) end,
+        detail = function(row)
+            local detail = goodDetail(goods[row.key], stock)
+            -- Advisor: a price alert for this good (Advisor > Price alerts with the good picked); 3 actions at most
+            local name = F.getFillTypeName(row.key)
+            if detail ~= nil and name ~= nil and FOAdvisor ~= nil and F.getModule("advisor") ~= nil then
+                table.insert(detail.actions, 2, {text = T("adv_priceAlert"), run = function(_, c) c.open("advisor", "alerts", "good_" .. name) end})
+                while #detail.actions > 3 do
+                    table.remove(detail.actions)
+                end
+            end
+            return detail
+        end,
         tabAction = {text = T("ui_filter", T("mkt_filter_" .. filter)), run = function(c)
             c.state.filter = (c.state.filter or 1) % #PRICE_FILTERS + 1
             return true

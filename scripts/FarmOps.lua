@@ -21,7 +21,7 @@
 FarmOps = {}
 FarmOps.MOD_NAME = g_currentModName
 FarmOps.MOD_DIR = g_currentModDirectory
-FarmOps.VERSION = "1.2.0.0"
+FarmOps.VERSION = "1.3.0.0"
 FarmOps.TEXT_PREFIX = "fo_"
 FarmOps.modules = {}
 FarmOps.moduleById = {}
@@ -497,11 +497,11 @@ end
 
 -- the side menu order; every views/FOView<Name>.lua registers one of these ids
 FarmOps.MODULE_ORDER = {"home", "map", "calendar", "fields", "work", "plan", "animals", "production", "storage",
-                           "machines", "contracts", "economy", "market", "multiplayer", "settings"}
+                           "machines", "contracts", "economy", "market", "advisor", "reports", "multiplayer", "settings"}
 FarmOps.MODULE_ICON = {home = "home", map = "map", calendar = "calendar", fields = "field", work = "work",
                           plan = "plan", animals = "animal", production = "factory", storage = "silo",
                           machines = "tractor", contracts = "contract", economy = "coins", market = "market",
-                          multiplayer = "people", settings = "gear"}
+                          advisor = "advisor", reports = "report", multiplayer = "people", settings = "gear"}
 
 -- a tab added to another module from a different file (the module may register later): tab = {id, build},
 -- after = the tab id to put it behind (nil = at the end). Its title is the text "tab_<module>_<tab>".

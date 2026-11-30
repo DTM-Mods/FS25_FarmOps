@@ -13,6 +13,7 @@ What is checked:
   - HUD, alerts, notifications, history, settings and the shared farm data (incl. the network events) work
   - every text key the scripts ask for exists (also the ones built at run time)
 """
+import importlib.util
 import json
 import pathlib
 import re
@@ -107,9 +108,20 @@ def px_box(e):
     return [x, -y, w, h]
 
 
+# a text's alignment from its profile (tools/make_gui.py STYLES), as the game sets TextElement.textAlignment
+_gui_spec = importlib.util.spec_from_file_location("make_gui_for_tests", ROOT / "tools" / "make_gui.py")
+_gui = importlib.util.module_from_spec(_gui_spec)
+_gui_spec.loader.exec_module(_gui)
+
+
+def text_align(e):
+    style = _gui.STYLES.get((e.get("profile") or "").replace("foT_", ""))
+    return {"left": 0, "center": 1, "right": 2}.get(style[2], 0) if e.tag == "Text" and style else None
+
+
 def to_tree(e):
     return {"kind": e.tag, "id": e.get("id"), "name": e.get("name"), "profile": e.get("profile"),
-            "text": e.get("text"), "px": px_box(e), "children": [to_tree(c) for c in e]}
+            "text": e.get("text"), "px": px_box(e), "align": text_align(e), "children": [to_tree(c) for c in e]}
 
 
 lua = lua51.LuaRuntime(unpack_returned_tuples=True)
@@ -156,7 +168,7 @@ lua.execute("""
 # ---------------------------------------------------------------------------------------------------------------------
 
 EXPECTED = ["home", "map", "calendar", "fields", "work", "plan", "animals", "production", "storage", "machines",
-            "contracts", "economy", "market", "multiplayer", "settings"]
+            "contracts", "economy", "market", "advisor", "reports", "multiplayer", "settings"]
 mods = lua.eval("FarmOps.modules")
 have = [mods[i + 1].id for i in range(len(mods))]
 for m in EXPECTED:
@@ -418,6 +430,11 @@ at_ws = lua.eval("""(function()
     return tostring(a) .. "," .. tostring(b) .. "," .. tostring(c)
 end)()""")
 check(at_ws == "true,false,true", "repair only at a workshop unless allowed anywhere", at_ws)
+
+# more checks of single modules: tests/checks/<module>.py, run here with this file's globals (lua, check, inspect,
+# lua_table, g, ROOT, ...); one file per module so module authors don't edit this file at the same time
+for path in sorted((ROOT / "tests" / "checks").glob("*.py")):
+    exec(compile(path.read_text(encoding="utf-8"), str(path), "exec"), globals())
 
 lua.execute("FOMain:consoleInfo()")
 lua.execute("for _, l in ipairs(modListeners) do l:deleteMap() end")

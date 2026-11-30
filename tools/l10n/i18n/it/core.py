@@ -61,6 +61,8 @@ TEXTS = {
     "module_contracts": ("Contratti", "Contracts"),
     "module_economy": ("Economia", "Economy"),
     "module_market": ("Mercato", "Market"),
+    "module_advisor": ("Consulente", "Advisor"),
+    "module_reports": ("Rapporti", "Reports"),
     "module_multiplayer": ("Multigiocatore", "Multiplayer"),
     "module_settings": ("Impostazioni", "Settings"),
     "tab_home_overview": ("Panoramica", "Overview"),

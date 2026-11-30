@@ -61,6 +61,8 @@ TEXTS = {
     "module_contracts": ("合約", "Contracts"),
     "module_economy": ("經濟", "Economy"),
     "module_market": ("市場", "Market"),
+    "module_advisor": ("顧問", "Advisor"),
+    "module_reports": ("報告", "Reports"),
     "module_multiplayer": ("多人遊戲", "Multiplayer"),
     "module_settings": ("設定", "Settings"),
     "tab_home_overview": ("總覽", "Overview"),

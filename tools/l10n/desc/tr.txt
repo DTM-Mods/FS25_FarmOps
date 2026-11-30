@@ -16,20 +16,19 @@ Modüller:
 - Sözleşmeler: saatlik kâra göre sıralanmış mevcut sözleşmeler, net sonuçlarıyla süren ve biten sözleşmeler, sözleşme panosu
 - Ekonomi: nakit akışı tahminiyle bakiye, gelir ve giderler, ay ay geçmiş, bölüm başına kârlılık, bütçeler, kredi, çiftlik değeri
 - Piyasa: en iyi fiyatlar ve nerede satılacağı, bir satış danışmanı (nerede ve ne zaman), stoğunuzun değeri, fiyat geçmişi ve karşılaştırma, özel talepler
+- Danışman: her ekinin hektar başına marjı (ekin önerilerini besler), amorti süresine göre sıralanmış satılık araziler, kredi önerisi, hedef fiyatınızda fiyat alarmları
+- Raporlar: her oyun günü bir sabah özeti, geçen yılla karşılaştırmalı yıl özeti, ipuçlarıyla bir çiftlik sağlığı puanı, verim, kâr veya boş günlere göre bir tarla haritası, bir tarla sıralaması
 - Çok oyunculu: oyuncular, çiftlikler, paylaşılan bir görev panosu, etkinlik, roller ve izinler, yöneticiler için sunucu özeti
 - Ayarlar: on tema ve vurgu renkleri, HUD, bildirimler, menü, dil, kayıtlı oyunun oyun ayarları, etkin modlar, her modülün ayarları
 
 HUD: bakiye, en acil uyarı, üzerinde durduğunuz tarla, makinenizin ne yaptığı ve iş gerektiren en yakın tarla.
 Precision Farming: DLC etkin olduğunda toprak türü, pH ve azot tarla listesinde, tarla ayrıntılarında, haritada ve HUD'da görünür.
-Çok oyunculu: desteklenir. Ekin planı, görev panosu, harita işaretleri, uygulama planı, hatırlatıcılar, hedefler, bütçeler ve tarla alanları çiftliğe aittir ve sunucu tarafından kaydedilir; bunları yalnızca çiftliğin kendi oyuncuları (veya bir yönetici) değiştirebilir. Sunucu ayrıca çiftliğin para, hasat, makine ve stok günlüklerini tutar, böylece çiftliğin her oyuncusu aynı geçmişi görür.
+Çok oyunculu: desteklenir. Ekin planı, görev panosu, harita işaretleri, uygulama planı, hatırlatıcılar, hedefler, bütçeler, fiyat alarmları ve tarla alanları çiftliğe aittir ve sunucu tarafından kaydedilir; bunları yalnızca çiftliğin kendi oyuncuları (veya bir yönetici) değiştirebilir. Sunucu ayrıca çiftliğin para, hasat, makine ve stok günlüklerini tutar, böylece çiftliğin her oyuncusu aynı geçmişi görür.
+
+Changelog 1.3.0.0:
+- Yeni Danışman modülü: hektar başına ekin marjları, amorti süresine göre sıralanmış arazi fırsatları, kredi önerisi, fiyat alarmları
+- Yeni Raporlar modülü: sabah özeti, yıl özeti, ipuçlarıyla çiftlik sağlığı puanı, tarla haritası, tarla sıralaması
+- Ekin önerileri hektar başına marja göre sıralanır; Ana sayfa çiftlik sağlığını gösterir; özet kutucukları kendi sekmelerini açabilir
 
 Changelog 1.2.0.0:
 - 25 yeni dil, toplam 27 (yeni çeviriler: düzeltmelerinizi GitHub'da bekliyoruz)
-
-Changelog 1.1.0.0:
-- 39 yeni sekme, toplam 105: Ana sayfa istatistikleri, hedefler ve arama; Harita nesneleri ve tarla alanları; Takvim yılı, hatırlatıcılar ve hava durumu; tarla hasat analizi; uygulama planı, yapılan işler, kurallar ve girdiler; ekin planı takvimi, nedenler ve ayarlar; hayvan verimliliği, geçmişi ve yem planlayıcı; üretim zincirleri ve analiz; depolama tankları, geçmiş ve tahmin; makine uygunluğu, konumu ve geçmişi; saatlik kâra göre sözleşmeler ve sözleşme panosu; ekonomi geçmişi, kârlılık ve bütçeler; satış danışmanı ve fiyat karşılaştırması; çok oyunculu roller ve yönetici; oyun, entegrasyonlar ve modül ayarları
-- Tarla alanları: tarlaları birleştirin, alanları çıkarın, kendi tarlalarınızı çizin, haritada notlar ve etiketler
-- Sunucu günlükleri: para, hasatlar, makineler, hayvanlar, üretimler ve stok tüm çiftlik için sunucu tarafından kaydedilir
-- Harita: gösterge ayrıca katmanları açıp kapatır ve tarlaları filtreler; Precision Farming katmanları ve toprak numunesi alma; ölçüm aracı
-- HUD: makinenizin ne yaptığı ve en yakın tarla işi
-- FarmOps'un kendi dil ayarı

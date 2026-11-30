@@ -12,6 +12,258 @@
         <text name="fo_accent_violet" text="Tím"/>
         <text name="fo_act_harvested" text="%s: đã thu hoạch %s"/>
         <text name="fo_act_sown" text="%s: đã gieo %s"/>
+        <text name="fo_adv_above" text="bằng hoặc cao hơn"/>
+        <text name="fo_adv_addAbove" text="Báo khi giá lên tới"/>
+        <text name="fo_adv_addAlert" text="Thêm cảnh báo"/>
+        <text name="fo_adv_addBelow" text="Báo khi giá xuống tới"/>
+        <text name="fo_adv_addRefused" text="Không thể thêm cảnh báo (đã đầy, hoặc không phải trang trại của bạn)."/>
+        <text name="fo_adv_added" text="Đã thêm cảnh báo giá cho %s"/>
+        <text name="fo_adv_adviceBorrow" text="Vay %s: dự báo 12 tháng xuống dưới khoản dự phòng %s của bạn."/>
+        <text name="fo_adv_adviceKeep" text="Tạm giữ khoản vay: dự báo cần số tiền này để luôn trên khoản dự phòng %s của bạn."/>
+        <text name="fo_adv_adviceNone" text="Bạn không có khoản vay, và dự báo luôn trên khoản dự phòng."/>
+        <text name="fo_adv_adviceRepay" text="Trả %s: dự báo không bao giờ cần số tiền đó và vẫn giữ %s làm khoản dự phòng."/>
+        <text name="fo_adv_adviceTight" text="Dự báo 12 tháng xuống dưới khoản dự phòng %s của bạn, và game không cho vay thêm: hãy giảm chi phí hoặc bán hàng tồn kịp thời."/>
+        <text name="fo_adv_alertNote" text="Trang trại chia sẻ các cảnh báo giá: mọi người chơi của trang trại đều thấy và có thể thay đổi chúng. Giá tính mỗi 1000 l, tại điểm bán tốt nhất."/>
+        <text name="fo_adv_alertReached" text="Cảnh báo giá: %s"/>
+        <text name="fo_adv_alertReachedAbove" text="%s mỗi 1000 l tại %s: bằng hoặc cao hơn mục tiêu %s của bạn."/>
+        <text name="fo_adv_alertReachedBelow" text="%s mỗi 1000 l tại %s: bằng hoặc thấp hơn mục tiêu %s của bạn."/>
+        <text name="fo_adv_alertSubAbove" text="từ %s trở lên"/>
+        <text name="fo_adv_alertSubBelow" text="từ %s trở xuống"/>
+        <text name="fo_adv_alertsForGood" text="Cảnh báo của hàng này"/>
+        <text name="fo_adv_alertsHelp" text="Chưa có cảnh báo giá nào. Extra 2 thêm một cảnh báo: chọn một hàng và đặt giá mục tiêu. Bạn nhận được thông báo khi giá đạt đến đó, tối đa một lần mỗi ngày."/>
+        <text name="fo_adv_askTarget" text="Mục tiêu mới mỗi 1000 l cho %s"/>
+        <text name="fo_adv_askTargetAbove" text="Báo khi %s đạt giá này mỗi 1000 l hoặc cao hơn"/>
+        <text name="fo_adv_askTargetBelow" text="Báo khi %s giảm xuống giá này mỗi 1000 l hoặc thấp hơn"/>
+        <text name="fo_adv_backToAlerts" text="Về danh sách cảnh báo"/>
+        <text name="fo_adv_badAmount" text="Đó không phải là một mức giá. Hãy nhập một số, ví dụ 450."/>
+        <text name="fo_adv_basisAverageN" text="trung bình %d ngày"/>
+        <text name="fo_adv_basisButton" text="Giá: %s"/>
+        <text name="fo_adv_basisFallback" text="không có dữ liệu cho cơ sở đã chọn"/>
+        <text name="fo_adv_basisSeasonMonth" text="tháng tốt nhất: %s"/>
+        <text name="fo_adv_basis_average" text="Trung bình đã ghi"/>
+        <text name="fo_adv_basis_best" text="Giá tốt nhất hiện tại"/>
+        <text name="fo_adv_basis_season" text="Tháng tốt nhất"/>
+        <text name="fo_adv_below" text="bằng hoặc thấp hơn"/>
+        <text name="fo_adv_bestNow" text="Giá tốt nhất hiện tại"/>
+        <text name="fo_adv_borrowNotPays" text="Vay thêm không có lợi: cơ hội tốt nhất của bạn sinh lời %s, khoản vay tốn %s mỗi năm."/>
+        <text name="fo_adv_borrowNotPaysShort" text="vay thêm không có lợi"/>
+        <text name="fo_adv_borrowPays" text="Vay thêm có thể có lợi: cơ hội tốt nhất của bạn sinh lời %s, khoản vay tốn %s mỗi năm."/>
+        <text name="fo_adv_borrowPaysShort" text="vay thêm có thể có lợi"/>
+        <text name="fo_adv_borrowUnknown" text="Vay có lợi hay không sẽ hiện khi FarmOps biết lãi gộp của một cây hoặc một cơ hội mua đất."/>
+        <text name="fo_adv_borrowUnknownShort" text="chưa có cơ hội để so sánh"/>
+        <text name="fo_adv_bufferNote" text="%s × chi phí vận hành %s mỗi tháng"/>
+        <text name="fo_adv_buyLand" text="Mua (Ruộng)"/>
+        <text name="fo_adv_changeTarget" text="Đổi mục tiêu"/>
+        <text name="fo_adv_chartForecast" text="Dự báo số dư"/>
+        <text name="fo_adv_colAlerts" text="Cảnh báo"/>
+        <text name="fo_adv_colArea" text="Diện tích"/>
+        <text name="fo_adv_colBestNow" text="Tốt nhất"/>
+        <text name="fo_adv_colCosts" text="Chi phí/ha"/>
+        <text name="fo_adv_colCrop" text="Cây trồng"/>
+        <text name="fo_adv_colDirection" text="Khi"/>
+        <text name="fo_adv_colDistance" text="Khoảng cách"/>
+        <text name="fo_adv_colFieldArea" text="Ruộng"/>
+        <text name="fo_adv_colGap" text="Chênh lệch"/>
+        <text name="fo_adv_colGood" text="Hàng"/>
+        <text name="fo_adv_colHours" text="h/ha"/>
+        <text name="fo_adv_colItem" text="Mục"/>
+        <text name="fo_adv_colKind" text="Lời khuyên"/>
+        <text name="fo_adv_colLand" text="Khu đất"/>
+        <text name="fo_adv_colLandPrice" text="Giá"/>
+        <text name="fo_adv_colLast" text="Lần cuối"/>
+        <text name="fo_adv_colMargin" text="Lãi gộp/ha"/>
+        <text name="fo_adv_colMarginYear" text="Lãi gộp/năm"/>
+        <text name="fo_adv_colNote" text="Ghi chú"/>
+        <text name="fo_adv_colPayback" text="Hoàn vốn"/>
+        <text name="fo_adv_colPerHa" text="Giá/ha"/>
+        <text name="fo_adv_colPerHour" text="Mỗi giờ"/>
+        <text name="fo_adv_colPotential" text="Tiềm năng"/>
+        <text name="fo_adv_colPrice" text="Giá/1000 l"/>
+        <text name="fo_adv_colRevenue" text="Doanh thu/ha"/>
+        <text name="fo_adv_colState" text="Trạng thái"/>
+        <text name="fo_adv_colTarget" text="Mục tiêu"/>
+        <text name="fo_adv_colValue" text="Giá trị"/>
+        <text name="fo_adv_colWhere" text="Ở đâu"/>
+        <text name="fo_adv_colYield" text="Năng suất"/>
+        <text name="fo_adv_confirmDelete" text="Xóa cảnh báo giá cho %s?"/>
+        <text name="fo_adv_costFert" text="Phân bón"/>
+        <text name="fo_adv_costFuel" text="Nhiên liệu"/>
+        <text name="fo_adv_costHerbicide" text="Thuốc diệt cỏ"/>
+        <text name="fo_adv_costLime" text="Vôi"/>
+        <text name="fo_adv_costSeed" text="Hạt giống"/>
+        <text name="fo_adv_costWage" text="Lương trợ lý"/>
+        <text name="fo_adv_costs" text="Chi phí"/>
+        <text name="fo_adv_cropMargins" text="Lãi gộp cây trồng"/>
+        <text name="fo_adv_daysAgo" text="%d ngày trước"/>
+        <text name="fo_adv_delete" text="Xóa"/>
+        <text name="fo_adv_direction" text="Kích hoạt khi"/>
+        <text name="fo_adv_economyLoan" text="Kinh tế: khoản vay"/>
+        <text name="fo_adv_estimate" text="Ước tính"/>
+        <text name="fo_adv_farmland" text="Khu đất %s"/>
+        <text name="fo_adv_financesPage" text="Tài chính game"/>
+        <text name="fo_adv_fuelAuto" text="Theo máy móc"/>
+        <text name="fo_adv_fuelFrom_fallback" text="mức dùng ước tính"/>
+        <text name="fo_adv_fuelFrom_machine" text="mức dùng của máy"/>
+        <text name="fo_adv_fuelFrom_setting" text="cài đặt của bạn"/>
+        <text name="fo_adv_gap" text="Giá trừ mục tiêu"/>
+        <text name="fo_adv_helpAvailable" text="Game hiện còn cho trang trại bạn vay thêm bao nhiêu."/>
+        <text name="fo_adv_helpBuffer" text="Số bạn có thể trả là số dư dự báo thấp nhất trừ khoản dự phòng (cài đặt của bạn: số tháng chi phí vận hành), làm tròn xuống."/>
+        <text name="fo_adv_helpForecast" text="Dự báo dòng tiền 12 tháng tới trong game (Kinh tế): thu hoạch dự kiến cùng thu nhập và chi phí vận hành của trang trại. Đây là ước tính."/>
+        <text name="fo_adv_helpInterest" text="Tiền lãi của khoản vay theo lãi suất đó (ước tính). Vay và trả được thực hiện trên trang tài chính của game."/>
+        <text name="fo_adv_helpLoan" text="Số trang trại đang nợ: khoản vay của game, hoặc các khoản vay của Enhanced Loan System khi mod này chạy."/>
+        <text name="fo_adv_helpRate" text="Game không cho mod thấy lãi suất, nên FarmOps tính từ tiền lãi game đã tính trong các ngày trọn vẹn gần nhất chia cho khoản vay, quy ra một năm trong game. Khi không có khoản vay, nó giả định một lãi suất."/>
+        <text name="fo_adv_helpReturn" text="Đất: lãi gộp mỗi năm chia cho giá. Cây trồng: lãi gộp mỗi vụ chia cho chi phí. Khi một trong hai cao hơn lãi suất, vay để đầu tư vào đó có thể có lợi."/>
+        <text name="fo_adv_hours" text="Thời gian làm"/>
+        <text name="fo_adv_hoursGuessed" text="một phần ước tính"/>
+        <text name="fo_adv_kindAlert" text="Cảnh báo giá"/>
+        <text name="fo_adv_kindCrop" text="Cây #%d"/>
+        <text name="fo_adv_kindLand" text="Đất"/>
+        <text name="fo_adv_kindLoan" text="Khoản vay"/>
+        <text name="fo_adv_kpiAdvice" text="Lời khuyên vay"/>
+        <text name="fo_adv_kpiAlerts" text="Cảnh báo giá"/>
+        <text name="fo_adv_kpiAlertsMax" text="trên tối đa %d"/>
+        <text name="fo_adv_kpiAvailable" text="Có thể vay"/>
+        <text name="fo_adv_kpiAvailableSub" text="thêm từ game"/>
+        <text name="fo_adv_kpiBalance" text="Số dư"/>
+        <text name="fo_adv_kpiBalanceSub" text="tiền trong tài khoản"/>
+        <text name="fo_adv_kpiBasis" text="Cơ sở giá"/>
+        <text name="fo_adv_kpiBasisSub" text="Extra 2 để đổi"/>
+        <text name="fo_adv_kpiBestDeal" text="Đất đáng mua nhất"/>
+        <text name="fo_adv_kpiBestHour" text="Tốt nhất mỗi giờ"/>
+        <text name="fo_adv_kpiBestMargin" text="Lãi gộp tốt nhất"/>
+        <text name="fo_adv_kpiCheapest" text="Rẻ nhất"/>
+        <text name="fo_adv_kpiCrops" text="Cây trồng"/>
+        <text name="fo_adv_kpiCropsSub" text="%d có năng suất riêng"/>
+        <text name="fo_adv_kpiEstimates" text="mọi số liệu đều là ước tính"/>
+        <text name="fo_adv_kpiForSale" text="Đang bán"/>
+        <text name="fo_adv_kpiForSaleSub" text="khu đất"/>
+        <text name="fo_adv_kpiFuel" text="Nhiên liệu"/>
+        <text name="fo_adv_kpiFuelSub" text="diesel %s mỗi 1000 l"/>
+        <text name="fo_adv_kpiHowPick" text="Cảnh báo mới"/>
+        <text name="fo_adv_kpiHowPickSub" text="rồi đặt mục tiêu"/>
+        <text name="fo_adv_kpiHowPickValue" text="Chọn một hàng"/>
+        <text name="fo_adv_kpiInterestMonth" text="Lãi / tháng"/>
+        <text name="fo_adv_kpiInterestMonthSub" text="%s mỗi ngày"/>
+        <text name="fo_adv_kpiLandCrop" text="Cây được tính"/>
+        <text name="fo_adv_kpiLoan" text="Khoản vay"/>
+        <text name="fo_adv_kpiLoanSub" text="số trang trại đang nợ"/>
+        <text name="fo_adv_kpiNotify" text="Thông báo bật lên"/>
+        <text name="fo_adv_kpiNotifySub" text="Cài đặt &gt; Mô-đun &gt; Tư vấn"/>
+        <text name="fo_adv_kpiPick" text="Hàng hóa"/>
+        <text name="fo_adv_kpiPickSub" text="được điểm bán thu mua"/>
+        <text name="fo_adv_kpiRate" text="Lãi suất"/>
+        <text name="fo_adv_kpiRateSub" text="lãi suất %s mỗi năm"/>
+        <text name="fo_adv_kpiReached" text="Đạt mục tiêu"/>
+        <text name="fo_adv_kpiReachedSub" text="cảnh báo giá đang đạt"/>
+        <text name="fo_adv_landArea" text="Tổng diện tích"/>
+        <text name="fo_adv_landCrop" text="Cây tốt nhất"/>
+        <text name="fo_adv_landDistance" text="Đến ruộng gần nhất của bạn"/>
+        <text name="fo_adv_landFieldArea" text="Diện tích ruộng"/>
+        <text name="fo_adv_landMarginHa" text="Lãi gộp mỗi ha"/>
+        <text name="fo_adv_landMarginYear" text="Lãi gộp mỗi năm"/>
+        <text name="fo_adv_landNoFieldNote" text="Không có ruộng trên khu đất này: hãy mua nó trên bản đồ của game."/>
+        <text name="fo_adv_landNote" text="Ước tính: lãi gộp mỗi ha của cây tốt nhất × diện tích ruộng cho ra lãi gộp mỗi năm; giá chia cho nó cho ra số năm hoàn vốn. Đất không có ruộng không mang lại gì ở đây."/>
+        <text name="fo_adv_landNotePf" text="Tiềm năng năng suất của đất theo Precision Farming điều chỉnh doanh thu."/>
+        <text name="fo_adv_landPayback" text="Hoàn vốn sau"/>
+        <text name="fo_adv_landPerFieldHa" text="Giá mỗi ha ruộng"/>
+        <text name="fo_adv_landPerHa" text="Giá mỗi ha"/>
+        <text name="fo_adv_landPotential" text="Tiềm năng năng suất (PF)"/>
+        <text name="fo_adv_landPrice" text="Giá"/>
+        <text name="fo_adv_landReturn" text="Lợi suất"/>
+        <text name="fo_adv_landSub" text="%s  ·  %s"/>
+        <text name="fo_adv_lastFired" text="Lần đạt gần nhất"/>
+        <text name="fo_adv_leftOut" text="bỏ ra"/>
+        <text name="fo_adv_limeNone" text="không cần"/>
+        <text name="fo_adv_limeShare" text="%s của một lần bón vôi"/>
+        <text name="fo_adv_litersPerHour" text="%s l/h"/>
+        <text name="fo_adv_loanEls" text="Enhanced Loan System"/>
+        <text name="fo_adv_loanOfMax" text="trên tối đa %s"/>
+        <text name="fo_adv_lowestNow" text="hiện tại"/>
+        <text name="fo_adv_makeAbove" text="Báo khi giá lên tới"/>
+        <text name="fo_adv_makeBelow" text="Báo khi giá xuống tới"/>
+        <text name="fo_adv_margin" text="Lãi gộp"/>
+        <text name="fo_adv_marginHour" text="Mỗi giờ làm"/>
+        <text name="fo_adv_marginNote" text="Ước tính cho một vụ và một héc-ta: năng suất dự kiến × giá, trừ hạt giống, phân bón, vôi, thuốc diệt cỏ và nhiên liệu (giờ làm của các máy tốt nhất của bạn × diesel). Không tính chi phí bảo trì máy."/>
+        <text name="fo_adv_marginSub" text="Lãi gộp %s mỗi ha mỗi vụ"/>
+        <text name="fo_adv_monthsN" text="%s × chi phí tháng"/>
+        <text name="fo_adv_never" text="chưa bao giờ"/>
+        <text name="fo_adv_noAlerts" text="Chưa có cảnh báo giá nào: Extra 2 thêm một cảnh báo."/>
+        <text name="fo_adv_noBuyer" text="không ai mua"/>
+        <text name="fo_adv_noCrops" text="Không tìm thấy cây trồng nào trang trại có thể gieo."/>
+        <text name="fo_adv_noField" text="không có ruộng"/>
+        <text name="fo_adv_noGoods" text="Hiện không có điểm bán nào thu mua."/>
+        <text name="fo_adv_noLand" text="Hiện không có khu đất nào đang bán."/>
+        <text name="fo_adv_noLandPayback" text="Không có khu đất có ruộng đang bán"/>
+        <text name="fo_adv_noLandShort" text="Không có khu đất đang bán"/>
+        <text name="fo_adv_noSeed" text="không có: cây tự mọc lại"/>
+        <text name="fo_adv_noneReached" text="Chưa cảnh báo nào đạt mục tiêu (đã đặt %d)"/>
+        <text name="fo_adv_notCounted" text="không tính (cài đặt)"/>
+        <text name="fo_adv_noteCrop" text="%s mỗi giờ làm  ·  %s"/>
+        <text name="fo_adv_noteLoan" text="lãi suất %s  ·  tiền lãi %s mỗi tháng"/>
+        <text name="fo_adv_notePayback" text="hoàn vốn sau %s  ·  %s mỗi năm"/>
+        <text name="fo_adv_openTab" text="Mở %s"/>
+        <text name="fo_adv_orInvest" text="hoặc đầu tư: cơ hội tốt nhất sinh lời cao hơn"/>
+        <text name="fo_adv_overviewNote" text="Lời khuyên trong nháy mắt. Mọi con số là ước tính từ dữ liệu trang trại và giá hôm nay; chọn một dòng và mở tab của nó để xem chi tiết và cách tính."/>
+        <text name="fo_adv_passes" text="số lượt: %s"/>
+        <text name="fo_adv_perDayNote" text="một năm trong game có %d ngày"/>
+        <text name="fo_adv_perHour" text="%s/giờ"/>
+        <text name="fo_adv_perSeason" text="%s mỗi vụ"/>
+        <text name="fo_adv_perYear" text="%s mỗi năm"/>
+        <text name="fo_adv_pickNote" text="Chọn cảnh báo kích hoạt khi giá tăng lên mục tiêu của bạn hay giảm xuống mục tiêu, rồi nhập giá mỗi 1000 l."/>
+        <text name="fo_adv_pickSub" text="Chọn hàng này cho cảnh báo giá"/>
+        <text name="fo_adv_planBasisMargin" text="Các cây trồng được xếp theo lãi gộp mỗi héc-ta (ước tính của Tư vấn: doanh thu trừ hạt giống, phân bón, vôi, thuốc diệt cỏ và nhiên liệu)."/>
+        <text name="fo_adv_planBasisValue" text="Các cây trồng được xếp theo giá trị mỗi héc-ta hôm nay (năng suất dự kiến × giá tốt nhất)."/>
+        <text name="fo_adv_planColMargin" text="Lãi gộp"/>
+        <text name="fo_adv_planColMarginHa" text="Lãi gộp / ha"/>
+        <text name="fo_adv_planCrops" text="Gợi ý cây trồng"/>
+        <text name="fo_adv_planHowMargin" text="Lãi gộp / ha"/>
+        <text name="fo_adv_planHowMarginSub" text="ước tính của Tư vấn, luân canh khi ngang nhau"/>
+        <text name="fo_adv_planRankingSub" text="lãi gộp mỗi ha, luân canh"/>
+        <text name="fo_adv_planStepBetter" text="Theo lãi gộp mỗi héc-ta, %s sẽ tốt hơn (%s mỗi ha)."/>
+        <text name="fo_adv_price" text="Giá"/>
+        <text name="fo_adv_priceAlert" text="Cảnh báo giá"/>
+        <text name="fo_adv_rateAssumed" text="giả định: gần đây không bị tính lãi"/>
+        <text name="fo_adv_rateEls" text="lãi suất các khoản vay của bạn"/>
+        <text name="fo_adv_rateFrom" text="Lãi suất từ"/>
+        <text name="fo_adv_rateMeasured" text="số game đã tính trong %d ngày"/>
+        <text name="fo_adv_reached" text="Đã đạt"/>
+        <text name="fo_adv_recorded" text="Đã ghi (%d ngày)"/>
+        <text name="fo_adv_repayNote" text="làm tròn xuống theo bước %s"/>
+        <text name="fo_adv_revenue" text="Doanh thu"/>
+        <text name="fo_adv_rowAdvice" text="Lời khuyên"/>
+        <text name="fo_adv_rowAvailable" text="Vay được tối đa"/>
+        <text name="fo_adv_rowBalance" text="Số dư hiện tại"/>
+        <text name="fo_adv_rowBuffer" text="Khoản dự phòng"/>
+        <text name="fo_adv_rowCropReturn" text="Lợi suất cây tốt nhất"/>
+        <text name="fo_adv_rowLandReturn" text="Lợi suất đất tốt nhất"/>
+        <text name="fo_adv_rowLoan" text="Khoản vay"/>
+        <text name="fo_adv_rowLowest" text="Số dư thấp nhất (12 tháng)"/>
+        <text name="fo_adv_rowPerDay" text="Tiền lãi mỗi ngày"/>
+        <text name="fo_adv_rowPerMonth" text="Tiền lãi mỗi tháng"/>
+        <text name="fo_adv_rowPerYear" text="Tiền lãi mỗi năm"/>
+        <text name="fo_adv_rowRate" text="Lãi suất"/>
+        <text name="fo_adv_rowRepay" text="Bạn có thể trả"/>
+        <text name="fo_adv_rowShortfall" text="Còn thiếu cho dự phòng"/>
+        <text name="fo_adv_setBy" text="Người đặt"/>
+        <text name="fo_adv_shortBorrow" text="Vay %s"/>
+        <text name="fo_adv_shortKeep" text="Giữ khoản vay"/>
+        <text name="fo_adv_shortNone" text="Không cần vay"/>
+        <text name="fo_adv_shortRepay" text="Trả %s"/>
+        <text name="fo_adv_shortTight" text="Sắp thiếu tiền"/>
+        <text name="fo_adv_shortfallNote" text="dự báo xuống dưới khoản dự phòng của bạn"/>
+        <text name="fo_adv_skippedNote" text="Trang trại của bạn bỏ cây này ra khỏi gợi ý (Kế hoạch trồng &gt; Cài đặt)."/>
+        <text name="fo_adv_target" text="Mục tiêu mỗi 1000 l"/>
+        <text name="fo_adv_toGo" text="còn %s"/>
+        <text name="fo_adv_today" text="hôm nay"/>
+        <text name="fo_adv_whenAbove" text="bằng hoặc cao hơn mục tiêu"/>
+        <text name="fo_adv_whenBelow" text="bằng hoặc thấp hơn mục tiêu"/>
+        <text name="fo_adv_where" text="Ở đâu"/>
+        <text name="fo_adv_years" text="%s năm"/>
+        <text name="fo_adv_yield" text="Năng suất dự kiến"/>
+        <text name="fo_adv_yieldBase" text="năng suất cơ bản"/>
+        <text name="fo_adv_yieldNoteBase" text="Chưa ghi lần thu hoạch nào của cây này, nên dùng năng suất cơ bản của cây."/>
+        <text name="fo_adv_yieldNoteOwn" text="Năng suất là trung bình riêng của bạn từ %d lần thu hoạch đã ghi."/>
+        <text name="fo_adv_yieldOwn" text="riêng %s từ %d lần thu hoạch"/>
         <text name="fo_alert_fieldReady" text="%s đã sẵn sàng thu hoạch"/>
         <text name="fo_alert_fieldReadyText" text="%s trên %s đã có thể thu hoạch."/>
         <text name="fo_alert_fieldWithered" text="%s đã héo"/>
@@ -2284,6 +2536,7 @@
         <text name="fo_mkt_trend" text="Xu hướng, %d ngày"/>
         <text name="fo_mkt_vsBase" text="Giá tốt nhất so với giá cơ bản"/>
         <text name="fo_mkt_where" text="Ở đâu"/>
+        <text name="fo_module_advisor" text="Tư vấn"/>
         <text name="fo_module_animals" text="Vật nuôi"/>
         <text name="fo_module_calendar" text="Lịch"/>
         <text name="fo_module_contracts" text="Hợp đồng"/>
@@ -2296,6 +2549,7 @@
         <text name="fo_module_multiplayer" text="Nhiều người chơi"/>
         <text name="fo_module_plan" text="Kế hoạch trồng"/>
         <text name="fo_module_production" text="Sản xuất"/>
+        <text name="fo_module_reports" text="Báo cáo"/>
         <text name="fo_module_settings" text="Cài đặt"/>
         <text name="fo_module_storage" text="Kho"/>
         <text name="fo_module_work" text="Việc đồng áng"/>
@@ -2911,6 +3165,328 @@
         <text name="fo_prod_value" text="Giá trị"/>
         <text name="fo_prod_viewChart" text="Xem dạng biểu đồ"/>
         <text name="fo_prod_viewTable" text="Xem dạng bảng"/>
+        <text name="fo_rep_agoToday" text="hôm nay"/>
+        <text name="fo_rep_agoYesterday" text="hôm qua"/>
+        <text name="fo_rep_amount" text="Lượng"/>
+        <text name="fo_rep_animalsText" text="Sinh: %d  ·  bán, chết hoặc chuyển đi: %d"/>
+        <text name="fo_rep_area" text="Diện tích"/>
+        <text name="fo_rep_avgProfit" text="Trung bình %d lần thu hoạch"/>
+        <text name="fo_rep_bestCrop" text="Cây tốt nhất ở đây"/>
+        <text name="fo_rep_bestField" text="Ruộng tốt nhất (năng suất so với cơ bản)"/>
+        <text name="fo_rep_bestMonth" text="Tháng tốt nhất"/>
+        <text name="fo_rep_births" text="Sinh nở"/>
+        <text name="fo_rep_briefingNone" text="Không có bản tin cho ngày này: máy này không lưu bản nào và bản ghi của máy chủ không có gì cho ngày đó."/>
+        <text name="fo_rep_briefingStatus" text="Bản tin được gửi lúc %s mỗi ngày trong game (Cài đặt &gt; Mô-đun &gt; Báo cáo)"/>
+        <text name="fo_rep_brokeText" text="%s bị hư hỏng nặng (%s)"/>
+        <text name="fo_rep_byMonth" text="Kết quả theo tháng"/>
+        <text name="fo_rep_chartLegend" text="Cột trái: %s  ·  cột phải: %s"/>
+        <text name="fo_rep_chartProfit" text="Lợi nhuận mỗi ha theo lần thu hoạch"/>
+        <text name="fo_rep_chartSub" text="so với %s"/>
+        <text name="fo_rep_chartTitle" text="Kết quả mỗi tháng, %s"/>
+        <text name="fo_rep_colBest" text="Cây tốt nhất"/>
+        <text name="fo_rep_colChange" text="Thay đổi"/>
+        <text name="fo_rep_colField" text="Ruộng"/>
+        <text name="fo_rep_colItem" text="Mục"/>
+        <text name="fo_rep_colKind" text="Loại"/>
+        <text name="fo_rep_colLast" text="Cây gần nhất"/>
+        <text name="fo_rep_colNote" text="Lý do / ở đâu"/>
+        <text name="fo_rep_colProfit" text="Lợi nhuận/ha (TB)"/>
+        <text name="fo_rep_colRank" text="#"/>
+        <text name="fo_rep_colScore" text="Điểm số"/>
+        <text name="fo_rep_colSeasons" text="Thu hoạch"/>
+        <text name="fo_rep_colSection" text="Phần"/>
+        <text name="fo_rep_colTopic" text="Chủ đề"/>
+        <text name="fo_rep_colTrend" text="Xu hướng năng suất"/>
+        <text name="fo_rep_colValue" text="Giá trị"/>
+        <text name="fo_rep_colWhat" text="Nội dung"/>
+        <text name="fo_rep_colWhen" text="Khi nào"/>
+        <text name="fo_rep_colYearSoFar" text="Năm %d đến nay"/>
+        <text name="fo_rep_contractsPaid" text="Hợp đồng được trả"/>
+        <text name="fo_rep_costBasis" text="Chi phí từ"/>
+        <text name="fo_rep_costsAdvisor" text="Chi phí vật tư (Tư vấn)"/>
+        <text name="fo_rep_costsEstimate" text="Chi phí vật tư (ước tính)"/>
+        <text name="fo_rep_costsFromAdvisor" text="Tư vấn"/>
+        <text name="fo_rep_costsHa" text="Chi phí vật tư mỗi ha"/>
+        <text name="fo_rep_costsOwnEstimate" text="Ước tính"/>
+        <text name="fo_rep_cropArea" text="%s  ·  ruộng: %d"/>
+        <text name="fo_rep_cropProfit" text="%s  ·  %s/ha"/>
+        <text name="fo_rep_day" text="Ngày"/>
+        <text name="fo_rep_dayButton" text="Ngày: %s"/>
+        <text name="fo_rep_daysAgo" text="%d ngày trước"/>
+        <text name="fo_rep_daysValue" text="%s ngày"/>
+        <text name="fo_rep_earnings" text="Thu nhập"/>
+        <text name="fo_rep_expenses" text="Chi phí"/>
+        <text name="fo_rep_fieldSub" text="%s  ·  %s"/>
+        <text name="fo_rep_fieldmapNote" text="Ruộng của bạn được tô màu theo một chỉ số: Extra 2 đổi giữa năng suất, lợi nhuận mỗi ha và số ngày từ việc đồng áng cuối (ngày bỏ không). Nhấp vào một ruộng để xem số liệu của nó."/>
+        <text name="fo_rep_fieldmapStatus" text="Lợi nhuận mỗi ha là ước tính  ·  việc đồng áng cuối từ lịch sử của bạn, kế hoạch và nhật ký thu hoạch"/>
+        <text name="fo_rep_fleetValue" text="Giá trị đội xe"/>
+        <text name="fo_rep_goThere" text="Đến đó"/>
+        <text name="fo_rep_harvestText" text="%s  ·  ruộng: %d  ·  %s"/>
+        <text name="fo_rep_headCount" text="%s con"/>
+        <text name="fo_rep_headEnd" text="Số con cuối năm"/>
+        <text name="fo_rep_headNow" text="Vật nuôi hiện tại"/>
+        <text name="fo_rep_headStart" text="Số con đầu năm"/>
+        <text name="fo_rep_healthHow" text="Điểm là ước tính gồm năm thành phần, mỗi phần từ 0 đến 100: ruộng 30, vật nuôi 20, máy móc 15, kho 15 và tài chính 20. Các phần trang trại bạn không có sẽ bị bỏ qua. Điểm của một mẹo là mức điểm tăng thêm khi việc đó được làm."/>
+        <text name="fo_rep_healthNone" text="Chưa có gì để đánh giá: trang trại của bạn cần ruộng, vật nuôi, máy móc hoặc bản ghi tiền."/>
+        <text name="fo_rep_healthStatus" text="Trọng số điểm: ruộng 30, vật nuôi 20, máy móc 15, kho 15, tài chính 20"/>
+        <text name="fo_rep_highest" text="Cao nhất"/>
+        <text name="fo_rep_hlJob" text="1 việc đồng áng"/>
+        <text name="fo_rep_hlJobs" text="%d việc đồng áng"/>
+        <text name="fo_rep_hlMoney" text="%s hôm qua"/>
+        <text name="fo_rep_hlPrices" text="cảnh báo giá: %d"/>
+        <text name="fo_rep_hlQuiet" text="Một ngày yên ả"/>
+        <text name="fo_rep_hlReminder" text="1 lời nhắc"/>
+        <text name="fo_rep_hlReminders" text="%d lời nhắc"/>
+        <text name="fo_rep_homeHealth" text="Sức khỏe trang trại"/>
+        <text name="fo_rep_homeNoTrend" text="Báo cáo &gt; Sức khỏe trang trại"/>
+        <text name="fo_rep_homeTrend" text="%s trong 7 ngày"/>
+        <text name="fo_rep_homeWarnings" text="%d cảnh báo"/>
+        <text name="fo_rep_hours" text="Giờ hoạt động"/>
+        <text name="fo_rep_how_animals" text="Tính theo chuồng, mỗi chuồng có trọng số như nhau: năng suất chiếm một nửa, thức ăn đủ 7 ngày trở lên chiếm 30 %, nước đủ 3 ngày trở lên chiếm 20 %."/>
+        <text name="fo_rep_how_fields" text="Tỷ lệ diện tích ruộng của bạn không có việc gấp: vôi, phân bón, cỏ dại, cây đã héo, hoặc cây chín trong tháng cuối có thể thu hoạch."/>
+        <text name="fo_rep_how_finances" text="Quỹ dự phòng tiền mặt so với chi phí vận hành sắp tới chiếm 60 % (3 tháng chi phí = đủ điểm, thấp hơn khi dự báo xuống dưới 0), kết quả của 3 tháng đã kết thúc gần nhất chiếm 40 %."/>
+        <text name="fo_rep_how_machines" text="Theo máy: hư hỏng chiếm 70 % (đủ điểm khi hư hỏng đến 10 %, không điểm từ 60 %), nhiên liệu chiếm 30 % (đủ điểm khi bình còn từ 20 %)."/>
+        <text name="fo_rep_how_storage" text="100 trừ điểm phạt: một hàng đã hết (25), sẽ hết trong số ngày cảnh báo hết hàng của Kho (20) hoặc trong một tuần (8), một xi-lô đã đầy (15) hoặc gần đầy (5)."/>
+        <text name="fo_rep_income" text="Thu nhập"/>
+        <text name="fo_rep_investments" text="Đầu tư"/>
+        <text name="fo_rep_jobText" text="%s  ·  %s"/>
+        <text name="fo_rep_jobsNone" text="Hiện không ruộng nào cần làm việc"/>
+        <text name="fo_rep_jobsOne" text="Một ruộng cần làm việc"/>
+        <text name="fo_rep_jobsText" text="%d ruộng cần làm việc"/>
+        <text name="fo_rep_kindPart" text="Thành phần"/>
+        <text name="fo_rep_kindTip" text="Mẹo"/>
+        <text name="fo_rep_kpiAnimals" text="Vật nuôi cuối năm"/>
+        <text name="fo_rep_kpiAnimalsSub" text="+%d sinh  ·  -%d mất"/>
+        <text name="fo_rep_kpiAt" text="gửi lúc %s"/>
+        <text name="fo_rep_kpiAverage" text="Trung bình"/>
+        <text name="fo_rep_kpiAverageSub" text="của %d ruộng có dữ liệu"/>
+        <text name="fo_rep_kpiBestField" text="Ruộng tốt nhất"/>
+        <text name="fo_rep_kpiContracts" text="Hợp đồng được trả"/>
+        <text name="fo_rep_kpiCosts" text="Chi phí từ"/>
+        <text name="fo_rep_kpiCostsSub" text="lợi nhuận là ước tính"/>
+        <text name="fo_rep_kpiCrops" text="cây trồng: %d"/>
+        <text name="fo_rep_kpiDay" text="Bản tin"/>
+        <text name="fo_rep_kpiEarnings" text="thu được %s"/>
+        <text name="fo_rep_kpiFarmAvg" text="Trung bình trang trại"/>
+        <text name="fo_rep_kpiFarmAvgSub" text="lợi nhuận mỗi ha, mọi ruộng"/>
+        <text name="fo_rep_kpiHarvest" text="Thu hoạch"/>
+        <text name="fo_rep_kpiHarvestSub" text="cây trồng: %d  ·  lần thu hoạch: %d"/>
+        <text name="fo_rep_kpiHarvested" text="Đã thu hoạch"/>
+        <text name="fo_rep_kpiHealth" text="Sức khỏe trang trại"/>
+        <text name="fo_rep_kpiHealthSub" text="ước tính từ %d thành phần"/>
+        <text name="fo_rep_kpiInOut" text="vào %s  ·  ra %s"/>
+        <text name="fo_rep_kpiJobs" text="Việc đồng áng"/>
+        <text name="fo_rep_kpiJobsNone" text="mọi ruộng đều ổn"/>
+        <text name="fo_rep_kpiLogsOnly" text="từ bản ghi của máy chủ"/>
+        <text name="fo_rep_kpiMetric" text="Tô màu theo"/>
+        <text name="fo_rep_kpiMetricSub" text="Extra 2 để đổi"/>
+        <text name="fo_rep_kpiNoAnimals" text="chưa ghi vật nuôi nào"/>
+        <text name="fo_rep_kpiNoHarvest" text="hôm qua không thu hoạch"/>
+        <text name="fo_rep_kpiNoMoney" text="không ghi nhận thay đổi tiền nào"/>
+        <text name="fo_rep_kpiNoPrev" text="chưa ghi năm trước"/>
+        <text name="fo_rep_kpiNotKept" text="không lưu trên máy này"/>
+        <text name="fo_rep_kpiNothing" text="chưa ghi gì"/>
+        <text name="fo_rep_kpiPrevYear" text="%s: %s"/>
+        <text name="fo_rep_kpiRecorded" text="Ngày đã ghi"/>
+        <text name="fo_rep_kpiRecordedSub" text="điểm hằng ngày của máy chủ"/>
+        <text name="fo_rep_kpiResult" text="Kết quả %s"/>
+        <text name="fo_rep_kpiSeasons" text="Lần thu hoạch đã ghi"/>
+        <text name="fo_rep_kpiSeasonsSub" text="trên %d trong %d ruộng"/>
+        <text name="fo_rep_kpiSent" text="đã gửi lúc %s"/>
+        <text name="fo_rep_kpiTips" text="Mẹo"/>
+        <text name="fo_rep_kpiTipsSub" text="tối đa +%d điểm"/>
+        <text name="fo_rep_kpiTrend" text="Xu hướng"/>
+        <text name="fo_rep_kpiTrendNone" text="chưa ghi ngày nào"/>
+        <text name="fo_rep_kpiTrendSub" text="từ %s"/>
+        <text name="fo_rep_kpiVsPrev" text="%s so với năm trước"/>
+        <text name="fo_rep_kpiWeakest" text="Phần yếu nhất"/>
+        <text name="fo_rep_kpiWeather" text="Thời tiết"/>
+        <text name="fo_rep_kpiWithData" text="Ruộng có dữ liệu"/>
+        <text name="fo_rep_kpiWithDataSub" text="trong các ruộng của bạn"/>
+        <text name="fo_rep_kpiWorstField" text="Ruộng kém nhất"/>
+        <text name="fo_rep_kpiYesterday" text="Hôm qua"/>
+        <text name="fo_rep_lastHarvest" text="Lần thu hoạch cuối"/>
+        <text name="fo_rep_lastWork" text="Việc đồng áng cuối"/>
+        <text name="fo_rep_lastWorkWhen" text="Khi nào"/>
+        <text name="fo_rep_leftText" text="còn %s"/>
+        <text name="fo_rep_legAbove" text="%s trở lên"/>
+        <text name="fo_rep_legBelow" text="dưới %s"/>
+        <text name="fo_rep_legCount" text="%s  (%d)"/>
+        <text name="fo_rep_legDaysOver" text="hơn %d ngày"/>
+        <text name="fo_rep_legDaysRange" text="%d đến %d ngày"/>
+        <text name="fo_rep_legDaysUpTo" text="tối đa %d ngày"/>
+        <text name="fo_rep_legLoss" text="lỗ"/>
+        <text name="fo_rep_legMoney" text="%s đến %s mỗi ha"/>
+        <text name="fo_rep_legMoneyAbove" text="%s mỗi ha trở lên"/>
+        <text name="fo_rep_legNoHarvest" text="chưa ghi thu hoạch"/>
+        <text name="fo_rep_legNoProfit" text="không ruộng nào có lãi"/>
+        <text name="fo_rep_legNoWork" text="chưa ghi việc nào"/>
+        <text name="fo_rep_legRange" text="%s đến %s"/>
+        <text name="fo_rep_losses" text="Hao hụt"/>
+        <text name="fo_rep_lowest" text="Thấp nhất"/>
+        <text name="fo_rep_made" text="Lượng làm ra"/>
+        <text name="fo_rep_madeValue" text="Giá trị làm ra"/>
+        <text name="fo_rep_metricButton" text="Màu: %s"/>
+        <text name="fo_rep_metric_days" text="Số ngày bỏ không"/>
+        <text name="fo_rep_metric_profit" text="Lợi nhuận mỗi ha"/>
+        <text name="fo_rep_metric_yield" text="Năng suất so với cơ bản"/>
+        <text name="fo_rep_moneyInvest" text="đầu tư %s"/>
+        <text name="fo_rep_moneyText" text="Thu nhập %s  ·  chi phí %s"/>
+        <text name="fo_rep_monthsCounted" text="Số tháng đã ghi"/>
+        <text name="fo_rep_needLastMonth" text="%s (tháng cuối)"/>
+        <text name="fo_rep_needsRepair" text="cần sửa chữa"/>
+        <text name="fo_rep_noCrop" text="không có gì đang lớn"/>
+        <text name="fo_rep_noFields" text="Trang trại của bạn chưa có ruộng nào."/>
+        <text name="fo_rep_noHarvest" text="Chưa ghi lần thu hoạch nào"/>
+        <text name="fo_rep_noRecord" text="Chưa ghi gì"/>
+        <text name="fo_rep_notKeptText" text='Máy này không lưu phần "hôm nay" của ngày này (game không chạy vào giờ gửi bản tin). Phần hôm qua lấy từ bản ghi của máy chủ.'/>
+        <text name="fo_rep_note_animals" text="Từ số đếm vật nuôi hằng ngày của máy chủ. Hao hụt là những con đã bị bán, chết hoặc chuyển đi."/>
+        <text name="fo_rep_note_contracts" text="Thu nhập từ sổ tiền. Hợp đồng được trả đếm số lần chi trả: hai hợp đồng được trả trong cùng một giờ trong game tính là một."/>
+        <text name="fo_rep_note_harvest" text="Từ nhật ký thu hoạch của máy chủ: những gì máy gặt đập liên hợp, xe thu gom cỏ và máy đóng kiện thu về trên ruộng của bạn. Năng suất mỗi ha là số lít chia cho diện tích đã thu hoạch."/>
+        <text name="fo_rep_note_machines" text="Giờ hoạt động và sửa chữa từ nhật ký máy móc của máy chủ. Giá trị đội xe là số tiền đại lý sẽ trả vào cuối năm."/>
+        <text name="fo_rep_note_money" text="Từ sổ tiền mà máy chủ lưu: mọi khoản thu và chi của trang trại bạn, theo tháng trong game. Mua bán máy móc, đất đai và công trình cũng được tính."/>
+        <text name="fo_rep_note_production" text="FarmOps đếm những gì cơ sở sản xuất của bạn làm ra (game không lưu lịch sử), nên các số này là ước tính."/>
+        <text name="fo_rep_notifyText" text="Bản tin buổi sáng của bạn cho %s. Báo cáo &gt; Bản tin có chi tiết."/>
+        <text name="fo_rep_now" text="Hiện tại"/>
+        <text name="fo_rep_ofArea" text="%s trên %s"/>
+        <text name="fo_rep_ofCount" text="%d trên %d"/>
+        <text name="fo_rep_partSub" text="Trọng số %d  ·  chiếm %s số điểm"/>
+        <text name="fo_rep_part_animals" text="Vật nuôi"/>
+        <text name="fo_rep_part_fields" text="Ruộng"/>
+        <text name="fo_rep_part_finances" text="Tài chính"/>
+        <text name="fo_rep_part_machines" text="Máy móc"/>
+        <text name="fo_rep_part_storage" text="Kho"/>
+        <text name="fo_rep_perMonth" text="%s mỗi tháng"/>
+        <text name="fo_rep_point1" text="+1 điểm"/>
+        <text name="fo_rep_points" text="+%d điểm"/>
+        <text name="fo_rep_priceAbove" text="mục tiêu %s trở lên"/>
+        <text name="fo_rep_priceBelow" text="mục tiêu %s trở xuống"/>
+        <text name="fo_rep_priceText" text="%s cho %s"/>
+        <text name="fo_rep_prodText" text="Hàng làm ra trị giá %s (ước tính)"/>
+        <text name="fo_rep_profit" text="Lợi nhuận"/>
+        <text name="fo_rep_profitHa" text="Lợi nhuận mỗi ha"/>
+        <text name="fo_rep_profitNoteAdvisor" text="Lợi nhuận mỗi ha là ước tính: thu hoạch theo giá tốt nhất hôm nay trừ chi phí vật tư mỗi ha của mô-đun Tư vấn (hạt giống, phân bón, vôi, thuốc diệt cỏ, nhiên liệu và lương)."/>
+        <text name="fo_rep_profitNoteEstimate" text="Lợi nhuận mỗi ha là ước tính: thu hoạch theo giá tốt nhất hôm nay trừ hạt giống, hai lượt bón phân, một lượt thuốc diệt cỏ và vôi ba năm một lần theo giá của game. Không tính nhiên liệu, lương và máy móc."/>
+        <text name="fo_rep_quietText" text="Chưa ghi gì cho hôm qua. Khi chơi nhiều người, bản ghi của máy chủ có thể vẫn đang được gửi tới."/>
+        <text name="fo_rep_rankingStatus" text="Lợi nhuận mỗi ha là ước tính  ·  xu hướng năng suất: lần thu hoạch cuối so với các lần trước"/>
+        <text name="fo_rep_remLate" text="trễ %d ngày"/>
+        <text name="fo_rep_remToday" text="đến hạn hôm nay"/>
+        <text name="fo_rep_repaintText" text="%s đã được sơn lại"/>
+        <text name="fo_rep_repairText" text="%s đã được sửa"/>
+        <text name="fo_rep_repairs" text="Sửa chữa"/>
+        <text name="fo_rep_repairsValue" text="%d  ·  %s"/>
+        <text name="fo_rep_result" text="Kết quả"/>
+        <text name="fo_rep_reviewNone" text="Chưa ghi gì cho năm này."/>
+        <text name="fo_rep_reviewStatus" text="Tổng kết năm từ bản ghi của máy chủ  ·  Extra 2 chọn năm"/>
+        <text name="fo_rep_reviewStatusRunning" text="Năm nay vẫn đang diễn ra: các tháng đến nay được so với cả năm trước"/>
+        <text name="fo_rep_rsnBalance" text="Số dư"/>
+        <text name="fo_rep_rsnBuffer" text="Quỹ dự phòng"/>
+        <text name="fo_rep_rsnCostsForecast" text="Chi phí vận hành (dự báo)"/>
+        <text name="fo_rep_rsnCostsLog" text="Chi phí vận hành (các tháng qua)"/>
+        <text name="fo_rep_rsnCount" text="%s (%d)"/>
+        <text name="fo_rep_rsnDamage" text="hư hỏng %s"/>
+        <text name="fo_rep_rsnDamaged" text="Hư hỏng trên 10 %"/>
+        <text name="fo_rep_rsnFieldsOk" text="Không ruộng nào có việc gấp"/>
+        <text name="fo_rep_rsnFood" text="thức ăn đủ %s ngày"/>
+        <text name="fo_rep_rsnFreeArea" text="Diện tích không có việc gấp"/>
+        <text name="fo_rep_rsnFuel" text="nhiên liệu %s"/>
+        <text name="fo_rep_rsnFull" text="%s đầy"/>
+        <text name="fo_rep_rsnLowFuel" text="Nhiên liệu dưới 20 %"/>
+        <text name="fo_rep_rsnLowest" text="Số dư thấp nhất sắp tới (%s)"/>
+        <text name="fo_rep_rsnMachines" text="Máy được tính"/>
+        <text name="fo_rep_rsnMonths" text="%s tháng chi phí"/>
+        <text name="fo_rep_rsnNoFood" text="không có thức ăn"/>
+        <text name="fo_rep_rsnNoTrend" text="Chưa ghi tháng nào đã kết thúc"/>
+        <text name="fo_rep_rsnNoWater" text="không có nước"/>
+        <text name="fo_rep_rsnOk" text="mọi thứ ổn"/>
+        <text name="fo_rep_rsnOut" text="hết hàng"/>
+        <text name="fo_rep_rsnProd" text="năng suất %s"/>
+        <text name="fo_rep_rsnStorageOk" text="Không có gì sắp hết, không xi-lô nào đầy"/>
+        <text name="fo_rep_rsnTrend" text="Kết quả mỗi tháng (%d tháng qua)"/>
+        <text name="fo_rep_rsnWater" text="nước đủ %s ngày"/>
+        <text name="fo_rep_sameMonths" text="%s đến tháng này"/>
+        <text name="fo_rep_scoreValue" text="%d / 100"/>
+        <text name="fo_rep_secToday" text="Hôm nay"/>
+        <text name="fo_rep_secYesterday" text="Hôm qua"/>
+        <text name="fo_rep_sec_animals" text="Vật nuôi"/>
+        <text name="fo_rep_sec_contracts" text="Hợp đồng"/>
+        <text name="fo_rep_sec_harvest" text="Thu hoạch"/>
+        <text name="fo_rep_sec_machines" text="Máy móc"/>
+        <text name="fo_rep_sec_money" text="Tiền"/>
+        <text name="fo_rep_sec_production" text="Sản xuất"/>
+        <text name="fo_rep_sendsAt" text="Gửi lúc"/>
+        <text name="fo_rep_showList" text="Về danh sách"/>
+        <text name="fo_rep_showParts" text="Xem các thành phần"/>
+        <text name="fo_rep_showTrend" text="Xem xu hướng"/>
+        <text name="fo_rep_stockText" text="%s sắp hết"/>
+        <text name="fo_rep_tipBuffer" text="Tạo quỹ dự phòng bằng 3 tháng chi phí (thêm %s)"/>
+        <text name="fo_rep_tipDip" text="Lên kế hoạch cho %s: số dư dự báo xuống dưới 0"/>
+        <text name="fo_rep_tipEmpty" text="Bổ sung %s: đã hết"/>
+        <text name="fo_rep_tipField" text="%s trên %s"/>
+        <text name="fo_rep_tipFieldMore" text="%s trên %s (và %d ruộng khác)"/>
+        <text name="fo_rep_tipFood" text="Bổ sung thức ăn ở %s"/>
+        <text name="fo_rep_tipFull" text="Bán hoặc chuyển hàng ra khỏi %s"/>
+        <text name="fo_rep_tipNote" text="Số điểm là mức điểm sức khỏe trang trại tăng thêm khi việc này được làm: ước tính từ số liệu hôm nay."/>
+        <text name="fo_rep_tipPoints" text="Cộng vào điểm"/>
+        <text name="fo_rep_tipProd" text="Nâng năng suất ở %s"/>
+        <text name="fo_rep_tipRefuel" text="Đổ nhiên liệu cho %s"/>
+        <text name="fo_rep_tipRepair" text="Sửa %s"/>
+        <text name="fo_rep_tipStock" text="Bổ sung %s"/>
+        <text name="fo_rep_tipSub" text="Mẹo cho %s"/>
+        <text name="fo_rep_tipTrend" text="Giảm chi phí hoặc bán nhiều hơn: các tháng gần đây bị lỗ"/>
+        <text name="fo_rep_tipWater" text="Bổ sung nước ở %s"/>
+        <text name="fo_rep_tipWhere" text="Ở đâu"/>
+        <text name="fo_rep_today" text="Hôm nay"/>
+        <text name="fo_rep_topicAnimals" text="Vật nuôi"/>
+        <text name="fo_rep_topicContract" text="Hợp đồng"/>
+        <text name="fo_rep_topicFieldWork" text="Việc đồng áng"/>
+        <text name="fo_rep_topicHarvest" text="Thu hoạch"/>
+        <text name="fo_rep_topicJob" text="Việc đồng áng"/>
+        <text name="fo_rep_topicMachines" text="Máy móc"/>
+        <text name="fo_rep_topicMoney" text="Tiền"/>
+        <text name="fo_rep_topicPrice" text="Cảnh báo giá"/>
+        <text name="fo_rep_topicProduction" text="Sản xuất"/>
+        <text name="fo_rep_topicReminder" text="Lời nhắc"/>
+        <text name="fo_rep_topicStock" text="Hàng tồn"/>
+        <text name="fo_rep_topicWeather" text="Thời tiết"/>
+        <text name="fo_rep_topicYesterday" text="Hôm qua"/>
+        <text name="fo_rep_trendLegend" text="Mỗi cột là một ngày trong game"/>
+        <text name="fo_rep_trendTitle" text="Sức khỏe trang trại mỗi ngày"/>
+        <text name="fo_rep_valueHa" text="Giá trị thu hoạch mỗi ha"/>
+        <text name="fo_rep_viewButton" text="Xem: %s"/>
+        <text name="fo_rep_view_parts" text="thành phần và mẹo"/>
+        <text name="fo_rep_view_trend" text="xu hướng"/>
+        <text name="fo_rep_vsBase" text="So với năng suất cơ bản"/>
+        <text name="fo_rep_win_harvestAll" text="thu hoạch cả ngày"/>
+        <text name="fo_rep_win_harvestNone" text="hiện không thu hoạch được"/>
+        <text name="fo_rep_win_harvestUntil" text="thu hoạch đến %s"/>
+        <text name="fo_rep_win_sprayAll" text="phun thuốc cả ngày"/>
+        <text name="fo_rep_win_sprayNone" text="hiện không phun thuốc được"/>
+        <text name="fo_rep_win_sprayUntil" text="phun thuốc đến %s"/>
+        <text name="fo_rep_workBaled" text="Đã đóng kiện hoặc thu gom"/>
+        <text name="fo_rep_worstField" text="Ruộng kém nhất (năng suất so với cơ bản)"/>
+        <text name="fo_rep_worstMonth" text="Tháng tệ nhất"/>
+        <text name="fo_rep_wxDry" text="khô ráo cả ngày"/>
+        <text name="fo_rep_wxHarvest" text="Thu hoạch"/>
+        <text name="fo_rep_wxNext" text="24 giờ tới"/>
+        <text name="fo_rep_wxNow" text="Hiện tại"/>
+        <text name="fo_rep_wxRainFrom" text="mưa từ %s"/>
+        <text name="fo_rep_wxSnowFrom" text="tuyết từ %s"/>
+        <text name="fo_rep_wxSpray" text="Phun thuốc"/>
+        <text name="fo_rep_wxStormFrom" text="bão từ %s"/>
+        <text name="fo_rep_wxUnknown" text="không rõ thời tiết"/>
+        <text name="fo_rep_wxWetNow" text="đang ướt"/>
+        <text name="fo_rep_wx_cloudy" text="Nhiều mây"/>
+        <text name="fo_rep_wx_fog" text="Sương mù"/>
+        <text name="fo_rep_wx_rain" text="Mưa"/>
+        <text name="fo_rep_wx_snow" text="Tuyết"/>
+        <text name="fo_rep_wx_storm" text="Bão"/>
+        <text name="fo_rep_wx_sun" text="Nắng"/>
+        <text name="fo_rep_wx_unknown" text="Không rõ"/>
+        <text name="fo_rep_yearBefore" text="Năm trước"/>
+        <text name="fo_rep_yearButton" text="Năm: %d"/>
+        <text name="fo_rep_yieldPerHa" text="Năng suất mỗi ha"/>
+        <text name="fo_rep_yieldTrend" text="Xu hướng năng suất (lần cuối so với trước)"/>
         <text name="fo_rot_afterCatch" text="Sau cây che phủ: đất tốt"/>
         <text name="fo_rot_afterGrass" text="Sau cỏ: khởi đầu màu mỡ"/>
         <text name="fo_rot_afterLegume" text="Sau cây họ đậu: đất đã có thêm nitơ"/>
@@ -2929,6 +3505,14 @@
         <text name="fo_set_accent" text="Màu nhấn"/>
         <text name="fo_set_accent_desc" text="Màu nổi bật của nút, thanh và nhãn; Theo chủ đề giữ màu riêng của chủ đề."/>
         <text name="fo_set_active" text="Đang hoạt động"/>
+        <text name="fo_set_advCountWage" text="Tính lương trợ lý"/>
+        <text name="fo_set_advCountWage_desc" text="Cộng lương trợ lý cho số giờ làm việc vào chi phí cây trồng. Hãy bật khi trợ lý làm việc đồng áng cho bạn."/>
+        <text name="fo_set_advFuelPerHour" text="Nhiên liệu mỗi giờ làm"/>
+        <text name="fo_set_advFuelPerHour_desc" text="Số lít dầu diesel mỗi giờ làm trong chi phí cây trồng. Theo máy móc: mỗi việc dùng những gì FarmOps biết về các máy sẽ làm việc đó (đo được hoặc ước tính), nếu không thì dùng một ước tính."/>
+        <text name="fo_set_advLoanSafety" text="Dự phòng khoản vay"/>
+        <text name="fo_set_advLoanSafety_desc" text="Số tháng chi phí vận hành của trang trại được giữ lại trong ngân hàng khi tab Khoản vay gợi ý trả nợ."/>
+        <text name="fo_set_advPriceBasis" text="Cơ sở giá"/>
+        <text name="fo_set_advPriceBasis_desc" text="Lãi gộp cây trồng bắt đầu từ giá nào: giá tốt nhất hiện tại, trung bình các giá mà máy này đã ghi, hoặc tháng tốt nhất sắp tới theo giá theo mùa của game. Extra 2 trong Lãi gộp cây trồng sẽ tạm đổi nó."/>
         <text name="fo_set_calRainAlert" text="Cảnh báo mưa khi thu hoạch"/>
         <text name="fo_set_calRainAlert_desc" text="Cảnh báo khi dự báo có mưa trong vòng 6 giờ trong lúc có ruộng sẵn sàng thu hoạch."/>
         <text name="fo_set_calSprayWind" text="Gió tối đa để phun thuốc"/>
@@ -3197,6 +3781,8 @@
         <text name="fo_set_notify" text="Thông báo bật lên"/>
         <text name="fo_set_notifyAnimals" text="Vật nuôi"/>
         <text name="fo_set_notifyAnimals_desc" text="Thông báo về vật nuôi và chuồng trại của bạn."/>
+        <text name="fo_set_notifyBriefing" text="Bản tin buổi sáng"/>
+        <text name="fo_set_notifyBriefing_desc" text="Mỗi sáng trong game, một thông báo tóm tắt hôm qua và hôm nay: tiền, việc đồng áng và thời tiết. Báo cáo &gt; Bản tin luôn giữ bản tin dù bật hay tắt."/>
         <text name="fo_set_notifyContracts" text="Hợp đồng"/>
         <text name="fo_set_notifyContracts_desc" text="Thông báo về hợp đồng của bạn."/>
         <text name="fo_set_notifyEconomy" text="Cảnh báo ngân sách"/>
@@ -3210,6 +3796,8 @@
         <text name="fo_set_notifyMarket" text="Thị trường"/>
         <text name="fo_set_notifyMarket_desc" text="Thông báo về giá và nhu cầu tại các điểm bán."/>
         <text name="fo_set_notifyMasterOff" text="Thông báo bật lên đang tắt, nên công tắc này hiện không có tác dụng."/>
+        <text name="fo_set_notifyPriceAlerts" text="Cảnh báo giá"/>
+        <text name="fo_set_notifyPriceAlerts_desc" text="Thông báo bật lên khi một cảnh báo giá của trang trại đạt mục tiêu, tối đa một lần mỗi ngày cho mỗi cảnh báo."/>
         <text name="fo_set_notifyProduction" text="Sản xuất"/>
         <text name="fo_set_notifyProduction_desc" text="Thông báo về cơ sở sản xuất của bạn."/>
         <text name="fo_set_notifyReminders" text="Lời nhắc"/>
@@ -3231,6 +3819,8 @@
         <text name="fo_set_refresh_desc" text="Tab đang mở đọc lại game thường xuyên thế nào; thời gian dài hơn sẽ nhẹ hơn cho máy yếu."/>
         <text name="fo_set_rememberTab" text="Nhớ tab cuối"/>
         <text name="fo_set_rememberTab_desc" text="Mở cửa sổ tại chỗ bạn rời đi; khi tắt, luôn bắt đầu ở Trang chủ."/>
+        <text name="fo_set_repBriefingHour" text="Giờ gửi bản tin"/>
+        <text name="fo_set_repBriefingHour_desc" text="Giờ trong game mà bản tin buổi sáng được gửi. Nếu bạn vào muộn hơn, nó đến khi bạn vào."/>
         <text name="fo_set_reset" text="Về mặc định"/>
         <text name="fo_set_selected" text="đã chọn"/>
         <text name="fo_set_serviceAnywhere" text="Sửa ở mọi nơi"/>
@@ -3514,6 +4104,11 @@
         <text name="fo_store_viewTable" text="Xem dạng bảng"/>
         <text name="fo_store_where" text="Ở đâu"/>
         <text name="fo_store_wrapped" text="Đã quấn"/>
+        <text name="fo_tab_advisor_alerts" text="Cảnh báo giá"/>
+        <text name="fo_tab_advisor_land" text="Cơ hội mua đất"/>
+        <text name="fo_tab_advisor_loan" text="Khoản vay"/>
+        <text name="fo_tab_advisor_margins" text="Lãi gộp cây trồng"/>
+        <text name="fo_tab_advisor_overview" text="Tổng quan"/>
         <text name="fo_tab_animals_barns" text="Chuồng trại"/>
         <text name="fo_tab_animals_breeding" text="Sinh sản"/>
         <text name="fo_tab_animals_feed" text="Thức ăn"/>
@@ -3597,6 +4192,11 @@
         <text name="fo_tab_production_profit" text="Lợi nhuận"/>
         <text name="fo_tab_production_recipes" text="Công thức"/>
         <text name="fo_tab_production_stock" text="Kho"/>
+        <text name="fo_tab_reports_briefing" text="Bản tin"/>
+        <text name="fo_tab_reports_fieldmap" text="Bản đồ ruộng"/>
+        <text name="fo_tab_reports_health" text="Sức khỏe trang trại"/>
+        <text name="fo_tab_reports_ranking" text="Xếp hạng ruộng"/>
+        <text name="fo_tab_reports_review" text="Tổng kết năm"/>
         <text name="fo_tab_settings_data" text="Dữ liệu"/>
         <text name="fo_tab_settings_game" text="Game"/>
         <text name="fo_tab_settings_hud" text="HUD"/>

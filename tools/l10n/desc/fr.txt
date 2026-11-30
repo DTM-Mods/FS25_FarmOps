@@ -16,20 +16,19 @@ Modules :
 - Contrats : contrats disponibles classés par bénéfice par heure, contrats en cours et terminés avec leur résultat net, le tableau des contrats
 - Économie : solde avec prévision de trésorerie, recettes et dépenses, historique mois par mois, rentabilité par domaine, budgets, prêt, valeur de la ferme
 - Marché : meilleurs prix et où vendre, un conseiller de vente (où et quand), la valeur de votre stock, historique et comparaison des prix, demandes spéciales
+- Conseiller : la marge par hectare de chaque culture (qui alimente les suggestions de cultures), les parcelles à vendre classées par amortissement, des conseils de prêt, des alertes de prix à votre prix cible
+- Rapports : un bulletin du matin chaque jour de jeu, le bilan de l'année comparé à l'année précédente, un score de santé de la ferme avec des conseils, une carte des champs par rendement, bénéfice ou jours sans travail, un classement des champs
 - Multijoueur : joueurs, fermes, un tableau des tâches partagé, activité, rôles et permissions, un aperçu du serveur pour les admins
 - Paramètres : dix thèmes et couleurs d'accent, HUD, notifications, menu, langue, les paramètres de jeu de la partie, les mods actifs, les paramètres de chaque module
 
 HUD : solde, l'alerte la plus urgente, le champ sur lequel vous êtes, ce que fait votre machine et le champ le plus proche qui a besoin d'un travail.
 Precision Farming : type de sol, pH et azote s'affichent dans la liste des champs, les détails du champ, la carte et le HUD quand le DLC est actif.
-Multijoueur : pris en charge. L'assolement, le tableau des tâches, les repères de carte, le plan de traitement, les rappels, les objectifs, les budgets et les surfaces des champs appartiennent à la ferme et sont enregistrés par le serveur ; seuls les joueurs de la ferme (ou un admin) peuvent les modifier. Le serveur conserve aussi les journaux d'argent, de récoltes, de machines et de stock de la ferme, pour que chaque joueur de la ferme voie le même historique.
+Multijoueur : pris en charge. L'assolement, le tableau des tâches, les repères de carte, le plan de traitement, les rappels, les objectifs, les budgets, les alertes de prix et les surfaces des champs appartiennent à la ferme et sont enregistrés par le serveur ; seuls les joueurs de la ferme (ou un admin) peuvent les modifier. Le serveur conserve aussi les journaux d'argent, de récoltes, de machines et de stock de la ferme, pour que chaque joueur de la ferme voie le même historique.
+
+Changelog 1.3.0.0:
+- Nouveau module Conseiller : marges brutes par hectare, achats de terres classés par amortissement, conseils de prêt, alertes de prix
+- Nouveau module Rapports : bulletin du matin, bilan de l'année, score de santé de la ferme avec conseils, carte des champs, classement des champs
+- Les suggestions de cultures sont classées par marge par hectare ; Accueil affiche la santé de la ferme ; les tuiles de résumé peuvent ouvrir leur onglet
 
 Changelog 1.2.0.0:
 - 25 langues de plus, 27 au total (nouvelles traductions : les corrections sont les bienvenues sur GitHub)
-
-Changelog 1.1.0.0:
-- 39 nouveaux onglets, 105 au total : statistiques, objectifs et recherche dans Accueil ; objets et surfaces des champs dans Carte ; année, rappels et météo dans Calendrier ; analyse des récoltes des champs ; plan de traitement, travaux faits, règles et intrants ; calendrier, raisons et réglages de l'assolement ; productivité, historique et planificateur d'alimentation des animaux ; chaînes et analyse de production ; cuves, historique et prévisions du stockage ; disponibilité, position et historique des machines ; contrats par bénéfice par heure et tableau des contrats ; historique, rentabilité et budgets de l'économie ; conseiller de vente et comparaison des prix ; rôles et admin en multijoueur ; paramètres du jeu, intégrations et paramètres des modules
-- Surfaces des champs : fusionner des champs, exclure des zones, dessiner vos propres champs, notes et étiquettes sur la carte
-- Journaux du serveur : l'argent, les récoltes, les machines, les animaux, les productions et le stock sont enregistrés par le serveur pour toute la ferme
-- Carte : la légende bascule aussi les calques et filtre les champs ; couches Precision Farming et échantillonnage du sol ; outil de mesure
-- HUD : ce que fait votre machine et le travail le plus proche
-- Réglage de langue propre à FarmOps

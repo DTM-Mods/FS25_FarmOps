@@ -16,20 +16,19 @@ Moduler:
 - Kontrakter: tilgjengelige kontrakter rangert etter fortjeneste per time, pågående og avsluttede med nettoresultat, kontrakttavlen
 - Økonomi: saldo med likviditetsprognose, inntekter og utgifter, historikk måned for måned, lønnsomhet per område, budsjetter, lån, gårdens verdi
 - Marked: beste priser og hvor du selger, en salgsrådgiver (hvor og når), verdien av lageret ditt, prishistorikk og sammenligning, høy etterspørsel
+- Rådgiver: marginen per hektar for hver avling (brukes i avlingsforslagene), eiendommer til salgs rangert etter tilbakebetalingstid, låneråd, prisvarsler ved målprisen din
+- Rapporter: en morgenbriefing hver spilldag, årsoversikten mot fjoråret, en helsescore for gården med tips, et jordekart etter avling, fortjeneste eller dager uten arbeid, en jorderangliste
 - Flerspiller: spillere, gårder, en delt oppgavetavle, aktivitet, roller og rettigheter, en serveroversikt for administratorer
 - Innstillinger: ti temaer og aksentfarger, HUD, varsler, meny, språk, spillinnstillingene i det lagrede spillet, aktive modder, innstillingene til hver modul
 
 HUD: saldo, det mest presserende varselet, jordet du står på, hva maskinen din gjør og det nærmeste jordet som trenger arbeid.
 Precision Farming: jordtype, pH og nitrogen vises i jordlisten, jordedetaljene, på kartet og i HUD-en når DLC-en er aktiv.
-Flerspiller: støttet. Avlingsplanen, oppgavetavlen, kartmarkørene, behandlingsplanen, påminnelsene, målene, budsjettene og jordeområdene tilhører gården og lagres av serveren; bare gårdens egne spillere (eller en administrator) kan endre dem. Serveren fører også gårdens logger for penger, høsting, maskiner og lager, så alle spillere på gården ser den samme historikken.
+Flerspiller: støttet. Avlingsplanen, oppgavetavlen, kartmarkørene, behandlingsplanen, påminnelsene, målene, budsjettene, prisvarslene og jordeområdene tilhører gården og lagres av serveren; bare gårdens egne spillere (eller en administrator) kan endre dem. Serveren fører også gårdens logger for penger, høsting, maskiner og lager, så alle spillere på gården ser den samme historikken.
+
+Changelog 1.3.0.0:
+- Ny modul Rådgiver: avlingsmarginer per hektar, eiendomskjøp rangert etter tilbakebetalingstid, låneråd, prisvarsler
+- Ny modul Rapporter: morgenbriefing, årsoversikt, helsescore for gården med tips, jordekart, jorderangliste
+- Avlingsforslag rangeres etter margin per hektar; Hjem viser gårdshelsen; nøkkeltallsrutene kan åpne fanen sin
 
 Changelog 1.2.0.0:
 - 25 nye språk, 27 totalt (nye oversettelser: rettelser tas gjerne imot på GitHub)
-
-Changelog 1.1.0.0:
-- 39 nye faner, 105 totalt: statistikk, mål og søk i Hjem; objekter og jordeområder på Kart; år, påminnelser og vær i Kalender; høsteanalyse for jorder; behandlingsplan, utført arbeid, regler og innsatsvarer; kalender, begrunnelser og innstillinger for avlingsplanen; produktivitet, historikk og fôrplanlegger for dyr; produksjonskjeder og analyse; tanker, historikk og prognose for lager; tilgjengelighet, plassering og historikk for maskiner; kontrakter etter fortjeneste per time og kontrakttavlen; historikk, lønnsomhet og budsjetter i økonomi; salgsrådgiver og prissammenligning; roller og admin i flerspiller; spill-, integrasjons- og modulinnstillinger
-- Jordeområder: slå sammen jorder, skjær ut områder, tegn dine egne jorder, notater og etiketter på kartet
-- Serverlogger: penger, høstinger, maskiner, dyr, produksjoner og lager registreres av serveren for hele gården
-- Kart: tegnforklaringen slår også kartlag av og på og filtrerer jorder; Precision Farming-lag og jordprøver; måleverktøy
-- HUD: hva maskinen din gjør og nærmeste jordejobb
-- FarmOps' egen språkinnstilling

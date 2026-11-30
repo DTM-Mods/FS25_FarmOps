@@ -4,6 +4,27 @@
 
 # Patch notes
 
+## 1.3.0.0
+
+Two new modules, 115 tabs in all.
+
+- **Advisor**: Crop margins per hectare (expected yield from your own harvests or the crop's base yield, at the best
+  price now, the recorded average or the best month; minus seed, fertilizer, lime, herbicide, fuel and optionally the
+  helper wage), Land deals (farmland for sale ranked by payback years, with Precision Farming yield potential), Loan
+  (what to repay while keeping a cash buffer above the forecast's lowest point, and whether borrowing pays), Price
+  alerts (target prices shared by the farm; a notification once a day when one is reached; set one from Market >
+  Prices). Everything is marked as an estimate and says how it is made.
+- **Reports**: Briefing (each in-game morning at a set hour: yesterday's result, harvests, births and losses,
+  production, machines; today's weather windows, reminders, field jobs, contracts, stock running out, price alerts),
+  Year review (money, harvests, animals, productions, machines and contracts against the year before, with a chart),
+  Farm health (a 0 to 100 score from fields, animals, machines, storage and finances, with tips worth points and a
+  daily trend recorded by the server), Field map (own fields coloured by yield against the base yield, profit per ha
+  or days since the last work), Field ranking (fields by average profit per ha).
+- Crop plan > Suggestions ranks crops by margin per hectare.
+- Home > Overview shows the farm health; summary tiles that point somewhere open their tab when clicked.
+- Charts with few bars use the full width; card notes and small charts sit right below the card's lines.
+- The weather forecast asks the game in its own order (day, then time of day).
+
 ## 1.2.0.0
 
 - FarmOps in all 27 languages of the game: besides English and German now French, French (Canada), Spanish,

@@ -12,6 +12,258 @@
         <text name="fo_accent_violet" text="Fioletowy"/>
         <text name="fo_act_harvested" text="%s: zebrano %s"/>
         <text name="fo_act_sown" text="%s: wysiano %s"/>
+        <text name="fo_adv_above" text="co najmniej"/>
+        <text name="fo_adv_addAbove" text="Alert: co najmniej"/>
+        <text name="fo_adv_addAlert" text="Dodaj alert"/>
+        <text name="fo_adv_addBelow" text="Alert: co najwyżej"/>
+        <text name="fo_adv_addRefused" text="Nie udało się dodać alertu (lista pełna lub to nie Twoje gospodarstwo)."/>
+        <text name="fo_adv_added" text="Dodano alert cenowy: %s"/>
+        <text name="fo_adv_adviceBorrow" text="Pożycz %s: prognoza na 12 miesięcy spada poniżej Twojej rezerwy bezpieczeństwa %s."/>
+        <text name="fo_adv_adviceKeep" text="Na razie zachowaj kredyt: prognoza potrzebuje tych pieniędzy, aby utrzymać się powyżej Twojej rezerwy bezpieczeństwa %s."/>
+        <text name="fo_adv_adviceNone" text="Nie masz kredytu, a prognoza pozostaje powyżej Twojej rezerwy bezpieczeństwa."/>
+        <text name="fo_adv_adviceRepay" text="Spłać %s: prognoza nigdy nie potrzebuje tych pieniędzy i nadal zachowuje %s jako Twoją rezerwę bezpieczeństwa."/>
+        <text name="fo_adv_adviceTight" text="Prognoza na 12 miesięcy spada poniżej Twojej rezerwy bezpieczeństwa %s, a gra nie pożyczy Ci więcej: ogranicz koszty lub sprzedaj zapasy na czas."/>
+        <text name="fo_adv_alertNote" text="Alerty cenowe są wspólne dla gospodarstwa: każdy gracz gospodarstwa je widzi i może je zmieniać. Ceny są za 1000 l, w najlepszym punkcie sprzedaży."/>
+        <text name="fo_adv_alertReached" text="Alert cenowy: %s"/>
+        <text name="fo_adv_alertReachedAbove" text="%s za 1000 l (%s): na poziomie Twojego celu %s lub wyżej."/>
+        <text name="fo_adv_alertReachedBelow" text="%s za 1000 l (%s): na poziomie Twojego celu %s lub niżej."/>
+        <text name="fo_adv_alertSubAbove" text="co najmniej %s"/>
+        <text name="fo_adv_alertSubBelow" text="co najwyżej %s"/>
+        <text name="fo_adv_alertsForGood" text="Alerty dla towaru"/>
+        <text name="fo_adv_alertsHelp" text="Brak alertów cenowych. Extra 2 dodaje alert: wybierz towar i ustaw cenę docelową. Gdy cena ją osiągnie, dostaniesz powiadomienie, najwyżej raz dziennie."/>
+        <text name="fo_adv_askTarget" text="Nowy cel za 1000 l dla: %s"/>
+        <text name="fo_adv_askTargetAbove" text="Alert, gdy cena towaru %s osiągnie tę kwotę za 1000 l lub więcej"/>
+        <text name="fo_adv_askTargetBelow" text="Alert, gdy cena towaru %s spadnie do tej kwoty za 1000 l lub niżej"/>
+        <text name="fo_adv_backToAlerts" text="Wróć do alertów"/>
+        <text name="fo_adv_badAmount" text="To nie jest cena. Wpisz liczbę, na przykład 450."/>
+        <text name="fo_adv_basisAverageN" text="średnia z %d dni"/>
+        <text name="fo_adv_basisButton" text="Ceny: %s"/>
+        <text name="fo_adv_basisFallback" text="brak danych dla wybranej podstawy"/>
+        <text name="fo_adv_basisSeasonMonth" text="najlepszy miesiąc: %s"/>
+        <text name="fo_adv_basis_average" text="Zapisana średnia"/>
+        <text name="fo_adv_basis_best" text="Najlepsza cena teraz"/>
+        <text name="fo_adv_basis_season" text="Najlepszy miesiąc"/>
+        <text name="fo_adv_below" text="co najwyżej"/>
+        <text name="fo_adv_bestNow" text="Najlepsza cena teraz"/>
+        <text name="fo_adv_borrowNotPays" text="Większy kredyt się nie opłaca: Twoja najlepsza okazja daje zwrot %s, kredyt kosztuje %s rocznie."/>
+        <text name="fo_adv_borrowNotPaysShort" text="większy kredyt się nie opłaca"/>
+        <text name="fo_adv_borrowPays" text="Większy kredyt może się opłacić: Twoja najlepsza okazja daje zwrot %s, kredyt kosztuje %s rocznie."/>
+        <text name="fo_adv_borrowPaysShort" text="większy kredyt może się opłacić"/>
+        <text name="fo_adv_borrowUnknown" text="Czy kredyt się opłaca, pokaże się, gdy FarmOps pozna marżę uprawy lub ofertę działki."/>
+        <text name="fo_adv_borrowUnknownShort" text="brak okazji do porównania"/>
+        <text name="fo_adv_bufferNote" text="%s × koszty bieżące %s miesięcznie"/>
+        <text name="fo_adv_buyLand" text="Kup (Pola)"/>
+        <text name="fo_adv_changeTarget" text="Zmień cel"/>
+        <text name="fo_adv_chartForecast" text="Prognoza salda"/>
+        <text name="fo_adv_colAlerts" text="Alerty"/>
+        <text name="fo_adv_colArea" text="Pow."/>
+        <text name="fo_adv_colBestNow" text="Najlepsza teraz"/>
+        <text name="fo_adv_colCosts" text="Koszty/ha"/>
+        <text name="fo_adv_colCrop" text="Uprawa"/>
+        <text name="fo_adv_colDirection" text="Kiedy"/>
+        <text name="fo_adv_colDistance" text="Odległość"/>
+        <text name="fo_adv_colFieldArea" text="Pole"/>
+        <text name="fo_adv_colGap" text="Różnica"/>
+        <text name="fo_adv_colGood" text="Towar"/>
+        <text name="fo_adv_colHours" text="h/ha"/>
+        <text name="fo_adv_colItem" text="Co"/>
+        <text name="fo_adv_colKind" text="Porada"/>
+        <text name="fo_adv_colLand" text="Działka"/>
+        <text name="fo_adv_colLandPrice" text="Cena"/>
+        <text name="fo_adv_colLast" text="Ostatnio"/>
+        <text name="fo_adv_colMargin" text="Marża/ha"/>
+        <text name="fo_adv_colMarginYear" text="Marża/rok"/>
+        <text name="fo_adv_colNote" text="Uwagi"/>
+        <text name="fo_adv_colPayback" text="Zwrot"/>
+        <text name="fo_adv_colPerHa" text="Cena/ha"/>
+        <text name="fo_adv_colPerHour" text="Na godzinę"/>
+        <text name="fo_adv_colPotential" text="Potencjał"/>
+        <text name="fo_adv_colPrice" text="Cena/1000 l"/>
+        <text name="fo_adv_colRevenue" text="Przychód/ha"/>
+        <text name="fo_adv_colState" text="Stan"/>
+        <text name="fo_adv_colTarget" text="Cel"/>
+        <text name="fo_adv_colValue" text="Wartość"/>
+        <text name="fo_adv_colWhere" text="Gdzie"/>
+        <text name="fo_adv_colYield" text="Plon"/>
+        <text name="fo_adv_confirmDelete" text="Usunąć alert cenowy dla: %s?"/>
+        <text name="fo_adv_costFert" text="Nawóz"/>
+        <text name="fo_adv_costFuel" text="Paliwo"/>
+        <text name="fo_adv_costHerbicide" text="Herbicyd"/>
+        <text name="fo_adv_costLime" text="Wapno"/>
+        <text name="fo_adv_costSeed" text="Nasiona"/>
+        <text name="fo_adv_costWage" text="Wynagrodzenie pomocnika"/>
+        <text name="fo_adv_costs" text="Koszty"/>
+        <text name="fo_adv_cropMargins" text="Marże upraw"/>
+        <text name="fo_adv_daysAgo" text="%d dni temu"/>
+        <text name="fo_adv_delete" text="Usuń"/>
+        <text name="fo_adv_direction" text="Uruchamia się"/>
+        <text name="fo_adv_economyLoan" text="Finanse: kredyt"/>
+        <text name="fo_adv_estimate" text="Szacunek"/>
+        <text name="fo_adv_farmland" text="Działka %s"/>
+        <text name="fo_adv_financesPage" text="Finanse gry"/>
+        <text name="fo_adv_fuelAuto" text="Z maszyn"/>
+        <text name="fo_adv_fuelFrom_fallback" text="szacowane zużycie"/>
+        <text name="fo_adv_fuelFrom_machine" text="zużycie maszyn"/>
+        <text name="fo_adv_fuelFrom_setting" text="Twoje ustawienie"/>
+        <text name="fo_adv_gap" text="Cena minus cel"/>
+        <text name="fo_adv_helpAvailable" text="Ile jeszcze gra może teraz pożyczyć Twojemu gospodarstwu."/>
+        <text name="fo_adv_helpBuffer" text="Kwota do spłaty to najniższe prognozowane saldo minus rezerwa bezpieczeństwa (Twoje ustawienie: miesiące kosztów bieżących), zaokrąglone w dół."/>
+        <text name="fo_adv_helpForecast" text="Prognoza przepływów pieniężnych na następne 12 miesięcy w grze (Finanse): oczekiwane zbiory oraz bieżące dochody i koszty gospodarstwa. To szacunek."/>
+        <text name="fo_adv_helpInterest" text="Odsetki od kredytu przy tym oprocentowaniu (szacunek). Branie i spłata kredytu odbywają się na stronie finansów gry."/>
+        <text name="fo_adv_helpLoan" text="Ile gospodarstwo jest teraz winne: kredyt gry albo kredyty Enhanced Loan System, gdy ten mod działa."/>
+        <text name="fo_adv_helpRate" text="Gra nie pokazuje modom swojego oprocentowania, więc FarmOps wylicza je z odsetek naliczonych przez grę w ostatnich pełnych dniach, podzielonych przez kredyt, w przeliczeniu na rok w grze. Bez kredytu przyjmuje założone oprocentowanie."/>
+        <text name="fo_adv_helpReturn" text="Ziemia: marża roczna podzielona przez cenę. Uprawa: marża na sezon podzielona przez jej koszty. Gdy któraś przewyższa oprocentowanie, kredyt na nią może się opłacić."/>
+        <text name="fo_adv_hours" text="Czas pracy"/>
+        <text name="fo_adv_hoursGuessed" text="częściowo szacowany"/>
+        <text name="fo_adv_kindAlert" text="Alert cenowy"/>
+        <text name="fo_adv_kindCrop" text="Uprawa #%d"/>
+        <text name="fo_adv_kindLand" text="Działka"/>
+        <text name="fo_adv_kindLoan" text="Kredyt"/>
+        <text name="fo_adv_kpiAdvice" text="Porada kredytowa"/>
+        <text name="fo_adv_kpiAlerts" text="Alerty cenowe"/>
+        <text name="fo_adv_kpiAlertsMax" text="z maks. %d"/>
+        <text name="fo_adv_kpiAvailable" text="Można pożyczyć"/>
+        <text name="fo_adv_kpiAvailableSub" text="jeszcze od gry"/>
+        <text name="fo_adv_kpiBalance" text="Saldo"/>
+        <text name="fo_adv_kpiBalanceSub" text="pieniądze na koncie"/>
+        <text name="fo_adv_kpiBasis" text="Podstawa ceny"/>
+        <text name="fo_adv_kpiBasisSub" text="Extra 2 przełącza"/>
+        <text name="fo_adv_kpiBestDeal" text="Najlepsza działka"/>
+        <text name="fo_adv_kpiBestHour" text="Najlepsza na godzinę"/>
+        <text name="fo_adv_kpiBestMargin" text="Najlepsza marża"/>
+        <text name="fo_adv_kpiCheapest" text="Najtańsza"/>
+        <text name="fo_adv_kpiCrops" text="Uprawy"/>
+        <text name="fo_adv_kpiCropsSub" text="z własnym plonem: %d"/>
+        <text name="fo_adv_kpiEstimates" text="wszystkie liczby to szacunki"/>
+        <text name="fo_adv_kpiForSale" text="Na sprzedaż"/>
+        <text name="fo_adv_kpiForSaleSub" text="działki"/>
+        <text name="fo_adv_kpiFuel" text="Zużycie paliwa"/>
+        <text name="fo_adv_kpiFuelSub" text="olej napędowy %s za 1000 l"/>
+        <text name="fo_adv_kpiHowPick" text="Nowy alert"/>
+        <text name="fo_adv_kpiHowPickSub" text="potem ustaw cel"/>
+        <text name="fo_adv_kpiHowPickValue" text="Wybierz towar"/>
+        <text name="fo_adv_kpiInterestMonth" text="Odsetki / miesiąc"/>
+        <text name="fo_adv_kpiInterestMonthSub" text="%s dziennie"/>
+        <text name="fo_adv_kpiLandCrop" text="Liczona uprawa"/>
+        <text name="fo_adv_kpiLoan" text="Kredyt"/>
+        <text name="fo_adv_kpiLoanSub" text="zadłużenie gospodarstwa"/>
+        <text name="fo_adv_kpiNotify" text="Wyskakujące okna"/>
+        <text name="fo_adv_kpiNotifySub" text="Ustawienia &gt; Moduły &gt; Doradca"/>
+        <text name="fo_adv_kpiPick" text="Towary"/>
+        <text name="fo_adv_kpiPickSub" text="kupują je punkty sprzedaży"/>
+        <text name="fo_adv_kpiRate" text="Oprocentowanie"/>
+        <text name="fo_adv_kpiRateSub" text="oprocentowanie %s rocznie"/>
+        <text name="fo_adv_kpiReached" text="Osiągnięte alerty"/>
+        <text name="fo_adv_kpiReachedSub" text="alerty cenowe osiągnięte teraz"/>
+        <text name="fo_adv_landArea" text="Powierzchnia całkowita"/>
+        <text name="fo_adv_landCrop" text="Najlepsza uprawa"/>
+        <text name="fo_adv_landDistance" text="Do najbliższego pola"/>
+        <text name="fo_adv_landFieldArea" text="Powierzchnia pola"/>
+        <text name="fo_adv_landMarginHa" text="Marża na ha"/>
+        <text name="fo_adv_landMarginYear" text="Marża rocznie"/>
+        <text name="fo_adv_landNoFieldNote" text="Na tej ziemi nie ma pola: kup ją na mapie gry."/>
+        <text name="fo_adv_landNote" text="Szacunek: marża najlepszej uprawy na ha × powierzchnia pola daje marżę roczną; cena podzielona przez nią daje okres zwrotu w latach. Ziemia bez pola nic tu nie zarabia."/>
+        <text name="fo_adv_landNotePf" text="Potencjał plonu ziemi z Precision Farming skaluje przychód."/>
+        <text name="fo_adv_landPayback" text="Zwrot po"/>
+        <text name="fo_adv_landPerFieldHa" text="Cena za ha pola"/>
+        <text name="fo_adv_landPerHa" text="Cena za ha"/>
+        <text name="fo_adv_landPotential" text="Potencjał plonu (PF)"/>
+        <text name="fo_adv_landPrice" text="Cena"/>
+        <text name="fo_adv_landReturn" text="Stopa zwrotu"/>
+        <text name="fo_adv_landSub" text="%s  ·  %s"/>
+        <text name="fo_adv_lastFired" text="Ostatnio osiągnięty"/>
+        <text name="fo_adv_leftOut" text="pominięta"/>
+        <text name="fo_adv_limeNone" text="niepotrzebne"/>
+        <text name="fo_adv_limeShare" text="%s wapnowania"/>
+        <text name="fo_adv_litersPerHour" text="%s l/h"/>
+        <text name="fo_adv_loanEls" text="Enhanced Loan System"/>
+        <text name="fo_adv_loanOfMax" text="z maks. %s"/>
+        <text name="fo_adv_lowestNow" text="teraz"/>
+        <text name="fo_adv_makeAbove" text="Ustaw: co najmniej"/>
+        <text name="fo_adv_makeBelow" text="Ustaw: co najwyżej"/>
+        <text name="fo_adv_margin" text="Marża"/>
+        <text name="fo_adv_marginHour" text="Na godzinę pracy"/>
+        <text name="fo_adv_marginNote" text="Szacunek na jeden sezon i hektar: oczekiwany plon × cena, minus nasiona, nawóz, wapno, herbicyd i paliwo (godziny pracy Twoich najlepszych maszyn × olej napędowy). Utrzymanie maszyn nie jest wliczane."/>
+        <text name="fo_adv_marginSub" text="Marża %s na ha i sezon"/>
+        <text name="fo_adv_monthsN" text="%s × koszty miesięczne"/>
+        <text name="fo_adv_never" text="nigdy"/>
+        <text name="fo_adv_noAlerts" text="Brak alertów cenowych: Extra 2 dodaje alert."/>
+        <text name="fo_adv_noBuyer" text="nikt tego nie kupuje"/>
+        <text name="fo_adv_noCrops" text="Nie znaleziono upraw, które gospodarstwo może wysiać."/>
+        <text name="fo_adv_noField" text="brak pola"/>
+        <text name="fo_adv_noGoods" text="Żaden punkt sprzedaży nic teraz nie kupuje."/>
+        <text name="fo_adv_noLand" text="Żadna działka nie jest teraz na sprzedaż."/>
+        <text name="fo_adv_noLandPayback" text="Brak działek z polem na sprzedaż"/>
+        <text name="fo_adv_noLandShort" text="Brak działek na sprzedaż"/>
+        <text name="fo_adv_noSeed" text="brak: odrasta"/>
+        <text name="fo_adv_noneReached" text="Żaden alert nie osiągnął celu (ustawione: %d)"/>
+        <text name="fo_adv_notCounted" text="niewliczane (ustawienie)"/>
+        <text name="fo_adv_noteCrop" text="%s na godzinę pracy  ·  %s"/>
+        <text name="fo_adv_noteLoan" text="oprocentowanie %s  ·  odsetki %s miesięcznie"/>
+        <text name="fo_adv_notePayback" text="zwrot po %s  ·  %s rocznie"/>
+        <text name="fo_adv_openTab" text="Otwórz: %s"/>
+        <text name="fo_adv_orInvest" text="albo zainwestuj: Twoja najlepsza okazja daje więcej"/>
+        <text name="fo_adv_overviewNote" text="Porady w skrócie. Każda liczba to szacunek z danych Twojego gospodarstwa i dzisiejszych cen; wybierz wiersz i otwórz jego kartę, aby zobaczyć szczegóły i sposób wyliczenia."/>
+        <text name="fo_adv_passes" text="przejazdy: %s"/>
+        <text name="fo_adv_perDayNote" text="rok w grze ma %d dni"/>
+        <text name="fo_adv_perHour" text="%s/h"/>
+        <text name="fo_adv_perSeason" text="%s na sezon"/>
+        <text name="fo_adv_perYear" text="%s rocznie"/>
+        <text name="fo_adv_pickNote" text="Wybierz, czy alert ma się uruchomić, gdy cena wzrośnie do celu, czy gdy do niego spadnie, a potem wpisz cenę za 1000 l."/>
+        <text name="fo_adv_pickSub" text="Wybierz ten towar do alertu cenowego"/>
+        <text name="fo_adv_planBasisMargin" text="Uprawy są uszeregowane wg marży na hektar (szacunek Doradcy: przychód minus nasiona, nawóz, wapno, herbicyd i paliwo)."/>
+        <text name="fo_adv_planBasisValue" text="Uprawy są uszeregowane wg dzisiejszej wartości na hektar (oczekiwany plon × najlepsza cena)."/>
+        <text name="fo_adv_planColMargin" text="Marża"/>
+        <text name="fo_adv_planColMarginHa" text="Marża / ha"/>
+        <text name="fo_adv_planCrops" text="Sugestie upraw"/>
+        <text name="fo_adv_planHowMargin" text="Marża / ha"/>
+        <text name="fo_adv_planHowMarginSub" text="szacunek Doradcy, przy remisie płodozmian"/>
+        <text name="fo_adv_planRankingSub" text="marża na ha, płodozmian"/>
+        <text name="fo_adv_planStepBetter" text="Według marży na hektar lepsza byłaby uprawa %s (%s na ha)."/>
+        <text name="fo_adv_price" text="Cena"/>
+        <text name="fo_adv_priceAlert" text="Alert cenowy"/>
+        <text name="fo_adv_rateAssumed" text="założone: ostatnio nie naliczono odsetek"/>
+        <text name="fo_adv_rateEls" text="oprocentowanie Twoich kredytów"/>
+        <text name="fo_adv_rateFrom" text="Źródło oprocentowania"/>
+        <text name="fo_adv_rateMeasured" text="z odsetek naliczonych w ciągu %d dni"/>
+        <text name="fo_adv_reached" text="Osiągnięty"/>
+        <text name="fo_adv_recorded" text="Zapisane (%d dni)"/>
+        <text name="fo_adv_repayNote" text="zaokrąglone w dół do kroku %s"/>
+        <text name="fo_adv_revenue" text="Przychód"/>
+        <text name="fo_adv_rowAdvice" text="Porada"/>
+        <text name="fo_adv_rowAvailable" text="Maks. do pożyczenia"/>
+        <text name="fo_adv_rowBalance" text="Saldo teraz"/>
+        <text name="fo_adv_rowBuffer" text="Rezerwa bezpieczeństwa"/>
+        <text name="fo_adv_rowCropReturn" text="Zwrot najlepszej uprawy"/>
+        <text name="fo_adv_rowLandReturn" text="Zwrot najlepszej działki"/>
+        <text name="fo_adv_rowLoan" text="Kredyt"/>
+        <text name="fo_adv_rowLowest" text="Najniższe saldo (12 mies.)"/>
+        <text name="fo_adv_rowPerDay" text="Odsetki dziennie"/>
+        <text name="fo_adv_rowPerMonth" text="Odsetki miesięcznie"/>
+        <text name="fo_adv_rowPerYear" text="Odsetki rocznie"/>
+        <text name="fo_adv_rowRate" text="Oprocentowanie"/>
+        <text name="fo_adv_rowRepay" text="Możesz spłacić"/>
+        <text name="fo_adv_rowShortfall" text="Brakuje do rezerwy"/>
+        <text name="fo_adv_setBy" text="Ustawione przez"/>
+        <text name="fo_adv_shortBorrow" text="Pożycz %s"/>
+        <text name="fo_adv_shortKeep" text="Zachowaj kredyt"/>
+        <text name="fo_adv_shortNone" text="Kredyt niepotrzebny"/>
+        <text name="fo_adv_shortRepay" text="Spłać %s"/>
+        <text name="fo_adv_shortTight" text="Kończą się pieniądze"/>
+        <text name="fo_adv_shortfallNote" text="prognoza spada poniżej Twojej rezerwy"/>
+        <text name="fo_adv_skippedNote" text="Twoje gospodarstwo pomija tę uprawę w sugestiach (Plan upraw &gt; Ustawienia)."/>
+        <text name="fo_adv_target" text="Cel za 1000 l"/>
+        <text name="fo_adv_toGo" text="brakuje %s"/>
+        <text name="fo_adv_today" text="dziś"/>
+        <text name="fo_adv_whenAbove" text="na poziomie celu lub wyżej"/>
+        <text name="fo_adv_whenBelow" text="na poziomie celu lub niżej"/>
+        <text name="fo_adv_where" text="Gdzie"/>
+        <text name="fo_adv_years" text="%s roku"/>
+        <text name="fo_adv_yield" text="Oczekiwany plon"/>
+        <text name="fo_adv_yieldBase" text="plon bazowy"/>
+        <text name="fo_adv_yieldNoteBase" text="Nie zapisano jeszcze zbioru tej uprawy, więc używany jest jej plon bazowy."/>
+        <text name="fo_adv_yieldNoteOwn" text="Plon to Twoja własna średnia z zapisanych zbiorów (%d)."/>
+        <text name="fo_adv_yieldOwn" text="własny %s, zbiory: %d"/>
         <text name="fo_alert_fieldReady" text="%s: gotowe do zbioru"/>
         <text name="fo_alert_fieldReadyText" text="%s (%s): można już zbierać."/>
         <text name="fo_alert_fieldWithered" text="%s: uprawa zwiędła"/>
@@ -2284,6 +2536,7 @@
         <text name="fo_mkt_trend" text="Trend, %d dni"/>
         <text name="fo_mkt_vsBase" text="Najlepsza vs. cena bazowa"/>
         <text name="fo_mkt_where" text="Gdzie"/>
+        <text name="fo_module_advisor" text="Doradca"/>
         <text name="fo_module_animals" text="Zwierzęta"/>
         <text name="fo_module_calendar" text="Kalendarz"/>
         <text name="fo_module_contracts" text="Zlecenia"/>
@@ -2296,6 +2549,7 @@
         <text name="fo_module_multiplayer" text="Multiplayer"/>
         <text name="fo_module_plan" text="Plan upraw"/>
         <text name="fo_module_production" text="Produkcja"/>
+        <text name="fo_module_reports" text="Raporty"/>
         <text name="fo_module_settings" text="Ustawienia"/>
         <text name="fo_module_storage" text="Magazyny"/>
         <text name="fo_module_work" text="Prace polowe"/>
@@ -2911,6 +3165,328 @@
         <text name="fo_prod_value" text="Wartość"/>
         <text name="fo_prod_viewChart" text="Pokaż jako wykres"/>
         <text name="fo_prod_viewTable" text="Pokaż jako tabelę"/>
+        <text name="fo_rep_agoToday" text="dziś"/>
+        <text name="fo_rep_agoYesterday" text="wczoraj"/>
+        <text name="fo_rep_amount" text="Ilość"/>
+        <text name="fo_rep_animalsText" text="Urodzone: %d  ·  sprzedane, padłe lub przeniesione: %d"/>
+        <text name="fo_rep_area" text="Powierzchnia"/>
+        <text name="fo_rep_avgProfit" text="Średnia ze zbiorów: %d"/>
+        <text name="fo_rep_bestCrop" text="Najlepsza uprawa tutaj"/>
+        <text name="fo_rep_bestField" text="Najlepsze pole (plon vs baza)"/>
+        <text name="fo_rep_bestMonth" text="Najlepszy miesiąc"/>
+        <text name="fo_rep_births" text="Urodzenia"/>
+        <text name="fo_rep_briefingNone" text="Brak raportu na ten dzień: ten komputer go nie zachował, a w zapisach serwera nic dla niego nie ma."/>
+        <text name="fo_rep_briefingStatus" text="Raport jest wysyłany o %s każdego dnia w grze (Ustawienia &gt; Moduły &gt; Raporty)"/>
+        <text name="fo_rep_brokeText" text="%s: poważne uszkodzenie (%s)"/>
+        <text name="fo_rep_byMonth" text="Wynik wg miesięcy"/>
+        <text name="fo_rep_chartLegend" text="Lewy słupek: %s  ·  prawy słupek: %s"/>
+        <text name="fo_rep_chartProfit" text="Zysk na ha wg zbioru"/>
+        <text name="fo_rep_chartSub" text="vs. %s"/>
+        <text name="fo_rep_chartTitle" text="Wynik miesięczny, %s"/>
+        <text name="fo_rep_colBest" text="Najlepsza uprawa"/>
+        <text name="fo_rep_colChange" text="Zmiana"/>
+        <text name="fo_rep_colField" text="Pole"/>
+        <text name="fo_rep_colItem" text="Co"/>
+        <text name="fo_rep_colKind" text="Rodzaj"/>
+        <text name="fo_rep_colLast" text="Ostatnia uprawa"/>
+        <text name="fo_rep_colNote" text="Dlaczego / gdzie"/>
+        <text name="fo_rep_colProfit" text="Zysk na ha (śr.)"/>
+        <text name="fo_rep_colRank" text="#"/>
+        <text name="fo_rep_colScore" text="Wynik / punkty"/>
+        <text name="fo_rep_colSeasons" text="Zbiory"/>
+        <text name="fo_rep_colSection" text="Sekcja"/>
+        <text name="fo_rep_colTopic" text="Temat"/>
+        <text name="fo_rep_colTrend" text="Trend plonu"/>
+        <text name="fo_rep_colValue" text="Wartość"/>
+        <text name="fo_rep_colWhat" text="Co"/>
+        <text name="fo_rep_colWhen" text="Kiedy"/>
+        <text name="fo_rep_colYearSoFar" text="Rok %d dotąd"/>
+        <text name="fo_rep_contractsPaid" text="Wypłacone zlecenia"/>
+        <text name="fo_rep_costBasis" text="Koszty z"/>
+        <text name="fo_rep_costsAdvisor" text="Koszty środków (Doradca)"/>
+        <text name="fo_rep_costsEstimate" text="Koszty środków (szacunek)"/>
+        <text name="fo_rep_costsFromAdvisor" text="Doradca"/>
+        <text name="fo_rep_costsHa" text="Koszty środków na ha"/>
+        <text name="fo_rep_costsOwnEstimate" text="Szacunek"/>
+        <text name="fo_rep_cropArea" text="%s  ·  pola: %d"/>
+        <text name="fo_rep_cropProfit" text="%s  ·  %s/ha"/>
+        <text name="fo_rep_day" text="Dzień"/>
+        <text name="fo_rep_dayButton" text="Dzień: %s"/>
+        <text name="fo_rep_daysAgo" text="%d dni temu"/>
+        <text name="fo_rep_daysValue" text="%s dnia"/>
+        <text name="fo_rep_earnings" text="Zarobki"/>
+        <text name="fo_rep_expenses" text="Wydatki"/>
+        <text name="fo_rep_fieldSub" text="%s  ·  %s"/>
+        <text name="fo_rep_fieldmapNote" text="Twoje pola pokolorowane według jednej liczby: Extra 2 przełącza między plonem, zyskiem na ha i dniami od ostatniej pracy polowej (dni bez pracy). Kliknij pole, aby zobaczyć jego liczby."/>
+        <text name="fo_rep_fieldmapStatus" text="Zysk na ha to szacunek  ·  ostatnia praca polowa z Twojej historii, planu i dziennika zbiorów"/>
+        <text name="fo_rep_fleetValue" text="Wartość floty"/>
+        <text name="fo_rep_goThere" text="Przejdź"/>
+        <text name="fo_rep_harvestText" text="%s  ·  pola: %d  ·  %s"/>
+        <text name="fo_rep_headCount" text="zwierzęta: %s"/>
+        <text name="fo_rep_headEnd" text="Liczebność na końcu"/>
+        <text name="fo_rep_headNow" text="Zwierzęta teraz"/>
+        <text name="fo_rep_headStart" text="Liczebność na początku"/>
+        <text name="fo_rep_healthHow" text="Wynik to szacunek z pięciu części, każda od 0 do 100: pola 30, zwierzęta 20, maszyny 15, magazyny 15 i finanse 20. Części, których Twoje gospodarstwo nie ma, są pomijane. Punkty wskazówki mówią, o ile wzrośnie wynik, gdy to zrobisz."/>
+        <text name="fo_rep_healthNone" text="Na razie nie ma czego ocenić: Twoje gospodarstwo potrzebuje pól, zwierząt, maszyn lub zapisów pieniędzy."/>
+        <text name="fo_rep_healthStatus" text="Wagi wyniku: pola 30, zwierzęta 20, maszyny 15, magazyny 15, finanse 20"/>
+        <text name="fo_rep_highest" text="Najwyższy"/>
+        <text name="fo_rep_hlJob" text="1 praca polowa"/>
+        <text name="fo_rep_hlJobs" text="prace polowe: %d"/>
+        <text name="fo_rep_hlMoney" text="wczoraj %s"/>
+        <text name="fo_rep_hlPrices" text="alerty cenowe: %d"/>
+        <text name="fo_rep_hlQuiet" text="Spokojny dzień"/>
+        <text name="fo_rep_hlReminder" text="1 przypomnienie"/>
+        <text name="fo_rep_hlReminders" text="przypomnienia: %d"/>
+        <text name="fo_rep_homeHealth" text="Kondycja gospodarstwa"/>
+        <text name="fo_rep_homeNoTrend" text="Raporty &gt; Kondycja gospodarstwa"/>
+        <text name="fo_rep_homeTrend" text="%s w 7 dni"/>
+        <text name="fo_rep_homeWarnings" text="ostrzeżenia: %d"/>
+        <text name="fo_rep_hours" text="Motogodziny"/>
+        <text name="fo_rep_how_animals" text="Liczone dla każdego budynku (każdy waży tyle samo): produktywność to połowa, pasza na 7 dni lub więcej 30 %, woda na 3 dni lub więcej 20 %."/>
+        <text name="fo_rep_how_fields" text="Udział powierzchni Twoich pól bez pilnej pracy: wapno, nawóz, chwasty, zwiędła uprawa lub dojrzała uprawa w ostatnim miesiącu, w którym można ją zebrać."/>
+        <text name="fo_rep_how_finances" text="Rezerwa gotówki wobec nadchodzących kosztów bieżących liczy się w 60 % (koszty na 3 miesiące = pełna, mniej, gdy prognoza spada poniżej zera), wynik ostatnich 3 zakończonych miesięcy w 40 %."/>
+        <text name="fo_rep_how_machines" text="Dla każdej maszyny: uszkodzenie liczy się w 70 % (w pełni przy uszkodzeniu do 10 %, nic od 60 %), paliwo w 30 % (w pełni, gdy w baku jest od 20 %)."/>
+        <text name="fo_rep_how_storage" text="100 minus punkty: towar, którego brak (25), który skończy się w ciągu dni ostrzeżenia o braku z modułu Magazyny (20) lub w ciągu tygodnia (8), silos pełny (15) lub prawie pełny (5)."/>
+        <text name="fo_rep_income" text="Dochody"/>
+        <text name="fo_rep_investments" text="Inwestycje"/>
+        <text name="fo_rep_jobText" text="%s  ·  %s"/>
+        <text name="fo_rep_jobsNone" text="Żadne pole nie wymaga teraz pracy"/>
+        <text name="fo_rep_jobsOne" text="Jedno pole wymaga pracy"/>
+        <text name="fo_rep_jobsText" text="Pola wymagające pracy: %d"/>
+        <text name="fo_rep_kindPart" text="Część"/>
+        <text name="fo_rep_kindTip" text="Wskazówka"/>
+        <text name="fo_rep_kpiAnimals" text="Zwierzęta na koniec"/>
+        <text name="fo_rep_kpiAnimalsSub" text="urodzone +%d  ·  ubyłe -%d"/>
+        <text name="fo_rep_kpiAt" text="wysyłany o %s"/>
+        <text name="fo_rep_kpiAverage" text="Średnia"/>
+        <text name="fo_rep_kpiAverageSub" text="z pól z danymi: %d"/>
+        <text name="fo_rep_kpiBestField" text="Najlepsze pole"/>
+        <text name="fo_rep_kpiContracts" text="Wypłacone zlecenia"/>
+        <text name="fo_rep_kpiCosts" text="Koszty z"/>
+        <text name="fo_rep_kpiCostsSub" text="zysk to szacunek"/>
+        <text name="fo_rep_kpiCrops" text="uprawy: %d"/>
+        <text name="fo_rep_kpiDay" text="Raport"/>
+        <text name="fo_rep_kpiEarnings" text="zarobiono %s"/>
+        <text name="fo_rep_kpiFarmAvg" text="Średnia gospodarstwa"/>
+        <text name="fo_rep_kpiFarmAvgSub" text="zysk na ha, wszystkie pola"/>
+        <text name="fo_rep_kpiHarvest" text="Zbiory"/>
+        <text name="fo_rep_kpiHarvestSub" text="uprawy: %d  ·  zbiory: %d"/>
+        <text name="fo_rep_kpiHarvested" text="Zebrano"/>
+        <text name="fo_rep_kpiHealth" text="Kondycja gospodarstwa"/>
+        <text name="fo_rep_kpiHealthSub" text="szacunek z części: %d"/>
+        <text name="fo_rep_kpiInOut" text="wpływy %s  ·  wydatki %s"/>
+        <text name="fo_rep_kpiJobs" text="Prace polowe"/>
+        <text name="fo_rep_kpiJobsNone" text="wszystkie pola w porządku"/>
+        <text name="fo_rep_kpiLogsOnly" text="z zapisów serwera"/>
+        <text name="fo_rep_kpiMetric" text="Kolor wg"/>
+        <text name="fo_rep_kpiMetricSub" text="Extra 2 przełącza"/>
+        <text name="fo_rep_kpiNoAnimals" text="brak zapisanych zwierząt"/>
+        <text name="fo_rep_kpiNoHarvest" text="wczoraj bez zbioru"/>
+        <text name="fo_rep_kpiNoMoney" text="brak zapisanych zmian pieniędzy"/>
+        <text name="fo_rep_kpiNoPrev" text="brak zapisów z roku wcześniej"/>
+        <text name="fo_rep_kpiNotKept" text="nie zachowano na tym komputerze"/>
+        <text name="fo_rep_kpiNothing" text="nic nie zapisano"/>
+        <text name="fo_rep_kpiPrevYear" text="%s: %s"/>
+        <text name="fo_rep_kpiRecorded" text="Zapisane dni"/>
+        <text name="fo_rep_kpiRecordedSub" text="dzienne wyniki serwera"/>
+        <text name="fo_rep_kpiResult" text="Wynik: %s"/>
+        <text name="fo_rep_kpiSeasons" text="Zapisane zbiory"/>
+        <text name="fo_rep_kpiSeasonsSub" text="na %d z %d pól"/>
+        <text name="fo_rep_kpiSent" text="wysłany o %s"/>
+        <text name="fo_rep_kpiTips" text="Wskazówki"/>
+        <text name="fo_rep_kpiTipsSub" text="do +%d pkt"/>
+        <text name="fo_rep_kpiTrend" text="Trend"/>
+        <text name="fo_rep_kpiTrendNone" text="brak zapisanych dni"/>
+        <text name="fo_rep_kpiTrendSub" text="od %s"/>
+        <text name="fo_rep_kpiVsPrev" text="%s vs. rok wcześniej"/>
+        <text name="fo_rep_kpiWeakest" text="Najsłabsza część"/>
+        <text name="fo_rep_kpiWeather" text="Pogoda"/>
+        <text name="fo_rep_kpiWithData" text="Pola z danymi"/>
+        <text name="fo_rep_kpiWithDataSub" text="spośród Twoich pól"/>
+        <text name="fo_rep_kpiWorstField" text="Najsłabsze pole"/>
+        <text name="fo_rep_kpiYesterday" text="Wczoraj"/>
+        <text name="fo_rep_lastHarvest" text="Ostatni zbiór"/>
+        <text name="fo_rep_lastWork" text="Ostatnia praca polowa"/>
+        <text name="fo_rep_lastWorkWhen" text="Kiedy"/>
+        <text name="fo_rep_leftText" text="zostało %s"/>
+        <text name="fo_rep_legAbove" text="%s i więcej"/>
+        <text name="fo_rep_legBelow" text="poniżej %s"/>
+        <text name="fo_rep_legCount" text="%s  (%d)"/>
+        <text name="fo_rep_legDaysOver" text="ponad %d dni"/>
+        <text name="fo_rep_legDaysRange" text="%d–%d dni"/>
+        <text name="fo_rep_legDaysUpTo" text="do %d dni"/>
+        <text name="fo_rep_legLoss" text="strata"/>
+        <text name="fo_rep_legMoney" text="od %s do %s na ha"/>
+        <text name="fo_rep_legMoneyAbove" text="%s na ha i więcej"/>
+        <text name="fo_rep_legNoHarvest" text="brak zapisanych zbiorów"/>
+        <text name="fo_rep_legNoProfit" text="żadne pole nie przyniosło zysku"/>
+        <text name="fo_rep_legNoWork" text="brak zapisanych prac"/>
+        <text name="fo_rep_legRange" text="od %s do %s"/>
+        <text name="fo_rep_losses" text="Ubytki"/>
+        <text name="fo_rep_lowest" text="Najniższy"/>
+        <text name="fo_rep_made" text="Wyprodukowana ilość"/>
+        <text name="fo_rep_madeValue" text="Wartość produkcji"/>
+        <text name="fo_rep_metricButton" text="Kolor: %s"/>
+        <text name="fo_rep_metric_days" text="Dni bez pracy"/>
+        <text name="fo_rep_metric_profit" text="Zysk na ha"/>
+        <text name="fo_rep_metric_yield" text="Plon vs baza"/>
+        <text name="fo_rep_moneyInvest" text="inwestycje %s"/>
+        <text name="fo_rep_moneyText" text="Dochody %s  ·  wydatki %s"/>
+        <text name="fo_rep_monthsCounted" text="Zapisane miesiące"/>
+        <text name="fo_rep_needLastMonth" text="%s (ostatni miesiąc)"/>
+        <text name="fo_rep_needsRepair" text="wymaga naprawy"/>
+        <text name="fo_rep_noCrop" text="nic nie rośnie"/>
+        <text name="fo_rep_noFields" text="Twoje gospodarstwo nie ma jeszcze pól."/>
+        <text name="fo_rep_noHarvest" text="Brak zapisanych zbiorów"/>
+        <text name="fo_rep_noRecord" text="Nic nie zapisano"/>
+        <text name="fo_rep_notKeptText" text="Ten komputer nie zachował części „dziś” dla tego dnia (gra nie była uruchomiona o godzinie raportu). Część „wczoraj” pochodzi z zapisów serwera."/>
+        <text name="fo_rep_note_animals" text="Z dziennego spisu zwierząt prowadzonego przez serwer. Ubytki to zwierzęta sprzedane, padłe lub przeniesione."/>
+        <text name="fo_rep_note_contracts" text="Zarobki z dziennika pieniędzy. Wypłacone zlecenia liczą wypłaty: dwa zlecenia wypłacone w tej samej godzinie w grze liczą się jako jedno."/>
+        <text name="fo_rep_note_harvest" text="Z dziennika zbiorów serwera: co kombajny, przyczepy samozbierające i prasy zebrały na Twoich polach. Plon na ha to litry podzielone przez zebraną powierzchnię."/>
+        <text name="fo_rep_note_machines" text="Motogodziny i naprawy z dziennika maszyn serwera. Wartość floty to kwota, jaką dealer zapłaciłby na koniec roku."/>
+        <text name="fo_rep_note_money" text="Z dziennika pieniędzy prowadzonego przez serwer: każdy dochód i wydatek Twojego gospodarstwa wg miesięcy w grze. Liczą się też zakupy i sprzedaż maszyn, ziemi i budynków."/>
+        <text name="fo_rep_note_production" text="FarmOps liczy, co wytwarzają Twoje produkcje (gra nie prowadzi historii), więc te liczby to szacunek."/>
+        <text name="fo_rep_notifyText" text="Twój poranny raport: %s. Szczegóły w Raporty &gt; Poranny raport."/>
+        <text name="fo_rep_now" text="Teraz"/>
+        <text name="fo_rep_ofArea" text="%s z %s"/>
+        <text name="fo_rep_ofCount" text="%d z %d"/>
+        <text name="fo_rep_partSub" text="Waga %d  ·  daje %s wyniku"/>
+        <text name="fo_rep_part_animals" text="Zwierzęta"/>
+        <text name="fo_rep_part_fields" text="Pola"/>
+        <text name="fo_rep_part_finances" text="Finanse"/>
+        <text name="fo_rep_part_machines" text="Maszyny"/>
+        <text name="fo_rep_part_storage" text="Magazyny"/>
+        <text name="fo_rep_perMonth" text="%s miesięcznie"/>
+        <text name="fo_rep_point1" text="+1 pkt"/>
+        <text name="fo_rep_points" text="+%d pkt"/>
+        <text name="fo_rep_priceAbove" text="cel %s lub więcej"/>
+        <text name="fo_rep_priceBelow" text="cel %s lub mniej"/>
+        <text name="fo_rep_priceText" text="%s za %s"/>
+        <text name="fo_rep_prodText" text="Wyprodukowane towary o wartości %s (szacunek)"/>
+        <text name="fo_rep_profit" text="Zysk"/>
+        <text name="fo_rep_profitHa" text="Zysk na ha"/>
+        <text name="fo_rep_profitNoteAdvisor" text="Zysk na ha to szacunek: zbiór po dzisiejszej najlepszej cenie minus koszty środków na ha z modułu Doradca (nasiona, nawóz, wapno, herbicyd, paliwo i wynagrodzenia)."/>
+        <text name="fo_rep_profitNoteEstimate" text="Zysk na ha to szacunek: zbiór po dzisiejszej najlepszej cenie minus nasiona, dwa przejazdy z nawozem, jeden przejazd z herbicydem i wapno co trzy lata po cenach gry. Paliwo, wynagrodzenia i maszyny nie są liczone."/>
+        <text name="fo_rep_quietText" text="Na wczoraj nic jeszcze nie zapisano. W multiplayerze zapisy serwera mogą być jeszcze w drodze."/>
+        <text name="fo_rep_rankingStatus" text="Zysk na ha to szacunek  ·  trend plonu: ostatni zbiór wobec wcześniejszych"/>
+        <text name="fo_rep_remLate" text="dni opóźnienia: %d"/>
+        <text name="fo_rep_remToday" text="na dziś"/>
+        <text name="fo_rep_repaintText" text="%s: polakierowano"/>
+        <text name="fo_rep_repairText" text="%s: naprawiono"/>
+        <text name="fo_rep_repairs" text="Naprawy"/>
+        <text name="fo_rep_repairsValue" text="%d  ·  %s"/>
+        <text name="fo_rep_result" text="Wynik"/>
+        <text name="fo_rep_reviewNone" text="Na ten rok nic jeszcze nie zapisano."/>
+        <text name="fo_rep_reviewStatus" text="Podsumowanie roku z zapisów serwera  ·  Extra 2 wybiera rok"/>
+        <text name="fo_rep_reviewStatusRunning" text="Ten rok jeszcze trwa: jego dotychczasowe miesiące są porównywane z całym poprzednim rokiem"/>
+        <text name="fo_rep_rsnBalance" text="Saldo"/>
+        <text name="fo_rep_rsnBuffer" text="Rezerwa gotówki"/>
+        <text name="fo_rep_rsnCostsForecast" text="Koszty bieżące (prognoza)"/>
+        <text name="fo_rep_rsnCostsLog" text="Koszty bieżące (ostatnie mies.)"/>
+        <text name="fo_rep_rsnCount" text="%s (%d)"/>
+        <text name="fo_rep_rsnDamage" text="uszkodzenie %s"/>
+        <text name="fo_rep_rsnDamaged" text="Uszkodzone ponad 10 %"/>
+        <text name="fo_rep_rsnFieldsOk" text="Żadne pole nie ma pilnej pracy"/>
+        <text name="fo_rep_rsnFood" text="pasza na %s dnia"/>
+        <text name="fo_rep_rsnFreeArea" text="Powierzchnia bez pilnej pracy"/>
+        <text name="fo_rep_rsnFuel" text="paliwo %s"/>
+        <text name="fo_rep_rsnFull" text="zapełnienie %s"/>
+        <text name="fo_rep_rsnLowFuel" text="Paliwo poniżej 20 %"/>
+        <text name="fo_rep_rsnLowest" text="Najniższe nadchodzące saldo (%s)"/>
+        <text name="fo_rep_rsnMachines" text="Liczone maszyny"/>
+        <text name="fo_rep_rsnMonths" text="koszty na %s miesiąca"/>
+        <text name="fo_rep_rsnNoFood" text="brak paszy"/>
+        <text name="fo_rep_rsnNoTrend" text="Brak zapisanych zakończonych miesięcy"/>
+        <text name="fo_rep_rsnNoWater" text="brak wody"/>
+        <text name="fo_rep_rsnOk" text="wszystko w porządku"/>
+        <text name="fo_rep_rsnOut" text="brak w magazynie"/>
+        <text name="fo_rep_rsnProd" text="produktywność %s"/>
+        <text name="fo_rep_rsnStorageOk" text="Nic się wkrótce nie skończy, żaden silos nie jest pełny"/>
+        <text name="fo_rep_rsnTrend" text="Wynik miesięczny (ostatnie %d)"/>
+        <text name="fo_rep_rsnWater" text="woda na %s dnia"/>
+        <text name="fo_rep_sameMonths" text="%s do tego miesiąca"/>
+        <text name="fo_rep_scoreValue" text="%d / 100"/>
+        <text name="fo_rep_secToday" text="Dziś"/>
+        <text name="fo_rep_secYesterday" text="Wczoraj"/>
+        <text name="fo_rep_sec_animals" text="Zwierzęta"/>
+        <text name="fo_rep_sec_contracts" text="Zlecenia"/>
+        <text name="fo_rep_sec_harvest" text="Zbiory"/>
+        <text name="fo_rep_sec_machines" text="Maszyny"/>
+        <text name="fo_rep_sec_money" text="Pieniądze"/>
+        <text name="fo_rep_sec_production" text="Produkcja"/>
+        <text name="fo_rep_sendsAt" text="Wysyłany o"/>
+        <text name="fo_rep_showList" text="Wróć do listy"/>
+        <text name="fo_rep_showParts" text="Pokaż części"/>
+        <text name="fo_rep_showTrend" text="Pokaż trend"/>
+        <text name="fo_rep_stockText" text="Wkrótce zabraknie: %s"/>
+        <text name="fo_rep_tipBuffer" text="Zbuduj rezerwę gotówki na 3 miesiące kosztów (jeszcze %s)"/>
+        <text name="fo_rep_tipDip" text="Przygotuj się na %s: prognozowane saldo spada poniżej zera"/>
+        <text name="fo_rep_tipEmpty" text="Uzupełnij zapas: %s (już brak)"/>
+        <text name="fo_rep_tipField" text="%s: %s"/>
+        <text name="fo_rep_tipFieldMore" text="%s: %s (+%d więcej)"/>
+        <text name="fo_rep_tipFood" text="Uzupełnij paszę: %s"/>
+        <text name="fo_rep_tipFull" text="Sprzedaj lub wywieź towary z: %s"/>
+        <text name="fo_rep_tipNote" text="Punkty mówią, o ile wzrośnie wynik kondycji gospodarstwa, gdy to zrobisz: szacunek z dzisiejszych liczb."/>
+        <text name="fo_rep_tipPoints" text="Dodaje do wyniku"/>
+        <text name="fo_rep_tipProd" text="Zwiększ produktywność: %s"/>
+        <text name="fo_rep_tipRefuel" text="Zatankuj: %s"/>
+        <text name="fo_rep_tipRepair" text="Napraw: %s"/>
+        <text name="fo_rep_tipStock" text="Uzupełnij zapas: %s"/>
+        <text name="fo_rep_tipSub" text="Wskazówka: %s"/>
+        <text name="fo_rep_tipTrend" text="Ogranicz koszty lub sprzedawaj więcej: ostatnie miesiące były stratne"/>
+        <text name="fo_rep_tipWater" text="Uzupełnij wodę: %s"/>
+        <text name="fo_rep_tipWhere" text="Gdzie"/>
+        <text name="fo_rep_today" text="Dziś"/>
+        <text name="fo_rep_topicAnimals" text="Zwierzęta"/>
+        <text name="fo_rep_topicContract" text="Zlecenie"/>
+        <text name="fo_rep_topicFieldWork" text="Prace polowe"/>
+        <text name="fo_rep_topicHarvest" text="Zbiór"/>
+        <text name="fo_rep_topicJob" text="Praca polowa"/>
+        <text name="fo_rep_topicMachines" text="Maszyny"/>
+        <text name="fo_rep_topicMoney" text="Pieniądze"/>
+        <text name="fo_rep_topicPrice" text="Alert cenowy"/>
+        <text name="fo_rep_topicProduction" text="Produkcja"/>
+        <text name="fo_rep_topicReminder" text="Przypomnienie"/>
+        <text name="fo_rep_topicStock" text="Zapasy"/>
+        <text name="fo_rep_topicWeather" text="Pogoda"/>
+        <text name="fo_rep_topicYesterday" text="Wczoraj"/>
+        <text name="fo_rep_trendLegend" text="Jeden słupek na dzień w grze"/>
+        <text name="fo_rep_trendTitle" text="Kondycja gospodarstwa dziennie"/>
+        <text name="fo_rep_valueHa" text="Wartość zbioru na ha"/>
+        <text name="fo_rep_viewButton" text="Widok: %s"/>
+        <text name="fo_rep_view_parts" text="części i wskazówki"/>
+        <text name="fo_rep_view_trend" text="trend"/>
+        <text name="fo_rep_vsBase" text="Wobec plonu bazowego"/>
+        <text name="fo_rep_win_harvestAll" text="zbiór cały dzień"/>
+        <text name="fo_rep_win_harvestNone" text="teraz bez zbioru"/>
+        <text name="fo_rep_win_harvestUntil" text="zbiór do %s"/>
+        <text name="fo_rep_win_sprayAll" text="opryski cały dzień"/>
+        <text name="fo_rep_win_sprayNone" text="teraz bez oprysków"/>
+        <text name="fo_rep_win_sprayUntil" text="opryski do %s"/>
+        <text name="fo_rep_workBaled" text="Sprasowano lub zebrano"/>
+        <text name="fo_rep_worstField" text="Najsłabsze pole (plon vs baza)"/>
+        <text name="fo_rep_worstMonth" text="Najgorszy miesiąc"/>
+        <text name="fo_rep_wxDry" text="sucho cały dzień"/>
+        <text name="fo_rep_wxHarvest" text="Zbiór"/>
+        <text name="fo_rep_wxNext" text="Następne 24 godziny"/>
+        <text name="fo_rep_wxNow" text="Teraz"/>
+        <text name="fo_rep_wxRainFrom" text="deszcz od %s"/>
+        <text name="fo_rep_wxSnowFrom" text="śnieg od %s"/>
+        <text name="fo_rep_wxSpray" text="Opryski"/>
+        <text name="fo_rep_wxStormFrom" text="burza od %s"/>
+        <text name="fo_rep_wxUnknown" text="pogoda nieznana"/>
+        <text name="fo_rep_wxWetNow" text="teraz mokro"/>
+        <text name="fo_rep_wx_cloudy" text="Pochmurno"/>
+        <text name="fo_rep_wx_fog" text="Mgła"/>
+        <text name="fo_rep_wx_rain" text="Deszcz"/>
+        <text name="fo_rep_wx_snow" text="Śnieg"/>
+        <text name="fo_rep_wx_storm" text="Burza"/>
+        <text name="fo_rep_wx_sun" text="Słonecznie"/>
+        <text name="fo_rep_wx_unknown" text="Nieznane"/>
+        <text name="fo_rep_yearBefore" text="Rok wcześniej"/>
+        <text name="fo_rep_yearButton" text="Rok: %d"/>
+        <text name="fo_rep_yieldPerHa" text="Plon na ha"/>
+        <text name="fo_rep_yieldTrend" text="Trend plonu (ostatni vs wcześniejsze)"/>
         <text name="fo_rot_afterCatch" text="Po międzyplonie: dobra gleba"/>
         <text name="fo_rot_afterGrass" text="Po trawie: bogaty start"/>
         <text name="fo_rot_afterLegume" text="Po roślinie strączkowej: gleba dostała azot"/>
@@ -2929,6 +3505,14 @@
         <text name="fo_set_accent" text="Kolor akcentu"/>
         <text name="fo_set_accent_desc" text="Kolor wyróżnienia przycisków, pasków i plakietek; Z motywu zachowuje kolor motywu."/>
         <text name="fo_set_active" text="Aktywne"/>
+        <text name="fo_set_advCountWage" text="Wliczaj wynagrodzenia pomocników"/>
+        <text name="fo_set_advCountWage_desc" text="Dolicza do kosztów uprawy wynagrodzenie pomocnika za godziny pracy. Włącz, gdy prace polowe wykonują za Ciebie pomocnicy."/>
+        <text name="fo_set_advFuelPerHour" text="Paliwo na godzinę pracy"/>
+        <text name="fo_set_advFuelPerHour_desc" text="Litry oleju napędowego na godzinę pracy w kosztach uprawy. Z maszyn: każda praca korzysta z tego, co FarmOps wie o maszynach, które by ją wykonały (zmierzone lub szacowane), a w innym razie z szacunku."/>
+        <text name="fo_set_advLoanSafety" text="Rezerwa bezpieczeństwa"/>
+        <text name="fo_set_advLoanSafety_desc" text="Ile miesięcy kosztów bieżących gospodarstwa zostaje na koncie, gdy karta Kredyt sugeruje spłatę."/>
+        <text name="fo_set_advPriceBasis" text="Podstawa ceny"/>
+        <text name="fo_set_advPriceBasis_desc" text="Od jakiej ceny wychodzą marże upraw: najlepsza cena teraz, średnia cen zapisanych na tym komputerze lub najlepszy nadchodzący miesiąc według sezonowych cen gry. Extra 2 w karcie Marże upraw tymczasowo ją przełącza."/>
         <text name="fo_set_calRainAlert" text="Ostrzegaj przed deszczem w żniwa"/>
         <text name="fo_set_calRainAlert_desc" text="Ostrzeżenie, gdy prognoza przewiduje deszcz w ciągu 6 godzin, a pola są gotowe do zbioru."/>
         <text name="fo_set_calSprayWind" text="Maks. wiatr do oprysku"/>
@@ -3197,6 +3781,8 @@
         <text name="fo_set_notify" text="Wyskakujące powiadomienia"/>
         <text name="fo_set_notifyAnimals" text="Zwierzęta"/>
         <text name="fo_set_notifyAnimals_desc" text="Wyskakujące okna o Twoich zwierzętach i ich budynkach."/>
+        <text name="fo_set_notifyBriefing" text="Poranny raport"/>
+        <text name="fo_set_notifyBriefing_desc" text="Każdego ranka w grze jedno powiadomienie podsumowuje wczoraj i dziś: pieniądze, prace polowe i pogodę. Raporty &gt; Poranny raport i tak zachowuje raport."/>
         <text name="fo_set_notifyContracts" text="Zlecenia"/>
         <text name="fo_set_notifyContracts_desc" text="Wyskakujące okna o Twoich zleceniach."/>
         <text name="fo_set_notifyEconomy" text="Ostrzeżenia budżetu"/>
@@ -3210,6 +3796,8 @@
         <text name="fo_set_notifyMarket" text="Rynek"/>
         <text name="fo_set_notifyMarket_desc" text="Wyskakujące okna o cenach i popycie w punktach sprzedaży."/>
         <text name="fo_set_notifyMasterOff" text="Wyskakujące powiadomienia są wyłączone, więc ten przełącznik teraz nic nie zmienia."/>
+        <text name="fo_set_notifyPriceAlerts" text="Alerty cenowe"/>
+        <text name="fo_set_notifyPriceAlerts_desc" text="Wyskakujące okno, gdy alert cenowy Twojego gospodarstwa osiągnie cel, najwyżej raz dziennie na alert."/>
         <text name="fo_set_notifyProduction" text="Produkcja"/>
         <text name="fo_set_notifyProduction_desc" text="Wyskakujące okna o Twoich punktach produkcyjnych."/>
         <text name="fo_set_notifyReminders" text="Przypomnienia"/>
@@ -3231,6 +3819,8 @@
         <text name="fo_set_refresh_desc" text="Jak często otwarta karta odczytuje grę od nowa; dłuższy czas mniej obciąża słabsze komputery."/>
         <text name="fo_set_rememberTab" text="Pamiętaj ostatnią kartę"/>
         <text name="fo_set_rememberTab_desc" text="Otwiera okno na ostatniej karcie; gdy wyłączone, zawsze zaczyna od Start."/>
+        <text name="fo_set_repBriefingHour" text="Godzina raportu"/>
+        <text name="fo_set_repBriefingHour_desc" text="Godzina w grze, o której wysyłany jest poranny raport. Jeśli dołączysz później, dostaniesz go po dołączeniu."/>
         <text name="fo_set_reset" text="Przywróć domyślne"/>
         <text name="fo_set_selected" text="wybrane"/>
         <text name="fo_set_serviceAnywhere" text="Naprawa z dowolnego miejsca"/>
@@ -3514,6 +4104,11 @@
         <text name="fo_store_viewTable" text="Pokaż jako tabelę"/>
         <text name="fo_store_where" text="Gdzie"/>
         <text name="fo_store_wrapped" text="Owinięte"/>
+        <text name="fo_tab_advisor_alerts" text="Alerty cenowe"/>
+        <text name="fo_tab_advisor_land" text="Oferty działek"/>
+        <text name="fo_tab_advisor_loan" text="Kredyt"/>
+        <text name="fo_tab_advisor_margins" text="Marże upraw"/>
+        <text name="fo_tab_advisor_overview" text="Przegląd"/>
         <text name="fo_tab_animals_barns" text="Budynki"/>
         <text name="fo_tab_animals_breeding" text="Rozród"/>
         <text name="fo_tab_animals_feed" text="Pasza"/>
@@ -3597,6 +4192,11 @@
         <text name="fo_tab_production_profit" text="Zysk"/>
         <text name="fo_tab_production_recipes" text="Receptury"/>
         <text name="fo_tab_production_stock" text="Zapasy"/>
+        <text name="fo_tab_reports_briefing" text="Poranny raport"/>
+        <text name="fo_tab_reports_fieldmap" text="Mapa pól"/>
+        <text name="fo_tab_reports_health" text="Kondycja gospodarstwa"/>
+        <text name="fo_tab_reports_ranking" text="Ranking pól"/>
+        <text name="fo_tab_reports_review" text="Podsumowanie roku"/>
         <text name="fo_tab_settings_data" text="Dane"/>
         <text name="fo_tab_settings_game" text="Gra"/>
         <text name="fo_tab_settings_hud" text="HUD"/>

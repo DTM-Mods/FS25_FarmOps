@@ -16,20 +16,19 @@ Moduly:
 - Zakázky: dostupné zakázky seřazené podle zisku za hodinu, probíhající a dokončené s čistým výsledkem, nástěnka zakázek
 - Ekonomika: zůstatek s prognózou peněžních toků, příjmy a výdaje, historie po měsících, ziskovost podle oblastí, rozpočty, úvěr, hodnota farmy
 - Trh: nejlepší ceny a kde prodat, poradce prodeje (kde a kdy), hodnota vašich zásob, historie a srovnání cen, mimořádné poptávky
+- Poradce: marže na hektar každé plodiny (podle ní se řídí návrhy plodin), pozemky na prodej seřazené podle návratnosti, rady k úvěru, cenové alarmy při vaší cílové ceně
+- Zprávy: ranní zpráva každý herní den, roční přehled ve srovnání s minulým rokem, skóre zdraví farmy s tipy, mapa polí podle výnosu, zisku nebo dnů bez práce, žebříček polí
 - Multiplayer: hráči, farmy, sdílená nástěnka úkolů, aktivita, role a oprávnění, přehled serveru pro adminy
 - Nastavení: deset motivů a barvy zvýraznění, HUD, oznámení, menu, jazyk, herní nastavení uložené hry, aktivní mody, nastavení všech modulů
 
 HUD: zůstatek, nejnaléhavější upozornění, pole, na kterém stojíte, co dělá váš stroj a nejbližší pole, které potřebuje práci.
 Precision Farming: typ půdy, pH a dusík se zobrazují v seznamu polí, v podrobnostech pole, na mapě a v HUD, když je DLC aktivní.
-Multiplayer: podporován. Osevní plán, nástěnka úkolů, značky na mapě, plán ošetření, připomínky, cíle, rozpočty a plochy polí patří farmě a ukládá je server; měnit je mohou jen hráči dané farmy (nebo admin). Server také vede deníky peněz, sklizní, strojů a zásob farmy, takže všichni hráči farmy vidí stejnou historii.
+Multiplayer: podporován. Osevní plán, nástěnka úkolů, značky na mapě, plán ošetření, připomínky, cíle, rozpočty, cenové alarmy a plochy polí patří farmě a ukládá je server; měnit je mohou jen hráči dané farmy (nebo admin). Server také vede deníky peněz, sklizní, strojů a zásob farmy, takže všichni hráči farmy vidí stejnou historii.
+
+Changelog 1.3.0.0:
+- Nový modul Poradce: marže plodin na hektar, nabídky pozemků seřazené podle návratnosti, rady k úvěru, cenové alarmy
+- Nový modul Zprávy: ranní zpráva, roční přehled, skóre zdraví farmy s tipy, mapa polí, žebříček polí
+- Návrhy plodin se řadí podle marže na hektar; Domů ukazuje zdraví farmy; souhrnné dlaždice mohou otevřít svou kartu
 
 Changelog 1.2.0.0:
 - 25 dalších jazyků, celkem 27 (nové překlady: opravy jsou na GitHubu vítány)
-
-Changelog 1.1.0.0:
-- 39 nových karet, celkem 105: statistiky, cíle a hledání v Domů; objekty a plochy polí na Mapě; rok, připomínky a počasí v Kalendáři; analýza sklizní polí; plán ošetření, hotové práce, pravidla a vstupy; kalendář, zdůvodnění a nastavení osevního plánu; produktivita, historie a plánovač krmiva u zvířat; řetězce a analýza výroby; nádrže, historie a prognóza skladů; dostupnost, poloha a historie strojů; zakázky podle zisku za hodinu a nástěnka zakázek; historie, ziskovost a rozpočty v ekonomice; poradce prodeje a srovnání cen; role a admin v multiplayeru; nastavení hry, integrace a modulů
-- Plochy polí: slučování polí, vyřezávání ploch, kreslení vlastních polí, poznámky a popisky na mapě
-- Deníky serveru: peníze, sklizně, stroje, zvířata, výrobu a zásoby zaznamenává server pro celou farmu
-- Mapa: legenda také přepíná překryvy a filtruje pole; vrstvy Precision Farming a odběr půdních vzorků; nástroj na měření
-- HUD: co dělá váš stroj a nejbližší práce na poli
-- Vlastní nastavení jazyka FarmOps

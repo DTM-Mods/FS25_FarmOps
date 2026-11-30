@@ -16,20 +16,19 @@ Modul:
 - Kontrak: kontrak tersedia diurutkan menurut laba per jam, yang berjalan dan yang selesai beserta hasil netonya, papan kontrak
 - Ekonomi: saldo dengan prakiraan arus kas, pemasukan dan pengeluaran, riwayat bulan demi bulan, profitabilitas per bidang, anggaran, pinjaman, nilai pertanian
 - Pasar: harga terbaik dan tempat menjual, saran jual (di mana dan kapan), nilai stok Anda, riwayat dan perbandingan harga, permintaan khusus
+- Penasihat: margin per hektare setiap tanaman (dasar saran tanaman), lahan dijual diurutkan menurut masa balik modal, saran pinjaman, peringatan harga pada harga target Anda
+- Laporan: ringkasan pagi setiap hari dalam game, kilas balik tahun dibanding tahun lalu, skor kesehatan pertanian dengan tips, peta ladang menurut hasil, laba, atau hari tanpa kerja, peringkat ladang
 - Multiplayer: pemain, pertanian, papan tugas bersama, aktivitas, peran dan izin, ikhtisar server untuk admin
 - Pengaturan: sepuluh tema dan warna aksen, HUD, notifikasi, menu, bahasa, pengaturan game dari savegame, mod aktif, pengaturan setiap modul
 
 HUD: saldo, peringatan paling mendesak, ladang tempat Anda berdiri, apa yang dikerjakan mesin Anda, dan ladang terdekat yang perlu dikerjakan.
 Precision Farming: jenis tanah, pH, dan nitrogen tampil di daftar ladang, detail ladang, peta, dan HUD saat DLC aktif.
-Multiplayer: didukung. Rencana tanam, papan tugas, penanda peta, rencana perawatan, pengingat, target, anggaran, dan area ladang adalah milik pertanian dan disimpan oleh server; hanya pemain pertanian itu sendiri (atau admin) yang bisa mengubahnya. Server juga menyimpan log uang, panen, mesin, dan stok pertanian, sehingga setiap pemain pertanian melihat riwayat yang sama.
+Multiplayer: didukung. Rencana tanam, papan tugas, penanda peta, rencana perawatan, pengingat, target, anggaran, peringatan harga, dan area ladang adalah milik pertanian dan disimpan oleh server; hanya pemain pertanian itu sendiri (atau admin) yang bisa mengubahnya. Server juga menyimpan log uang, panen, mesin, dan stok pertanian, sehingga setiap pemain pertanian melihat riwayat yang sama.
+
+Changelog 1.3.0.0:
+- Modul baru Penasihat: margin tanaman per hektare, peluang lahan diurutkan menurut balik modal, saran pinjaman, peringatan harga
+- Modul baru Laporan: ringkasan pagi, kilas balik tahun, skor kesehatan pertanian dengan tips, peta ladang, peringkat ladang
+- Saran tanaman diurutkan menurut margin per hektare; Beranda menampilkan kesehatan pertanian; kotak ikhtisar bisa membuka tabnya
 
 Changelog 1.2.0.0:
 - 25 bahasa tambahan, total 27 (terjemahan baru: koreksi dipersilakan di GitHub)
-
-Changelog 1.1.0.0:
-- 39 tab baru, total 105: statistik, target, dan pencarian di Beranda; objek dan area ladang di Peta; tahun, pengingat, dan cuaca di Kalender; analisis panen ladang; rencana perawatan, pekerjaan selesai, aturan, dan bahan; kalender, alasan, dan pengaturan rencana tanam; produktivitas, riwayat, dan perencana pakan hewan; rantai dan analisis produksi; tangki, riwayat, dan prakiraan penyimpanan; ketersediaan, lokasi, dan riwayat mesin; kontrak menurut laba per jam dan papan kontrak; riwayat, profitabilitas, dan anggaran ekonomi; saran jual dan perbandingan harga; peran dan admin multiplayer; pengaturan game, integrasi, dan modul
-- Area ladang: gabungkan ladang, potong area, gambar ladang sendiri, catatan dan label di peta
-- Log server: uang, panen, mesin, hewan, produksi, dan stok dicatat oleh server untuk seluruh pertanian
-- Peta: legenda juga menyalakan lapisan dan memfilter ladang; lapisan Precision Farming dan pengambilan sampel tanah; alat ukur
-- HUD: apa yang dikerjakan mesin Anda dan pekerjaan ladang terdekat
-- Pengaturan bahasa FarmOps sendiri

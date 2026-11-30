@@ -16,20 +16,19 @@ Moduli:
 - Contratti: contratti disponibili classificati per profitto all'ora, quelli in corso e conclusi con il loro risultato netto, la bacheca dei contratti
 - Economia: saldo con previsione di cassa, entrate e uscite, storico mese per mese, redditività per settore, budget, prestito, valore della fattoria
 - Mercato: prezzi migliori e dove vendere, un consulente di vendita (dove e quando), il valore delle tue scorte, storico e confronto dei prezzi, domande speciali
+- Consulente: il margine per ettaro di ogni coltura (alla base dei suggerimenti colture), terreni in vendita classificati per tempo di rientro, consigli sul prestito, avvisi quando un prezzo raggiunge la tua soglia
+- Rapporti: un riepilogo del mattino ogni giorno di gioco, il bilancio dell'anno a confronto con l'anno scorso, un punteggio di salute della fattoria con consigli, una mappa dei campi per resa, profitto o giorni di inattività, una classifica dei campi
 - Multigiocatore: giocatori, fattorie, una bacheca compiti condivisa, attività, ruoli e permessi, una panoramica del server per gli admin
 - Impostazioni: dieci temi e colori d'accento, HUD, notifiche, menu, lingua, le impostazioni di gioco del salvataggio, mod attive, le impostazioni di ogni modulo
 
 HUD: saldo, l'avviso più urgente, il campo su cui ti trovi, cosa sta facendo la tua macchina e il campo più vicino che ha bisogno di lavoro.
 Precision Farming: tipo di suolo, pH e azoto compaiono nell'elenco dei campi, nei dettagli del campo, sulla mappa e nell'HUD quando il DLC è attivo.
-Multigiocatore: supportato. Piano colture, bacheca compiti, segnaposto, piano trattamenti, promemoria, obiettivi, budget e aree dei campi appartengono alla fattoria e vengono salvati dal server; solo i giocatori della fattoria (o un admin) possono modificarli. Il server tiene anche i registri di denaro, raccolti, macchine e scorte della fattoria, così ogni giocatore della fattoria vede lo stesso storico.
+Multigiocatore: supportato. Piano colture, bacheca compiti, segnaposto, piano trattamenti, promemoria, obiettivi, budget, avvisi prezzo e aree dei campi appartengono alla fattoria e vengono salvati dal server; solo i giocatori della fattoria (o un admin) possono modificarli. Il server tiene anche i registri di denaro, raccolti, macchine e scorte della fattoria, così ogni giocatore della fattoria vede lo stesso storico.
+
+Changelog 1.3.0.0:
+- Nuovo modulo Consulente: margini delle colture per ettaro, affari terreni classificati per rientro, consigli sul prestito, avvisi prezzo
+- Nuovo modulo Rapporti: riepilogo del mattino, bilancio dell'anno, punteggio di salute della fattoria con consigli, mappa dei campi, classifica dei campi
+- I suggerimenti colture sono classificati per margine per ettaro; Home mostra la salute della fattoria; i riquadri di riepilogo possono aprire la loro scheda
 
 Changelog 1.2.0.0:
 - 25 lingue in più, 27 in tutto (traduzioni nuove: le correzioni sono benvenute su GitHub)
-
-Changelog 1.1.0.0:
-- 39 nuove schede, 105 in tutto: statistiche, obiettivi e ricerca in Home; oggetti e aree dei campi nella Mappa; anno, promemoria e meteo nel Calendario; analisi dei raccolti dei campi; piano trattamenti, lavori fatti, regole e materiali; calendario, motivi e impostazioni del piano colture; produttività, storico e piano razioni degli animali; filiere e analisi della produzione; serbatoi, storico e previsione del deposito; disponibilità, posizione e storico delle macchine; contratti per profitto all'ora e la bacheca dei contratti; storico, redditività e budget dell'economia; consulente di vendita e confronto prezzi; ruoli e admin del multigiocatore; impostazioni di gioco, integrazioni e impostazioni dei moduli
-- Aree dei campi: unisci campi, ritaglia aree, disegna campi tuoi, note ed etichette sulla mappa
-- Registri del server: denaro, raccolti, macchine, animali, produzioni e scorte vengono registrati dal server per tutta la fattoria
-- Mappa: la legenda attiva anche le sovrapposizioni e filtra i campi; livelli di Precision Farming e campionamento del suolo; strumento di misura
-- HUD: cosa sta facendo la tua macchina e il lavoro più vicino su un campo
-- Impostazione della lingua propria di FarmOps

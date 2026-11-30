@@ -16,20 +16,19 @@ Moduler:
 - Kontrakter: ledige kontrakter rangeret efter fortjeneste pr. time, igangværende og afsluttede med deres nettoresultat, kontrakttavlen
 - Økonomi: saldo med likviditetsprognose, indtægter og udgifter, historik måned for måned, rentabilitet pr. område, budgetter, lån, gårdens værdi
 - Marked: bedste priser og hvor der kan sælges, en salgsrådgiver (hvor og hvornår), dit lagers værdi, prishistorik og sammenligning, særlig efterspørgsel
+- Rådgiver: marginen pr. hektar for hver afgrøde (bruges i afgrødeforslagene), grunde til salg rangeret efter tilbagebetalingstid, låneråd, prisalarmer ved din målpris
+- Rapporter: en morgenbriefing hver dag i spillet, årsoversigten mod sidste år, en sundhedsscore for gården med tips, et markkort efter udbytte, fortjeneste eller dage i ro, en markrangliste
 - Multiplayer: spillere, gårde, en delt opgavetavle, aktivitet, roller og rettigheder, et serveroverblik for admins
 - Indstillinger: ti temaer og accentfarver, HUD, beskeder, menu, sprog, spillets indstillinger for det gemte spil, aktive mods, alle modulers indstillinger
 
 HUD: saldo, den mest hastende advarsel, marken du står på, hvad din maskine laver, og den nærmeste mark, der har brug for arbejde.
 Precision Farming: jordtype, pH og kvælstof vises i marklisten, markdetaljerne, på kortet og i HUD'en, når DLC'en er aktiv.
-Multiplayer: understøttet. Afgrødeplanen, opgavetavlen, kortnålene, behandlingsplanen, påmindelser, mål, budgetter og markarealer tilhører gården og gemmes af serveren; kun gårdens egne spillere (eller en admin) kan ændre dem. Serveren gemmer også gårdens logge over penge, høst, maskiner og lager, så alle gårdens spillere ser den samme historik.
+Multiplayer: understøttet. Afgrødeplanen, opgavetavlen, kortnålene, behandlingsplanen, påmindelser, mål, budgetter, prisalarmer og markarealer tilhører gården og gemmes af serveren; kun gårdens egne spillere (eller en admin) kan ændre dem. Serveren gemmer også gårdens logge over penge, høst, maskiner og lager, så alle gårdens spillere ser den samme historik.
+
+Changelog 1.3.0.0:
+- Nyt modul Rådgiver: afgrødemarginer pr. hektar, grundkøb rangeret efter tilbagebetalingstid, låneråd, prisalarmer
+- Nyt modul Rapporter: morgenbriefing, årsoversigt, gårdens sundhedsscore med tips, markkort, markrangliste
+- Afgrødeforslag rangeres efter margin pr. hektar; Hjem viser gårdens sundhed; felterne med nøgletal kan åbne deres fane
 
 Changelog 1.2.0.0:
 - 25 sprog mere, 27 i alt (nye oversættelser: rettelser er velkomne på GitHub)
-
-Changelog 1.1.0.0:
-- 39 nye faner, 105 i alt: statistik, mål og søgning under Hjem; objekter og markarealer på Kort; år, påmindelser og vejr i Kalender; høstanalyse for marker; behandlingsplan, udført arbejde, regler og driftsmidler; afgrødeplanens kalender, begrundelser og indstillinger; dyrenes produktivitet, historik og foderplanlægger; produktionskæder og analyse; lagerets tanke, historik og prognose; maskiners tilgængelighed, placering og historik; kontrakter efter fortjeneste pr. time og kontrakttavlen; økonomihistorik, rentabilitet og budgetter; salgsrådgiver og prissammenligning; multiplayerroller og admin; spil-, integrations- og modulindstillinger
-- Markarealer: sammenlæg marker, skær områder ud, tegn dine egne marker, noter og etiketter på kortet
-- Serverlogge: penge, høst, maskiner, dyr, produktioner og lager registreres af serveren for hele gården
-- Kort: forklaringen slår også kortlag til og fra og filtrerer marker; Precision Farming-lag og jordprøver; måleværktøj
-- HUD: hvad din maskine laver, og den nærmeste markopgave
-- FarmOps' egen sprogindstilling

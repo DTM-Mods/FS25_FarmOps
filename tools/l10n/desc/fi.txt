@@ -16,20 +16,19 @@ Moduulit:
 - Sopimukset: tarjolla olevat sopimukset tuntivoiton mukaan järjestettyinä, käynnissä olevat ja päättyneet nettotuloksineen, sopimustaulu
 - Talous: saldo ja kassavirtaennuste, tulot ja menot, kuukausittainen historia, kannattavuus alueittain, budjetit, laina, tilan arvo
 - Markkinat: parhaat hinnat ja missä myydä, myyntineuvoja (missä ja milloin), varastosi arvo, hintahistoria ja vertailu, erikoiskysynnät
+- Neuvoja: jokaisen kasvin kate hehtaarilta (kasviehdotusten pohjana), myytävät maa-alueet takaisinmaksuajan mukaan järjestettyinä, lainaneuvot, hintahälytykset tavoitehinnassasi
+- Raportit: aamukatsaus joka pelipäivä, vuosikatsaus edelliseen vuoteen verrattuna, tilan kuntopisteet vinkkeineen, peltokartta sadon, voiton tai joutopäivien mukaan, peltovertailu
 - Moninpeli: pelaajat, tilat, jaettu tehtävätaulu, tapahtumat, roolit ja oikeudet, palvelinkatsaus ylläpitäjille
 - Asetukset: kymmenen teemaa ja korostevärit, HUD, ilmoitukset, valikko, kieli, tallennuksen peliasetukset, aktiiviset modit, jokaisen moduulin asetukset
 
 HUD: saldo, kiireellisin hälytys, pelto, jolla seisot, mitä koneesi tekee ja lähin pelto, joka tarvitsee työtä.
 Precision Farming: maalaji, pH ja typpi näkyvät peltolistassa, pellon tiedoissa, kartalla ja HUDissa, kun DLC on käytössä.
-Moninpeli: tuettu. Viljelysuunnitelma, tehtävätaulu, karttamerkit, hoitosuunnitelma, muistutukset, tavoitteet, budjetit ja peltoalueet kuuluvat tilalle, ja palvelin tallentaa ne; vain tilan omat pelaajat (tai ylläpitäjä) voivat muuttaa niitä. Palvelin pitää myös tilan raha-, sato-, kone- ja varastolokeja, joten jokainen tilan pelaaja näkee saman historian.
+Moninpeli: tuettu. Viljelysuunnitelma, tehtävätaulu, karttamerkit, hoitosuunnitelma, muistutukset, tavoitteet, budjetit, hintahälytykset ja peltoalueet kuuluvat tilalle, ja palvelin tallentaa ne; vain tilan omat pelaajat (tai ylläpitäjä) voivat muuttaa niitä. Palvelin pitää myös tilan raha-, sato-, kone- ja varastolokeja, joten jokainen tilan pelaaja näkee saman historian.
+
+Changelog 1.3.0.0:
+- Uusi moduuli Neuvoja: kasvien katteet hehtaarilta, maakaupat takaisinmaksuajan mukaan, lainaneuvot, hintahälytykset
+- Uusi moduuli Raportit: aamukatsaus, vuosikatsaus, tilan kuntopisteet vinkkeineen, peltokartta, peltovertailu
+- Kasviehdotukset järjestetään hehtaarikatteen mukaan; Koti näyttää tilan kunnon; yhteenvetoruudut voivat avata välilehtensä
 
 Changelog 1.2.0.0:
 - 25 kieltä lisää, yhteensä 27 (uudet käännökset: korjaukset ovat tervetulleita GitHubissa)
-
-Changelog 1.1.0.0:
-- 39 uutta välilehteä, yhteensä 105: Kodin tilastot, tavoitteet ja haku; Kartan kohteet ja peltoalueet; Kalenterin vuosi, muistutukset ja sää; peltojen satoanalyysi; hoitosuunnitelma, tehdyt työt, säännöt ja panokset; viljelysuunnitelman kalenteri, perustelut ja asetukset; eläinten tuottavuus, historia ja ruokintasuunnittelu; tuotantoketjut ja analyysi; varaston säiliöt, historia ja ennuste; koneiden saatavuus, sijainti ja historia; sopimukset tuntivoiton mukaan ja sopimustaulu; talouden historia, kannattavuus ja budjetit; myyntineuvoja ja hintavertailu; moninpelin roolit ja ylläpito; peli-, integraatio- ja moduuliasetukset
-- Peltoalueet: yhdistä peltoja, rajaa alueita pois, piirrä omia peltoja, huomautukset ja nimikkeet kartalla
-- Palvelinlokit: palvelin kirjaa rahat, sadot, koneet, eläimet, tuotannot ja varastot koko tilalle
-- Kartta: selite kytkee myös karttatasoja ja suodattaa peltoja; Precision Farming -tasot ja maanäytteet; mittaustyökalu
-- HUD: mitä koneesi tekee ja lähin peltotyö
-- FarmOpsin oma kieliasetus

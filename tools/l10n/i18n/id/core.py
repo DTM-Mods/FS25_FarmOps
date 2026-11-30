@@ -61,6 +61,8 @@ TEXTS = {
     "module_contracts": ("Kontrak", "Contracts"),
     "module_economy": ("Ekonomi", "Economy"),
     "module_market": ("Pasar", "Market"),
+    "module_advisor": ("Penasihat", "Advisor"),
+    "module_reports": ("Laporan", "Reports"),
     "module_multiplayer": ("Multiplayer", "Multiplayer"),
     "module_settings": ("Pengaturan", "Settings"),
     "tab_home_overview": ("Ikhtisar", "Overview"),

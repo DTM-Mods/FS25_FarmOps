@@ -61,6 +61,8 @@ TEXTS = {
     "module_contracts": ("Zakázky", "Contracts"),
     "module_economy": ("Ekonomika", "Economy"),
     "module_market": ("Trh", "Market"),
+    "module_advisor": ("Poradce", "Advisor"),
+    "module_reports": ("Zprávy", "Reports"),
     "module_multiplayer": ("Multiplayer", "Multiplayer"),
     "module_settings": ("Nastavení", "Settings"),
     "tab_home_overview": ("Přehled", "Overview"),

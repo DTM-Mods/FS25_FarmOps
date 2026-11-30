@@ -309,7 +309,7 @@ end
 local function buildElement(node, screen)
     local e = setmetatable({kind = node.kind, id = node.id, name = node.name, profile = node.profile, elements = {},
         visible = true, size = {0.1, 0.05}, absSize = {0.1, 0.05}, position = {0, 0}, absPosition = {0.2, 0.2},
-        text = node.text}, Element_mt)
+        text = node.text, textAlignment = node.align}, Element_mt)
     -- pixel box from the XML (x, y from the top left, w, h); the preview draws from it
     if node.px ~= nil then
         e.px = {node.px[1], node.px[2], node.px[3], node.px[4]}

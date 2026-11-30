@@ -61,6 +61,8 @@ TEXTS = {
     "module_contracts": ("Sopimukset", "Contracts"),
     "module_economy": ("Talous", "Economy"),
     "module_market": ("Markkinat", "Market"),
+    "module_advisor": ("Neuvoja", "Advisor"),
+    "module_reports": ("Raportit", "Reports"),
     "module_multiplayer": ("Moninpeli", "Multiplayer"),
     "module_settings": ("Asetukset", "Settings"),
     "tab_home_overview": ("Yleiskatsaus", "Overview"),

@@ -61,6 +61,8 @@ TEXTS = {
     "module_contracts": ("Contracte", "Contracts"),
     "module_economy": ("Economie", "Economy"),
     "module_market": ("Piață", "Market"),
+    "module_advisor": ("Consilier", "Advisor"),
+    "module_reports": ("Rapoarte", "Reports"),
     "module_multiplayer": ("Multiplayer", "Multiplayer"),
     "module_settings": ("Setări", "Settings"),
     "tab_home_overview": ("Rezumat", "Overview"),

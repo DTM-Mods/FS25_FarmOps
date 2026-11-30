@@ -12,6 +12,258 @@
         <text name="fo_accent_violet" text="Violetti"/>
         <text name="fo_act_harvested" text="%s: %s korjattu"/>
         <text name="fo_act_sown" text="%s: %s kylvetty"/>
+        <text name="fo_adv_above" text="vähintään"/>
+        <text name="fo_adv_addAbove" text="Hälytys: vähintään"/>
+        <text name="fo_adv_addAlert" text="Lisää hälytys"/>
+        <text name="fo_adv_addBelow" text="Hälytys: enintään"/>
+        <text name="fo_adv_addRefused" text="Hälytystä ei voitu lisätä (täynnä, tai ei sinun tilasi)."/>
+        <text name="fo_adv_added" text="Hintahälytys lisätty: %s"/>
+        <text name="fo_adv_adviceBorrow" text="Lainaa %s: 12 kuukauden ennuste laskee alle turvamarginaalisi (%s)."/>
+        <text name="fo_adv_adviceKeep" text="Pidä laina toistaiseksi: ennuste tarvitsee rahat pysyäkseen turvamarginaalisi (%s) yläpuolella."/>
+        <text name="fo_adv_adviceNone" text="Sinulla ei ole lainaa, ja ennuste pysyy turvamarginaalisi yläpuolella."/>
+        <text name="fo_adv_adviceRepay" text="Maksa takaisin %s: ennuste ei koskaan tarvitse näitä rahoja, ja turvamarginaaliksi jää silti %s."/>
+        <text name="fo_adv_adviceTight" text="12 kuukauden ennuste laskee alle turvamarginaalisi (%s), eikä peli lainaa sinulle enempää: pidä kulut kurissa tai myy varastoa ajoissa."/>
+        <text name="fo_adv_alertNote" text="Tila jakaa hintahälytyksensä: jokainen tilan pelaaja näkee ne ja voi muuttaa niitä. Hinnat ovat per 1000 l parhaassa myyntipisteessä."/>
+        <text name="fo_adv_alertReached" text="Hintahälytys: %s"/>
+        <text name="fo_adv_alertReachedAbove" text="%s per 1000 l (%s): vähintään tavoitteesi %s."/>
+        <text name="fo_adv_alertReachedBelow" text="%s per 1000 l (%s): enintään tavoitteesi %s."/>
+        <text name="fo_adv_alertSubAbove" text="vähintään %s"/>
+        <text name="fo_adv_alertSubBelow" text="enintään %s"/>
+        <text name="fo_adv_alertsForGood" text="Sen hälytykset"/>
+        <text name="fo_adv_alertsHelp" text="Ei vielä hintahälytyksiä. Extra 2 lisää hälytyksen: valitse tuote ja aseta tavoitehintasi. Saat ilmoituksen, kun hinta saavuttaa sen, enintään kerran päivässä."/>
+        <text name="fo_adv_askTarget" text="Uusi tavoite / 1000 l: %s"/>
+        <text name="fo_adv_askTargetAbove" text="Hälytä, kun %s nousee tähän hintaan per 1000 l tai yli"/>
+        <text name="fo_adv_askTargetBelow" text="Hälytä, kun %s laskee tähän hintaan per 1000 l tai alle"/>
+        <text name="fo_adv_backToAlerts" text="Takaisin hälytyksiin"/>
+        <text name="fo_adv_badAmount" text="Tämä ei ole hinta. Kirjoita luku, esimerkiksi 450."/>
+        <text name="fo_adv_basisAverageN" text="%d päivän keskiarvo"/>
+        <text name="fo_adv_basisButton" text="Hinnat: %s"/>
+        <text name="fo_adv_basisFallback" text="ei tietoja valitulle perusteelle"/>
+        <text name="fo_adv_basisSeasonMonth" text="paras kuukausi: %s"/>
+        <text name="fo_adv_basis_average" text="Kirjattu keskiarvo"/>
+        <text name="fo_adv_basis_best" text="Paras hinta nyt"/>
+        <text name="fo_adv_basis_season" text="Paras kuukausi"/>
+        <text name="fo_adv_below" text="enintään"/>
+        <text name="fo_adv_bestNow" text="Paras hinta nyt"/>
+        <text name="fo_adv_borrowNotPays" text="Lisälaina ei kannata: paras kauppasi tuottaa %s, laina maksaa %s vuodessa."/>
+        <text name="fo_adv_borrowNotPaysShort" text="lisälaina ei kannata"/>
+        <text name="fo_adv_borrowPays" text="Lisälaina voisi kannattaa: paras kauppasi tuottaa %s, laina maksaa %s vuodessa."/>
+        <text name="fo_adv_borrowPaysShort" text="lisälaina voisi kannattaa"/>
+        <text name="fo_adv_borrowUnknown" text="Se, kannattaako lainata, näkyy, kun FarmOps tietää kasvin katteen tai maakaupan."/>
+        <text name="fo_adv_borrowUnknownShort" text="ei vielä vertailukohtaa"/>
+        <text name="fo_adv_bufferNote" text="%s × käyttökulut %s kuukaudessa"/>
+        <text name="fo_adv_buyLand" text="Osta (Pellot)"/>
+        <text name="fo_adv_changeTarget" text="Muuta tavoitetta"/>
+        <text name="fo_adv_chartForecast" text="Saldoennuste"/>
+        <text name="fo_adv_colAlerts" text="Hälytykset"/>
+        <text name="fo_adv_colArea" text="Ala"/>
+        <text name="fo_adv_colBestNow" text="Paras nyt"/>
+        <text name="fo_adv_colCosts" text="Kulut/ha"/>
+        <text name="fo_adv_colCrop" text="Kasvi"/>
+        <text name="fo_adv_colDirection" text="Milloin"/>
+        <text name="fo_adv_colDistance" text="Etäisyys"/>
+        <text name="fo_adv_colFieldArea" text="Pelto"/>
+        <text name="fo_adv_colGap" text="Ero"/>
+        <text name="fo_adv_colGood" text="Tuote"/>
+        <text name="fo_adv_colHours" text="h/ha"/>
+        <text name="fo_adv_colItem" text="Mikä"/>
+        <text name="fo_adv_colKind" text="Neuvo"/>
+        <text name="fo_adv_colLand" text="Maa-alue"/>
+        <text name="fo_adv_colLandPrice" text="Hinta"/>
+        <text name="fo_adv_colLast" text="Viimeksi"/>
+        <text name="fo_adv_colMargin" text="Kate/ha"/>
+        <text name="fo_adv_colMarginYear" text="Kate/vuosi"/>
+        <text name="fo_adv_colNote" text="Huomio"/>
+        <text name="fo_adv_colPayback" text="Takaisinmaksu"/>
+        <text name="fo_adv_colPerHa" text="Hinta/ha"/>
+        <text name="fo_adv_colPerHour" text="Tunnissa"/>
+        <text name="fo_adv_colPotential" text="Potentiaali"/>
+        <text name="fo_adv_colPrice" text="Hinta/1000 l"/>
+        <text name="fo_adv_colRevenue" text="Tulot/ha"/>
+        <text name="fo_adv_colState" text="Tilanne"/>
+        <text name="fo_adv_colTarget" text="Tavoite"/>
+        <text name="fo_adv_colValue" text="Arvo"/>
+        <text name="fo_adv_colWhere" text="Missä"/>
+        <text name="fo_adv_colYield" text="Sato"/>
+        <text name="fo_adv_confirmDelete" text="Poistetaanko hintahälytys: %s?"/>
+        <text name="fo_adv_costFert" text="Lannoite"/>
+        <text name="fo_adv_costFuel" text="Polttoaine"/>
+        <text name="fo_adv_costHerbicide" text="Herbisidi"/>
+        <text name="fo_adv_costLime" text="Kalkki"/>
+        <text name="fo_adv_costSeed" text="Siemen"/>
+        <text name="fo_adv_costWage" text="Apulaisen palkka"/>
+        <text name="fo_adv_costs" text="Kulut"/>
+        <text name="fo_adv_cropMargins" text="Kasvikatteet"/>
+        <text name="fo_adv_daysAgo" text="%d päivää sitten"/>
+        <text name="fo_adv_delete" text="Poista"/>
+        <text name="fo_adv_direction" text="Laukeaa"/>
+        <text name="fo_adv_economyLoan" text="Talous: laina"/>
+        <text name="fo_adv_estimate" text="Arvio"/>
+        <text name="fo_adv_farmland" text="Maa-alue %s"/>
+        <text name="fo_adv_financesPage" text="Pelin talous"/>
+        <text name="fo_adv_fuelAuto" text="Koneista"/>
+        <text name="fo_adv_fuelFrom_fallback" text="arvioitu kulutus"/>
+        <text name="fo_adv_fuelFrom_machine" text="koneiden kulutus"/>
+        <text name="fo_adv_fuelFrom_setting" text="oma asetuksesi"/>
+        <text name="fo_adv_gap" text="Hinta miinus tavoite"/>
+        <text name="fo_adv_helpAvailable" text="Kuinka paljon enemmän peli lainaa tilallesi juuri nyt."/>
+        <text name="fo_adv_helpBuffer" text="Takaisin maksettava summa on pienin ennustettu saldo miinus turvamarginaali (asetuksesi: käyttökulujen kuukaudet), pyöristettynä alaspäin."/>
+        <text name="fo_adv_helpForecast" text="Seuraavien 12 pelikuukauden kassavirtaennuste (Talous): odotetut sadot sekä tilan juoksevat tulot ja kulut. Se on arvio."/>
+        <text name="fo_adv_helpInterest" text="Lainan korko tällä korkokannalla (arvio). Lainan otto ja takaisinmaksu tehdään pelin talous-sivulla."/>
+        <text name="fo_adv_helpLoan" text="Mitä tila on nyt velkaa: pelin laina tai Enhanced Loan Systemin lainat, kun se on käytössä."/>
+        <text name="fo_adv_helpRate" text="Peli ei näytä korkoaan modeille, joten FarmOps laskee sen viimeisten kokonaisten päivien aikana veloitetusta korosta jaettuna lainalla, pelivuodelle. Ilman lainaa se olettaa koron."/>
+        <text name="fo_adv_helpReturn" text="Maa: kate vuodessa jaettuna hinnalla. Kasvi: kate kaudessa jaettuna sen kuluilla. Kun kumpi tahansa ylittää korkokannan, lainaaminen sitä varten voisi kannattaa."/>
+        <text name="fo_adv_hours" text="Työaika"/>
+        <text name="fo_adv_hoursGuessed" text="osin arvioitu"/>
+        <text name="fo_adv_kindAlert" text="Hintahälytys"/>
+        <text name="fo_adv_kindCrop" text="Kasvi #%d"/>
+        <text name="fo_adv_kindLand" text="Maa"/>
+        <text name="fo_adv_kindLoan" text="Laina"/>
+        <text name="fo_adv_kpiAdvice" text="Lainaneuvo"/>
+        <text name="fo_adv_kpiAlerts" text="Hintahälytykset"/>
+        <text name="fo_adv_kpiAlertsMax" text="enintään %d"/>
+        <text name="fo_adv_kpiAvailable" text="Lainattavissa"/>
+        <text name="fo_adv_kpiAvailableSub" text="lisää peliltä"/>
+        <text name="fo_adv_kpiBalance" text="Saldo"/>
+        <text name="fo_adv_kpiBalanceSub" text="rahaa tilillä"/>
+        <text name="fo_adv_kpiBasis" text="Hintaperuste"/>
+        <text name="fo_adv_kpiBasisSub" text="Extra 2 vaihtaa"/>
+        <text name="fo_adv_kpiBestDeal" text="Paras maakauppa"/>
+        <text name="fo_adv_kpiBestHour" text="Paras tunnissa"/>
+        <text name="fo_adv_kpiBestMargin" text="Paras kate"/>
+        <text name="fo_adv_kpiCheapest" text="Halvin"/>
+        <text name="fo_adv_kpiCrops" text="Kasvit"/>
+        <text name="fo_adv_kpiCropsSub" text="%d omilla sadoilla"/>
+        <text name="fo_adv_kpiEstimates" text="kaikki luvut ovat arvioita"/>
+        <text name="fo_adv_kpiForSale" text="Myynnissä"/>
+        <text name="fo_adv_kpiForSaleSub" text="maa-aluetta"/>
+        <text name="fo_adv_kpiFuel" text="Polttoaine"/>
+        <text name="fo_adv_kpiFuelSub" text="diesel %s / 1000 l"/>
+        <text name="fo_adv_kpiHowPick" text="Uusi hälytys"/>
+        <text name="fo_adv_kpiHowPickSub" text="aseta sitten tavoite"/>
+        <text name="fo_adv_kpiHowPickValue" text="Valitse tuote"/>
+        <text name="fo_adv_kpiInterestMonth" text="Korko / kk"/>
+        <text name="fo_adv_kpiInterestMonthSub" text="%s päivässä"/>
+        <text name="fo_adv_kpiLandCrop" text="Laskettu kasvi"/>
+        <text name="fo_adv_kpiLoan" text="Laina"/>
+        <text name="fo_adv_kpiLoanSub" text="tilan velka"/>
+        <text name="fo_adv_kpiNotify" text="Ponnahdukset"/>
+        <text name="fo_adv_kpiNotifySub" text="Asetukset &gt; Moduulit &gt; Neuvoja"/>
+        <text name="fo_adv_kpiPick" text="Tuotteet"/>
+        <text name="fo_adv_kpiPickSub" text="myyntipisteet ostavat"/>
+        <text name="fo_adv_kpiRate" text="Korko"/>
+        <text name="fo_adv_kpiRateSub" text="korko %s vuodessa"/>
+        <text name="fo_adv_kpiReached" text="Tavoitteessa"/>
+        <text name="fo_adv_kpiReachedSub" text="hintahälytystä täyttynyt nyt"/>
+        <text name="fo_adv_landArea" text="Kokonaisala"/>
+        <text name="fo_adv_landCrop" text="Paras kasvi"/>
+        <text name="fo_adv_landDistance" text="Lähimpään peltoosi"/>
+        <text name="fo_adv_landFieldArea" text="Peltoala"/>
+        <text name="fo_adv_landMarginHa" text="Kate hehtaarilta"/>
+        <text name="fo_adv_landMarginYear" text="Kate vuodessa"/>
+        <text name="fo_adv_landNoFieldNote" text="Tällä maalla ei ole peltoa: osta se pelin kartalta."/>
+        <text name="fo_adv_landNote" text="Arvio: parhaan kasvin kate hehtaarilta × peltoala antaa katteen vuodessa; hinta jaettuna sillä antaa takaisinmaksuajan vuosina. Maa ilman peltoa ei tuota tässä mitään."/>
+        <text name="fo_adv_landNotePf" text="Maan Precision Farming -satopotentiaali skaalaa tuloja."/>
+        <text name="fo_adv_landPayback" text="Takaisinmaksuaika"/>
+        <text name="fo_adv_landPerFieldHa" text="Hinta peltohehtaarilta"/>
+        <text name="fo_adv_landPerHa" text="Hinta hehtaarilta"/>
+        <text name="fo_adv_landPotential" text="Satopotentiaali (PF)"/>
+        <text name="fo_adv_landPrice" text="Hinta"/>
+        <text name="fo_adv_landReturn" text="Tuotto"/>
+        <text name="fo_adv_landSub" text="%s  ·  %s"/>
+        <text name="fo_adv_lastFired" text="Viimeksi saavutettu"/>
+        <text name="fo_adv_leftOut" text="jätetty pois"/>
+        <text name="fo_adv_limeNone" text="ei tarvita"/>
+        <text name="fo_adv_limeShare" text="%s kalkituksesta"/>
+        <text name="fo_adv_litersPerHour" text="%s l/h"/>
+        <text name="fo_adv_loanEls" text="Enhanced Loan System"/>
+        <text name="fo_adv_loanOfMax" text="enintään %s"/>
+        <text name="fo_adv_lowestNow" text="nyt"/>
+        <text name="fo_adv_makeAbove" text="Hälytä: vähintään"/>
+        <text name="fo_adv_makeBelow" text="Hälytä: enintään"/>
+        <text name="fo_adv_margin" text="Kate"/>
+        <text name="fo_adv_marginHour" text="Työtunnissa"/>
+        <text name="fo_adv_marginNote" text="Arvio yhdelle kaudelle ja hehtaarille: odotettu sato × hinta miinus siemen, lannoite, kalkki, herbisidi ja polttoaine (parhaiden koneidesi työtunnit × diesel). Koneiden ylläpitoa ei lasketa."/>
+        <text name="fo_adv_marginSub" text="Kate %s hehtaarilta kaudessa"/>
+        <text name="fo_adv_monthsN" text="%s × kuukausikulut"/>
+        <text name="fo_adv_never" text="ei koskaan"/>
+        <text name="fo_adv_noAlerts" text="Ei vielä hintahälytyksiä: Extra 2 lisää hälytyksen."/>
+        <text name="fo_adv_noBuyer" text="kukaan ei osta"/>
+        <text name="fo_adv_noCrops" text="Ei löytynyt kasveja, joita tila voi kylvää."/>
+        <text name="fo_adv_noField" text="ei peltoa"/>
+        <text name="fo_adv_noGoods" text="Mikään myyntipiste ei osta juuri nyt mitään."/>
+        <text name="fo_adv_noLand" text="Yhtään maa-aluetta ei ole juuri nyt myynnissä."/>
+        <text name="fo_adv_noLandPayback" text="Ei myytäviä maa-alueita, joilla on pelto"/>
+        <text name="fo_adv_noLandShort" text="Ei myytäviä maa-alueita"/>
+        <text name="fo_adv_noSeed" text="ei tarvita: kasvaa uudelleen"/>
+        <text name="fo_adv_noneReached" text="Mikään hälytys ei ole tavoitteessa (%d asetettu)"/>
+        <text name="fo_adv_notCounted" text="ei laskettu (asetus)"/>
+        <text name="fo_adv_noteCrop" text="%s työtunnissa  ·  %s"/>
+        <text name="fo_adv_noteLoan" text="korko %s  ·  korkoa %s kuukaudessa"/>
+        <text name="fo_adv_notePayback" text="takaisinmaksu %s  ·  %s vuodessa"/>
+        <text name="fo_adv_openTab" text="Avaa %s"/>
+        <text name="fo_adv_orInvest" text="tai sijoita: paras kauppasi tuottaa enemmän"/>
+        <text name="fo_adv_overviewNote" text="Neuvot yhdellä silmäyksellä. Jokainen luku on arvio tilasi tiedoista ja tämän päivän hinnoista; valitse rivi ja avaa sen välilehti nähdäksesi tiedot ja miten luku on laskettu."/>
+        <text name="fo_adv_passes" text="kertoja: %s"/>
+        <text name="fo_adv_perDayNote" text="pelivuodessa on %d päivää"/>
+        <text name="fo_adv_perHour" text="%s/h"/>
+        <text name="fo_adv_perSeason" text="%s kaudessa"/>
+        <text name="fo_adv_perYear" text="%s vuodessa"/>
+        <text name="fo_adv_pickNote" text="Valitse, laukeaako hälytys, kun hinta nousee tavoitteeseesi vai laskee siihen, ja kirjoita sitten hinta per 1000 l."/>
+        <text name="fo_adv_pickSub" text="Valitse tämä tuote hintahälytykseen"/>
+        <text name="fo_adv_planBasisMargin" text="Kasvit on järjestetty hehtaarikatteen mukaan (Neuvojan arvio: tulot miinus siemen, lannoite, kalkki, herbisidi ja polttoaine)."/>
+        <text name="fo_adv_planBasisValue" text="Kasvit on järjestetty tämän päivän hehtaariarvon mukaan (odotettu sato × paras hinta)."/>
+        <text name="fo_adv_planColMargin" text="Kate"/>
+        <text name="fo_adv_planColMarginHa" text="Kate / ha"/>
+        <text name="fo_adv_planCrops" text="Kasviehdotukset"/>
+        <text name="fo_adv_planHowMargin" text="Kate / ha"/>
+        <text name="fo_adv_planHowMarginSub" text="Neuvojan arvio, kierto ratkaisee tasatilanteen"/>
+        <text name="fo_adv_planRankingSub" text="kate per ha, viljelykierto"/>
+        <text name="fo_adv_planStepBetter" text="Hehtaarikatteen perusteella %s olisi parempi (%s per ha)."/>
+        <text name="fo_adv_price" text="Hinta"/>
+        <text name="fo_adv_priceAlert" text="Hintahälytys"/>
+        <text name="fo_adv_rateAssumed" text="oletettu: korkoa ei ole veloitettu viime aikoina"/>
+        <text name="fo_adv_rateEls" text="lainojesi korot"/>
+        <text name="fo_adv_rateFrom" text="Koron lähde"/>
+        <text name="fo_adv_rateMeasured" text="pelin veloitus %d päivältä"/>
+        <text name="fo_adv_reached" text="Saavutettu"/>
+        <text name="fo_adv_recorded" text="Kirjattu (%d päivää)"/>
+        <text name="fo_adv_repayNote" text="pyöristetty alas, askel %s"/>
+        <text name="fo_adv_revenue" text="Tulot"/>
+        <text name="fo_adv_rowAdvice" text="Neuvo"/>
+        <text name="fo_adv_rowAvailable" text="Enintään lainattavissa"/>
+        <text name="fo_adv_rowBalance" text="Saldo nyt"/>
+        <text name="fo_adv_rowBuffer" text="Turvamarginaali"/>
+        <text name="fo_adv_rowCropReturn" text="Paras kasvi tuottaa"/>
+        <text name="fo_adv_rowLandReturn" text="Paras maakauppa tuottaa"/>
+        <text name="fo_adv_rowLoan" text="Laina"/>
+        <text name="fo_adv_rowLowest" text="Pienin saldo (12 kk)"/>
+        <text name="fo_adv_rowPerDay" text="Korkoa päivässä"/>
+        <text name="fo_adv_rowPerMonth" text="Korkoa kuukaudessa"/>
+        <text name="fo_adv_rowPerYear" text="Korkoa vuodessa"/>
+        <text name="fo_adv_rowRate" text="Korko"/>
+        <text name="fo_adv_rowRepay" text="Voit maksaa takaisin"/>
+        <text name="fo_adv_rowShortfall" text="Puuttuu turvamarginaalista"/>
+        <text name="fo_adv_setBy" text="Asettanut"/>
+        <text name="fo_adv_shortBorrow" text="Lainaa %s"/>
+        <text name="fo_adv_shortKeep" text="Pidä laina"/>
+        <text name="fo_adv_shortNone" text="Ei lainan tarvetta"/>
+        <text name="fo_adv_shortRepay" text="Maksa takaisin %s"/>
+        <text name="fo_adv_shortTight" text="Rahat käyvät vähiin"/>
+        <text name="fo_adv_shortfallNote" text="ennuste laskee turvamarginaalisi alle"/>
+        <text name="fo_adv_skippedNote" text="Tilasi jättää tämän kasvin pois ehdotuksista (Viljelysuunnitelma &gt; Asetukset)."/>
+        <text name="fo_adv_target" text="Tavoite / 1000 l"/>
+        <text name="fo_adv_toGo" text="%s jäljellä"/>
+        <text name="fo_adv_today" text="tänään"/>
+        <text name="fo_adv_whenAbove" text="vähintään tavoite"/>
+        <text name="fo_adv_whenBelow" text="enintään tavoite"/>
+        <text name="fo_adv_where" text="Missä"/>
+        <text name="fo_adv_years" text="%s vuotta"/>
+        <text name="fo_adv_yield" text="Odotettu sato"/>
+        <text name="fo_adv_yieldBase" text="perussato"/>
+        <text name="fo_adv_yieldNoteBase" text="Tämän kasvin satoa ei ole vielä kirjattu, joten käytetään kasvin perussatoa."/>
+        <text name="fo_adv_yieldNoteOwn" text="Sato on oma keskiarvosi %d kirjatusta sadosta."/>
+        <text name="fo_adv_yieldOwn" text="oma %s (%d sadosta)"/>
         <text name="fo_alert_fieldReady" text="%s on korjuuvalmis"/>
         <text name="fo_alert_fieldReadyText" text="%s (%s) on nyt korjattavissa."/>
         <text name="fo_alert_fieldWithered" text="%s: kasvusto kuihtui"/>
@@ -2284,6 +2536,7 @@
         <text name="fo_mkt_trend" text="Trendi, %d päivää"/>
         <text name="fo_mkt_vsBase" text="Paras vs. perushinta"/>
         <text name="fo_mkt_where" text="Missä"/>
+        <text name="fo_module_advisor" text="Neuvoja"/>
         <text name="fo_module_animals" text="Eläimet"/>
         <text name="fo_module_calendar" text="Kalenteri"/>
         <text name="fo_module_contracts" text="Sopimukset"/>
@@ -2296,6 +2549,7 @@
         <text name="fo_module_multiplayer" text="Moninpeli"/>
         <text name="fo_module_plan" text="Viljelysuunnitelma"/>
         <text name="fo_module_production" text="Tuotanto"/>
+        <text name="fo_module_reports" text="Raportit"/>
         <text name="fo_module_settings" text="Asetukset"/>
         <text name="fo_module_storage" text="Varasto"/>
         <text name="fo_module_work" text="Peltotyöt"/>
@@ -2911,6 +3165,328 @@
         <text name="fo_prod_value" text="Arvo"/>
         <text name="fo_prod_viewChart" text="Näytä kaaviona"/>
         <text name="fo_prod_viewTable" text="Näytä taulukkona"/>
+        <text name="fo_rep_agoToday" text="tänään"/>
+        <text name="fo_rep_agoYesterday" text="eilen"/>
+        <text name="fo_rep_amount" text="Määrä"/>
+        <text name="fo_rep_animalsText" text="Syntyneet: %d  ·  myyty, kuollut tai siirretty pois: %d"/>
+        <text name="fo_rep_area" text="Ala"/>
+        <text name="fo_rep_avgProfit" text="%d sadon keskiarvo"/>
+        <text name="fo_rep_bestCrop" text="Paras kasvi tässä"/>
+        <text name="fo_rep_bestField" text="Paras pelto (sato vs. perus)"/>
+        <text name="fo_rep_bestMonth" text="Paras kuukausi"/>
+        <text name="fo_rep_births" text="Syntyneet"/>
+        <text name="fo_rep_briefingNone" text="Ei katsausta tälle päivälle: tämä PC ei säilyttänyt sitä, eikä palvelimen kirjauksissa ole siitä mitään."/>
+        <text name="fo_rep_briefingStatus" text="Katsaus lähtee klo %s joka pelipäivä (Asetukset &gt; Moduulit &gt; Raportit)"/>
+        <text name="fo_rep_brokeText" text="%s on pahasti vaurioitunut (%s)"/>
+        <text name="fo_rep_byMonth" text="Tulos kuukausittain"/>
+        <text name="fo_rep_chartLegend" text="Vasen palkki: %s  ·  oikea palkki: %s"/>
+        <text name="fo_rep_chartProfit" text="Voitto hehtaarilta sadoittain"/>
+        <text name="fo_rep_chartSub" text="verrattuna: %s"/>
+        <text name="fo_rep_chartTitle" text="Tulos kuukausittain, %s"/>
+        <text name="fo_rep_colBest" text="Paras kasvi"/>
+        <text name="fo_rep_colChange" text="Muutos"/>
+        <text name="fo_rep_colField" text="Pelto"/>
+        <text name="fo_rep_colItem" text="Mikä"/>
+        <text name="fo_rep_colKind" text="Laji"/>
+        <text name="fo_rep_colLast" text="Viim. kasvi"/>
+        <text name="fo_rep_colNote" text="Miksi / missä"/>
+        <text name="fo_rep_colProfit" text="Voitto/ha (keskim.)"/>
+        <text name="fo_rep_colRank" text="#"/>
+        <text name="fo_rep_colScore" text="Pisteet"/>
+        <text name="fo_rep_colSeasons" text="Sadot"/>
+        <text name="fo_rep_colSection" text="Osio"/>
+        <text name="fo_rep_colTopic" text="Aihe"/>
+        <text name="fo_rep_colTrend" text="Satotrendi"/>
+        <text name="fo_rep_colValue" text="Arvo"/>
+        <text name="fo_rep_colWhat" text="Mikä"/>
+        <text name="fo_rep_colWhen" text="Milloin"/>
+        <text name="fo_rep_colYearSoFar" text="Vuosi %d tähän asti"/>
+        <text name="fo_rep_contractsPaid" text="Maksetut sopimukset"/>
+        <text name="fo_rep_costBasis" text="Kulujen lähde"/>
+        <text name="fo_rep_costsAdvisor" text="Panoskulut (Neuvoja)"/>
+        <text name="fo_rep_costsEstimate" text="Panoskulut (arvio)"/>
+        <text name="fo_rep_costsFromAdvisor" text="Neuvoja"/>
+        <text name="fo_rep_costsHa" text="Panoskulut hehtaarilta"/>
+        <text name="fo_rep_costsOwnEstimate" text="Arvio"/>
+        <text name="fo_rep_cropArea" text="%s  ·  peltoja: %d"/>
+        <text name="fo_rep_cropProfit" text="%s  ·  %s/ha"/>
+        <text name="fo_rep_day" text="Päivä"/>
+        <text name="fo_rep_dayButton" text="Päivä: %s"/>
+        <text name="fo_rep_daysAgo" text="%d päivää sitten"/>
+        <text name="fo_rep_daysValue" text="%s päivää"/>
+        <text name="fo_rep_earnings" text="Ansiot"/>
+        <text name="fo_rep_expenses" text="Menot"/>
+        <text name="fo_rep_fieldSub" text="%s  ·  %s"/>
+        <text name="fo_rep_fieldmapNote" text="Peltosi väritettynä yhden luvun mukaan: Extra 2 vaihtaa sadon, hehtaarivoiton ja viimeisestä peltotyöstä kuluneiden päivien (joutopäivät) välillä. Napsauta peltoa nähdäksesi sen luvut."/>
+        <text name="fo_rep_fieldmapStatus" text="Voitto hehtaarilta on arvio  ·  viimeisin peltotyö historiastasi, suunnitelmasta ja satolokista"/>
+        <text name="fo_rep_fleetValue" text="Kaluston arvo"/>
+        <text name="fo_rep_goThere" text="Mene sinne"/>
+        <text name="fo_rep_harvestText" text="%s  ·  peltoja: %d  ·  %s"/>
+        <text name="fo_rep_headCount" text="%s eläintä"/>
+        <text name="fo_rep_headEnd" text="Eläinmäärä lopussa"/>
+        <text name="fo_rep_headNow" text="Eläimiä nyt"/>
+        <text name="fo_rep_headStart" text="Eläinmäärä alussa"/>
+        <text name="fo_rep_healthHow" text="Pisteet ovat arvio, joka koostuu viidestä osasta, kukin 0–100: pellot 30, eläimet 20, koneet 15, varasto 15 ja talous 20. Osat, joita tilallasi ei ole, jätetään pois. Vinkin pisteet kertovat, kuinka paljon pisteet nousevat, kun se on tehty."/>
+        <text name="fo_rep_healthNone" text="Ei vielä arvioitavaa: tilasi tarvitsee peltoja, eläimiä, koneita tai rahakirjauksia."/>
+        <text name="fo_rep_healthStatus" text="Pisteiden painot: pellot 30, eläimet 20, koneet 15, varasto 15, talous 20"/>
+        <text name="fo_rep_highest" text="Korkein"/>
+        <text name="fo_rep_hlJob" text="1 peltotyö"/>
+        <text name="fo_rep_hlJobs" text="%d peltotyötä"/>
+        <text name="fo_rep_hlMoney" text="eilen %s"/>
+        <text name="fo_rep_hlPrices" text="hintahälytyksiä: %d"/>
+        <text name="fo_rep_hlQuiet" text="Rauhallinen päivä"/>
+        <text name="fo_rep_hlReminder" text="1 muistutus"/>
+        <text name="fo_rep_hlReminders" text="%d muistutusta"/>
+        <text name="fo_rep_homeHealth" text="Tilan kunto"/>
+        <text name="fo_rep_homeNoTrend" text="Raportit &gt; Tilan kunto"/>
+        <text name="fo_rep_homeTrend" text="%s 7 päivässä"/>
+        <text name="fo_rep_homeWarnings" text="%d varoitusta"/>
+        <text name="fo_rep_hours" text="Käyttötunnit"/>
+        <text name="fo_rep_how_animals" text="Rakennuksittain, jokainen rakennus lasketaan yhtä painavasti: tuottavuus on puolet, ruokaa vähintään 7 päiväksi 30 %, vettä vähintään 3 päiväksi 20 %."/>
+        <text name="fo_rep_how_fields" text="Osuus peltoalastasi ilman kiireellistä työtä: kalkki, lannoite, rikkakasvit, kuihtunut kasvusto tai kypsä kasvusto viimeisenä korjuukuukautenaan."/>
+        <text name="fo_rep_how_finances" text="Kassapuskuri tulevia käyttökuluja vastaan on 60 % (3 kuukauden kulut = täysi, vähemmän, kun ennuste painuu alle nollan), viimeisten 3 päättyneen kuukauden tulos 40 %."/>
+        <text name="fo_rep_how_machines" text="Koneittain: vauriot 70 % (täysi, kun vauriot ovat enintään 10 %, nolla, kun vähintään 60 %), polttoaine 30 % (täysi, kun säiliössä on vähintään 20 %)."/>
+        <text name="fo_rep_how_storage" text="100 miinus pisteet: tuote on loppunut (25), loppuu Varaston loppumisvaroituksen päivien sisällä (20) tai viikon sisällä (8), siilo on täynnä (15) tai lähes täynnä (5)."/>
+        <text name="fo_rep_income" text="Tulot"/>
+        <text name="fo_rep_investments" text="Investoinnit"/>
+        <text name="fo_rep_jobText" text="%s  ·  %s"/>
+        <text name="fo_rep_jobsNone" text="Mikään pelto ei tarvitse nyt työtä"/>
+        <text name="fo_rep_jobsOne" text="Yksi pelto tarvitsee työtä"/>
+        <text name="fo_rep_jobsText" text="%d peltoa tarvitsee työtä"/>
+        <text name="fo_rep_kindPart" text="Osa"/>
+        <text name="fo_rep_kindTip" text="Vinkki"/>
+        <text name="fo_rep_kpiAnimals" text="Eläimiä lopussa"/>
+        <text name="fo_rep_kpiAnimalsSub" text="+%d syntynyt  ·  -%d poistunut"/>
+        <text name="fo_rep_kpiAt" text="lähtee klo %s"/>
+        <text name="fo_rep_kpiAverage" text="Keskiarvo"/>
+        <text name="fo_rep_kpiAverageSub" text="%d pellosta, joilla tietoja"/>
+        <text name="fo_rep_kpiBestField" text="Paras pelto"/>
+        <text name="fo_rep_kpiContracts" text="Maksetut sopimukset"/>
+        <text name="fo_rep_kpiCosts" text="Kulujen lähde"/>
+        <text name="fo_rep_kpiCostsSub" text="voitto on arvio"/>
+        <text name="fo_rep_kpiCrops" text="kasveja: %d"/>
+        <text name="fo_rep_kpiDay" text="Katsaus"/>
+        <text name="fo_rep_kpiEarnings" text="ansaittu %s"/>
+        <text name="fo_rep_kpiFarmAvg" text="Tilan keskiarvo"/>
+        <text name="fo_rep_kpiFarmAvgSub" text="voitto/ha, kaikki pellot"/>
+        <text name="fo_rep_kpiHarvest" text="Sato"/>
+        <text name="fo_rep_kpiHarvestSub" text="kasveja: %d  ·  satoja: %d"/>
+        <text name="fo_rep_kpiHarvested" text="Korjattu"/>
+        <text name="fo_rep_kpiHealth" text="Tilan kunto"/>
+        <text name="fo_rep_kpiHealthSub" text="arvio %d osasta"/>
+        <text name="fo_rep_kpiInOut" text="sisään %s  ·  ulos %s"/>
+        <text name="fo_rep_kpiJobs" text="Peltotyöt"/>
+        <text name="fo_rep_kpiJobsNone" text="kaikki pellot kunnossa"/>
+        <text name="fo_rep_kpiLogsOnly" text="palvelimen kirjauksista"/>
+        <text name="fo_rep_kpiMetric" text="Värin peruste"/>
+        <text name="fo_rep_kpiMetricSub" text="Extra 2 vaihtaa"/>
+        <text name="fo_rep_kpiNoAnimals" text="ei kirjattuja eläimiä"/>
+        <text name="fo_rep_kpiNoHarvest" text="ei satoa eilen"/>
+        <text name="fo_rep_kpiNoMoney" text="ei kirjattuja rahamuutoksia"/>
+        <text name="fo_rep_kpiNoPrev" text="edellistä vuotta ei kirjattu"/>
+        <text name="fo_rep_kpiNotKept" text="ei säilytetty tällä PC:llä"/>
+        <text name="fo_rep_kpiNothing" text="ei kirjauksia"/>
+        <text name="fo_rep_kpiPrevYear" text="%s: %s"/>
+        <text name="fo_rep_kpiRecorded" text="Kirjatut päivät"/>
+        <text name="fo_rep_kpiRecordedSub" text="palvelimen päivittäiset pisteet"/>
+        <text name="fo_rep_kpiResult" text="Tulos %s"/>
+        <text name="fo_rep_kpiSeasons" text="Kirjatut sadot"/>
+        <text name="fo_rep_kpiSeasonsSub" text="%d/%d pellolla"/>
+        <text name="fo_rep_kpiSent" text="lähetetty klo %s"/>
+        <text name="fo_rep_kpiTips" text="Vinkit"/>
+        <text name="fo_rep_kpiTipsSub" text="enintään +%d pistettä"/>
+        <text name="fo_rep_kpiTrend" text="Trendi"/>
+        <text name="fo_rep_kpiTrendNone" text="ei vielä kirjattuja päiviä"/>
+        <text name="fo_rep_kpiTrendSub" text="%s lähtien"/>
+        <text name="fo_rep_kpiVsPrev" text="%s vs. edellinen vuosi"/>
+        <text name="fo_rep_kpiWeakest" text="Heikoin osa"/>
+        <text name="fo_rep_kpiWeather" text="Sää"/>
+        <text name="fo_rep_kpiWithData" text="Pellot, joilla tietoja"/>
+        <text name="fo_rep_kpiWithDataSub" text="omista pelloistasi"/>
+        <text name="fo_rep_kpiWorstField" text="Heikoin pelto"/>
+        <text name="fo_rep_kpiYesterday" text="Eilen"/>
+        <text name="fo_rep_lastHarvest" text="Viimeisin sato"/>
+        <text name="fo_rep_lastWork" text="Viimeisin peltotyö"/>
+        <text name="fo_rep_lastWorkWhen" text="Milloin"/>
+        <text name="fo_rep_leftText" text="%s jäljellä"/>
+        <text name="fo_rep_legAbove" text="%s tai yli"/>
+        <text name="fo_rep_legBelow" text="alle %s"/>
+        <text name="fo_rep_legCount" text="%s  (%d)"/>
+        <text name="fo_rep_legDaysOver" text="yli %d päivää"/>
+        <text name="fo_rep_legDaysRange" text="%d–%d päivää"/>
+        <text name="fo_rep_legDaysUpTo" text="enintään %d päivää"/>
+        <text name="fo_rep_legLoss" text="tappio"/>
+        <text name="fo_rep_legMoney" text="%s – %s / ha"/>
+        <text name="fo_rep_legMoneyAbove" text="%s / ha tai yli"/>
+        <text name="fo_rep_legNoHarvest" text="ei kirjattua satoa"/>
+        <text name="fo_rep_legNoProfit" text="mikään pelto ei tuottanut voittoa"/>
+        <text name="fo_rep_legNoWork" text="ei kirjattua työtä"/>
+        <text name="fo_rep_legRange" text="%s – %s"/>
+        <text name="fo_rep_losses" text="Menetykset"/>
+        <text name="fo_rep_lowest" text="Alin"/>
+        <text name="fo_rep_made" text="Tuotettu määrä"/>
+        <text name="fo_rep_madeValue" text="Tuotettu arvo"/>
+        <text name="fo_rep_metricButton" text="Väri: %s"/>
+        <text name="fo_rep_metric_days" text="Joutopäivät"/>
+        <text name="fo_rep_metric_profit" text="Voitto/ha"/>
+        <text name="fo_rep_metric_yield" text="Sato vs. perus"/>
+        <text name="fo_rep_moneyInvest" text="investoinnit %s"/>
+        <text name="fo_rep_moneyText" text="Tulot %s  ·  menot %s"/>
+        <text name="fo_rep_monthsCounted" text="Kirjatut kuukaudet"/>
+        <text name="fo_rep_needLastMonth" text="%s (viimeinen kuukausi)"/>
+        <text name="fo_rep_needsRepair" text="tarvitsee korjausta"/>
+        <text name="fo_rep_noCrop" text="ei kasvustoa"/>
+        <text name="fo_rep_noFields" text="Tilallasi ei ole vielä peltoja."/>
+        <text name="fo_rep_noHarvest" text="Ei kirjattua satoa"/>
+        <text name="fo_rep_noRecord" text="Ei kirjauksia"/>
+        <text name="fo_rep_notKeptText" text='Tämä PC ei säilyttänyt tämän päivän "tänään"-osaa (peli ei ollut käynnissä katsauksen aikaan). Eilinen tulee palvelimen kirjauksista.'/>
+        <text name="fo_rep_note_animals" text="Palvelimen päivittäisestä eläinlaskennasta. Menetykset ovat eläimiä, jotka myytiin, kuolivat tai siirrettiin pois."/>
+        <text name="fo_rep_note_contracts" text="Ansiot rahalokista. Maksetut sopimukset laskee maksut: kaksi samalla pelitunnilla maksettua sopimusta lasketaan yhdeksi."/>
+        <text name="fo_rep_note_harvest" text="Palvelimen satolokista: mitä leikkuupuimurit, noukinvaunut ja paalaimet toivat omilta pelloiltasi. Sato per ha = litrat / korjattu ala."/>
+        <text name="fo_rep_note_machines" text="Käyttötunnit ja korjaukset palvelimen konelokista. Kaluston arvo on se, mitä jälleenmyyjä maksaisi vuoden lopussa."/>
+        <text name="fo_rep_note_money" text="Palvelimen pitämästä rahalokista: tilasi kaikki tulot ja menot pelikuukausittain. Myös koneiden, maan ja rakennusten ostot ja myynnit lasketaan."/>
+        <text name="fo_rep_note_production" text="FarmOps laskee, mitä tuotantolaitoksesi tuottavat (peli ei pidä historiaa), joten nämä luvut ovat arvioita."/>
+        <text name="fo_rep_notifyText" text="Aamukatsauksesi päivälle %s. Raportit &gt; Aamukatsaus kertoo yksityiskohdat."/>
+        <text name="fo_rep_now" text="Nyt"/>
+        <text name="fo_rep_ofArea" text="%s / %s"/>
+        <text name="fo_rep_ofCount" text="%d/%d"/>
+        <text name="fo_rep_partSub" text="Paino %d  ·  osuus pisteistä %s"/>
+        <text name="fo_rep_part_animals" text="Eläimet"/>
+        <text name="fo_rep_part_fields" text="Pellot"/>
+        <text name="fo_rep_part_finances" text="Talous"/>
+        <text name="fo_rep_part_machines" text="Koneet"/>
+        <text name="fo_rep_part_storage" text="Varasto"/>
+        <text name="fo_rep_perMonth" text="%s kuukaudessa"/>
+        <text name="fo_rep_point1" text="+1 piste"/>
+        <text name="fo_rep_points" text="+%d pistettä"/>
+        <text name="fo_rep_priceAbove" text="tavoite %s tai yli"/>
+        <text name="fo_rep_priceBelow" text="tavoite %s tai alle"/>
+        <text name="fo_rep_priceText" text="%s (%s)"/>
+        <text name="fo_rep_prodText" text="Tuotettu arvoltaan %s (arvio)"/>
+        <text name="fo_rep_profit" text="Voitto"/>
+        <text name="fo_rep_profitHa" text="Voitto hehtaarilta"/>
+        <text name="fo_rep_profitNoteAdvisor" text="Voitto hehtaarilta on arvio: sato tämän päivän parhaalla hinnalla miinus Neuvoja-moduulin panoskulut hehtaarilta (siemen, lannoite, kalkki, herbisidi, polttoaine ja palkat)."/>
+        <text name="fo_rep_profitNoteEstimate" text="Voitto hehtaarilta on arvio: sato tämän päivän parhaalla hinnalla miinus siemen, kaksi lannoituskertaa, yksi herbisidikerta ja kalkki joka kolmas vuosi pelin hinnoilla. Polttoainetta, palkkoja ja koneita ei lasketa."/>
+        <text name="fo_rep_quietText" text="Eiliseltä ei ole vielä kirjauksia. Moninpelissä palvelimen kirjaukset voivat olla vielä matkalla."/>
+        <text name="fo_rep_rankingStatus" text="Voitto hehtaarilta on arvio  ·  satotrendi: viimeisin sato verrattuna aiempiin"/>
+        <text name="fo_rep_remLate" text="%d päivää myöhässä"/>
+        <text name="fo_rep_remToday" text="erääntyy tänään"/>
+        <text name="fo_rep_repaintText" text="%s maalattiin"/>
+        <text name="fo_rep_repairText" text="%s korjattiin"/>
+        <text name="fo_rep_repairs" text="Korjaukset"/>
+        <text name="fo_rep_repairsValue" text="%d  ·  %s"/>
+        <text name="fo_rep_result" text="Tulos"/>
+        <text name="fo_rep_reviewNone" text="Tälle vuodelle ei ole vielä kirjauksia."/>
+        <text name="fo_rep_reviewStatus" text="Vuosikatsaus palvelimen kirjauksista  ·  Extra 2 valitsee vuoden"/>
+        <text name="fo_rep_reviewStatusRunning" text="Tämä vuosi on vielä kesken: sen tähänastisia kuukausia verrataan koko edelliseen vuoteen"/>
+        <text name="fo_rep_rsnBalance" text="Saldo"/>
+        <text name="fo_rep_rsnBuffer" text="Kassapuskuri"/>
+        <text name="fo_rep_rsnCostsForecast" text="Käyttökulut (ennuste)"/>
+        <text name="fo_rep_rsnCostsLog" text="Käyttökulut (viime kuukaudet)"/>
+        <text name="fo_rep_rsnCount" text="%s (%d)"/>
+        <text name="fo_rep_rsnDamage" text="vauriot %s"/>
+        <text name="fo_rep_rsnDamaged" text="Vaurioita yli 10 %"/>
+        <text name="fo_rep_rsnFieldsOk" text="Millään pellolla ei ole kiireellistä työtä"/>
+        <text name="fo_rep_rsnFood" text="ruokaa %s päiväksi"/>
+        <text name="fo_rep_rsnFreeArea" text="Ala ilman kiireellistä työtä"/>
+        <text name="fo_rep_rsnFuel" text="polttoaine %s"/>
+        <text name="fo_rep_rsnFull" text="%s täynnä"/>
+        <text name="fo_rep_rsnLowFuel" text="Polttoainetta alle 20 %"/>
+        <text name="fo_rep_rsnLowest" text="Pienin tuleva saldo (%s)"/>
+        <text name="fo_rep_rsnMachines" text="Laskettuja koneita"/>
+        <text name="fo_rep_rsnMonths" text="%s kuukauden kulut"/>
+        <text name="fo_rep_rsnNoFood" text="ei ruokaa"/>
+        <text name="fo_rep_rsnNoTrend" text="Päättyneitä kuukausia ei ole vielä kirjattu"/>
+        <text name="fo_rep_rsnNoWater" text="ei vettä"/>
+        <text name="fo_rep_rsnOk" text="kaikki kunnossa"/>
+        <text name="fo_rep_rsnOut" text="loppunut"/>
+        <text name="fo_rep_rsnProd" text="tuottavuus %s"/>
+        <text name="fo_rep_rsnStorageOk" text="Mikään ei lopu pian, yksikään siilo ei ole täynnä"/>
+        <text name="fo_rep_rsnTrend" text="Tulos kuukaudessa (viim. %d)"/>
+        <text name="fo_rep_rsnWater" text="vettä %s päiväksi"/>
+        <text name="fo_rep_sameMonths" text="%s tähän kuuhun asti"/>
+        <text name="fo_rep_scoreValue" text="%d / 100"/>
+        <text name="fo_rep_secToday" text="Tänään"/>
+        <text name="fo_rep_secYesterday" text="Eilen"/>
+        <text name="fo_rep_sec_animals" text="Eläimet"/>
+        <text name="fo_rep_sec_contracts" text="Sopimukset"/>
+        <text name="fo_rep_sec_harvest" text="Sato"/>
+        <text name="fo_rep_sec_machines" text="Koneet"/>
+        <text name="fo_rep_sec_money" text="Rahat"/>
+        <text name="fo_rep_sec_production" text="Tuotanto"/>
+        <text name="fo_rep_sendsAt" text="Lähtee klo"/>
+        <text name="fo_rep_showList" text="Takaisin listaan"/>
+        <text name="fo_rep_showParts" text="Näytä osat"/>
+        <text name="fo_rep_showTrend" text="Näytä trendi"/>
+        <text name="fo_rep_stockText" text="%s loppuu pian"/>
+        <text name="fo_rep_tipBuffer" text="Kerää 3 kuukauden kulujen kassapuskuri (%s lisää)"/>
+        <text name="fo_rep_tipDip" text="Varaudu (%s): ennustettu saldo painuu alle nollan"/>
+        <text name="fo_rep_tipEmpty" text="Täydennä %s: se on loppunut"/>
+        <text name="fo_rep_tipField" text="%s (%s)"/>
+        <text name="fo_rep_tipFieldMore" text="%s (%s ja %d muuta)"/>
+        <text name="fo_rep_tipFood" text="Täytä ruoka: %s"/>
+        <text name="fo_rep_tipFull" text="Myy tai siirrä tuotteita pois: %s"/>
+        <text name="fo_rep_tipNote" text="Pisteet kertovat, kuinka paljon tilan kuntopisteet nousevat, kun tämä on tehty: arvio tämän päivän luvuista."/>
+        <text name="fo_rep_tipPoints" text="Lisää pisteitä"/>
+        <text name="fo_rep_tipProd" text="Nosta tuottavuutta: %s"/>
+        <text name="fo_rep_tipRefuel" text="Tankkaa %s"/>
+        <text name="fo_rep_tipRepair" text="Korjaa %s"/>
+        <text name="fo_rep_tipStock" text="Täydennä %s"/>
+        <text name="fo_rep_tipSub" text="Vinkki: %s"/>
+        <text name="fo_rep_tipTrend" text="Leikkaa kuluja tai myy enemmän: viime kuukaudet olivat tappiollisia"/>
+        <text name="fo_rep_tipWater" text="Täytä vesi: %s"/>
+        <text name="fo_rep_tipWhere" text="Missä"/>
+        <text name="fo_rep_today" text="Tänään"/>
+        <text name="fo_rep_topicAnimals" text="Eläimet"/>
+        <text name="fo_rep_topicContract" text="Sopimus"/>
+        <text name="fo_rep_topicFieldWork" text="Peltotyöt"/>
+        <text name="fo_rep_topicHarvest" text="Sato"/>
+        <text name="fo_rep_topicJob" text="Peltotyö"/>
+        <text name="fo_rep_topicMachines" text="Koneet"/>
+        <text name="fo_rep_topicMoney" text="Rahat"/>
+        <text name="fo_rep_topicPrice" text="Hintahälytys"/>
+        <text name="fo_rep_topicProduction" text="Tuotanto"/>
+        <text name="fo_rep_topicReminder" text="Muistutus"/>
+        <text name="fo_rep_topicStock" text="Varasto"/>
+        <text name="fo_rep_topicWeather" text="Sää"/>
+        <text name="fo_rep_topicYesterday" text="Eilen"/>
+        <text name="fo_rep_trendLegend" text="Yksi palkki pelipäivää kohden"/>
+        <text name="fo_rep_trendTitle" text="Tilan kunto päivittäin"/>
+        <text name="fo_rep_valueHa" text="Sadon arvo hehtaarilta"/>
+        <text name="fo_rep_viewButton" text="Näkymä: %s"/>
+        <text name="fo_rep_view_parts" text="osat ja vinkit"/>
+        <text name="fo_rep_view_trend" text="trendi"/>
+        <text name="fo_rep_vsBase" text="Verrattuna perussatoon"/>
+        <text name="fo_rep_win_harvestAll" text="korjuu koko päivän"/>
+        <text name="fo_rep_win_harvestNone" text="ei korjuuta nyt"/>
+        <text name="fo_rep_win_harvestUntil" text="korjuu %s asti"/>
+        <text name="fo_rep_win_sprayAll" text="ruiskutus koko päivän"/>
+        <text name="fo_rep_win_sprayNone" text="ei ruiskutusta nyt"/>
+        <text name="fo_rep_win_sprayUntil" text="ruiskutus %s asti"/>
+        <text name="fo_rep_workBaled" text="Paalattu tai noukittu"/>
+        <text name="fo_rep_worstField" text="Heikoin pelto (sato vs. perus)"/>
+        <text name="fo_rep_worstMonth" text="Huonoin kuukausi"/>
+        <text name="fo_rep_wxDry" text="kuivaa koko päivän"/>
+        <text name="fo_rep_wxHarvest" text="Sadonkorjuu"/>
+        <text name="fo_rep_wxNext" text="Seuraavat 24 h"/>
+        <text name="fo_rep_wxNow" text="Nyt"/>
+        <text name="fo_rep_wxRainFrom" text="sadetta %s alkaen"/>
+        <text name="fo_rep_wxSnowFrom" text="lunta %s alkaen"/>
+        <text name="fo_rep_wxSpray" text="Ruiskutus"/>
+        <text name="fo_rep_wxStormFrom" text="myrsky %s alkaen"/>
+        <text name="fo_rep_wxUnknown" text="sää tuntematon"/>
+        <text name="fo_rep_wxWetNow" text="märkää nyt"/>
+        <text name="fo_rep_wx_cloudy" text="Pilvistä"/>
+        <text name="fo_rep_wx_fog" text="Sumua"/>
+        <text name="fo_rep_wx_rain" text="Sadetta"/>
+        <text name="fo_rep_wx_snow" text="Lunta"/>
+        <text name="fo_rep_wx_storm" text="Myrsky"/>
+        <text name="fo_rep_wx_sun" text="Aurinkoista"/>
+        <text name="fo_rep_wx_unknown" text="Tuntematon"/>
+        <text name="fo_rep_yearBefore" text="Edellinen vuosi"/>
+        <text name="fo_rep_yearButton" text="Vuosi: %d"/>
+        <text name="fo_rep_yieldPerHa" text="Sato/ha"/>
+        <text name="fo_rep_yieldTrend" text="Satotrendi (viimeisin vs. aiemmat)"/>
         <text name="fo_rot_afterCatch" text="Kerääjäkasvin jälkeen: hyvä maa"/>
         <text name="fo_rot_afterGrass" text="Nurmen jälkeen: ravinteikas alku"/>
         <text name="fo_rot_afterLegume" text="Palkokasvin jälkeen: maa sai typpeä"/>
@@ -2929,6 +3505,14 @@
         <text name="fo_set_accent" text="Korosteväri"/>
         <text name="fo_set_accent_desc" text="Painikkeiden, palkkien ja merkkien korosteväri; Teemasta säilyttää teeman oman."/>
         <text name="fo_set_active" text="Käytössä"/>
+        <text name="fo_set_advCountWage" text="Laske apulaisten palkat"/>
+        <text name="fo_set_advCountWage_desc" text="Lisää apulaisen palkan työtunneilta kasvin kuluihin. Kytke päälle, kun apulaiset tekevät peltotyösi."/>
+        <text name="fo_set_advFuelPerHour" text="Polttoaine työtunnissa"/>
+        <text name="fo_set_advFuelPerHour_desc" text="Dieselin litrat työtuntia kohden kasvin kuluissa. Koneista: jokainen työ käyttää sitä, mitä FarmOps tietää sen tekevistä koneista (mitattu tai arvioitu), muuten arviota."/>
+        <text name="fo_set_advLoanSafety" text="Lainan turvamarginaali"/>
+        <text name="fo_set_advLoanSafety_desc" text="Kuinka monen kuukauden edestä tilan käyttökuluja jää pankkiin, kun Laina-välilehti ehdottaa takaisinmaksua."/>
+        <text name="fo_set_advPriceBasis" text="Hintaperuste"/>
+        <text name="fo_set_advPriceBasis_desc" text="Millä hinnalla kasvikatteet lasketaan: paras hinta nyt, tämän PC:n kirjaamien hintojen keskiarvo tai paras tuleva kuukausi pelin kausihintojen mukaan. Extra 2 Kasvikatteet-välilehdellä vaihtaa sen hetkeksi."/>
         <text name="fo_set_calRainAlert" text="Sadevaroitus korjuussa"/>
         <text name="fo_set_calRainAlert_desc" text="Varoitus, kun ennusteessa on sadetta 6 tunnin sisällä ja peltoja on korjuuvalmiina."/>
         <text name="fo_set_calSprayWind" text="Ruiskutuksen tuuliraja"/>
@@ -3197,6 +3781,8 @@
         <text name="fo_set_notify" text="Ponnahdusilmoitukset"/>
         <text name="fo_set_notifyAnimals" text="Eläimet"/>
         <text name="fo_set_notifyAnimals_desc" text="Ponnahdukset eläimistäsi ja niiden navetoista."/>
+        <text name="fo_set_notifyBriefing" text="Aamukatsaus"/>
+        <text name="fo_set_notifyBriefing_desc" text="Joka pelin aamu yksi ilmoitus tiivistää eilisen ja tämän päivän: rahat, peltotyöt ja sään. Raportit &gt; Aamukatsaus säilyttää katsauksen joka tapauksessa."/>
         <text name="fo_set_notifyContracts" text="Sopimukset"/>
         <text name="fo_set_notifyContracts_desc" text="Ponnahdukset sopimuksistasi."/>
         <text name="fo_set_notifyEconomy" text="Budjettivaroitukset"/>
@@ -3210,6 +3796,8 @@
         <text name="fo_set_notifyMarket" text="Markkinat"/>
         <text name="fo_set_notifyMarket_desc" text="Ponnahdukset myyntipisteiden hinnoista ja kysynnöistä."/>
         <text name="fo_set_notifyMasterOff" text="Ponnahdusilmoitukset on kytketty pois, joten tällä kytkimellä ei ole juuri nyt vaikutusta."/>
+        <text name="fo_set_notifyPriceAlerts" text="Hintahälytykset"/>
+        <text name="fo_set_notifyPriceAlerts_desc" text="Ponnahdus, kun tilasi hintahälytys saavuttaa tavoitteensa, enintään kerran päivässä hälytystä kohden."/>
         <text name="fo_set_notifyProduction" text="Tuotanto"/>
         <text name="fo_set_notifyProduction_desc" text="Ponnahdukset tuotantolaitoksistasi."/>
         <text name="fo_set_notifyReminders" text="Muistutukset"/>
@@ -3231,6 +3819,8 @@
         <text name="fo_set_refresh_desc" text="Kuinka usein avoin välilehti lukee pelin uudelleen; pidempi aika keventää hitaiden PC:iden kuormaa."/>
         <text name="fo_set_rememberTab" text="Muista viime välilehti"/>
         <text name="fo_set_rememberTab_desc" text="Avaa ikkunan siihen, mihin jäit; pois päältä se alkaa aina Kodista."/>
+        <text name="fo_set_repBriefingHour" text="Katsauksen aika"/>
+        <text name="fo_set_repBriefingHour_desc" text="Pelin tunti, jolloin aamukatsaus lähtee. Jos liityt myöhemmin, se tulee liittyessäsi."/>
         <text name="fo_set_reset" text="Palauta oletus"/>
         <text name="fo_set_selected" text="valittu"/>
         <text name="fo_set_serviceAnywhere" text="Korjaus mistä tahansa"/>
@@ -3514,6 +4104,11 @@
         <text name="fo_store_viewTable" text="Näytä taulukkona"/>
         <text name="fo_store_where" text="Missä"/>
         <text name="fo_store_wrapped" text="Käärityt"/>
+        <text name="fo_tab_advisor_alerts" text="Hintahälytykset"/>
+        <text name="fo_tab_advisor_land" text="Maakaupat"/>
+        <text name="fo_tab_advisor_loan" text="Laina"/>
+        <text name="fo_tab_advisor_margins" text="Kasvikatteet"/>
+        <text name="fo_tab_advisor_overview" text="Yleiskatsaus"/>
         <text name="fo_tab_animals_barns" text="Rakennukset"/>
         <text name="fo_tab_animals_breeding" text="Lisääntyminen"/>
         <text name="fo_tab_animals_feed" text="Rehu"/>
@@ -3597,6 +4192,11 @@
         <text name="fo_tab_production_profit" text="Voitto"/>
         <text name="fo_tab_production_recipes" text="Reseptit"/>
         <text name="fo_tab_production_stock" text="Varasto"/>
+        <text name="fo_tab_reports_briefing" text="Aamukatsaus"/>
+        <text name="fo_tab_reports_fieldmap" text="Peltokartta"/>
+        <text name="fo_tab_reports_health" text="Tilan kunto"/>
+        <text name="fo_tab_reports_ranking" text="Peltovertailu"/>
+        <text name="fo_tab_reports_review" text="Vuosikatsaus"/>
         <text name="fo_tab_settings_data" text="Tiedot"/>
         <text name="fo_tab_settings_game" text="Peli"/>
         <text name="fo_tab_settings_hud" text="HUD"/>

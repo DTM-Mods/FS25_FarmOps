@@ -16,20 +16,19 @@ Módulos:
 - Contratos: contratos disponibles ordenados por beneficio por hora, los activos y terminados con su resultado neto, el tablero de contratos
 - Economía: saldo con previsión de flujo de caja, ingresos y gastos, historial mes a mes, rentabilidad por área, presupuestos, préstamo, valor de la granja
 - Mercado: mejores precios y dónde vender, un asesor de ventas (dónde y cuándo), el valor de tus existencias, historial y comparación de precios, demandas especiales
+- Asesor: el margen por hectárea de cada cultivo (base de las sugerencias de cultivo), terrenos en venta ordenados por amortización, consejos sobre el préstamo, avisos de precio a tu precio objetivo
+- Reportes: un resumen matutino cada día de juego, el balance del año frente al año anterior, una puntuación de salud de la granja con consejos, un mapa de campos por rendimiento, beneficio o días sin labores, un ranking de campos
 - Multijugador: jugadores, granjas, un tablero de tareas compartido, actividad, roles y permisos, un resumen del servidor para administradores
 - Ajustes: diez temas y colores de acento, HUD, notificaciones, menú, idioma, los ajustes de juego de la partida, mods activos, los ajustes de cada módulo
 
 HUD: saldo, el aviso más urgente, el campo en el que estás, lo que está haciendo tu máquina y el campo más cercano que necesita trabajo.
 Precision Farming: el tipo de suelo, el pH y el nitrógeno aparecen en la lista de campos, los detalles del campo, el mapa y el HUD cuando el DLC está activo.
-Multijugador: compatible. El plan de cultivos, el tablero de tareas, los marcadores del mapa, el plan de tratamientos, los recordatorios, los objetivos, los presupuestos y las zonas de campo pertenecen a la granja y los guarda el servidor; solo los jugadores de la granja (o un administrador) pueden cambiarlos. El servidor también guarda los registros de dinero, cosechas, máquinas y existencias de la granja, así que todos los jugadores de la granja ven el mismo historial.
+Multijugador: compatible. El plan de cultivos, el tablero de tareas, los marcadores del mapa, el plan de tratamientos, los recordatorios, los objetivos, los presupuestos, los avisos de precio y las zonas de campo pertenecen a la granja y los guarda el servidor; solo los jugadores de la granja (o un administrador) pueden cambiarlos. El servidor también guarda los registros de dinero, cosechas, máquinas y existencias de la granja, así que todos los jugadores de la granja ven el mismo historial.
+
+Changelog 1.3.0.0:
+- Nuevo módulo Asesor: márgenes de cultivo por hectárea, ofertas de terreno ordenadas por amortización, consejos sobre el préstamo, avisos de precio
+- Nuevo módulo Reportes: resumen matutino, balance del año, puntuación de salud de la granja con consejos, mapa de campos, ranking de campos
+- Las sugerencias de cultivo se ordenan por margen por hectárea; Inicio muestra la salud de la granja; las fichas de resumen pueden abrir su pestaña
 
 Changelog 1.2.0.0:
 - 25 idiomas más, 27 en total (traducciones nuevas: las correcciones son bienvenidas en GitHub)
-
-Changelog 1.1.0.0:
-- 39 pestañas nuevas, 105 en total: estadísticas, objetivos y búsqueda en Inicio; objetos y zonas de campo en el Mapa; año, recordatorios y tiempo en el Calendario; análisis de cosecha de los campos; plan de tratamientos, labores hechas, reglas e insumos; calendario, motivos y ajustes del plan de cultivos; productividad, historial y planificador de alimento de los animales; cadenas y análisis de producción; tanques, historial y previsión del almacén; disponibilidad, ubicación e historial de las máquinas; contratos por beneficio por hora y el tablero de contratos; historial, rentabilidad y presupuestos de la economía; asesor de ventas y comparación de precios; roles y administración en multijugador; ajustes de juego, integraciones y módulos
-- Zonas de campo: une campos, recorta zonas, dibuja tus propios campos, notas y etiquetas en el mapa
-- Registros del servidor: el servidor registra el dinero, las cosechas, las máquinas, los animales, las producciones y las existencias de toda la granja
-- Mapa: la leyenda también activa capas y filtra campos; capas de Precision Farming y muestreo del suelo; herramienta de medición
-- HUD: lo que está haciendo tu máquina y la labor de campo más cercana
-- Ajuste de idioma propio de FarmOps

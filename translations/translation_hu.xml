@@ -12,6 +12,258 @@
         <text name="fo_accent_violet" text="Ibolya"/>
         <text name="fo_act_harvested" text="%s: %s betakarítva"/>
         <text name="fo_act_sown" text="%s: %s elvetve"/>
+        <text name="fo_adv_above" text="legalább"/>
+        <text name="fo_adv_addAbove" text="Jelzés, ha felette"/>
+        <text name="fo_adv_addAlert" text="Árfigyelő hozzáadása"/>
+        <text name="fo_adv_addBelow" text="Jelzés, ha alatta"/>
+        <text name="fo_adv_addRefused" text="Az árfigyelőt nem sikerült hozzáadni (megtelt, vagy nem a te farmod)."/>
+        <text name="fo_adv_added" text="Árfigyelő hozzáadva: %s"/>
+        <text name="fo_adv_adviceBorrow" text="Vegyél fel %s összeget: a 12 hónapos előrejelzés a biztonsági tartalékod (%s) alá esik."/>
+        <text name="fo_adv_adviceKeep" text="Egyelőre tartsd meg a hitelt: az előrejelzés szerint kell a pénz, hogy a biztonsági tartalékod (%s) felett maradj."/>
+        <text name="fo_adv_adviceNone" text="Nincs hiteled, és az előrejelzés a biztonsági tartalékod felett marad."/>
+        <text name="fo_adv_adviceRepay" text="Fizess vissza %s összeget: az előrejelzésben sosincs szükség erre a pénzre, és így is megmarad %s biztonsági tartalékként."/>
+        <text name="fo_adv_adviceTight" text="A 12 hónapos előrejelzés a biztonsági tartalékod (%s) alá esik, és a játék nem ad több hitelt: tartsd alacsonyan a költségeket, vagy add el időben a készletet."/>
+        <text name="fo_adv_alertNote" text="A farm közösen használja az árfigyelőit: a farm minden játékosa látja és módosíthatja őket. Az árak 1000 l-enként értendők, a legjobb eladási ponton."/>
+        <text name="fo_adv_alertReached" text="Árfigyelő: %s"/>
+        <text name="fo_adv_alertReachedAbove" text="%s / 1000 l (%s): a célodon (%s) vagy felette."/>
+        <text name="fo_adv_alertReachedBelow" text="%s / 1000 l (%s): a célodon (%s) vagy alatta."/>
+        <text name="fo_adv_alertSubAbove" text="legalább %s"/>
+        <text name="fo_adv_alertSubBelow" text="legfeljebb %s"/>
+        <text name="fo_adv_alertsForGood" text="Árfigyelői"/>
+        <text name="fo_adv_alertsHelp" text="Még nincsenek árfigyelők. Az Extra 2 hozzáad egyet: válassz egy árut, és állítsd be a célárat. Értesítést kapsz, amikor az ár odaér, legfeljebb naponta egyszer."/>
+        <text name="fo_adv_askTarget" text="Új cél 1000 l-enként ehhez: %s"/>
+        <text name="fo_adv_askTargetAbove" text="Jelzés, ha %s ára 1000 l-enként eléri vagy meghaladja ezt az értéket"/>
+        <text name="fo_adv_askTargetBelow" text="Jelzés, ha %s ára 1000 l-enként erre az értékre vagy alá esik"/>
+        <text name="fo_adv_backToAlerts" text="Vissza az árfigyelőkhöz"/>
+        <text name="fo_adv_badAmount" text="Ez nem ár. Írj be egy számot, például 450."/>
+        <text name="fo_adv_basisAverageN" text="%d nap átlaga"/>
+        <text name="fo_adv_basisButton" text="Árak: %s"/>
+        <text name="fo_adv_basisFallback" text="nincs adat a választott alaphoz"/>
+        <text name="fo_adv_basisSeasonMonth" text="legjobb hónap: %s"/>
+        <text name="fo_adv_basis_average" text="Rögzített átlag"/>
+        <text name="fo_adv_basis_best" text="Legjobb ár most"/>
+        <text name="fo_adv_basis_season" text="Legjobb hónap"/>
+        <text name="fo_adv_below" text="legfeljebb"/>
+        <text name="fo_adv_bestNow" text="Legjobb ár most"/>
+        <text name="fo_adv_borrowNotPays" text="Több hitel felvétele nem éri meg: a legjobb ajánlatod megtérülése %s, a hitel kamata évi %s."/>
+        <text name="fo_adv_borrowNotPaysShort" text="több hitel nem éri meg"/>
+        <text name="fo_adv_borrowPays" text="Több hitel felvétele megérheti: a legjobb ajánlatod megtérülése %s, a hitel kamata évi %s."/>
+        <text name="fo_adv_borrowPaysShort" text="több hitel megérheti"/>
+        <text name="fo_adv_borrowUnknown" text="Hogy megéri-e több hitelt felvenni, az akkor látszik, amikor a FarmOps már ismer egy terményfedezetet vagy egy földajánlatot."/>
+        <text name="fo_adv_borrowUnknownShort" text="még nincs mihez hasonlítani"/>
+        <text name="fo_adv_bufferNote" text="%s × havi %s üzemköltség"/>
+        <text name="fo_adv_buyLand" text="Vásárlás (Szántóföldek)"/>
+        <text name="fo_adv_changeTarget" text="Cél módosítása"/>
+        <text name="fo_adv_chartForecast" text="Egyenleg-előrejelzés"/>
+        <text name="fo_adv_colAlerts" text="Árfigyelők"/>
+        <text name="fo_adv_colArea" text="Terület"/>
+        <text name="fo_adv_colBestNow" text="Legjobb most"/>
+        <text name="fo_adv_colCosts" text="Költség/ha"/>
+        <text name="fo_adv_colCrop" text="Termény"/>
+        <text name="fo_adv_colDirection" text="Mikor"/>
+        <text name="fo_adv_colDistance" text="Távolság"/>
+        <text name="fo_adv_colFieldArea" text="Szántóföld"/>
+        <text name="fo_adv_colGap" text="Eltérés"/>
+        <text name="fo_adv_colGood" text="Áru"/>
+        <text name="fo_adv_colHours" text="h/ha"/>
+        <text name="fo_adv_colItem" text="Mi"/>
+        <text name="fo_adv_colKind" text="Tanács"/>
+        <text name="fo_adv_colLand" text="Földterület"/>
+        <text name="fo_adv_colLandPrice" text="Ár"/>
+        <text name="fo_adv_colLast" text="Utoljára"/>
+        <text name="fo_adv_colMargin" text="Fedezet/ha"/>
+        <text name="fo_adv_colMarginYear" text="Fedezet/év"/>
+        <text name="fo_adv_colNote" text="Megjegyzés"/>
+        <text name="fo_adv_colPayback" text="Megtérülés"/>
+        <text name="fo_adv_colPerHa" text="Ár/ha"/>
+        <text name="fo_adv_colPerHour" text="Óránként"/>
+        <text name="fo_adv_colPotential" text="Potenciál"/>
+        <text name="fo_adv_colPrice" text="Ár/1000 l"/>
+        <text name="fo_adv_colRevenue" text="Bevétel/ha"/>
+        <text name="fo_adv_colState" text="Állapot"/>
+        <text name="fo_adv_colTarget" text="Cél"/>
+        <text name="fo_adv_colValue" text="Érték"/>
+        <text name="fo_adv_colWhere" text="Hol"/>
+        <text name="fo_adv_colYield" text="Hozam"/>
+        <text name="fo_adv_confirmDelete" text="Törlöd az árfigyelőt (%s)?"/>
+        <text name="fo_adv_costFert" text="Műtrágya"/>
+        <text name="fo_adv_costFuel" text="Üzemanyag"/>
+        <text name="fo_adv_costHerbicide" text="Gyomirtó"/>
+        <text name="fo_adv_costLime" text="Mész"/>
+        <text name="fo_adv_costSeed" text="Vetőmag"/>
+        <text name="fo_adv_costWage" text="Segítőbér"/>
+        <text name="fo_adv_costs" text="Költségek"/>
+        <text name="fo_adv_cropMargins" text="Terményfedezet"/>
+        <text name="fo_adv_daysAgo" text="%d napja"/>
+        <text name="fo_adv_delete" text="Törlés"/>
+        <text name="fo_adv_direction" text="Jelez"/>
+        <text name="fo_adv_economyLoan" text="Pénzügyek: hitel"/>
+        <text name="fo_adv_estimate" text="Becslés"/>
+        <text name="fo_adv_farmland" text="%s. földterület"/>
+        <text name="fo_adv_financesPage" text="Játék pénzügyei"/>
+        <text name="fo_adv_fuelAuto" text="A gépekből"/>
+        <text name="fo_adv_fuelFrom_fallback" text="becsült fogyasztás"/>
+        <text name="fo_adv_fuelFrom_machine" text="a gépek fogyasztása"/>
+        <text name="fo_adv_fuelFrom_setting" text="a beállításod"/>
+        <text name="fo_adv_gap" text="Ár mínusz cél"/>
+        <text name="fo_adv_helpAvailable" text="Mennyivel ad még több hitelt a játék most a farmodnak."/>
+        <text name="fo_adv_helpBuffer" text="Amit visszafizethetsz: a legalacsonyabb előrejelzett egyenleg mínusz a biztonsági tartalék (a beállításod: hány havi üzemköltség), lefelé kerekítve."/>
+        <text name="fo_adv_helpForecast" text="A következő 12 játékbeli hónap pénzforgalmi előrejelzése (Pénzügyek): a várható betakarítások és a farm folyó bevételei és költségei. Ez becslés."/>
+        <text name="fo_adv_helpInterest" text="A hitel kamata ezen a kamatlábon (becslés). A felvétel és a visszafizetés a játék pénzügyi oldalán történik."/>
+        <text name="fo_adv_helpLoan" text="Amennyivel a farm most tartozik: a játék hitele, vagy az Enhanced Loan System hitelei, ha az fut."/>
+        <text name="fo_adv_helpRate" text="A játék nem mutatja meg a kamatlábát a modoknak, ezért a FarmOps kiszámolja: az utolsó teljes napokon felszámított kamat osztva a hitellel, egy játékbeli évre. Hitel nélkül feltételez egy kamatlábat."/>
+        <text name="fo_adv_helpReturn" text="Föld: az éves fedezet osztva az árral. Termény: a szezononkénti fedezet osztva a költségeivel. Ha bármelyik meghaladja a kamatlábat, megérheti hitelt felvenni rá."/>
+        <text name="fo_adv_hours" text="Munkaidő"/>
+        <text name="fo_adv_hoursGuessed" text="részben becsült"/>
+        <text name="fo_adv_kindAlert" text="Árfigyelő"/>
+        <text name="fo_adv_kindCrop" text="%d. termény"/>
+        <text name="fo_adv_kindLand" text="Föld"/>
+        <text name="fo_adv_kindLoan" text="Hitel"/>
+        <text name="fo_adv_kpiAdvice" text="Hiteltanács"/>
+        <text name="fo_adv_kpiAlerts" text="Árfigyelők"/>
+        <text name="fo_adv_kpiAlertsMax" text="legfeljebb %d"/>
+        <text name="fo_adv_kpiAvailable" text="Felvehető"/>
+        <text name="fo_adv_kpiAvailableSub" text="még a játéktól"/>
+        <text name="fo_adv_kpiBalance" text="Egyenleg"/>
+        <text name="fo_adv_kpiBalanceSub" text="pénz a számlán"/>
+        <text name="fo_adv_kpiBasis" text="Áralap"/>
+        <text name="fo_adv_kpiBasisSub" text="Extra 2: váltás"/>
+        <text name="fo_adv_kpiBestDeal" text="Legjobb földajánlat"/>
+        <text name="fo_adv_kpiBestHour" text="Legjobb óránként"/>
+        <text name="fo_adv_kpiBestMargin" text="Legjobb fedezet"/>
+        <text name="fo_adv_kpiCheapest" text="Legolcsóbb"/>
+        <text name="fo_adv_kpiCrops" text="Termények"/>
+        <text name="fo_adv_kpiCropsSub" text="%d saját hozammal"/>
+        <text name="fo_adv_kpiEstimates" text="minden szám becslés"/>
+        <text name="fo_adv_kpiForSale" text="Eladó"/>
+        <text name="fo_adv_kpiForSaleSub" text="földterület"/>
+        <text name="fo_adv_kpiFuel" text="Fogyasztás"/>
+        <text name="fo_adv_kpiFuelSub" text="dízel %s / 1000 l"/>
+        <text name="fo_adv_kpiHowPick" text="Új árfigyelő"/>
+        <text name="fo_adv_kpiHowPickSub" text="majd állítsd be a célt"/>
+        <text name="fo_adv_kpiHowPickValue" text="Válassz árut"/>
+        <text name="fo_adv_kpiInterestMonth" text="Kamat / hó"/>
+        <text name="fo_adv_kpiInterestMonthSub" text="%s naponta"/>
+        <text name="fo_adv_kpiLandCrop" text="Számolt termény"/>
+        <text name="fo_adv_kpiLoan" text="Hitel"/>
+        <text name="fo_adv_kpiLoanSub" text="a farm tartozása"/>
+        <text name="fo_adv_kpiNotify" text="Felugró üzenetek"/>
+        <text name="fo_adv_kpiNotifySub" text="Beállítások &gt; Modulok &gt; Tanácsadó"/>
+        <text name="fo_adv_kpiPick" text="Áruk"/>
+        <text name="fo_adv_kpiPickSub" text="eladási pontok veszik"/>
+        <text name="fo_adv_kpiRate" text="Kamatláb"/>
+        <text name="fo_adv_kpiRateSub" text="évi kamatláb: %s"/>
+        <text name="fo_adv_kpiReached" text="Célt elért árfigyelők"/>
+        <text name="fo_adv_kpiReachedSub" text="most célba ért árfigyelők"/>
+        <text name="fo_adv_landArea" text="Teljes terület"/>
+        <text name="fo_adv_landCrop" text="Legjobb termény"/>
+        <text name="fo_adv_landDistance" text="A legközelebbi szántóföldedig"/>
+        <text name="fo_adv_landFieldArea" text="Szántóföld-terület"/>
+        <text name="fo_adv_landMarginHa" text="Fedezet hektáronként"/>
+        <text name="fo_adv_landMarginYear" text="Fedezet évente"/>
+        <text name="fo_adv_landNoFieldNote" text="Ezen a földön nincs szántóföld: a játék térképén vásárold meg."/>
+        <text name="fo_adv_landNote" text="Becslés: a legjobb termény hektáronkénti fedezete × a szántóföld-terület adja az éves fedezetet; az ár osztva ezzel adja a megtérülést években. A szántóföld nélküli föld itt semmit sem hoz."/>
+        <text name="fo_adv_landNotePf" text="A föld Precision Farming szerinti hozampotenciálja arányosan módosítja a bevételt."/>
+        <text name="fo_adv_landPayback" text="Megtérülés"/>
+        <text name="fo_adv_landPerFieldHa" text="Ár szántóföld-hektáronként"/>
+        <text name="fo_adv_landPerHa" text="Ár hektáronként"/>
+        <text name="fo_adv_landPotential" text="Hozampotenciál (PF)"/>
+        <text name="fo_adv_landPrice" text="Ár"/>
+        <text name="fo_adv_landReturn" text="Megtérülési ráta"/>
+        <text name="fo_adv_landSub" text="%s  ·  %s"/>
+        <text name="fo_adv_lastFired" text="Utoljára elérve"/>
+        <text name="fo_adv_leftOut" text="kihagyva"/>
+        <text name="fo_adv_limeNone" text="nem szükséges"/>
+        <text name="fo_adv_limeShare" text="egy meszezés %s-a"/>
+        <text name="fo_adv_litersPerHour" text="%s l/h"/>
+        <text name="fo_adv_loanEls" text="Enhanced Loan System"/>
+        <text name="fo_adv_loanOfMax" text="%s hitelkeretből"/>
+        <text name="fo_adv_lowestNow" text="most"/>
+        <text name="fo_adv_makeAbove" text="Jelezzen, ha felette"/>
+        <text name="fo_adv_makeBelow" text="Jelezzen, ha alatta"/>
+        <text name="fo_adv_margin" text="Fedezet"/>
+        <text name="fo_adv_marginHour" text="Munkaóránként"/>
+        <text name="fo_adv_marginNote" text="Becslés egy szezonra és hektárra: várható hozam × ár, mínusz vetőmag, műtrágya, mész, gyomirtó és üzemanyag (a legjobb gépeid munkaórái × dízel). A gépek fenntartása nincs beszámítva."/>
+        <text name="fo_adv_marginSub" text="Fedezet: %s hektáronként és szezononként"/>
+        <text name="fo_adv_monthsN" text="%s × havi költség"/>
+        <text name="fo_adv_never" text="soha"/>
+        <text name="fo_adv_noAlerts" text="Még nincsenek árfigyelők: az Extra 2 hozzáad egyet."/>
+        <text name="fo_adv_noBuyer" text="senki sem veszi"/>
+        <text name="fo_adv_noCrops" text="Nincs olyan termény, amelyet a farm elvethet."/>
+        <text name="fo_adv_noField" text="nincs rajta szántóföld"/>
+        <text name="fo_adv_noGoods" text="Most egy eladási pont sem vásárol semmit."/>
+        <text name="fo_adv_noLand" text="Most nincs eladó földterület."/>
+        <text name="fo_adv_noLandPayback" text="Nincs eladó földterület szántófölddel"/>
+        <text name="fo_adv_noLandShort" text="Nincs eladó földterület"/>
+        <text name="fo_adv_noSeed" text="nincs: újranő"/>
+        <text name="fo_adv_noneReached" text="Egy árfigyelő sem érte el a célt (%d beállítva)"/>
+        <text name="fo_adv_notCounted" text="nem számolva (beállítás)"/>
+        <text name="fo_adv_noteCrop" text="%s munkaóránként  ·  %s"/>
+        <text name="fo_adv_noteLoan" text="kamatláb %s  ·  kamat havonta %s"/>
+        <text name="fo_adv_notePayback" text="%s alatt térül meg  ·  évente %s"/>
+        <text name="fo_adv_openTab" text="Megnyitás: %s"/>
+        <text name="fo_adv_orInvest" text="vagy fektesd be: a legjobb ajánlatod többet hoz"/>
+        <text name="fo_adv_overviewNote" text="A tanácsok egy pillantásra. Minden szám becslés a farmod adataiból és a mai árakból; válassz ki egy sort, és nyisd meg a lapját a részletekért és a számítás módjáért."/>
+        <text name="fo_adv_passes" text="menetek: %s"/>
+        <text name="fo_adv_perDayNote" text="egy játékbeli év %d napos"/>
+        <text name="fo_adv_perHour" text="%s/h"/>
+        <text name="fo_adv_perSeason" text="szezononként %s"/>
+        <text name="fo_adv_perYear" text="évente %s"/>
+        <text name="fo_adv_pickNote" text="Válaszd ki, hogy az árfigyelő akkor jelezzen-e, amikor az ár a célodig emelkedik, vagy amikor odáig esik, majd írd be az 1000 l-enkénti árat."/>
+        <text name="fo_adv_pickSub" text="Válaszd ezt az árut egy árfigyelőhöz"/>
+        <text name="fo_adv_planBasisMargin" text="A termények sorrendje a hektáronkénti fedezetük szerint (Tanácsadó becslése: bevétel mínusz vetőmag, műtrágya, mész, gyomirtó és üzemanyag)."/>
+        <text name="fo_adv_planBasisValue" text="A termények sorrendje a mai hektáronkénti értékük szerint (várható hozam × legjobb ár)."/>
+        <text name="fo_adv_planColMargin" text="Fedezet"/>
+        <text name="fo_adv_planColMarginHa" text="Fedezet / ha"/>
+        <text name="fo_adv_planCrops" text="Terményjavaslatok"/>
+        <text name="fo_adv_planHowMargin" text="Fedezet / ha"/>
+        <text name="fo_adv_planHowMarginSub" text="Tanácsadó becslése, döntetlennél a vetésforgó"/>
+        <text name="fo_adv_planRankingSub" text="fedezet / ha, vetésforgó"/>
+        <text name="fo_adv_planStepBetter" text="A hektáronkénti fedezet alapján ez jobb lenne: %s (%s / ha)."/>
+        <text name="fo_adv_price" text="Ár"/>
+        <text name="fo_adv_priceAlert" text="Árfigyelő"/>
+        <text name="fo_adv_rateAssumed" text="feltételezett: mostanában nem volt kamat"/>
+        <text name="fo_adv_rateEls" text="a hiteleid kamatlábai"/>
+        <text name="fo_adv_rateFrom" text="Kamatláb forrása"/>
+        <text name="fo_adv_rateMeasured" text="amit a játék %d napon felszámított"/>
+        <text name="fo_adv_reached" text="Elérve"/>
+        <text name="fo_adv_recorded" text="Rögzítve (%d nap)"/>
+        <text name="fo_adv_repayNote" text="lefelé kerekítve, %s lépésekben"/>
+        <text name="fo_adv_revenue" text="Bevétel"/>
+        <text name="fo_adv_rowAdvice" text="Tanács"/>
+        <text name="fo_adv_rowAvailable" text="Legfeljebb felvehető"/>
+        <text name="fo_adv_rowBalance" text="Egyenleg most"/>
+        <text name="fo_adv_rowBuffer" text="Biztonsági tartalék"/>
+        <text name="fo_adv_rowCropReturn" text="Legjobb termény megtérülése"/>
+        <text name="fo_adv_rowLandReturn" text="Legjobb földajánlat megtérülése"/>
+        <text name="fo_adv_rowLoan" text="Hitel"/>
+        <text name="fo_adv_rowLowest" text="Legalacsonyabb egyenleg (12 hónap)"/>
+        <text name="fo_adv_rowPerDay" text="Kamat naponta"/>
+        <text name="fo_adv_rowPerMonth" text="Kamat havonta"/>
+        <text name="fo_adv_rowPerYear" text="Kamat évente"/>
+        <text name="fo_adv_rowRate" text="Kamatláb"/>
+        <text name="fo_adv_rowRepay" text="Visszafizethető"/>
+        <text name="fo_adv_rowShortfall" text="Hiány a tartalékhoz"/>
+        <text name="fo_adv_setBy" text="Beállította"/>
+        <text name="fo_adv_shortBorrow" text="Felvétel: %s"/>
+        <text name="fo_adv_shortKeep" text="Hitel megtartása"/>
+        <text name="fo_adv_shortNone" text="Nem kell hitel"/>
+        <text name="fo_adv_shortRepay" text="Visszafizetés: %s"/>
+        <text name="fo_adv_shortTight" text="Szűkös lesz a pénz"/>
+        <text name="fo_adv_shortfallNote" text="az előrejelzés a biztonsági tartalék alá esik"/>
+        <text name="fo_adv_skippedNote" text="A farmod kihagyja ezt a terményt a javaslatokból (Vetésterv &gt; Beállítások)."/>
+        <text name="fo_adv_target" text="Cél / 1000 l"/>
+        <text name="fo_adv_toGo" text="még %s"/>
+        <text name="fo_adv_today" text="ma"/>
+        <text name="fo_adv_whenAbove" text="a célon vagy felette"/>
+        <text name="fo_adv_whenBelow" text="a célon vagy alatta"/>
+        <text name="fo_adv_where" text="Hol"/>
+        <text name="fo_adv_years" text="%s év"/>
+        <text name="fo_adv_yield" text="Várható hozam"/>
+        <text name="fo_adv_yieldBase" text="alaphozam"/>
+        <text name="fo_adv_yieldNoteBase" text="Ebből a terményből még nincs rögzített betakarítás, ezért a termény alaphozamával számol."/>
+        <text name="fo_adv_yieldNoteOwn" text="A hozam a %d rögzített betakarításod saját átlaga."/>
+        <text name="fo_adv_yieldOwn" text="saját: %s, %d betakarításból"/>
         <text name="fo_alert_fieldReady" text="%s betakarításra kész"/>
         <text name="fo_alert_fieldReadyText" text="%s (%s) most betakarítható."/>
         <text name="fo_alert_fieldWithered" text="%s elszáradt"/>
@@ -2284,6 +2536,7 @@
         <text name="fo_mkt_trend" text="Trend, %d nap"/>
         <text name="fo_mkt_vsBase" text="Legjobb ár vs. alapár"/>
         <text name="fo_mkt_where" text="Hol"/>
+        <text name="fo_module_advisor" text="Tanácsadó"/>
         <text name="fo_module_animals" text="Állatok"/>
         <text name="fo_module_calendar" text="Naptár"/>
         <text name="fo_module_contracts" text="Szerződések"/>
@@ -2296,6 +2549,7 @@
         <text name="fo_module_multiplayer" text="Többjátékos"/>
         <text name="fo_module_plan" text="Vetésterv"/>
         <text name="fo_module_production" text="Termelés"/>
+        <text name="fo_module_reports" text="Jelentések"/>
         <text name="fo_module_settings" text="Beállítások"/>
         <text name="fo_module_storage" text="Tárolás"/>
         <text name="fo_module_work" text="Munkák"/>
@@ -2911,6 +3165,328 @@
         <text name="fo_prod_value" text="Érték"/>
         <text name="fo_prod_viewChart" text="Diagramként"/>
         <text name="fo_prod_viewTable" text="Táblázatként"/>
+        <text name="fo_rep_agoToday" text="ma"/>
+        <text name="fo_rep_agoYesterday" text="tegnap"/>
+        <text name="fo_rep_amount" text="Mennyiség"/>
+        <text name="fo_rep_animalsText" text="Született: %d  ·  eladva, elhullott vagy elköltözött: %d"/>
+        <text name="fo_rep_area" text="Terület"/>
+        <text name="fo_rep_avgProfit" text="%d betakarítás átlaga"/>
+        <text name="fo_rep_bestCrop" text="Itt a legjobb termény"/>
+        <text name="fo_rep_bestField" text="Legjobb szántóföld (hozam vs. alap)"/>
+        <text name="fo_rep_bestMonth" text="Legjobb hónap"/>
+        <text name="fo_rep_births" text="Születések"/>
+        <text name="fo_rep_briefingNone" text="Erre a napra nincs összefoglaló: ez a PC nem őrzött meg egyet sem, és a szerver naplóiban sincs róla semmi."/>
+        <text name="fo_rep_briefingStatus" text="Az összefoglaló minden játékbeli napon %s órakor jelenik meg (Beállítások &gt; Modulok &gt; Jelentések)"/>
+        <text name="fo_rep_brokeText" text="%s súlyosan sérült (%s)"/>
+        <text name="fo_rep_byMonth" text="Eredmény havonta"/>
+        <text name="fo_rep_chartLegend" text="Bal oszlop: %s  ·  jobb oszlop: %s"/>
+        <text name="fo_rep_chartProfit" text="Hektáronkénti nyereség betakarításonként"/>
+        <text name="fo_rep_chartSub" text="összevetve: %s"/>
+        <text name="fo_rep_chartTitle" text="Eredmény havonta, %s"/>
+        <text name="fo_rep_colBest" text="Legjobb termény"/>
+        <text name="fo_rep_colChange" text="Változás"/>
+        <text name="fo_rep_colField" text="Szántóföld"/>
+        <text name="fo_rep_colItem" text="Mi"/>
+        <text name="fo_rep_colKind" text="Fajta"/>
+        <text name="fo_rep_colLast" text="Utolsó termény"/>
+        <text name="fo_rep_colNote" text="Miért / hol"/>
+        <text name="fo_rep_colProfit" text="Nyereség / ha (átl.)"/>
+        <text name="fo_rep_colRank" text="#"/>
+        <text name="fo_rep_colScore" text="Pontszám / pont"/>
+        <text name="fo_rep_colSeasons" text="Betakarítások"/>
+        <text name="fo_rep_colSection" text="Rész"/>
+        <text name="fo_rep_colTopic" text="Téma"/>
+        <text name="fo_rep_colTrend" text="Hozamtrend"/>
+        <text name="fo_rep_colValue" text="Érték"/>
+        <text name="fo_rep_colWhat" text="Mi"/>
+        <text name="fo_rep_colWhen" text="Mikor"/>
+        <text name="fo_rep_colYearSoFar" text="%d. év eddig"/>
+        <text name="fo_rep_contractsPaid" text="Kifizetett szerződések"/>
+        <text name="fo_rep_costBasis" text="Költségek forrása"/>
+        <text name="fo_rep_costsAdvisor" text="Anyagköltség (Tanácsadó)"/>
+        <text name="fo_rep_costsEstimate" text="Anyagköltség (becslés)"/>
+        <text name="fo_rep_costsFromAdvisor" text="Tanácsadó"/>
+        <text name="fo_rep_costsHa" text="Anyagköltség hektáronként"/>
+        <text name="fo_rep_costsOwnEstimate" text="Becslés"/>
+        <text name="fo_rep_cropArea" text="%s  ·  szántóföldek: %d"/>
+        <text name="fo_rep_cropProfit" text="%s  ·  %s/ha"/>
+        <text name="fo_rep_day" text="Nap"/>
+        <text name="fo_rep_dayButton" text="Nap: %s"/>
+        <text name="fo_rep_daysAgo" text="%d napja"/>
+        <text name="fo_rep_daysValue" text="%s nap"/>
+        <text name="fo_rep_earnings" text="Kereset"/>
+        <text name="fo_rep_expenses" text="Kiadások"/>
+        <text name="fo_rep_fieldSub" text="%s  ·  %s"/>
+        <text name="fo_rep_fieldmapNote" text="A szántóföldjeid egyetlen szám szerint színezve: az Extra 2 vált a hozam, a hektáronkénti nyereség és az utolsó szántóföldi munka óta eltelt napok (tétlen napok) között. Kattints egy szántóföldre a számaiért."/>
+        <text name="fo_rep_fieldmapStatus" text="A hektáronkénti nyereség becslés  ·  az utolsó szántóföldi munka az előzményeidből, a tervből és a betakarítási naplóból"/>
+        <text name="fo_rep_fleetValue" text="Géppark értéke"/>
+        <text name="fo_rep_goThere" text="Ugrás oda"/>
+        <text name="fo_rep_harvestText" text="%s  ·  szántóföldek: %d  ·  %s"/>
+        <text name="fo_rep_headCount" text="%s állat"/>
+        <text name="fo_rep_headEnd" text="Állatlétszám a végén"/>
+        <text name="fo_rep_headNow" text="Állatok most"/>
+        <text name="fo_rep_headStart" text="Állatlétszám az elején"/>
+        <text name="fo_rep_healthHow" text="A pontszám becslés, öt részből áll, mindegyik 0 és 100 között: szántóföldek 30, állatok 20, gépek 15, tárolás 15 és pénzügyek 20. A farmodon nem létező részek kimaradnak. Egy tipp pontjai azt mutatják, mennyivel nő a pontszám, ha elvégzed."/>
+        <text name="fo_rep_healthNone" text="Még nincs mit értékelni: a farmodnak szántóföldekre, állatokra, gépekre vagy pénzügyi adatokra van szüksége."/>
+        <text name="fo_rep_healthStatus" text="Pontszám-súlyok: szántóföldek 30, állatok 20, gépek 15, tárolás 15, pénzügyek 20"/>
+        <text name="fo_rep_highest" text="Legmagasabb"/>
+        <text name="fo_rep_hlJob" text="1 szántóföldi munka"/>
+        <text name="fo_rep_hlJobs" text="%d szántóföldi munka"/>
+        <text name="fo_rep_hlMoney" text="tegnap %s"/>
+        <text name="fo_rep_hlPrices" text="árfigyelők: %d"/>
+        <text name="fo_rep_hlQuiet" text="Csendes nap"/>
+        <text name="fo_rep_hlReminder" text="1 emlékeztető"/>
+        <text name="fo_rep_hlReminders" text="%d emlékeztető"/>
+        <text name="fo_rep_homeHealth" text="Farm egészsége"/>
+        <text name="fo_rep_homeNoTrend" text="Jelentések &gt; Farm egészsége"/>
+        <text name="fo_rep_homeTrend" text="%s 7 nap alatt"/>
+        <text name="fo_rep_homeWarnings" text="%d figyelmeztetés"/>
+        <text name="fo_rep_hours" text="Üzemórák"/>
+        <text name="fo_rep_how_animals" text="Épületenként, minden épület egyformán számít: a termelékenység a felét adja, a legalább 7 napra elég takarmány 30 százalékot, a legalább 3 napra elég víz 20 százalékot."/>
+        <text name="fo_rep_how_fields" text="A szántóföld-területed azon része, ahol nincs sürgős munka: mész, műtrágya, gyomok, elszáradt termény, vagy érett termény a betakarítás utolsó lehetséges hónapjában."/>
+        <text name="fo_rep_how_finances" text="A pénztartalék a következő üzemköltségekhez mérve 60 százalékot ér (3 havi költség = teljes, kevesebb, ha az előrejelzés nulla alá süllyed), az utolsó 3 lezárt hónap eredménye 40 százalékot."/>
+        <text name="fo_rep_how_machines" text="Gépenként: a sérülés 70 százalékot ér (10 százalékos sérülésig teljes, 60 százaléktól semmi), az üzemanyag 30 százalékot (20 százalékos tankszinttől teljes)."/>
+        <text name="fo_rep_how_storage" text="100 mínusz pontok: elfogyott áru (25), a Tárolás kifogyási napjain belül (20) vagy egy héten belül (8) kifogyó áru, teli siló (15) vagy majdnem teli siló (5)."/>
+        <text name="fo_rep_income" text="Bevétel"/>
+        <text name="fo_rep_investments" text="Beruházások"/>
+        <text name="fo_rep_jobText" text="%s  ·  %s"/>
+        <text name="fo_rep_jobsNone" text="Most egy szántóföldön sincs teendő"/>
+        <text name="fo_rep_jobsOne" text="Egy szántóföldön van teendő"/>
+        <text name="fo_rep_jobsText" text="%d szántóföldön van teendő"/>
+        <text name="fo_rep_kindPart" text="Rész"/>
+        <text name="fo_rep_kindTip" text="Tipp"/>
+        <text name="fo_rep_kpiAnimals" text="Állatok a végén"/>
+        <text name="fo_rep_kpiAnimalsSub" text="+%d született  ·  -%d távozott"/>
+        <text name="fo_rep_kpiAt" text="kiküldés: %s"/>
+        <text name="fo_rep_kpiAverage" text="Átlag"/>
+        <text name="fo_rep_kpiAverageSub" text="%d szántóföld adataiból"/>
+        <text name="fo_rep_kpiBestField" text="Legjobb szántóföld"/>
+        <text name="fo_rep_kpiContracts" text="Kifizetett szerződések"/>
+        <text name="fo_rep_kpiCosts" text="Költségek forrása"/>
+        <text name="fo_rep_kpiCostsSub" text="a nyereség becslés"/>
+        <text name="fo_rep_kpiCrops" text="termények: %d"/>
+        <text name="fo_rep_kpiDay" text="Összefoglaló"/>
+        <text name="fo_rep_kpiEarnings" text="kereset: %s"/>
+        <text name="fo_rep_kpiFarmAvg" text="Farmátlag"/>
+        <text name="fo_rep_kpiFarmAvgSub" text="nyereség / ha, minden szántóföld"/>
+        <text name="fo_rep_kpiHarvest" text="Betakarítás"/>
+        <text name="fo_rep_kpiHarvestSub" text="termények: %d  ·  betakarítások: %d"/>
+        <text name="fo_rep_kpiHarvested" text="Betakarítva"/>
+        <text name="fo_rep_kpiHealth" text="Farm egészsége"/>
+        <text name="fo_rep_kpiHealthSub" text="becslés %d részből"/>
+        <text name="fo_rep_kpiInOut" text="be %s  ·  ki %s"/>
+        <text name="fo_rep_kpiJobs" text="Szántóföldi munkák"/>
+        <text name="fo_rep_kpiJobsNone" text="minden szántóföld rendben"/>
+        <text name="fo_rep_kpiLogsOnly" text="a szerver naplóiból"/>
+        <text name="fo_rep_kpiMetric" text="Színezés"/>
+        <text name="fo_rep_kpiMetricSub" text="Extra 2: váltás"/>
+        <text name="fo_rep_kpiNoAnimals" text="nincs rögzített állat"/>
+        <text name="fo_rep_kpiNoHarvest" text="tegnap nem volt betakarítás"/>
+        <text name="fo_rep_kpiNoMoney" text="nincs rögzített pénzmozgás"/>
+        <text name="fo_rep_kpiNoPrev" text="nincs rögzített előző év"/>
+        <text name="fo_rep_kpiNotKept" text="ez a PC nem őrizte meg"/>
+        <text name="fo_rep_kpiNothing" text="nincs rögzítve semmi"/>
+        <text name="fo_rep_kpiPrevYear" text="%s: %s"/>
+        <text name="fo_rep_kpiRecorded" text="Rögzített napok"/>
+        <text name="fo_rep_kpiRecordedSub" text="a szerver napi pontszámai"/>
+        <text name="fo_rep_kpiResult" text="Eredmény, %s"/>
+        <text name="fo_rep_kpiSeasons" text="Rögzített betakarítások"/>
+        <text name="fo_rep_kpiSeasonsSub" text="%d / %d szántóföldön"/>
+        <text name="fo_rep_kpiSent" text="elküldve: %s"/>
+        <text name="fo_rep_kpiTips" text="Tippek"/>
+        <text name="fo_rep_kpiTipsSub" text="legfeljebb +%d pont"/>
+        <text name="fo_rep_kpiTrend" text="Trend"/>
+        <text name="fo_rep_kpiTrendNone" text="még nincs rögzített nap"/>
+        <text name="fo_rep_kpiTrendSub" text="%s óta"/>
+        <text name="fo_rep_kpiVsPrev" text="%s az előző évhez képest"/>
+        <text name="fo_rep_kpiWeakest" text="Leggyengébb rész"/>
+        <text name="fo_rep_kpiWeather" text="Időjárás"/>
+        <text name="fo_rep_kpiWithData" text="Szántóföldek adattal"/>
+        <text name="fo_rep_kpiWithDataSub" text="a saját szántóföldjeidből"/>
+        <text name="fo_rep_kpiWorstField" text="Leggyengébb szántóföld"/>
+        <text name="fo_rep_kpiYesterday" text="Tegnap"/>
+        <text name="fo_rep_lastHarvest" text="Utolsó betakarítás"/>
+        <text name="fo_rep_lastWork" text="Utolsó szántóföldi munka"/>
+        <text name="fo_rep_lastWorkWhen" text="Mikor"/>
+        <text name="fo_rep_leftText" text="még %s"/>
+        <text name="fo_rep_legAbove" text="%s vagy több"/>
+        <text name="fo_rep_legBelow" text="%s alatt"/>
+        <text name="fo_rep_legCount" text="%s  (%d)"/>
+        <text name="fo_rep_legDaysOver" text="több mint %d nap"/>
+        <text name="fo_rep_legDaysRange" text="%d – %d nap"/>
+        <text name="fo_rep_legDaysUpTo" text="legfeljebb %d nap"/>
+        <text name="fo_rep_legLoss" text="veszteség"/>
+        <text name="fo_rep_legMoney" text="%s – %s / ha"/>
+        <text name="fo_rep_legMoneyAbove" text="%s / ha vagy több"/>
+        <text name="fo_rep_legNoHarvest" text="nincs rögzített betakarítás"/>
+        <text name="fo_rep_legNoProfit" text="egy szántóföld sem volt nyereséges"/>
+        <text name="fo_rep_legNoWork" text="nincs rögzített munka"/>
+        <text name="fo_rep_legRange" text="%s – %s"/>
+        <text name="fo_rep_losses" text="Veszteségek"/>
+        <text name="fo_rep_lowest" text="Legalacsonyabb"/>
+        <text name="fo_rep_made" text="Előállított mennyiség"/>
+        <text name="fo_rep_madeValue" text="Előállított érték"/>
+        <text name="fo_rep_metricButton" text="Szín: %s"/>
+        <text name="fo_rep_metric_days" text="Tétlen napok"/>
+        <text name="fo_rep_metric_profit" text="Nyereség / ha"/>
+        <text name="fo_rep_metric_yield" text="Hozam vs. alap"/>
+        <text name="fo_rep_moneyInvest" text="beruházások %s"/>
+        <text name="fo_rep_moneyText" text="Bevétel %s  ·  kiadás %s"/>
+        <text name="fo_rep_monthsCounted" text="Rögzített hónapok"/>
+        <text name="fo_rep_needLastMonth" text="%s (utolsó hónap)"/>
+        <text name="fo_rep_needsRepair" text="javításra szorul"/>
+        <text name="fo_rep_noCrop" text="semmi sem nő"/>
+        <text name="fo_rep_noFields" text="A farmodnak még nincs szántóföldje."/>
+        <text name="fo_rep_noHarvest" text="Nincs rögzített betakarítás"/>
+        <text name="fo_rep_noRecord" text="Nincs rögzítve semmi"/>
+        <text name="fo_rep_notKeptText" text="Ez a PC nem őrizte meg ennek a napnak a „ma” részét (a játék nem futott az összefoglaló idején). A tegnap a szerver naplóiból származik."/>
+        <text name="fo_rep_note_animals" text="A szerver napi állatszámlálásából. A veszteségek az eladott, elhullott vagy elköltözött állatok."/>
+        <text name="fo_rep_note_contracts" text="Kereset a pénznaplóból. A kifizetett szerződések a kifizetéseket számolják: két, ugyanabban a játékbeli órában kifizetett szerződés egynek számít."/>
+        <text name="fo_rep_note_harvest" text="A szerver betakarítási naplójából: amit a kombájnok, a rakodókocsik és a bálázók a saját szántóföldjeidről behoztak. Hektáronkénti hozam = liter / betakarított terület."/>
+        <text name="fo_rep_note_machines" text="Üzemórák és javítások a szerver gépnaplójából. A géppark értéke az, amennyit a kereskedő az év végén fizetne."/>
+        <text name="fo_rep_note_money" text="A szerver által vezetett pénznaplóból: a farmod minden bevétele és kiadása, játékbeli hónaponként. A gépek, földek és épületek vétele és eladása is beleszámít."/>
+        <text name="fo_rep_note_production" text="A FarmOps számolja, mit állítanak elő a termeléseid (a játék nem őriz előzményeket), ezért ezek a számok becslések."/>
+        <text name="fo_rep_notifyText" text="A reggeli összefoglalód: %s. A részletek a Jelentések &gt; Összefoglaló alatt."/>
+        <text name="fo_rep_now" text="Most"/>
+        <text name="fo_rep_ofArea" text="%s / %s"/>
+        <text name="fo_rep_ofCount" text="%d / %d"/>
+        <text name="fo_rep_partSub" text="Súly %d  ·  a pontszám %s-a"/>
+        <text name="fo_rep_part_animals" text="Állatok"/>
+        <text name="fo_rep_part_fields" text="Szántóföldek"/>
+        <text name="fo_rep_part_finances" text="Pénzügyek"/>
+        <text name="fo_rep_part_machines" text="Gépek"/>
+        <text name="fo_rep_part_storage" text="Tárolás"/>
+        <text name="fo_rep_perMonth" text="%s havonta"/>
+        <text name="fo_rep_point1" text="+1 pont"/>
+        <text name="fo_rep_points" text="+%d pont"/>
+        <text name="fo_rep_priceAbove" text="cél: legalább %s"/>
+        <text name="fo_rep_priceBelow" text="cél: legfeljebb %s"/>
+        <text name="fo_rep_priceText" text="%s: %s"/>
+        <text name="fo_rep_prodText" text="Előállított áruk értéke: %s (becslés)"/>
+        <text name="fo_rep_profit" text="Nyereség"/>
+        <text name="fo_rep_profitHa" text="Nyereség hektáronként"/>
+        <text name="fo_rep_profitNoteAdvisor" text="A hektáronkénti nyereség becslés: a termés a mai legjobb áron, mínusz a Tanácsadó modul hektáronkénti anyagköltségei (vetőmag, műtrágya, mész, gyomirtó, üzemanyag és bérek)."/>
+        <text name="fo_rep_profitNoteEstimate" text="A hektáronkénti nyereség becslés: a termés a mai legjobb áron, mínusz vetőmag, két műtrágyázási menet, egy gyomirtó menet és háromévente egy meszezés a játék árain. Az üzemanyag, a bérek és a gépek nincsenek beszámítva."/>
+        <text name="fo_rep_quietText" text="A tegnapi napról még nincs semmi rögzítve. Többjátékos módban a szerver naplói még úton lehetnek."/>
+        <text name="fo_rep_rankingStatus" text="A hektáronkénti nyereség becslés  ·  hozamtrend: az utolsó betakarítás a korábbiakhoz képest"/>
+        <text name="fo_rep_remLate" text="%d nap késés"/>
+        <text name="fo_rep_remToday" text="ma esedékes"/>
+        <text name="fo_rep_repaintText" text="%s újrafestve"/>
+        <text name="fo_rep_repairText" text="%s megjavítva"/>
+        <text name="fo_rep_repairs" text="Javítások"/>
+        <text name="fo_rep_repairsValue" text="%d  ·  %s"/>
+        <text name="fo_rep_result" text="Eredmény"/>
+        <text name="fo_rep_reviewNone" text="Erről az évről még nincs semmi rögzítve."/>
+        <text name="fo_rep_reviewStatus" text="Évértékelés a szerver naplóiból  ·  az Extra 2 választ évet"/>
+        <text name="fo_rep_reviewStatusRunning" text="Ez az év még tart: az eddigi hónapjait az egész előző évvel veti össze"/>
+        <text name="fo_rep_rsnBalance" text="Egyenleg"/>
+        <text name="fo_rep_rsnBuffer" text="Pénztartalék"/>
+        <text name="fo_rep_rsnCostsForecast" text="Üzemköltségek (előrejelzés)"/>
+        <text name="fo_rep_rsnCostsLog" text="Üzemköltségek (utóbbi hónapok)"/>
+        <text name="fo_rep_rsnCount" text="%s (%d)"/>
+        <text name="fo_rep_rsnDamage" text="sérülés %s"/>
+        <text name="fo_rep_rsnDamaged" text="Sérülés &gt; 10%"/>
+        <text name="fo_rep_rsnFieldsOk" text="Egy szántóföldön sincs sürgős munka"/>
+        <text name="fo_rep_rsnFood" text="takarmány %s napra"/>
+        <text name="fo_rep_rsnFreeArea" text="Terület sürgős munka nélkül"/>
+        <text name="fo_rep_rsnFuel" text="üzemanyag %s"/>
+        <text name="fo_rep_rsnFull" text="%s-ban tele"/>
+        <text name="fo_rep_rsnLowFuel" text="Üzemanyag &lt; 20%"/>
+        <text name="fo_rep_rsnLowest" text="Várható legalacsonyabb egyenleg (%s)"/>
+        <text name="fo_rep_rsnMachines" text="Számolt gépek"/>
+        <text name="fo_rep_rsnMonths" text="%s havi költség"/>
+        <text name="fo_rep_rsnNoFood" text="nincs takarmány"/>
+        <text name="fo_rep_rsnNoTrend" text="Még nincs rögzített lezárt hónap"/>
+        <text name="fo_rep_rsnNoWater" text="nincs víz"/>
+        <text name="fo_rep_rsnOk" text="minden rendben"/>
+        <text name="fo_rep_rsnOut" text="kifogyott"/>
+        <text name="fo_rep_rsnProd" text="termelékenység %s"/>
+        <text name="fo_rep_rsnStorageOk" text="Semmi sem fogy ki hamarosan, egy siló sincs tele"/>
+        <text name="fo_rep_rsnTrend" text="Eredmény havonta (utolsó %d)"/>
+        <text name="fo_rep_rsnWater" text="víz %s napra"/>
+        <text name="fo_rep_sameMonths" text="%s, eddig a hónapig"/>
+        <text name="fo_rep_scoreValue" text="%d / 100"/>
+        <text name="fo_rep_secToday" text="Ma"/>
+        <text name="fo_rep_secYesterday" text="Tegnap"/>
+        <text name="fo_rep_sec_animals" text="Állatok"/>
+        <text name="fo_rep_sec_contracts" text="Szerződések"/>
+        <text name="fo_rep_sec_harvest" text="Betakarítás"/>
+        <text name="fo_rep_sec_machines" text="Gépek"/>
+        <text name="fo_rep_sec_money" text="Pénz"/>
+        <text name="fo_rep_sec_production" text="Termelés"/>
+        <text name="fo_rep_sendsAt" text="Kiküldés ideje"/>
+        <text name="fo_rep_showList" text="Vissza a listához"/>
+        <text name="fo_rep_showParts" text="Részek mutatása"/>
+        <text name="fo_rep_showTrend" text="Trend mutatása"/>
+        <text name="fo_rep_stockText" text="%s hamarosan kifogy"/>
+        <text name="fo_rep_tipBuffer" text="Képezz 3 havi költségnyi pénztartalékot (még %s)"/>
+        <text name="fo_rep_tipDip" text="Tervezz előre (%s): az előrejelzett egyenleg nulla alá megy"/>
+        <text name="fo_rep_tipEmpty" text="Pótold a készletet: %s kifogyott"/>
+        <text name="fo_rep_tipField" text="%s: %s"/>
+        <text name="fo_rep_tipFieldMore" text="%s: %s (és még %d)"/>
+        <text name="fo_rep_tipFood" text="Töltsd fel a takarmányt: %s"/>
+        <text name="fo_rep_tipFull" text="Adj el vagy vigyél ki árut innen: %s"/>
+        <text name="fo_rep_tipNote" text="A pontok azt mutatják, mennyivel nő a farm egészségpontszáma, ha ezt elvégzed: becslés a mai számokból."/>
+        <text name="fo_rep_tipPoints" text="Növeli a pontszámot"/>
+        <text name="fo_rep_tipProd" text="Növeld a termelékenységet: %s"/>
+        <text name="fo_rep_tipRefuel" text="Tankold meg: %s"/>
+        <text name="fo_rep_tipRepair" text="Javítsd meg: %s"/>
+        <text name="fo_rep_tipStock" text="Pótold a készletet: %s"/>
+        <text name="fo_rep_tipSub" text="Tipp: %s"/>
+        <text name="fo_rep_tipTrend" text="Csökkentsd a költségeket, vagy adj el többet: az utóbbi hónapok veszteségesek voltak"/>
+        <text name="fo_rep_tipWater" text="Töltsd fel a vizet: %s"/>
+        <text name="fo_rep_tipWhere" text="Hol"/>
+        <text name="fo_rep_today" text="Ma"/>
+        <text name="fo_rep_topicAnimals" text="Állatok"/>
+        <text name="fo_rep_topicContract" text="Szerződés"/>
+        <text name="fo_rep_topicFieldWork" text="Munkák"/>
+        <text name="fo_rep_topicHarvest" text="Betakarítás"/>
+        <text name="fo_rep_topicJob" text="Szántóföldi munka"/>
+        <text name="fo_rep_topicMachines" text="Gépek"/>
+        <text name="fo_rep_topicMoney" text="Pénz"/>
+        <text name="fo_rep_topicPrice" text="Árfigyelő"/>
+        <text name="fo_rep_topicProduction" text="Termelés"/>
+        <text name="fo_rep_topicReminder" text="Emlékeztető"/>
+        <text name="fo_rep_topicStock" text="Készlet"/>
+        <text name="fo_rep_topicWeather" text="Időjárás"/>
+        <text name="fo_rep_topicYesterday" text="Tegnap"/>
+        <text name="fo_rep_trendLegend" text="Egy oszlop játékbeli naponként"/>
+        <text name="fo_rep_trendTitle" text="A farm egészsége naponta"/>
+        <text name="fo_rep_valueHa" text="Termés értéke hektáronként"/>
+        <text name="fo_rep_viewButton" text="Nézet: %s"/>
+        <text name="fo_rep_view_parts" text="részek és tippek"/>
+        <text name="fo_rep_view_trend" text="trend"/>
+        <text name="fo_rep_vsBase" text="Az alaphozamhoz képest"/>
+        <text name="fo_rep_win_harvestAll" text="egész nap betakarítható"/>
+        <text name="fo_rep_win_harvestNone" text="most nem takarítható be"/>
+        <text name="fo_rep_win_harvestUntil" text="betakarítható %s óráig"/>
+        <text name="fo_rep_win_sprayAll" text="egész nap permetezhető"/>
+        <text name="fo_rep_win_sprayNone" text="most nem permetezhető"/>
+        <text name="fo_rep_win_sprayUntil" text="permetezhető %s óráig"/>
+        <text name="fo_rep_workBaled" text="Bálázva vagy felszedve"/>
+        <text name="fo_rep_worstField" text="Legrosszabb szántóföld (hozam vs. alap)"/>
+        <text name="fo_rep_worstMonth" text="Legrosszabb hónap"/>
+        <text name="fo_rep_wxDry" text="egész nap száraz"/>
+        <text name="fo_rep_wxHarvest" text="Betakarítás"/>
+        <text name="fo_rep_wxNext" text="Következő 24 óra"/>
+        <text name="fo_rep_wxNow" text="Most"/>
+        <text name="fo_rep_wxRainFrom" text="eső %s órától"/>
+        <text name="fo_rep_wxSnowFrom" text="hó %s órától"/>
+        <text name="fo_rep_wxSpray" text="Permetezés"/>
+        <text name="fo_rep_wxStormFrom" text="vihar %s órától"/>
+        <text name="fo_rep_wxUnknown" text="ismeretlen időjárás"/>
+        <text name="fo_rep_wxWetNow" text="most nedves"/>
+        <text name="fo_rep_wx_cloudy" text="Felhős"/>
+        <text name="fo_rep_wx_fog" text="Köd"/>
+        <text name="fo_rep_wx_rain" text="Eső"/>
+        <text name="fo_rep_wx_snow" text="Hó"/>
+        <text name="fo_rep_wx_storm" text="Vihar"/>
+        <text name="fo_rep_wx_sun" text="Napos"/>
+        <text name="fo_rep_wx_unknown" text="Ismeretlen"/>
+        <text name="fo_rep_yearBefore" text="Előző év"/>
+        <text name="fo_rep_yearButton" text="Év: %d"/>
+        <text name="fo_rep_yieldPerHa" text="Hozam / ha"/>
+        <text name="fo_rep_yieldTrend" text="Hozamtrend (utolsó vs. korábbiak)"/>
         <text name="fo_rot_afterCatch" text="Takarónövény után: jó talaj"/>
         <text name="fo_rot_afterGrass" text="Fű után: gazdag kezdés"/>
         <text name="fo_rot_afterLegume" text="Pillangós után: a talaj nitrogént kapott"/>
@@ -2929,6 +3505,14 @@
         <text name="fo_set_accent" text="Kiemelőszín"/>
         <text name="fo_set_accent_desc" text="A gombok, sávok és jelvények kiemelőszíne; A témából a téma sajátját tartja meg."/>
         <text name="fo_set_active" text="Aktív"/>
+        <text name="fo_set_advCountWage" text="Segítőbérek számolása"/>
+        <text name="fo_set_advCountWage_desc" text="Hozzáadja a terményköltségekhez a segítő bérét a munkaórákra. Kapcsold be, ha segítők végzik a szántóföldi munkáidat."/>
+        <text name="fo_set_advFuelPerHour" text="Üzemanyag munkaóránként"/>
+        <text name="fo_set_advFuelPerHour_desc" text="Liter dízel munkaóránként a terményköltségekben. A gépekből: minden munka azt használja, amit a FarmOps az azt végző gépekről tud (mért vagy becsült érték), különben egy becslést."/>
+        <text name="fo_set_advLoanSafety" text="Biztonsági tartalék"/>
+        <text name="fo_set_advLoanSafety_desc" text="Hány havi üzemköltség maradjon a bankban, amikor a Hitel lap visszafizetést javasol."/>
+        <text name="fo_set_advPriceBasis" text="Áralap"/>
+        <text name="fo_set_advPriceBasis_desc" text="Melyik árból indul a terményfedezet: a mostani legjobb árból, az ezen a PC-n rögzített árak átlagából, vagy a játék szezonális árai szerinti legjobb következő hónapból. A Terményfedezet lapon az Extra 2 egy időre átváltja."/>
         <text name="fo_set_calRainAlert" text="Figyelmeztetés esőre betakarításkor"/>
         <text name="fo_set_calRainAlert_desc" text="Figyelmeztetés, ha az előrejelzés 6 órán belül esőt jelez, miközben szántóföldek betakarításra készek."/>
         <text name="fo_set_calSprayWind" text="Legnagyobb szél permetezéshez"/>
@@ -3197,6 +3781,8 @@
         <text name="fo_set_notify" text="Felugró értesítések"/>
         <text name="fo_set_notifyAnimals" text="Állatok"/>
         <text name="fo_set_notifyAnimals_desc" text="Felugró üzenetek az állataidról és az istállóikról."/>
+        <text name="fo_set_notifyBriefing" text="Reggeli összefoglaló"/>
+        <text name="fo_set_notifyBriefing_desc" text="Minden játékbeli reggel egy értesítés összefoglalja a tegnapot és a mai napot: pénz, szántóföldi munkák és időjárás. A Jelentések &gt; Összefoglaló így is, úgy is megőrzi az összefoglalót."/>
         <text name="fo_set_notifyContracts" text="Szerződések"/>
         <text name="fo_set_notifyContracts_desc" text="Felugró üzenetek a szerződéseidről."/>
         <text name="fo_set_notifyEconomy" text="Költségvetési figyelmeztetések"/>
@@ -3210,6 +3796,8 @@
         <text name="fo_set_notifyMarket" text="Piac"/>
         <text name="fo_set_notifyMarket_desc" text="Felugró üzenetek az árakról és az eladási pontok keresletéről."/>
         <text name="fo_set_notifyMasterOff" text="A Felugró értesítések ki van kapcsolva, így ennek a kapcsolónak most nincs hatása."/>
+        <text name="fo_set_notifyPriceAlerts" text="Árfigyelők"/>
+        <text name="fo_set_notifyPriceAlerts_desc" text="Felugró üzenet, ha a farmod egyik árfigyelője eléri a célját, árfigyelőnként legfeljebb naponta egyszer."/>
         <text name="fo_set_notifyProduction" text="Termelés"/>
         <text name="fo_set_notifyProduction_desc" text="Felugró üzenetek a termelőüzemeidről."/>
         <text name="fo_set_notifyReminders" text="Emlékeztetők"/>
@@ -3231,6 +3819,8 @@
         <text name="fo_set_refresh_desc" text="Milyen gyakran olvassa újra a játékot egy nyitott lap; a hosszabb idő kíméli a lassú PC-ket."/>
         <text name="fo_set_rememberTab" text="Utolsó lap megjegyzése"/>
         <text name="fo_set_rememberTab_desc" text="Ott nyitja meg az ablakot, ahol abbahagytad; kikapcsolva mindig a Főoldalon indul."/>
+        <text name="fo_set_repBriefingHour" text="Összefoglaló ideje"/>
+        <text name="fo_set_repBriefingHour_desc" text="A játékbeli óra, amikor a reggeli összefoglaló megjelenik. Ha később csatlakozol, a csatlakozáskor érkezik."/>
         <text name="fo_set_reset" text="Alapértelmezés"/>
         <text name="fo_set_selected" text="kiválasztva"/>
         <text name="fo_set_serviceAnywhere" text="Javítás bárhol"/>
@@ -3514,6 +4104,11 @@
         <text name="fo_store_viewTable" text="Táblázatként"/>
         <text name="fo_store_where" text="Hol"/>
         <text name="fo_store_wrapped" text="Csomagolt"/>
+        <text name="fo_tab_advisor_alerts" text="Árfigyelők"/>
+        <text name="fo_tab_advisor_land" text="Földajánlatok"/>
+        <text name="fo_tab_advisor_loan" text="Hitel"/>
+        <text name="fo_tab_advisor_margins" text="Terményfedezet"/>
+        <text name="fo_tab_advisor_overview" text="Áttekintés"/>
         <text name="fo_tab_animals_barns" text="Épületek"/>
         <text name="fo_tab_animals_breeding" text="Tenyésztés"/>
         <text name="fo_tab_animals_feed" text="Takarmány"/>
@@ -3597,6 +4192,11 @@
         <text name="fo_tab_production_profit" text="Nyereség"/>
         <text name="fo_tab_production_recipes" text="Receptek"/>
         <text name="fo_tab_production_stock" text="Készlet"/>
+        <text name="fo_tab_reports_briefing" text="Összefoglaló"/>
+        <text name="fo_tab_reports_fieldmap" text="Szántóföld-térkép"/>
+        <text name="fo_tab_reports_health" text="Farm egészsége"/>
+        <text name="fo_tab_reports_ranking" text="Szántóföld-rangsor"/>
+        <text name="fo_tab_reports_review" text="Évértékelés"/>
         <text name="fo_tab_settings_data" text="Adatok"/>
         <text name="fo_tab_settings_game" text="Játék"/>
         <text name="fo_tab_settings_hud" text="HUD"/>

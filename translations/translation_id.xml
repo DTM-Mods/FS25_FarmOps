@@ -12,6 +12,258 @@
         <text name="fo_accent_violet" text="Violet"/>
         <text name="fo_act_harvested" text="%s: %s dipanen"/>
         <text name="fo_act_sown" text="%s: %s ditanam"/>
+        <text name="fo_adv_above" text="pada/di atas"/>
+        <text name="fo_adv_addAbove" text="Peringatan pada/di atas"/>
+        <text name="fo_adv_addAlert" text="Tambah peringatan"/>
+        <text name="fo_adv_addBelow" text="Peringatan pada/di bawah"/>
+        <text name="fo_adv_addRefused" text="Peringatan tidak bisa ditambahkan (penuh, atau bukan pertanian Anda)."/>
+        <text name="fo_adv_added" text="Peringatan harga untuk %s ditambahkan"/>
+        <text name="fo_adv_adviceBorrow" text="Pinjam %s: prakiraan 12 bulan turun di bawah cadangan aman Anda sebesar %s."/>
+        <text name="fo_adv_adviceKeep" text="Pertahankan pinjaman untuk saat ini: prakiraan membutuhkan uang itu agar tetap di atas cadangan aman Anda sebesar %s."/>
+        <text name="fo_adv_adviceNone" text="Anda tidak punya pinjaman, dan prakiraan tetap di atas cadangan aman Anda."/>
+        <text name="fo_adv_adviceRepay" text="Lunasi %s: prakiraan tidak pernah membutuhkan uang itu dan tetap menyisakan %s sebagai cadangan aman Anda."/>
+        <text name="fo_adv_adviceTight" text="Prakiraan 12 bulan turun di bawah cadangan aman Anda sebesar %s, dan game tidak meminjamkan lagi: tekan biaya atau jual stok tepat waktu."/>
+        <text name="fo_adv_alertNote" text="Pertanian berbagi peringatan harganya: setiap pemain pertanian melihat dan bisa mengubahnya. Harga per 1000 l, di titik penjualan terbaik."/>
+        <text name="fo_adv_alertReached" text="Peringatan harga: %s"/>
+        <text name="fo_adv_alertReachedAbove" text="%s per 1000 l di %s: pada atau di atas target Anda %s."/>
+        <text name="fo_adv_alertReachedBelow" text="%s per 1000 l di %s: pada atau di bawah target Anda %s."/>
+        <text name="fo_adv_alertSubAbove" text="pada atau di atas %s"/>
+        <text name="fo_adv_alertSubBelow" text="pada atau di bawah %s"/>
+        <text name="fo_adv_alertsForGood" text="Peringatan barang ini"/>
+        <text name="fo_adv_alertsHelp" text="Belum ada peringatan harga. Extra 2 menambahkannya: pilih barang dan atur harga target Anda. Anda mendapat notifikasi saat harga mencapainya, paling banyak sekali sehari."/>
+        <text name="fo_adv_askTarget" text="Target baru per 1000 l untuk %s"/>
+        <text name="fo_adv_askTargetAbove" text="Peringatkan saat %s mencapai harga per 1000 l ini atau lebih"/>
+        <text name="fo_adv_askTargetBelow" text="Peringatkan saat %s turun ke harga per 1000 l ini atau kurang"/>
+        <text name="fo_adv_backToAlerts" text="Kembali ke peringatan"/>
+        <text name="fo_adv_badAmount" text="Itu bukan harga. Ketik angka, misalnya 450."/>
+        <text name="fo_adv_basisAverageN" text="rata-rata %d hari"/>
+        <text name="fo_adv_basisButton" text="Harga: %s"/>
+        <text name="fo_adv_basisFallback" text="tidak ada data untuk dasar yang dipilih"/>
+        <text name="fo_adv_basisSeasonMonth" text="bulan terbaik: %s"/>
+        <text name="fo_adv_basis_average" text="Rata-rata tercatat"/>
+        <text name="fo_adv_basis_best" text="Harga terbaik sekarang"/>
+        <text name="fo_adv_basis_season" text="Bulan terbaik"/>
+        <text name="fo_adv_below" text="pada/di bawah"/>
+        <text name="fo_adv_bestNow" text="Harga terbaik sekarang"/>
+        <text name="fo_adv_borrowNotPays" text="Meminjam lebih banyak tidak menguntungkan: peluang terbaik Anda menghasilkan %s, pinjaman berbiaya %s per tahun."/>
+        <text name="fo_adv_borrowNotPaysShort" text="meminjam lagi tidak untung"/>
+        <text name="fo_adv_borrowPays" text="Meminjam lebih banyak bisa menguntungkan: peluang terbaik Anda menghasilkan %s, pinjaman berbiaya %s per tahun."/>
+        <text name="fo_adv_borrowPaysShort" text="meminjam lagi bisa untung"/>
+        <text name="fo_adv_borrowUnknown" text="Apakah meminjam menguntungkan akan terlihat setelah FarmOps mengetahui margin tanaman atau peluang lahan."/>
+        <text name="fo_adv_borrowUnknownShort" text="belum ada peluang pembanding"/>
+        <text name="fo_adv_bufferNote" text="%s × biaya operasional %s per bulan"/>
+        <text name="fo_adv_buyLand" text="Beli (Ladang)"/>
+        <text name="fo_adv_changeTarget" text="Ubah target"/>
+        <text name="fo_adv_chartForecast" text="Prakiraan saldo"/>
+        <text name="fo_adv_colAlerts" text="Peringatan"/>
+        <text name="fo_adv_colArea" text="Luas"/>
+        <text name="fo_adv_colBestNow" text="Terbaik kini"/>
+        <text name="fo_adv_colCosts" text="Biaya/ha"/>
+        <text name="fo_adv_colCrop" text="Tanaman"/>
+        <text name="fo_adv_colDirection" text="Kapan"/>
+        <text name="fo_adv_colDistance" text="Jarak"/>
+        <text name="fo_adv_colFieldArea" text="Ladang"/>
+        <text name="fo_adv_colGap" text="Selisih"/>
+        <text name="fo_adv_colGood" text="Barang"/>
+        <text name="fo_adv_colHours" text="h/ha"/>
+        <text name="fo_adv_colItem" text="Apa"/>
+        <text name="fo_adv_colKind" text="Saran"/>
+        <text name="fo_adv_colLand" text="Lahan"/>
+        <text name="fo_adv_colLandPrice" text="Harga"/>
+        <text name="fo_adv_colLast" text="Terakhir"/>
+        <text name="fo_adv_colMargin" text="Margin/ha"/>
+        <text name="fo_adv_colMarginYear" text="Margin/tahun"/>
+        <text name="fo_adv_colNote" text="Catatan"/>
+        <text name="fo_adv_colPayback" text="Balik modal"/>
+        <text name="fo_adv_colPerHa" text="Harga/ha"/>
+        <text name="fo_adv_colPerHour" text="Per jam"/>
+        <text name="fo_adv_colPotential" text="Potensi"/>
+        <text name="fo_adv_colPrice" text="Harga/1000 l"/>
+        <text name="fo_adv_colRevenue" text="Pendapatan/ha"/>
+        <text name="fo_adv_colState" text="Status"/>
+        <text name="fo_adv_colTarget" text="Target"/>
+        <text name="fo_adv_colValue" text="Nilai"/>
+        <text name="fo_adv_colWhere" text="Di mana"/>
+        <text name="fo_adv_colYield" text="Hasil"/>
+        <text name="fo_adv_confirmDelete" text="Hapus peringatan harga untuk %s?"/>
+        <text name="fo_adv_costFert" text="Pupuk"/>
+        <text name="fo_adv_costFuel" text="BBM"/>
+        <text name="fo_adv_costHerbicide" text="Herbisida"/>
+        <text name="fo_adv_costLime" text="Kapur"/>
+        <text name="fo_adv_costSeed" text="Benih"/>
+        <text name="fo_adv_costWage" text="Upah pekerja"/>
+        <text name="fo_adv_costs" text="Biaya"/>
+        <text name="fo_adv_cropMargins" text="Margin tanaman"/>
+        <text name="fo_adv_daysAgo" text="%d hari lalu"/>
+        <text name="fo_adv_delete" text="Hapus"/>
+        <text name="fo_adv_direction" text="Aktif saat"/>
+        <text name="fo_adv_economyLoan" text="Ekonomi: pinjaman"/>
+        <text name="fo_adv_estimate" text="Perkiraan"/>
+        <text name="fo_adv_farmland" text="Lahan %s"/>
+        <text name="fo_adv_financesPage" text="Keuangan game"/>
+        <text name="fo_adv_fuelAuto" text="Dari mesin"/>
+        <text name="fo_adv_fuelFrom_fallback" text="perkiraan pemakaian"/>
+        <text name="fo_adv_fuelFrom_machine" text="pemakaian mesin"/>
+        <text name="fo_adv_fuelFrom_setting" text="pengaturan Anda"/>
+        <text name="fo_adv_gap" text="Harga dikurangi target"/>
+        <text name="fo_adv_helpAvailable" text="Berapa banyak lagi yang dipinjamkan game kepada pertanian Anda saat ini."/>
+        <text name="fo_adv_helpBuffer" text="Yang bisa Anda lunasi adalah saldo prakiraan terendah dikurangi cadangan aman (pengaturan Anda: sekian bulan biaya operasional), dibulatkan ke bawah."/>
+        <text name="fo_adv_helpForecast" text="Prakiraan arus kas 12 bulan game berikutnya (Ekonomi): panen yang diharapkan serta pemasukan dan biaya operasional pertanian. Ini adalah perkiraan."/>
+        <text name="fo_adv_helpInterest" text="Bunga pinjaman pada suku bunga itu (perkiraan). Mengambil dan melunasi pinjaman dilakukan di halaman Keuangan game."/>
+        <text name="fo_adv_helpLoan" text="Utang pertanian saat ini: pinjaman game, atau pinjaman Enhanced Loan System jika mod itu berjalan."/>
+        <text name="fo_adv_helpRate" text="Game tidak menunjukkan suku bunganya kepada mod, jadi FarmOps menghitungnya dari bunga yang ditagih game pada hari-hari penuh terakhir dibagi pinjaman, untuk satu tahun game. Tanpa pinjaman, FarmOps memakai suku bunga asumsi."/>
+        <text name="fo_adv_helpReturn" text="Lahan: margin per tahun dibagi harganya. Tanaman: margin per musim dibagi biayanya. Jika salah satunya melebihi suku bunga, meminjam untuk itu bisa menguntungkan."/>
+        <text name="fo_adv_hours" text="Waktu kerja"/>
+        <text name="fo_adv_hoursGuessed" text="sebagian diperkirakan"/>
+        <text name="fo_adv_kindAlert" text="Peringatan harga"/>
+        <text name="fo_adv_kindCrop" text="Tanaman #%d"/>
+        <text name="fo_adv_kindLand" text="Lahan"/>
+        <text name="fo_adv_kindLoan" text="Pinjaman"/>
+        <text name="fo_adv_kpiAdvice" text="Saran pinjaman"/>
+        <text name="fo_adv_kpiAlerts" text="Peringatan harga"/>
+        <text name="fo_adv_kpiAlertsMax" text="dari maksimal %d"/>
+        <text name="fo_adv_kpiAvailable" text="Bisa dipinjam"/>
+        <text name="fo_adv_kpiAvailableSub" text="tambahan dari game"/>
+        <text name="fo_adv_kpiBalance" text="Saldo"/>
+        <text name="fo_adv_kpiBalanceSub" text="uang di rekening"/>
+        <text name="fo_adv_kpiBasis" text="Dasar harga"/>
+        <text name="fo_adv_kpiBasisSub" text="Extra 2 menggantinya"/>
+        <text name="fo_adv_kpiBestDeal" text="Peluang lahan terbaik"/>
+        <text name="fo_adv_kpiBestHour" text="Terbaik per jam"/>
+        <text name="fo_adv_kpiBestMargin" text="Margin terbaik"/>
+        <text name="fo_adv_kpiCheapest" text="Termurah"/>
+        <text name="fo_adv_kpiCrops" text="Tanaman"/>
+        <text name="fo_adv_kpiCropsSub" text="%d dengan hasil sendiri"/>
+        <text name="fo_adv_kpiEstimates" text="semua angka adalah perkiraan"/>
+        <text name="fo_adv_kpiForSale" text="Dijual"/>
+        <text name="fo_adv_kpiForSaleSub" text="lahan"/>
+        <text name="fo_adv_kpiFuel" text="Pemakaian BBM"/>
+        <text name="fo_adv_kpiFuelSub" text="diesel %s per 1000 l"/>
+        <text name="fo_adv_kpiHowPick" text="Peringatan baru"/>
+        <text name="fo_adv_kpiHowPickSub" text="lalu atur targetnya"/>
+        <text name="fo_adv_kpiHowPickValue" text="Pilih barang"/>
+        <text name="fo_adv_kpiInterestMonth" text="Bunga / bulan"/>
+        <text name="fo_adv_kpiInterestMonthSub" text="%s per hari"/>
+        <text name="fo_adv_kpiLandCrop" text="Tanaman dihitung"/>
+        <text name="fo_adv_kpiLoan" text="Pinjaman"/>
+        <text name="fo_adv_kpiLoanSub" text="utang pertanian"/>
+        <text name="fo_adv_kpiNotify" text="Pop-up"/>
+        <text name="fo_adv_kpiNotifySub" text="Pengaturan &gt; Modul &gt; Penasihat"/>
+        <text name="fo_adv_kpiPick" text="Barang"/>
+        <text name="fo_adv_kpiPickSub" text="dibeli titik penjualan"/>
+        <text name="fo_adv_kpiRate" text="Suku bunga"/>
+        <text name="fo_adv_kpiRateSub" text="bunga %s per tahun"/>
+        <text name="fo_adv_kpiReached" text="Peringatan tercapai"/>
+        <text name="fo_adv_kpiReachedSub" text="peringatan harga tercapai kini"/>
+        <text name="fo_adv_landArea" text="Luas total"/>
+        <text name="fo_adv_landCrop" text="Tanaman terbaik"/>
+        <text name="fo_adv_landDistance" text="Ke ladang terdekat Anda"/>
+        <text name="fo_adv_landFieldArea" text="Luas ladang"/>
+        <text name="fo_adv_landMarginHa" text="Margin per ha"/>
+        <text name="fo_adv_landMarginYear" text="Margin per tahun"/>
+        <text name="fo_adv_landNoFieldNote" text="Tidak ada ladang di lahan ini: beli lewat peta game."/>
+        <text name="fo_adv_landNote" text="Sebuah perkiraan: margin per ha tanaman terbaik × luas ladang menghasilkan margin per tahun; harga dibagi margin itu menghasilkan masa balik modal dalam tahun. Lahan tanpa ladang tidak menghasilkan apa pun di sini."/>
+        <text name="fo_adv_landNotePf" text="Potensi hasil lahan dari Precision Farming menyesuaikan pendapatannya."/>
+        <text name="fo_adv_landPayback" text="Balik modal dalam"/>
+        <text name="fo_adv_landPerFieldHa" text="Harga per ha ladang"/>
+        <text name="fo_adv_landPerHa" text="Harga per ha"/>
+        <text name="fo_adv_landPotential" text="Potensi hasil (PF)"/>
+        <text name="fo_adv_landPrice" text="Harga"/>
+        <text name="fo_adv_landReturn" text="Imbal hasil"/>
+        <text name="fo_adv_landSub" text="%s  ·  %s"/>
+        <text name="fo_adv_lastFired" text="Terakhir tercapai"/>
+        <text name="fo_adv_leftOut" text="dikecualikan"/>
+        <text name="fo_adv_limeNone" text="tidak perlu"/>
+        <text name="fo_adv_limeShare" text="%s dari satu pengapuran"/>
+        <text name="fo_adv_litersPerHour" text="%s l/h"/>
+        <text name="fo_adv_loanEls" text="Enhanced Loan System"/>
+        <text name="fo_adv_loanOfMax" text="dari maksimal %s"/>
+        <text name="fo_adv_lowestNow" text="sekarang"/>
+        <text name="fo_adv_makeAbove" text="Aktif pada/di atas"/>
+        <text name="fo_adv_makeBelow" text="Aktif pada/di bawah"/>
+        <text name="fo_adv_margin" text="Margin"/>
+        <text name="fo_adv_marginHour" text="Per jam kerja"/>
+        <text name="fo_adv_marginNote" text="Perkiraan untuk satu musim dan satu hektare: perkiraan hasil × harga, dikurangi benih, pupuk, kapur, herbisida, dan BBM (jam kerja mesin terbaik Anda × diesel). Perawatan mesin tidak dihitung."/>
+        <text name="fo_adv_marginSub" text="Margin %s per ha dan musim"/>
+        <text name="fo_adv_monthsN" text="%s × biaya bulanan"/>
+        <text name="fo_adv_never" text="belum pernah"/>
+        <text name="fo_adv_noAlerts" text="Belum ada peringatan harga: Extra 2 menambahkannya."/>
+        <text name="fo_adv_noBuyer" text="tidak ada pembeli"/>
+        <text name="fo_adv_noCrops" text="Tidak ada tanaman yang bisa ditanam pertanian ini."/>
+        <text name="fo_adv_noField" text="tanpa ladang"/>
+        <text name="fo_adv_noGoods" text="Saat ini tidak ada titik penjualan yang membeli apa pun."/>
+        <text name="fo_adv_noLand" text="Saat ini tidak ada lahan yang dijual."/>
+        <text name="fo_adv_noLandPayback" text="Tidak ada lahan dengan ladang yang dijual"/>
+        <text name="fo_adv_noLandShort" text="Tidak ada lahan dijual"/>
+        <text name="fo_adv_noSeed" text="tidak ada: tumbuh kembali"/>
+        <text name="fo_adv_noneReached" text="Tidak ada peringatan di targetnya (%d dipasang)"/>
+        <text name="fo_adv_notCounted" text="tidak dihitung (pengaturan)"/>
+        <text name="fo_adv_noteCrop" text="%s per jam kerja  ·  %s"/>
+        <text name="fo_adv_noteLoan" text="suku bunga %s  ·  bunga %s per bulan"/>
+        <text name="fo_adv_notePayback" text="balik modal dalam %s  ·  %s per tahun"/>
+        <text name="fo_adv_openTab" text="Buka %s"/>
+        <text name="fo_adv_orInvest" text="atau investasikan: peluang terbaik Anda menghasilkan lebih"/>
+        <text name="fo_adv_overviewNote" text="Saran secara sekilas. Setiap angka adalah perkiraan dari data pertanian Anda dan harga hari ini; pilih baris dan buka tabnya untuk melihat detail dan cara menghitungnya."/>
+        <text name="fo_adv_passes" text="lintasan: %s"/>
+        <text name="fo_adv_perDayNote" text="satu tahun game memiliki %d hari"/>
+        <text name="fo_adv_perHour" text="%s/h"/>
+        <text name="fo_adv_perSeason" text="%s per musim"/>
+        <text name="fo_adv_perYear" text="%s per tahun"/>
+        <text name="fo_adv_pickNote" text="Pilih apakah peringatan aktif saat harga naik ke target Anda atau turun ke target itu, lalu ketik harga per 1000 l."/>
+        <text name="fo_adv_pickSub" text="Pilih barang ini untuk peringatan harga"/>
+        <text name="fo_adv_planBasisMargin" text="Tanaman diurutkan menurut margin per hektare (perkiraan Penasihat: pendapatan dikurangi benih, pupuk, kapur, herbisida, dan BBM)."/>
+        <text name="fo_adv_planBasisValue" text="Tanaman diurutkan menurut nilai per hektare hari ini (perkiraan hasil × harga terbaik)."/>
+        <text name="fo_adv_planColMargin" text="Margin"/>
+        <text name="fo_adv_planColMarginHa" text="Margin / ha"/>
+        <text name="fo_adv_planCrops" text="Saran tanaman"/>
+        <text name="fo_adv_planHowMargin" text="Margin / ha"/>
+        <text name="fo_adv_planHowMarginSub" text="Perkiraan Penasihat, rotasi sebagai penentu bila seri"/>
+        <text name="fo_adv_planRankingSub" text="margin per ha, rotasi"/>
+        <text name="fo_adv_planStepBetter" text="Menurut margin per hektare, %s lebih baik (%s per ha)."/>
+        <text name="fo_adv_price" text="Harga"/>
+        <text name="fo_adv_priceAlert" text="Peringatan harga"/>
+        <text name="fo_adv_rateAssumed" text="asumsi: belakangan tidak ada bunga ditagih"/>
+        <text name="fo_adv_rateEls" text="suku bunga pinjaman Anda"/>
+        <text name="fo_adv_rateFrom" text="Suku bunga dari"/>
+        <text name="fo_adv_rateMeasured" text="yang ditagih game dalam %d hari"/>
+        <text name="fo_adv_reached" text="Tercapai"/>
+        <text name="fo_adv_recorded" text="Tercatat (%d hari)"/>
+        <text name="fo_adv_repayNote" text="dibulatkan ke bawah per kelipatan %s"/>
+        <text name="fo_adv_revenue" text="Pendapatan"/>
+        <text name="fo_adv_rowAdvice" text="Saran"/>
+        <text name="fo_adv_rowAvailable" text="Maksimal bisa dipinjam"/>
+        <text name="fo_adv_rowBalance" text="Saldo sekarang"/>
+        <text name="fo_adv_rowBuffer" text="Cadangan aman"/>
+        <text name="fo_adv_rowCropReturn" text="Imbal hasil tanaman terbaik"/>
+        <text name="fo_adv_rowLandReturn" text="Imbal hasil lahan terbaik"/>
+        <text name="fo_adv_rowLoan" text="Pinjaman"/>
+        <text name="fo_adv_rowLowest" text="Saldo terendah (12 bulan)"/>
+        <text name="fo_adv_rowPerDay" text="Bunga per hari"/>
+        <text name="fo_adv_rowPerMonth" text="Bunga per bulan"/>
+        <text name="fo_adv_rowPerYear" text="Bunga per tahun"/>
+        <text name="fo_adv_rowRate" text="Suku bunga"/>
+        <text name="fo_adv_rowRepay" text="Bisa Anda lunasi"/>
+        <text name="fo_adv_rowShortfall" text="Kurang untuk cadangan"/>
+        <text name="fo_adv_setBy" text="Dibuat oleh"/>
+        <text name="fo_adv_shortBorrow" text="Pinjam %s"/>
+        <text name="fo_adv_shortKeep" text="Pertahankan pinjaman"/>
+        <text name="fo_adv_shortNone" text="Tak perlu pinjaman"/>
+        <text name="fo_adv_shortRepay" text="Lunasi %s"/>
+        <text name="fo_adv_shortTight" text="Uang menipis"/>
+        <text name="fo_adv_shortfallNote" text="prakiraan turun di bawah cadangan aman Anda"/>
+        <text name="fo_adv_skippedNote" text="Pertanian Anda mengecualikan tanaman ini dari saran (Rencana tanam &gt; Pengaturan)."/>
+        <text name="fo_adv_target" text="Target per 1000 l"/>
+        <text name="fo_adv_toGo" text="kurang %s"/>
+        <text name="fo_adv_today" text="hari ini"/>
+        <text name="fo_adv_whenAbove" text="pada atau di atas target"/>
+        <text name="fo_adv_whenBelow" text="pada atau di bawah target"/>
+        <text name="fo_adv_where" text="Di mana"/>
+        <text name="fo_adv_years" text="%s tahun"/>
+        <text name="fo_adv_yield" text="Perkiraan hasil"/>
+        <text name="fo_adv_yieldBase" text="hasil dasar"/>
+        <text name="fo_adv_yieldNoteBase" text="Belum ada panen tanaman ini yang tercatat, jadi hasil dasar tanaman yang dipakai."/>
+        <text name="fo_adv_yieldNoteOwn" text="Hasilnya adalah rata-rata Anda sendiri dari %d panen tercatat."/>
+        <text name="fo_adv_yieldOwn" text="sendiri %s dari %d panen"/>
         <text name="fo_alert_fieldReady" text="%s siap panen"/>
         <text name="fo_alert_fieldReadyText" text="%s di %s sudah bisa dipanen."/>
         <text name="fo_alert_fieldWithered" text="%s sudah layu"/>
@@ -2284,6 +2536,7 @@
         <text name="fo_mkt_trend" text="Tren, %d hari"/>
         <text name="fo_mkt_vsBase" text="Terbaik vs. harga dasar"/>
         <text name="fo_mkt_where" text="Di mana"/>
+        <text name="fo_module_advisor" text="Penasihat"/>
         <text name="fo_module_animals" text="Hewan"/>
         <text name="fo_module_calendar" text="Kalender"/>
         <text name="fo_module_contracts" text="Kontrak"/>
@@ -2296,6 +2549,7 @@
         <text name="fo_module_multiplayer" text="Multiplayer"/>
         <text name="fo_module_plan" text="Rencana tanam"/>
         <text name="fo_module_production" text="Produksi"/>
+        <text name="fo_module_reports" text="Laporan"/>
         <text name="fo_module_settings" text="Pengaturan"/>
         <text name="fo_module_storage" text="Penyimpanan"/>
         <text name="fo_module_work" text="Kerja ladang"/>
@@ -2911,6 +3165,328 @@
         <text name="fo_prod_value" text="Nilai"/>
         <text name="fo_prod_viewChart" text="Tampilkan sebagai grafik"/>
         <text name="fo_prod_viewTable" text="Tampilkan sebagai tabel"/>
+        <text name="fo_rep_agoToday" text="hari ini"/>
+        <text name="fo_rep_agoYesterday" text="kemarin"/>
+        <text name="fo_rep_amount" text="Jumlah"/>
+        <text name="fo_rep_animalsText" text="Lahir: %d  ·  dijual, mati, atau dipindahkan: %d"/>
+        <text name="fo_rep_area" text="Luas"/>
+        <text name="fo_rep_avgProfit" text="Rata-rata %d panen"/>
+        <text name="fo_rep_bestCrop" text="Tanaman terbaik di sini"/>
+        <text name="fo_rep_bestField" text="Ladang terbaik (hasil vs dasar)"/>
+        <text name="fo_rep_bestMonth" text="Bulan terbaik"/>
+        <text name="fo_rep_births" text="Kelahiran"/>
+        <text name="fo_rep_briefingNone" text="Tidak ada ringkasan untuk hari tersebut: PC ini tidak menyimpannya dan catatan server tidak berisi apa pun untuk hari itu."/>
+        <text name="fo_rep_briefingStatus" text="Ringkasan dikirim pukul %s setiap hari dalam game (Pengaturan &gt; Modul &gt; Laporan)"/>
+        <text name="fo_rep_brokeText" text="%s rusak parah (%s)"/>
+        <text name="fo_rep_byMonth" text="Hasil per bulan"/>
+        <text name="fo_rep_chartLegend" text="Batang kiri: %s  ·  batang kanan: %s"/>
+        <text name="fo_rep_chartProfit" text="Laba per ha per panen"/>
+        <text name="fo_rep_chartSub" text="dibanding %s"/>
+        <text name="fo_rep_chartTitle" text="Hasil per bulan, %s"/>
+        <text name="fo_rep_colBest" text="Tanaman terbaik"/>
+        <text name="fo_rep_colChange" text="Perubahan"/>
+        <text name="fo_rep_colField" text="Ladang"/>
+        <text name="fo_rep_colItem" text="Apa"/>
+        <text name="fo_rep_colKind" text="Jenis"/>
+        <text name="fo_rep_colLast" text="Tanaman terakhir"/>
+        <text name="fo_rep_colNote" text="Alasan / lokasi"/>
+        <text name="fo_rep_colProfit" text="Laba/ha (rata-rata)"/>
+        <text name="fo_rep_colRank" text="#"/>
+        <text name="fo_rep_colScore" text="Skor / poin"/>
+        <text name="fo_rep_colSeasons" text="Panen"/>
+        <text name="fo_rep_colSection" text="Bagian"/>
+        <text name="fo_rep_colTopic" text="Topik"/>
+        <text name="fo_rep_colTrend" text="Tren hasil"/>
+        <text name="fo_rep_colValue" text="Nilai"/>
+        <text name="fo_rep_colWhat" text="Apa"/>
+        <text name="fo_rep_colWhen" text="Kapan"/>
+        <text name="fo_rep_colYearSoFar" text="Tahun %d sejauh ini"/>
+        <text name="fo_rep_contractsPaid" text="Kontrak dibayar"/>
+        <text name="fo_rep_costBasis" text="Biaya dari"/>
+        <text name="fo_rep_costsAdvisor" text="Biaya bahan (Penasihat)"/>
+        <text name="fo_rep_costsEstimate" text="Biaya bahan (perkiraan)"/>
+        <text name="fo_rep_costsFromAdvisor" text="Penasihat"/>
+        <text name="fo_rep_costsHa" text="Biaya bahan per ha"/>
+        <text name="fo_rep_costsOwnEstimate" text="Perkiraan"/>
+        <text name="fo_rep_cropArea" text="%s  ·  ladang: %d"/>
+        <text name="fo_rep_cropProfit" text="%s  ·  %s/ha"/>
+        <text name="fo_rep_day" text="Hari"/>
+        <text name="fo_rep_dayButton" text="Hari: %s"/>
+        <text name="fo_rep_daysAgo" text="%d hari lalu"/>
+        <text name="fo_rep_daysValue" text="%s hari"/>
+        <text name="fo_rep_earnings" text="Penghasilan"/>
+        <text name="fo_rep_expenses" text="Pengeluaran"/>
+        <text name="fo_rep_fieldSub" text="%s  ·  %s"/>
+        <text name="fo_rep_fieldmapNote" text="Ladang Anda diwarnai menurut satu angka: Extra 2 mengganti antara hasil, laba per ha, dan hari sejak kerja ladang terakhir (hari tanpa kerja). Klik ladang untuk melihat angkanya."/>
+        <text name="fo_rep_fieldmapStatus" text="Laba per ha adalah perkiraan  ·  kerja ladang terakhir dari riwayat Anda, rencana, dan log panen"/>
+        <text name="fo_rep_fleetValue" text="Nilai armada"/>
+        <text name="fo_rep_goThere" text="Pergi ke sana"/>
+        <text name="fo_rep_harvestText" text="%s  ·  ladang: %d  ·  %s"/>
+        <text name="fo_rep_headCount" text="%s hewan"/>
+        <text name="fo_rep_headEnd" text="Jumlah ekor di akhir"/>
+        <text name="fo_rep_headNow" text="Hewan sekarang"/>
+        <text name="fo_rep_headStart" text="Jumlah ekor di awal"/>
+        <text name="fo_rep_healthHow" text="Skor adalah perkiraan yang terdiri dari lima bagian, masing-masing 0 sampai 100: ladang 30, hewan 20, mesin 15, penyimpanan 15, dan keuangan 20. Bagian yang tidak dimiliki pertanian Anda tidak dihitung. Poin sebuah tips adalah seberapa banyak skor naik jika tips itu dilakukan."/>
+        <text name="fo_rep_healthNone" text="Belum ada yang bisa dinilai: pertanian Anda perlu ladang, hewan, mesin, atau catatan uang."/>
+        <text name="fo_rep_healthStatus" text="Bobot skor: ladang 30, hewan 20, mesin 15, penyimpanan 15, keuangan 20"/>
+        <text name="fo_rep_highest" text="Tertinggi"/>
+        <text name="fo_rep_hlJob" text="1 pekerjaan ladang"/>
+        <text name="fo_rep_hlJobs" text="%d pekerjaan ladang"/>
+        <text name="fo_rep_hlMoney" text="%s kemarin"/>
+        <text name="fo_rep_hlPrices" text="peringatan harga: %d"/>
+        <text name="fo_rep_hlQuiet" text="Hari yang tenang"/>
+        <text name="fo_rep_hlReminder" text="1 pengingat"/>
+        <text name="fo_rep_hlReminders" text="%d pengingat"/>
+        <text name="fo_rep_homeHealth" text="Kesehatan pertanian"/>
+        <text name="fo_rep_homeNoTrend" text="Laporan &gt; Kesehatan pertanian"/>
+        <text name="fo_rep_homeTrend" text="%s dalam 7 hari"/>
+        <text name="fo_rep_homeWarnings" text="%d peringatan"/>
+        <text name="fo_rep_hours" text="Jam operasi"/>
+        <text name="fo_rep_how_animals" text="Per bangunan, setiap bangunan dihitung sama: produktivitas menyumbang separuh, pakan untuk 7 hari atau lebih 30 %, air untuk 3 hari atau lebih 20 %."/>
+        <text name="fo_rep_how_fields" text="Porsi luas ladang Anda tanpa pekerjaan mendesak: kapur, pupuk, gulma, tanaman layu, atau tanaman matang di bulan terakhir masa panennya."/>
+        <text name="fo_rep_how_finances" text="Cadangan kas terhadap biaya operasional mendatang menyumbang 60 % (biaya 3 bulan = penuh, lebih rendah jika prakiraan turun di bawah nol), hasil 3 bulan terakhir yang selesai 40 %."/>
+        <text name="fo_rep_how_machines" text="Per mesin: kerusakan menyumbang 70 % (penuh sampai kerusakan 10 %, nol mulai 60 %), BBM 30 % (penuh jika isi tangki mulai 20 %)."/>
+        <text name="fo_rep_how_storage" text="100 dikurangi poin: barang yang habis (25), habis dalam batas hari stok habis dari Penyimpanan (20) atau dalam seminggu (8), silo yang penuh (15) atau hampir penuh (5)."/>
+        <text name="fo_rep_income" text="Pemasukan"/>
+        <text name="fo_rep_investments" text="Investasi"/>
+        <text name="fo_rep_jobText" text="%s  ·  %s"/>
+        <text name="fo_rep_jobsNone" text="Saat ini tidak ada ladang yang perlu dikerjakan"/>
+        <text name="fo_rep_jobsOne" text="Satu ladang perlu dikerjakan"/>
+        <text name="fo_rep_jobsText" text="%d ladang perlu dikerjakan"/>
+        <text name="fo_rep_kindPart" text="Bagian"/>
+        <text name="fo_rep_kindTip" text="Tips"/>
+        <text name="fo_rep_kpiAnimals" text="Hewan di akhir"/>
+        <text name="fo_rep_kpiAnimalsSub" text="+%d lahir  ·  -%d keluar"/>
+        <text name="fo_rep_kpiAt" text="dikirim pukul %s"/>
+        <text name="fo_rep_kpiAverage" text="Rata-rata"/>
+        <text name="fo_rep_kpiAverageSub" text="dari %d ladang dengan data"/>
+        <text name="fo_rep_kpiBestField" text="Ladang terbaik"/>
+        <text name="fo_rep_kpiContracts" text="Kontrak dibayar"/>
+        <text name="fo_rep_kpiCosts" text="Biaya dari"/>
+        <text name="fo_rep_kpiCostsSub" text="laba adalah perkiraan"/>
+        <text name="fo_rep_kpiCrops" text="tanaman: %d"/>
+        <text name="fo_rep_kpiDay" text="Ringkasan"/>
+        <text name="fo_rep_kpiEarnings" text="didapat %s"/>
+        <text name="fo_rep_kpiFarmAvg" text="Rata-rata pertanian"/>
+        <text name="fo_rep_kpiFarmAvgSub" text="laba per ha, semua ladang"/>
+        <text name="fo_rep_kpiHarvest" text="Panen"/>
+        <text name="fo_rep_kpiHarvestSub" text="tanaman: %d  ·  panen: %d"/>
+        <text name="fo_rep_kpiHarvested" text="Dipanen"/>
+        <text name="fo_rep_kpiHealth" text="Kesehatan pertanian"/>
+        <text name="fo_rep_kpiHealthSub" text="perkiraan dari %d bagian"/>
+        <text name="fo_rep_kpiInOut" text="masuk %s  ·  keluar %s"/>
+        <text name="fo_rep_kpiJobs" text="Pekerjaan ladang"/>
+        <text name="fo_rep_kpiJobsNone" text="semua ladang baik"/>
+        <text name="fo_rep_kpiLogsOnly" text="dari catatan server"/>
+        <text name="fo_rep_kpiMetric" text="Warna menurut"/>
+        <text name="fo_rep_kpiMetricSub" text="Extra 2 mengganti"/>
+        <text name="fo_rep_kpiNoAnimals" text="tidak ada hewan tercatat"/>
+        <text name="fo_rep_kpiNoHarvest" text="tidak ada panen kemarin"/>
+        <text name="fo_rep_kpiNoMoney" text="tidak ada perubahan uang tercatat"/>
+        <text name="fo_rep_kpiNoPrev" text="tidak ada tahun sebelumnya tercatat"/>
+        <text name="fo_rep_kpiNotKept" text="tidak disimpan di PC ini"/>
+        <text name="fo_rep_kpiNothing" text="tidak ada catatan"/>
+        <text name="fo_rep_kpiPrevYear" text="%s: %s"/>
+        <text name="fo_rep_kpiRecorded" text="Hari tercatat"/>
+        <text name="fo_rep_kpiRecordedSub" text="skor harian dari server"/>
+        <text name="fo_rep_kpiResult" text="Hasil %s"/>
+        <text name="fo_rep_kpiSeasons" text="Panen tercatat"/>
+        <text name="fo_rep_kpiSeasonsSub" text="di %d dari %d ladang"/>
+        <text name="fo_rep_kpiSent" text="terkirim pukul %s"/>
+        <text name="fo_rep_kpiTips" text="Tips"/>
+        <text name="fo_rep_kpiTipsSub" text="hingga +%d poin"/>
+        <text name="fo_rep_kpiTrend" text="Tren"/>
+        <text name="fo_rep_kpiTrendNone" text="belum ada hari tercatat"/>
+        <text name="fo_rep_kpiTrendSub" text="sejak %s"/>
+        <text name="fo_rep_kpiVsPrev" text="%s dibanding tahun sebelumnya"/>
+        <text name="fo_rep_kpiWeakest" text="Bagian terlemah"/>
+        <text name="fo_rep_kpiWeather" text="Cuaca"/>
+        <text name="fo_rep_kpiWithData" text="Ladang dengan data"/>
+        <text name="fo_rep_kpiWithDataSub" text="dari ladang Anda sendiri"/>
+        <text name="fo_rep_kpiWorstField" text="Ladang terlemah"/>
+        <text name="fo_rep_kpiYesterday" text="Kemarin"/>
+        <text name="fo_rep_lastHarvest" text="Panen terakhir"/>
+        <text name="fo_rep_lastWork" text="Kerja ladang terakhir"/>
+        <text name="fo_rep_lastWorkWhen" text="Kapan"/>
+        <text name="fo_rep_leftText" text="sisa %s"/>
+        <text name="fo_rep_legAbove" text="%s ke atas"/>
+        <text name="fo_rep_legBelow" text="di bawah %s"/>
+        <text name="fo_rep_legCount" text="%s  (%d)"/>
+        <text name="fo_rep_legDaysOver" text="lebih dari %d hari"/>
+        <text name="fo_rep_legDaysRange" text="%d sampai %d hari"/>
+        <text name="fo_rep_legDaysUpTo" text="hingga %d hari"/>
+        <text name="fo_rep_legLoss" text="rugi"/>
+        <text name="fo_rep_legMoney" text="%s sampai %s per ha"/>
+        <text name="fo_rep_legMoneyAbove" text="%s per ha ke atas"/>
+        <text name="fo_rep_legNoHarvest" text="tidak ada panen tercatat"/>
+        <text name="fo_rep_legNoProfit" text="tidak ada ladang yang untung"/>
+        <text name="fo_rep_legNoWork" text="tidak ada kerja tercatat"/>
+        <text name="fo_rep_legRange" text="%s sampai %s"/>
+        <text name="fo_rep_losses" text="Berkurang"/>
+        <text name="fo_rep_lowest" text="Terendah"/>
+        <text name="fo_rep_made" text="Jumlah dibuat"/>
+        <text name="fo_rep_madeValue" text="Nilai dihasilkan"/>
+        <text name="fo_rep_metricButton" text="Warna: %s"/>
+        <text name="fo_rep_metric_days" text="Hari tanpa kerja"/>
+        <text name="fo_rep_metric_profit" text="Laba per ha"/>
+        <text name="fo_rep_metric_yield" text="Hasil vs dasar"/>
+        <text name="fo_rep_moneyInvest" text="investasi %s"/>
+        <text name="fo_rep_moneyText" text="Pemasukan %s  ·  pengeluaran %s"/>
+        <text name="fo_rep_monthsCounted" text="Bulan tercatat"/>
+        <text name="fo_rep_needLastMonth" text="%s (bulan terakhir)"/>
+        <text name="fo_rep_needsRepair" text="perlu perbaikan"/>
+        <text name="fo_rep_noCrop" text="tidak ada yang tumbuh"/>
+        <text name="fo_rep_noFields" text="Pertanian Anda belum punya ladang."/>
+        <text name="fo_rep_noHarvest" text="Tidak ada panen tercatat"/>
+        <text name="fo_rep_noRecord" text="Tidak ada catatan"/>
+        <text name="fo_rep_notKeptText" text='PC ini tidak menyimpan bagian "hari ini" untuk hari tersebut (game tidak berjalan pada waktu ringkasan). Kemarin berasal dari catatan server.'/>
+        <text name="fo_rep_note_animals" text="Dari hitungan hewan harian server. Yang berkurang adalah hewan yang dijual, mati, atau dipindahkan."/>
+        <text name="fo_rep_note_contracts" text="Penghasilan dari log uang. Kontrak dibayar menghitung pembayarannya: dua kontrak yang dibayar pada jam game yang sama dihitung satu."/>
+        <text name="fo_rep_note_harvest" text="Dari log panen server: apa yang dibawa kombain, gerobak hijauan, dan mesin bal dari ladang Anda sendiri. Hasil per ha adalah liter dibagi luas yang dipanen."/>
+        <text name="fo_rep_note_machines" text="Jam operasi dan perbaikan dari log mesin server. Nilai armada adalah yang akan dibayar dealer di akhir tahun."/>
+        <text name="fo_rep_note_money" text="Dari log uang yang disimpan server: setiap pemasukan dan pengeluaran pertanian Anda, per bulan dalam game. Pembelian dan penjualan mesin, lahan, dan bangunan juga dihitung."/>
+        <text name="fo_rep_note_production" text="FarmOps menghitung apa yang dibuat produksi Anda (game tidak menyimpan riwayatnya), jadi angka ini adalah perkiraan."/>
+        <text name="fo_rep_notifyText" text="Ringkasan pagi Anda untuk %s. Detailnya ada di Laporan &gt; Ringkasan."/>
+        <text name="fo_rep_now" text="Sekarang"/>
+        <text name="fo_rep_ofArea" text="%s dari %s"/>
+        <text name="fo_rep_ofCount" text="%d dari %d"/>
+        <text name="fo_rep_partSub" text="Bobot %d  ·  menyumbang %s dari skor"/>
+        <text name="fo_rep_part_animals" text="Hewan"/>
+        <text name="fo_rep_part_fields" text="Ladang"/>
+        <text name="fo_rep_part_finances" text="Keuangan"/>
+        <text name="fo_rep_part_machines" text="Mesin"/>
+        <text name="fo_rep_part_storage" text="Penyimpanan"/>
+        <text name="fo_rep_perMonth" text="%s per bulan"/>
+        <text name="fo_rep_point1" text="+1 poin"/>
+        <text name="fo_rep_points" text="+%d poin"/>
+        <text name="fo_rep_priceAbove" text="target %s atau lebih"/>
+        <text name="fo_rep_priceBelow" text="target %s atau kurang"/>
+        <text name="fo_rep_priceText" text="%s untuk %s"/>
+        <text name="fo_rep_prodText" text="Barang yang dibuat senilai %s (perkiraan)"/>
+        <text name="fo_rep_profit" text="Laba"/>
+        <text name="fo_rep_profitHa" text="Laba per ha"/>
+        <text name="fo_rep_profitNoteAdvisor" text="Laba per ha adalah perkiraan: panen dengan harga terbaik hari ini dikurangi biaya bahan per ha dari modul Penasihat (benih, pupuk, kapur, herbisida, BBM, dan upah)."/>
+        <text name="fo_rep_profitNoteEstimate" text="Laba per ha adalah perkiraan: panen dengan harga terbaik hari ini dikurangi benih, dua lintasan pupuk, satu lintasan herbisida, dan kapur setiap tiga tahun dengan harga game. BBM, upah, dan mesin tidak dihitung."/>
+        <text name="fo_rep_quietText" text="Belum ada catatan untuk kemarin. Di multiplayer, catatan server mungkin masih dalam perjalanan."/>
+        <text name="fo_rep_rankingStatus" text="Laba per ha adalah perkiraan  ·  tren hasil: panen terakhir dibanding panen sebelumnya"/>
+        <text name="fo_rep_remLate" text="terlambat %d hari"/>
+        <text name="fo_rep_remToday" text="jatuh tempo hari ini"/>
+        <text name="fo_rep_repaintText" text="%s telah dicat ulang"/>
+        <text name="fo_rep_repairText" text="%s telah diperbaiki"/>
+        <text name="fo_rep_repairs" text="Perbaikan"/>
+        <text name="fo_rep_repairsValue" text="%d  ·  %s"/>
+        <text name="fo_rep_result" text="Hasil"/>
+        <text name="fo_rep_reviewNone" text="Belum ada catatan untuk tahun ini."/>
+        <text name="fo_rep_reviewStatus" text="Kilas balik tahun dari catatan server  ·  Extra 2 memilih tahun"/>
+        <text name="fo_rep_reviewStatusRunning" text="Tahun ini masih berjalan: bulan-bulannya sejauh ini dibandingkan dengan seluruh tahun sebelumnya"/>
+        <text name="fo_rep_rsnBalance" text="Saldo"/>
+        <text name="fo_rep_rsnBuffer" text="Cadangan kas"/>
+        <text name="fo_rep_rsnCostsForecast" text="Biaya operasional (prakiraan)"/>
+        <text name="fo_rep_rsnCostsLog" text="Biaya operasional (bulan terakhir)"/>
+        <text name="fo_rep_rsnCount" text="%s (%d)"/>
+        <text name="fo_rep_rsnDamage" text="kerusakan %s"/>
+        <text name="fo_rep_rsnDamaged" text="Rusak lebih dari 10 %"/>
+        <text name="fo_rep_rsnFieldsOk" text="Tidak ada ladang dengan pekerjaan mendesak"/>
+        <text name="fo_rep_rsnFood" text="pakan untuk %s hari"/>
+        <text name="fo_rep_rsnFreeArea" text="Luas tanpa pekerjaan mendesak"/>
+        <text name="fo_rep_rsnFuel" text="BBM %s"/>
+        <text name="fo_rep_rsnFull" text="%s penuh"/>
+        <text name="fo_rep_rsnLowFuel" text="BBM di bawah 20 %"/>
+        <text name="fo_rep_rsnLowest" text="Saldo terendah ke depan (%s)"/>
+        <text name="fo_rep_rsnMachines" text="Mesin dihitung"/>
+        <text name="fo_rep_rsnMonths" text="biaya %s bulan"/>
+        <text name="fo_rep_rsnNoFood" text="tanpa pakan"/>
+        <text name="fo_rep_rsnNoTrend" text="Belum ada bulan selesai yang tercatat"/>
+        <text name="fo_rep_rsnNoWater" text="tanpa air"/>
+        <text name="fo_rep_rsnOk" text="semua baik"/>
+        <text name="fo_rep_rsnOut" text="stok habis"/>
+        <text name="fo_rep_rsnProd" text="produktivitas %s"/>
+        <text name="fo_rep_rsnStorageOk" text="Tidak ada yang segera habis, tidak ada silo penuh"/>
+        <text name="fo_rep_rsnTrend" text="Hasil per bulan (%d terakhir)"/>
+        <text name="fo_rep_rsnWater" text="air untuk %s hari"/>
+        <text name="fo_rep_sameMonths" text="%s sampai bulan ini"/>
+        <text name="fo_rep_scoreValue" text="%d / 100"/>
+        <text name="fo_rep_secToday" text="Hari ini"/>
+        <text name="fo_rep_secYesterday" text="Kemarin"/>
+        <text name="fo_rep_sec_animals" text="Hewan"/>
+        <text name="fo_rep_sec_contracts" text="Kontrak"/>
+        <text name="fo_rep_sec_harvest" text="Panen"/>
+        <text name="fo_rep_sec_machines" text="Mesin"/>
+        <text name="fo_rep_sec_money" text="Uang"/>
+        <text name="fo_rep_sec_production" text="Produksi"/>
+        <text name="fo_rep_sendsAt" text="Dikirim pukul"/>
+        <text name="fo_rep_showList" text="Kembali ke daftar"/>
+        <text name="fo_rep_showParts" text="Tampilkan bagian"/>
+        <text name="fo_rep_showTrend" text="Tampilkan tren"/>
+        <text name="fo_rep_stockText" text="%s segera habis"/>
+        <text name="fo_rep_tipBuffer" text="Bangun cadangan kas sebesar biaya 3 bulan (kurang %s)"/>
+        <text name="fo_rep_tipDip" text="Bersiaplah untuk %s: saldo prakiraan turun di bawah nol"/>
+        <text name="fo_rep_tipEmpty" text="Isi ulang stok %s: sudah habis"/>
+        <text name="fo_rep_tipField" text="%s di %s"/>
+        <text name="fo_rep_tipFieldMore" text="%s di %s (dan %d lainnya)"/>
+        <text name="fo_rep_tipFood" text="Isi pakan di %s"/>
+        <text name="fo_rep_tipFull" text="Jual atau pindahkan barang dari %s"/>
+        <text name="fo_rep_tipNote" text="Poin adalah seberapa banyak skor kesehatan pertanian naik jika ini dilakukan: perkiraan dari angka hari ini."/>
+        <text name="fo_rep_tipPoints" text="Menambah skor"/>
+        <text name="fo_rep_tipProd" text="Naikkan produktivitas di %s"/>
+        <text name="fo_rep_tipRefuel" text="Isi BBM %s"/>
+        <text name="fo_rep_tipRepair" text="Perbaiki %s"/>
+        <text name="fo_rep_tipStock" text="Isi ulang stok %s"/>
+        <text name="fo_rep_tipSub" text="Tips untuk %s"/>
+        <text name="fo_rep_tipTrend" text="Pangkas biaya atau jual lebih banyak: bulan-bulan terakhir merugi"/>
+        <text name="fo_rep_tipWater" text="Isi air di %s"/>
+        <text name="fo_rep_tipWhere" text="Di mana"/>
+        <text name="fo_rep_today" text="Hari ini"/>
+        <text name="fo_rep_topicAnimals" text="Hewan"/>
+        <text name="fo_rep_topicContract" text="Kontrak"/>
+        <text name="fo_rep_topicFieldWork" text="Kerja ladang"/>
+        <text name="fo_rep_topicHarvest" text="Panen"/>
+        <text name="fo_rep_topicJob" text="Pekerjaan ladang"/>
+        <text name="fo_rep_topicMachines" text="Mesin"/>
+        <text name="fo_rep_topicMoney" text="Uang"/>
+        <text name="fo_rep_topicPrice" text="Peringatan harga"/>
+        <text name="fo_rep_topicProduction" text="Produksi"/>
+        <text name="fo_rep_topicReminder" text="Pengingat"/>
+        <text name="fo_rep_topicStock" text="Stok"/>
+        <text name="fo_rep_topicWeather" text="Cuaca"/>
+        <text name="fo_rep_topicYesterday" text="Kemarin"/>
+        <text name="fo_rep_trendLegend" text="Satu batang per hari dalam game"/>
+        <text name="fo_rep_trendTitle" text="Kesehatan pertanian per hari"/>
+        <text name="fo_rep_valueHa" text="Nilai panen per ha"/>
+        <text name="fo_rep_viewButton" text="Tampilan: %s"/>
+        <text name="fo_rep_view_parts" text="bagian dan tips"/>
+        <text name="fo_rep_view_trend" text="tren"/>
+        <text name="fo_rep_vsBase" text="Dibanding hasil dasar"/>
+        <text name="fo_rep_win_harvestAll" text="panen sepanjang hari"/>
+        <text name="fo_rep_win_harvestNone" text="tidak bisa panen sekarang"/>
+        <text name="fo_rep_win_harvestUntil" text="panen sampai %s"/>
+        <text name="fo_rep_win_sprayAll" text="semprot sepanjang hari"/>
+        <text name="fo_rep_win_sprayNone" text="tidak bisa semprot sekarang"/>
+        <text name="fo_rep_win_sprayUntil" text="semprot sampai %s"/>
+        <text name="fo_rep_workBaled" text="Dibal atau dipungut"/>
+        <text name="fo_rep_worstField" text="Ladang terburuk (hasil vs dasar)"/>
+        <text name="fo_rep_worstMonth" text="Bulan terburuk"/>
+        <text name="fo_rep_wxDry" text="kering sepanjang hari"/>
+        <text name="fo_rep_wxHarvest" text="Panen"/>
+        <text name="fo_rep_wxNext" text="24 jam ke depan"/>
+        <text name="fo_rep_wxNow" text="Sekarang"/>
+        <text name="fo_rep_wxRainFrom" text="hujan mulai %s"/>
+        <text name="fo_rep_wxSnowFrom" text="salju mulai %s"/>
+        <text name="fo_rep_wxSpray" text="Penyemprotan"/>
+        <text name="fo_rep_wxStormFrom" text="badai mulai %s"/>
+        <text name="fo_rep_wxUnknown" text="cuaca tidak diketahui"/>
+        <text name="fo_rep_wxWetNow" text="basah sekarang"/>
+        <text name="fo_rep_wx_cloudy" text="Berawan"/>
+        <text name="fo_rep_wx_fog" text="Kabut"/>
+        <text name="fo_rep_wx_rain" text="Hujan"/>
+        <text name="fo_rep_wx_snow" text="Salju"/>
+        <text name="fo_rep_wx_storm" text="Badai"/>
+        <text name="fo_rep_wx_sun" text="Cerah"/>
+        <text name="fo_rep_wx_unknown" text="Tidak diketahui"/>
+        <text name="fo_rep_yearBefore" text="Tahun sebelumnya"/>
+        <text name="fo_rep_yearButton" text="Tahun: %d"/>
+        <text name="fo_rep_yieldPerHa" text="Hasil per ha"/>
+        <text name="fo_rep_yieldTrend" text="Tren hasil (terakhir vs sebelumnya)"/>
         <text name="fo_rot_afterCatch" text="Setelah tanaman sela: tanah bagus"/>
         <text name="fo_rot_afterGrass" text="Setelah rumput: awal yang subur"/>
         <text name="fo_rot_afterLegume" text="Setelah legum: tanah mendapat nitrogen"/>
@@ -2929,6 +3505,14 @@
         <text name="fo_set_accent" text="Warna aksen"/>
         <text name="fo_set_accent_desc" text="Warna sorotan tombol, bilah, dan lencana; Dari tema memakai warna tema itu sendiri."/>
         <text name="fo_set_active" text="Aktif"/>
+        <text name="fo_set_advCountWage" text="Hitung upah pekerja"/>
+        <text name="fo_set_advCountWage_desc" text="Menambahkan upah pekerja untuk jam kerja ke biaya tanaman. Aktifkan jika pekerja mengerjakan kerja ladang Anda."/>
+        <text name="fo_set_advFuelPerHour" text="BBM per jam kerja"/>
+        <text name="fo_set_advFuelPerHour_desc" text="Liter diesel per jam kerja dalam biaya tanaman. Dari mesin: tiap pekerjaan memakai apa yang diketahui FarmOps tentang mesin yang akan mengerjakannya (terukur atau diperkirakan); jika tidak ada, dipakai perkiraan."/>
+        <text name="fo_set_advLoanSafety" text="Cadangan aman pinjaman"/>
+        <text name="fo_set_advLoanSafety_desc" text="Berapa bulan biaya operasional pertanian tetap tersimpan di bank saat tab Pinjaman menyarankan pelunasan."/>
+        <text name="fo_set_advPriceBasis" text="Dasar harga"/>
+        <text name="fo_set_advPriceBasis_desc" text="Harga mana yang menjadi titik awal margin tanaman: harga terbaik sekarang, rata-rata harga yang dicatat PC ini, atau bulan terbaik ke depan menurut harga musiman game. Extra 2 di Margin tanaman menggantinya sementara."/>
         <text name="fo_set_calRainAlert" text="Peringatan hujan saat panen"/>
         <text name="fo_set_calRainAlert_desc" text="Peringatan saat prakiraan menunjukkan hujan dalam 6 jam sementara ladang siap panen."/>
         <text name="fo_set_calSprayWind" text="Angin maks. untuk semprot"/>
@@ -3197,6 +3781,8 @@
         <text name="fo_set_notify" text="Notifikasi pop-up"/>
         <text name="fo_set_notifyAnimals" text="Hewan"/>
         <text name="fo_set_notifyAnimals_desc" text="Pop-up tentang hewan Anda dan kandangnya."/>
+        <text name="fo_set_notifyBriefing" text="Ringkasan pagi"/>
+        <text name="fo_set_notifyBriefing_desc" text="Setiap pagi dalam game, satu notifikasi merangkum kemarin dan hari ini: uang, pekerjaan ladang, dan cuaca. Laporan &gt; Ringkasan tetap menyimpan ringkasannya, apa pun pilihannya."/>
         <text name="fo_set_notifyContracts" text="Kontrak"/>
         <text name="fo_set_notifyContracts_desc" text="Pop-up tentang kontrak Anda."/>
         <text name="fo_set_notifyEconomy" text="Peringatan anggaran"/>
@@ -3210,6 +3796,8 @@
         <text name="fo_set_notifyMarket" text="Pasar"/>
         <text name="fo_set_notifyMarket_desc" text="Pop-up tentang harga dan permintaan di titik penjualan."/>
         <text name="fo_set_notifyMasterOff" text="Notifikasi pop-up sedang nonaktif, jadi sakelar ini tidak berpengaruh saat ini."/>
+        <text name="fo_set_notifyPriceAlerts" text="Peringatan harga"/>
+        <text name="fo_set_notifyPriceAlerts_desc" text="Pop-up saat peringatan harga pertanian Anda mencapai targetnya, paling banyak sekali sehari per peringatan."/>
         <text name="fo_set_notifyProduction" text="Produksi"/>
         <text name="fo_set_notifyProduction_desc" text="Pop-up tentang titik produksi Anda."/>
         <text name="fo_set_notifyReminders" text="Pengingat"/>
@@ -3231,6 +3819,8 @@
         <text name="fo_set_refresh_desc" text="Seberapa sering tab yang terbuka membaca game lagi; waktu yang lebih lama lebih ringan untuk PC lambat."/>
         <text name="fo_set_rememberTab" text="Ingat tab terakhir"/>
         <text name="fo_set_rememberTab_desc" text="Membuka jendela di tempat Anda meninggalkannya; jika nonaktif, selalu mulai di Beranda."/>
+        <text name="fo_set_repBriefingHour" text="Waktu ringkasan"/>
+        <text name="fo_set_repBriefingHour_desc" text="Jam dalam game saat ringkasan pagi dikirim. Jika Anda bergabung lebih lambat, ringkasan datang saat Anda bergabung."/>
         <text name="fo_set_reset" text="Kembali ke bawaan"/>
         <text name="fo_set_selected" text="dipilih"/>
         <text name="fo_set_serviceAnywhere" text="Perbaiki di mana saja"/>
@@ -3514,6 +4104,11 @@
         <text name="fo_store_viewTable" text="Tampilkan sebagai tabel"/>
         <text name="fo_store_where" text="Di mana"/>
         <text name="fo_store_wrapped" text="Terbungkus"/>
+        <text name="fo_tab_advisor_alerts" text="Peringatan harga"/>
+        <text name="fo_tab_advisor_land" text="Peluang lahan"/>
+        <text name="fo_tab_advisor_loan" text="Pinjaman"/>
+        <text name="fo_tab_advisor_margins" text="Margin tanaman"/>
+        <text name="fo_tab_advisor_overview" text="Ikhtisar"/>
         <text name="fo_tab_animals_barns" text="Bangunan"/>
         <text name="fo_tab_animals_breeding" text="Pembiakan"/>
         <text name="fo_tab_animals_feed" text="Pakan"/>
@@ -3597,6 +4192,11 @@
         <text name="fo_tab_production_profit" text="Laba"/>
         <text name="fo_tab_production_recipes" text="Resep"/>
         <text name="fo_tab_production_stock" text="Stok"/>
+        <text name="fo_tab_reports_briefing" text="Ringkasan"/>
+        <text name="fo_tab_reports_fieldmap" text="Peta ladang"/>
+        <text name="fo_tab_reports_health" text="Kesehatan pertanian"/>
+        <text name="fo_tab_reports_ranking" text="Peringkat ladang"/>
+        <text name="fo_tab_reports_review" text="Kilas tahun"/>
         <text name="fo_tab_settings_data" text="Data"/>
         <text name="fo_tab_settings_game" text="Game"/>
         <text name="fo_tab_settings_hud" text="HUD"/>

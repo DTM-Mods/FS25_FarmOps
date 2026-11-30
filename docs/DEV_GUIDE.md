@@ -1,6 +1,6 @@
 # FarmOps developer guide
 
-FS25 script mod (Lua 5.1). One window (`Alt+C`) with 15 modules in a side menu; each module has tabs; each tab is a
+FS25 script mod (Lua 5.1). One window (`Alt+C`) with 17 modules in a side menu; each module has tabs; each tab is a
 Lua function that returns a **view model**; the generic screen (`scripts/gui/FOScreen.lua`) draws it. Nothing in the
 screen knows about the game's data.
 
@@ -52,6 +52,8 @@ Load order is `modDesc.xml` `<extraSourceFiles>` (already lists every file). Dat
 | contracts | available, ranking, active, finished, profit, admin |
 | economy | overview, income, expenses, history, profitability, budget, loan, assets |
 | market | prices, deals, advisor, stations, history, comparison, demands |
+| advisor | overview, margins, land, loan, alerts |
+| reports | briefing, review, health, fieldmap, ranking |
 | multiplayer | players, farms, tasks, activity, roles, admin |
 | settings | look, hud, notify, menu, data, game, integrations, modules |
 
@@ -199,7 +201,11 @@ Existing: `FOFields` (`getAll`, `getOwn`, `byId`, `displayName`, `detail(info)`)
 every row a unique key, and every text key must exist (also keys built at run time). Put fake game objects for your
 domain in `tests/fake/<area>.lua` (placeables in `g_currentMission.placeableSystem.placeables`, vehicles in
 `g_currentMission.vehicleSystem.vehicles`, managers as globals), with realistic variety (e.g. one barn low on food).
-Then `python tools/make_l10n.py --check` must list no missing text.
+Then `python tools/make_l10n.py --check` must list no missing text. Checks of one module go in
+`tests/checks/<module>.py`: `tests/test_offline.py` runs every file there with its globals (`lua`, `check`,
+`inspect`, `lua_table`, `g`, `ROOT`), so module authors never edit the test file at the same time.
+
+A KPI tile may carry `open = {module, tab, key}`: the tile is then clickable and goes there.
 
 
 ## Building blocks added in the parity round

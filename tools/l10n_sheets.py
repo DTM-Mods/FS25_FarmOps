@@ -1,11 +1,14 @@
 """Translation sheets for FarmOps's languages besides English and German.
 
-  python tools/l10n_sheets.py export <dir>         one sheet per text file: <dir>/<area>.tsv with lines
+  python tools/l10n_sheets.py export <dir> [lang]  one sheet per text file: <dir>/<area>.tsv with lines
                                                     "number TAB key TAB English", and <dir>/_desc.txt (the English
-                                                    mod description)
+                                                    mod description); with a language only the lines it lacks or has
+                                                    from an older English, plus _desc_current.txt (its description)
   python tools/l10n_sheets.py import <lang> <dir>  reads <dir>/<area>.tsv with lines "number TAB translation" and
                                                     <dir>/_desc.txt, checks them, writes tools/l10n/i18n/<lang>/<area>.py
-                                                    and tools/l10n/desc/<lang>.txt; exit 1 while anything is wrong
+                                                    and tools/l10n/desc/<lang>.txt; a sheet adds to what was
+                                                    imported before; exit 1 while any text lacks a translation
+                                                    of today's English
   python tools/l10n_sheets.py apply <file>         single texts: lines "lang TAB key TAB text" (checked the same way)
   python tools/l10n_sheets.py status               per language: texts missing, from an older English, same as English
 
@@ -28,7 +31,8 @@ LANGS = ["fr", "fc", "es", "ea", "it", "pt", "br", "nl", "pl", "cz", "hu", "ro",
          "sv", "jp", "kr", "cs", "ct", "id", "vi"]
 FIXED_PREFIXES = ("set_lang_", "input_")
 FIXED_KEYS = {"ui_brand"}
-DESC_MUST = ["Changelog 1.2.0.0:", "Changelog 1.1.0.0:", "https://github.com/DTM-Mods/FS25_FarmOps", "Alt+C"]
+# besides every "Changelog ..." line of the English description, which stays English (ModHub)
+DESC_MUST = ["https://github.com/DTM-Mods/FS25_FarmOps", "Alt+C"]
 
 # Lua 5.1 string.format: a placeholder (no space flag: the texts never use one) and anything string.format would
 # take as one, a "% " followed by a conversion letter included ("80 % e..." in a formatted text breaks it)
@@ -84,16 +88,32 @@ def english_description():
     return (DESC / "en.txt").read_text(encoding="utf-8").strip("\n")
 
 
-def export(out):
+def existing(lang, area):
+    """{key: (translation, English it was made from)} already imported for one area"""
+    path = I18N / lang / f"{area}.py"
+    return load_module(path).TEXTS if path.exists() else {}
+
+
+def export(out, lang=None):
+    """all sheets, or (with lang) only the lines that language lacks or has from an older English"""
     out.mkdir(parents=True, exist_ok=True)
-    total = 0
+    total = files = 0
     for area, texts in areas().items():
         rows = sheet(texts)
+        if lang is not None:
+            have = existing(lang, area)
+            rows = [(n, k, e) for n, k, e in rows if k not in have or have[k][1] != e]
+        if not rows:
+            continue
         total += len(rows)
+        files += 1
         lines = [f"{n}\t{k}\t{e}" for n, k, e in rows]
         (out / f"{area}.tsv").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     (out / "_desc.txt").write_text(english_description() + "\n", encoding="utf-8", newline="\n")
-    print(f"{total} texts on {len(areas())} sheets in {out}, plus _desc.txt")
+    if lang is not None and (DESC / f"{lang}.txt").exists():
+        (out / "_desc_current.txt").write_text((DESC / f"{lang}.txt").read_text(encoding="utf-8"), encoding="utf-8",
+                                               newline="\n")
+    print(f"{total} texts on {files} sheets in {out}, plus _desc.txt")
 
 
 def quote(s):
@@ -111,13 +131,15 @@ LINE = re.compile(r"^\s*(\d+)[\t ]+(.*?)\s*$")
 
 
 def import_area(lang, area, texts, path, report):
+    """the area's translations after reading its sheet (if there is one) over what was imported before"""
     rows = sheet(texts)
     by_number = {n: (k, e) for n, k, e in rows}
-    got, errors, warnings = {}, [], []
-    if not path.exists():
-        errors.append(f"{path.name}: missing ({len(rows)} texts)")
-        return got, errors, warnings
-    for i, raw in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+    current = {k for _, k, _ in rows}
+    got = {k: v for k, v in existing(lang, area).items() if k in current}
+    read, errors, warnings = 0, [], []
+    seen = set()
+    lines = path.read_text(encoding="utf-8-sig").splitlines() if path.exists() else []
+    for i, raw in enumerate(lines, 1):
         if raw.strip() == "":
             continue
         m = LINE.match(raw)
@@ -129,12 +151,16 @@ def import_area(lang, area, texts, path, report):
             errors.append(f"{path.name}:{i}: no text number {n} on this sheet (1..{len(rows)})")
             continue
         key, english = by_number[n]
-        if key in got:
+        if key in seen:
             errors.append(f"{path.name}:{i}: number {n} ({key}) twice")
             continue
+        seen.add(key)
         copied = re.match(re.escape(key) + r"[\t ]+", text)
         if copied:  # the key copied along
             text = text[copied.end():].strip()
+            if text == english.strip():
+                errors.append(f"{path.name}:{i}: {key}: this is the English line of the sheet, not a translation")
+                continue
         if text == "":
             errors.append(f"{path.name}:{i}: {key}: empty")
             continue
@@ -148,12 +174,16 @@ def import_area(lang, area, texts, path, report):
         if len(english) <= 24 and len(text) > max(2 * len(english), len(english) + 12):
             warnings.append(f"{path.name}:{i}: {key}: long for a short label ({len(english)} -> {len(text)} chars): {text!r}")
         got[key] = (edge(english, text), english)
-    missing = [f"{n} {k}" for n, k, _ in rows if k not in got]
+        read += 1
+    if errors and any("English line of the sheet" in e for e in errors):
+        return {}, errors, warnings  # an English sheet given as translations: write nothing for this area
+    missing = [f"{n} {k}" for n, k, e in rows if k not in got or got[k][1] != e]
     if missing:
-        errors.append(f"{path.name}: {len(missing)} of {len(rows)} numbers missing: " + ", ".join(missing[:12])
-                      + (" ..." if len(missing) > 12 else ""))
-    report.append(f"{area}: {len(got)}/{len(rows)}")
-    return got, errors, warnings
+        errors.append(f"{area}.tsv: {len(missing)} of {len(rows)} texts have no translation of today's English: "
+                      + ", ".join(missing[:12]) + (" ..." if len(missing) > 12 else ""))
+    report.append(f"{area}: {len(rows) - len(missing)}/{len(rows)}" + (f" ({read} from the sheet)" if lines else ""))
+    ordered = {k: got[k] for _, k, _ in rows if k in got}
+    return ordered, errors, warnings
 
 
 def write_area(lang, area, got):
@@ -165,20 +195,30 @@ def write_area(lang, area, got):
     for key, (text, english) in got.items():
         lines.append(f"    {quote(key)}: ({quote(text)}, {quote(english)}),")
     lines.append("}")
-    (folder / f"{area}.py").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    path, text = folder / f"{area}.py", "\n".join(lines) + "\n"
+    if path.exists() and path.read_text(encoding="utf-8").replace("\r\n", "\n") == text:
+        return  # unchanged: keep the file as it is (line endings included)
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def import_desc(lang, path):
+    """(text or None, errors); no file keeps the description imported before"""
     errors = []
     if not path.exists():
+        if (DESC / f"{lang}.txt").exists():
+            return None, []
         return None, [f"{path.name}: missing"]
     text = path.read_text(encoding="utf-8-sig").replace("\r\n", "\n").strip("\n")
-    for must in DESC_MUST:
-        if must not in text:
-            errors.append(f"{path.name}: must contain {must!r} unchanged")
+    english = english_description()
+    if text == english:
+        return None, [f"{path.name}: this is the English description, not a translation"]
+    must = [line for line in english.splitlines() if line.startswith("Changelog ")] + DESC_MUST
+    for item in must:
+        if item not in text:
+            errors.append(f"{path.name}: must contain {item!r} unchanged")
     if "]]>" in text or "<![CDATA[" in text:
         errors.append(f"{path.name}: no CDATA markers")
-    en_items = sum(1 for line in english_description().splitlines() if line.startswith("- "))
+    en_items = sum(1 for line in english.splitlines() if line.startswith("- "))
     items = sum(1 for line in text.splitlines() if line.startswith("- "))
     if items != en_items:
         errors.append(f"{path.name}: {items} lines start with '- ', the English has {en_items}")
@@ -272,7 +312,14 @@ def status():
         missing = [k for k in current if k not in done]
         stale = [k for k in current if k in done and done[k][1] != current[k]]
         same = [k for k in current if k in done and done[k][0].strip() == current[k].strip()]
-        desc = "desc ok" if (DESC / f"{lang}.txt").exists() else "NO desc"
+        path = DESC / f"{lang}.txt"
+        changelogs = [line for line in english_description().splitlines() if line.startswith("Changelog ")]
+        if not path.exists():
+            desc = "NO desc"
+        elif all(c in path.read_text(encoding="utf-8") for c in changelogs):
+            desc = "desc ok"
+        else:
+            desc = "desc OLD (a changelog of the English is missing)"
         print(f"{lang}: {len(done)} texts, {len(missing)} missing, {len(stale)} from an older English, "
               f"{len(same)} same as English, {desc}")
 
@@ -281,7 +328,7 @@ if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):  # a Windows console is not UTF-8: warnings quote any script
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if len(sys.argv) >= 3 and sys.argv[1] == "export":
-        export(Path(sys.argv[2]))
+        export(Path(sys.argv[2]), sys.argv[3] if len(sys.argv) >= 4 else None)
     elif len(sys.argv) >= 4 and sys.argv[1] == "import":
         sys.exit(do_import(sys.argv[2], Path(sys.argv[3])))
     elif len(sys.argv) >= 3 and sys.argv[1] == "apply":

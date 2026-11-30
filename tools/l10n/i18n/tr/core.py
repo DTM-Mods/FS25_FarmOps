@@ -61,6 +61,8 @@ TEXTS = {
     "module_contracts": ("Sözleşmeler", "Contracts"),
     "module_economy": ("Ekonomi", "Economy"),
     "module_market": ("Piyasa", "Market"),
+    "module_advisor": ("Danışman", "Advisor"),
+    "module_reports": ("Raporlar", "Reports"),
     "module_multiplayer": ("Çok oyunculu", "Multiplayer"),
     "module_settings": ("Ayarlar", "Settings"),
     "tab_home_overview": ("Genel bakış", "Overview"),

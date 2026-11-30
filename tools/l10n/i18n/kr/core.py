@@ -61,6 +61,8 @@ TEXTS = {
     "module_contracts": ("계약", "Contracts"),
     "module_economy": ("경제", "Economy"),
     "module_market": ("시장", "Market"),
+    "module_advisor": ("어드바이저", "Advisor"),
+    "module_reports": ("보고서", "Reports"),
     "module_multiplayer": ("멀티플레이", "Multiplayer"),
     "module_settings": ("설정", "Settings"),
     "tab_home_overview": ("개요", "Overview"),

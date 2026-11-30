@@ -12,6 +12,258 @@
         <text name="fo_accent_violet" text="紫罗兰"/>
         <text name="fo_act_harvested" text="%s：%s 已收获"/>
         <text name="fo_act_sown" text="%s：%s 已播种"/>
+        <text name="fo_adv_above" text="不低于"/>
+        <text name="fo_adv_addAbove" text="不低于时预警"/>
+        <text name="fo_adv_addAlert" text="添加预警"/>
+        <text name="fo_adv_addBelow" text="不高于时预警"/>
+        <text name="fo_adv_addRefused" text="无法添加预警（已满，或不是你的农场）。"/>
+        <text name="fo_adv_added" text="已添加 %s 的价格预警"/>
+        <text name="fo_adv_adviceBorrow" text="借款 %s：未来 12 个月的预测余额会低于你的安全余额 %s。"/>
+        <text name="fo_adv_adviceKeep" text="暂时保留贷款：根据预测，需要这笔钱才能保持在安全余额 %s 以上。"/>
+        <text name="fo_adv_adviceNone" text="你没有贷款，且预测余额始终高于你的安全余额。"/>
+        <text name="fo_adv_adviceRepay" text="偿还 %s：预测显示用不到这笔钱，并且仍会保留 %s 作为安全余额。"/>
+        <text name="fo_adv_adviceTight" text="未来 12 个月的预测余额会低于你的安全余额 %s，而游戏不再向你放贷：请控制成本或及时出售库存。"/>
+        <text name="fo_adv_alertNote" text="农场共享价格预警：农场的每位玩家都能看到并更改它们。价格按每 1000 l 计，取最佳销售点的价格。"/>
+        <text name="fo_adv_alertReached" text="价格预警：%s"/>
+        <text name="fo_adv_alertReachedAbove" text="每 1000 l %s（%s）：不低于你的目标 %s。"/>
+        <text name="fo_adv_alertReachedBelow" text="每 1000 l %s（%s）：不高于你的目标 %s。"/>
+        <text name="fo_adv_alertSubAbove" text="不低于 %s"/>
+        <text name="fo_adv_alertSubBelow" text="不高于 %s"/>
+        <text name="fo_adv_alertsForGood" text="该货物的预警"/>
+        <text name="fo_adv_alertsHelp" text="还没有价格预警。按 Extra 2 添加：选择一种货物并设置目标价格。价格达到时你会收到通知，每天最多一次。"/>
+        <text name="fo_adv_askTarget" text="%s 每 1000 l 的新目标价"/>
+        <text name="fo_adv_askTargetAbove" text="当 %s 每 1000 l 的价格达到或高于此价格时预警"/>
+        <text name="fo_adv_askTargetBelow" text="当 %s 每 1000 l 的价格降至或低于此价格时预警"/>
+        <text name="fo_adv_backToAlerts" text="返回预警列表"/>
+        <text name="fo_adv_badAmount" text="这不是价格。请输入数字，例如 450。"/>
+        <text name="fo_adv_basisAverageN" text="%d 天平均"/>
+        <text name="fo_adv_basisButton" text="价格：%s"/>
+        <text name="fo_adv_basisFallback" text="所选基准暂无数据"/>
+        <text name="fo_adv_basisSeasonMonth" text="最佳月份：%s"/>
+        <text name="fo_adv_basis_average" text="记录平均价"/>
+        <text name="fo_adv_basis_best" text="当前最佳价格"/>
+        <text name="fo_adv_basis_season" text="最佳月份"/>
+        <text name="fo_adv_below" text="不高于"/>
+        <text name="fo_adv_bestNow" text="当前最佳价格"/>
+        <text name="fo_adv_borrowNotPays" text="多借款不划算：你的最佳投资回报率为 %s，贷款每年的成本为 %s。"/>
+        <text name="fo_adv_borrowNotPaysShort" text="多借款不划算"/>
+        <text name="fo_adv_borrowPays" text="多借款可能划算：你的最佳投资回报率为 %s，贷款每年的成本为 %s。"/>
+        <text name="fo_adv_borrowPaysShort" text="多借款可能划算"/>
+        <text name="fo_adv_borrowUnknown" text="一旦 FarmOps 掌握了作物毛利或购地机会，就会显示借款是否划算。"/>
+        <text name="fo_adv_borrowUnknownShort" text="暂无可比较的投资"/>
+        <text name="fo_adv_bufferNote" text="%s × 每月运行成本 %s"/>
+        <text name="fo_adv_buyLand" text="购买（田地）"/>
+        <text name="fo_adv_changeTarget" text="更改目标"/>
+        <text name="fo_adv_chartForecast" text="余额预测"/>
+        <text name="fo_adv_colAlerts" text="预警"/>
+        <text name="fo_adv_colArea" text="面积"/>
+        <text name="fo_adv_colBestNow" text="当前最佳"/>
+        <text name="fo_adv_colCosts" text="成本/ha"/>
+        <text name="fo_adv_colCrop" text="作物"/>
+        <text name="fo_adv_colDirection" text="条件"/>
+        <text name="fo_adv_colDistance" text="距离"/>
+        <text name="fo_adv_colFieldArea" text="田地"/>
+        <text name="fo_adv_colGap" text="差距"/>
+        <text name="fo_adv_colGood" text="货物"/>
+        <text name="fo_adv_colHours" text="h/ha"/>
+        <text name="fo_adv_colItem" text="项目"/>
+        <text name="fo_adv_colKind" text="建议"/>
+        <text name="fo_adv_colLand" text="农田"/>
+        <text name="fo_adv_colLandPrice" text="价格"/>
+        <text name="fo_adv_colLast" text="上次"/>
+        <text name="fo_adv_colMargin" text="毛利/ha"/>
+        <text name="fo_adv_colMarginYear" text="毛利/年"/>
+        <text name="fo_adv_colNote" text="说明"/>
+        <text name="fo_adv_colPayback" text="回本期"/>
+        <text name="fo_adv_colPerHa" text="价格/ha"/>
+        <text name="fo_adv_colPerHour" text="每小时"/>
+        <text name="fo_adv_colPotential" text="潜力"/>
+        <text name="fo_adv_colPrice" text="价格/1000 l"/>
+        <text name="fo_adv_colRevenue" text="收入/ha"/>
+        <text name="fo_adv_colState" text="状态"/>
+        <text name="fo_adv_colTarget" text="目标"/>
+        <text name="fo_adv_colValue" text="数值"/>
+        <text name="fo_adv_colWhere" text="位置"/>
+        <text name="fo_adv_colYield" text="产量"/>
+        <text name="fo_adv_confirmDelete" text="删除 %s 的价格预警？"/>
+        <text name="fo_adv_costFert" text="肥料"/>
+        <text name="fo_adv_costFuel" text="燃油"/>
+        <text name="fo_adv_costHerbicide" text="除草剂"/>
+        <text name="fo_adv_costLime" text="石灰"/>
+        <text name="fo_adv_costSeed" text="种子"/>
+        <text name="fo_adv_costWage" text="雇工工资"/>
+        <text name="fo_adv_costs" text="成本"/>
+        <text name="fo_adv_cropMargins" text="作物毛利"/>
+        <text name="fo_adv_daysAgo" text="%d 天前"/>
+        <text name="fo_adv_delete" text="删除"/>
+        <text name="fo_adv_direction" text="触发条件"/>
+        <text name="fo_adv_economyLoan" text="经济：贷款"/>
+        <text name="fo_adv_estimate" text="估算"/>
+        <text name="fo_adv_farmland" text="农田 %s"/>
+        <text name="fo_adv_financesPage" text="游戏财务"/>
+        <text name="fo_adv_fuelAuto" text="来自机械"/>
+        <text name="fo_adv_fuelFrom_fallback" text="估算油耗"/>
+        <text name="fo_adv_fuelFrom_machine" text="机械油耗"/>
+        <text name="fo_adv_fuelFrom_setting" text="你的设置"/>
+        <text name="fo_adv_gap" text="价格减目标价"/>
+        <text name="fo_adv_helpAvailable" text="游戏目前还能再借给你农场多少钱。"/>
+        <text name="fo_adv_helpBuffer" text="可还款额 = 预测的最低余额减去安全余额（你的设置：若干个月的运行成本），并向下取整。"/>
+        <text name="fo_adv_helpForecast" text="未来 12 个游戏月的现金流预测（经济）：预计收获以及农场的经常性收入和成本。这是估算。"/>
+        <text name="fo_adv_helpInterest" text="按该利率计算的贷款利息（估算）。借款和还款在游戏的财务页面进行。"/>
+        <text name="fo_adv_helpLoan" text="农场当前的欠款：游戏的贷款，或在运行 Enhanced Loan System 时其各笔贷款。"/>
+        <text name="fo_adv_helpRate" text="游戏不向模组公开利率，因此 FarmOps 用游戏在最近几个完整天内收取的利息除以贷款额，换算成一个游戏年的利率。没有贷款时则假定一个利率。"/>
+        <text name="fo_adv_helpReturn" text="土地：每年毛利除以价格。作物：每季毛利除以其成本。只要任一项高于利率，为此借款就可能划算。"/>
+        <text name="fo_adv_hours" text="作业时间"/>
+        <text name="fo_adv_hoursGuessed" text="部分为估算"/>
+        <text name="fo_adv_kindAlert" text="价格预警"/>
+        <text name="fo_adv_kindCrop" text="作物 #%d"/>
+        <text name="fo_adv_kindLand" text="土地"/>
+        <text name="fo_adv_kindLoan" text="贷款"/>
+        <text name="fo_adv_kpiAdvice" text="贷款建议"/>
+        <text name="fo_adv_kpiAlerts" text="价格预警"/>
+        <text name="fo_adv_kpiAlertsMax" text="最多 %d 条"/>
+        <text name="fo_adv_kpiAvailable" text="可借"/>
+        <text name="fo_adv_kpiAvailableSub" text="游戏还可借出"/>
+        <text name="fo_adv_kpiBalance" text="余额"/>
+        <text name="fo_adv_kpiBalanceSub" text="账户中的资金"/>
+        <text name="fo_adv_kpiBasis" text="价格基准"/>
+        <text name="fo_adv_kpiBasisSub" text="Extra 2 切换"/>
+        <text name="fo_adv_kpiBestDeal" text="最佳购地"/>
+        <text name="fo_adv_kpiBestHour" text="每小时最佳"/>
+        <text name="fo_adv_kpiBestMargin" text="最佳毛利"/>
+        <text name="fo_adv_kpiCheapest" text="最便宜"/>
+        <text name="fo_adv_kpiCrops" text="作物"/>
+        <text name="fo_adv_kpiCropsSub" text="%d 种有自有产量"/>
+        <text name="fo_adv_kpiEstimates" text="所有数字均为估算"/>
+        <text name="fo_adv_kpiForSale" text="待售"/>
+        <text name="fo_adv_kpiForSaleSub" text="块农田"/>
+        <text name="fo_adv_kpiFuel" text="油耗"/>
+        <text name="fo_adv_kpiFuelSub" text="柴油每 1000 l %s"/>
+        <text name="fo_adv_kpiHowPick" text="新预警"/>
+        <text name="fo_adv_kpiHowPickSub" text="然后设置目标"/>
+        <text name="fo_adv_kpiHowPickValue" text="选择货物"/>
+        <text name="fo_adv_kpiInterestMonth" text="利息/月"/>
+        <text name="fo_adv_kpiInterestMonthSub" text="每天 %s"/>
+        <text name="fo_adv_kpiLandCrop" text="计算作物"/>
+        <text name="fo_adv_kpiLoan" text="贷款"/>
+        <text name="fo_adv_kpiLoanSub" text="农场的欠款"/>
+        <text name="fo_adv_kpiNotify" text="弹出通知"/>
+        <text name="fo_adv_kpiNotifySub" text="设置 &gt; 模块 &gt; 顾问"/>
+        <text name="fo_adv_kpiPick" text="货物"/>
+        <text name="fo_adv_kpiPickSub" text="有销售点收购"/>
+        <text name="fo_adv_kpiRate" text="利率"/>
+        <text name="fo_adv_kpiRateSub" text="年利率 %s"/>
+        <text name="fo_adv_kpiReached" text="达标预警"/>
+        <text name="fo_adv_kpiReachedSub" text="当前已达目标的价格预警"/>
+        <text name="fo_adv_landArea" text="总面积"/>
+        <text name="fo_adv_landCrop" text="最佳作物"/>
+        <text name="fo_adv_landDistance" text="距你最近的田地"/>
+        <text name="fo_adv_landFieldArea" text="田地面积"/>
+        <text name="fo_adv_landMarginHa" text="每 ha 毛利"/>
+        <text name="fo_adv_landMarginYear" text="每年毛利"/>
+        <text name="fo_adv_landNoFieldNote" text="这块土地上没有田地：请在游戏地图上购买。"/>
+        <text name="fo_adv_landNote" text="这是估算：最佳作物的每 ha 毛利 × 田地面积 = 每年毛利；价格除以每年毛利即为回本年数。没有田地的土地在这里没有收益。"/>
+        <text name="fo_adv_landNotePf" text="Precision Farming 的土地产量潜力会按比例调整收入。"/>
+        <text name="fo_adv_landPayback" text="回本时间"/>
+        <text name="fo_adv_landPerFieldHa" text="每 ha 田地价格"/>
+        <text name="fo_adv_landPerHa" text="每 ha 价格"/>
+        <text name="fo_adv_landPotential" text="产量潜力 (PF)"/>
+        <text name="fo_adv_landPrice" text="价格"/>
+        <text name="fo_adv_landReturn" text="回报率"/>
+        <text name="fo_adv_landSub" text="%s  ·  %s"/>
+        <text name="fo_adv_lastFired" text="上次达到"/>
+        <text name="fo_adv_leftOut" text="已排除"/>
+        <text name="fo_adv_limeNone" text="不需要"/>
+        <text name="fo_adv_limeShare" text="一次撒石灰的 %s"/>
+        <text name="fo_adv_litersPerHour" text="%s l/h"/>
+        <text name="fo_adv_loanEls" text="Enhanced Loan System"/>
+        <text name="fo_adv_loanOfMax" text="最多 %s"/>
+        <text name="fo_adv_lowestNow" text="现在"/>
+        <text name="fo_adv_makeAbove" text="改为不低于时触发"/>
+        <text name="fo_adv_makeBelow" text="改为不高于时触发"/>
+        <text name="fo_adv_margin" text="毛利"/>
+        <text name="fo_adv_marginHour" text="每作业小时"/>
+        <text name="fo_adv_marginNote" text="按一季、一公顷估算：预计产量 × 价格，减去种子、肥料、石灰、除草剂和燃油（你最佳机械的作业小时数 × 柴油）。不计入机械维护费。"/>
+        <text name="fo_adv_marginSub" text="每 ha 每季毛利 %s"/>
+        <text name="fo_adv_monthsN" text="%s × 月度成本"/>
+        <text name="fo_adv_never" text="从未"/>
+        <text name="fo_adv_noAlerts" text="还没有价格预警：按 Extra 2 添加。"/>
+        <text name="fo_adv_noBuyer" text="无人收购"/>
+        <text name="fo_adv_noCrops" text="没有找到农场可以播种的作物。"/>
+        <text name="fo_adv_noField" text="上面没有田地"/>
+        <text name="fo_adv_noGoods" text="目前没有销售点收购任何货物。"/>
+        <text name="fo_adv_noLand" text="目前没有待售农田。"/>
+        <text name="fo_adv_noLandPayback" text="没有带田地的待售农田"/>
+        <text name="fo_adv_noLandShort" text="没有待售农田"/>
+        <text name="fo_adv_noSeed" text="无：会再生"/>
+        <text name="fo_adv_noneReached" text="没有预警达到目标（已设 %d 条）"/>
+        <text name="fo_adv_notCounted" text="未计入（设置）"/>
+        <text name="fo_adv_noteCrop" text="每作业小时 %s  ·  %s"/>
+        <text name="fo_adv_noteLoan" text="利率 %s  ·  每月利息 %s"/>
+        <text name="fo_adv_notePayback" text="%s 回本  ·  每年 %s"/>
+        <text name="fo_adv_openTab" text="打开%s"/>
+        <text name="fo_adv_orInvest" text="或用于投资：你的最佳投资回报更高"/>
+        <text name="fo_adv_overviewNote" text="建议一览。每个数字都是根据你农场的数据和今日价格做出的估算；选择一行并打开其标签页，即可查看详情和计算方式。"/>
+        <text name="fo_adv_passes" text="遍数：%s"/>
+        <text name="fo_adv_perDayNote" text="一个游戏年有 %d 天"/>
+        <text name="fo_adv_perHour" text="%s/h"/>
+        <text name="fo_adv_perSeason" text="每季 %s"/>
+        <text name="fo_adv_perYear" text="每年 %s"/>
+        <text name="fo_adv_pickNote" text="选择在价格涨到目标时还是跌到目标时触发预警，然后输入每 1000 l 的价格。"/>
+        <text name="fo_adv_pickSub" text="为此货物设置价格预警"/>
+        <text name="fo_adv_planBasisMargin" text="作物按每公顷毛利排序（顾问估算：收入减去种子、肥料、石灰、除草剂和燃油）。"/>
+        <text name="fo_adv_planBasisValue" text="作物按今日每公顷价值排序（预计产量 × 最佳价格）。"/>
+        <text name="fo_adv_planColMargin" text="毛利"/>
+        <text name="fo_adv_planColMarginHa" text="毛利/ha"/>
+        <text name="fo_adv_planCrops" text="作物建议"/>
+        <text name="fo_adv_planHowMargin" text="毛利/ha"/>
+        <text name="fo_adv_planHowMarginSub" text="顾问估算，轮作作为平局时的依据"/>
+        <text name="fo_adv_planRankingSub" text="每 ha 毛利、轮作"/>
+        <text name="fo_adv_planStepBetter" text="按每公顷毛利，%s 会更好（每 ha %s）。"/>
+        <text name="fo_adv_price" text="价格"/>
+        <text name="fo_adv_priceAlert" text="价格预警"/>
+        <text name="fo_adv_rateAssumed" text="假定值：近期未收取利息"/>
+        <text name="fo_adv_rateEls" text="你各笔贷款的利率"/>
+        <text name="fo_adv_rateFrom" text="利率来源"/>
+        <text name="fo_adv_rateMeasured" text="游戏在 %d 天内收取的利息"/>
+        <text name="fo_adv_reached" text="已达到"/>
+        <text name="fo_adv_recorded" text="已记录（%d 天）"/>
+        <text name="fo_adv_repayNote" text="按 %s 为单位向下取整"/>
+        <text name="fo_adv_revenue" text="收入"/>
+        <text name="fo_adv_rowAdvice" text="建议"/>
+        <text name="fo_adv_rowAvailable" text="最多可借"/>
+        <text name="fo_adv_rowBalance" text="当前余额"/>
+        <text name="fo_adv_rowBuffer" text="安全余额"/>
+        <text name="fo_adv_rowCropReturn" text="最佳作物回报"/>
+        <text name="fo_adv_rowLandReturn" text="最佳购地回报"/>
+        <text name="fo_adv_rowLoan" text="贷款"/>
+        <text name="fo_adv_rowLowest" text="最低余额（12 个月）"/>
+        <text name="fo_adv_rowPerDay" text="每日利息"/>
+        <text name="fo_adv_rowPerMonth" text="每月利息"/>
+        <text name="fo_adv_rowPerYear" text="每年利息"/>
+        <text name="fo_adv_rowRate" text="利率"/>
+        <text name="fo_adv_rowRepay" text="可还款"/>
+        <text name="fo_adv_rowShortfall" text="安全余额缺口"/>
+        <text name="fo_adv_setBy" text="设置者"/>
+        <text name="fo_adv_shortBorrow" text="借款 %s"/>
+        <text name="fo_adv_shortKeep" text="保留贷款"/>
+        <text name="fo_adv_shortNone" text="无需贷款"/>
+        <text name="fo_adv_shortRepay" text="偿还 %s"/>
+        <text name="fo_adv_shortTight" text="资金紧张"/>
+        <text name="fo_adv_shortfallNote" text="预测余额低于你的安全余额"/>
+        <text name="fo_adv_skippedNote" text="你的农场已将这种作物排除在建议之外（种植计划 &gt; 设置）。"/>
+        <text name="fo_adv_target" text="每 1000 l 目标价"/>
+        <text name="fo_adv_toGo" text="还差 %s"/>
+        <text name="fo_adv_today" text="今天"/>
+        <text name="fo_adv_whenAbove" text="不低于目标"/>
+        <text name="fo_adv_whenBelow" text="不高于目标"/>
+        <text name="fo_adv_where" text="位置"/>
+        <text name="fo_adv_years" text="%s 年"/>
+        <text name="fo_adv_yield" text="预计产量"/>
+        <text name="fo_adv_yieldBase" text="基础产量"/>
+        <text name="fo_adv_yieldNoteBase" text="尚未记录这种作物的收获，因此使用作物的基础产量。"/>
+        <text name="fo_adv_yieldNoteOwn" text="产量是你 %d 次已记录收获的平均值。"/>
+        <text name="fo_adv_yieldOwn" text="自有 %s（%d 次收获）"/>
         <text name="fo_alert_fieldReady" text="%s 可以收获了"/>
         <text name="fo_alert_fieldReadyText" text="%s（%s）现在可以收获了。"/>
         <text name="fo_alert_fieldWithered" text="%s 已枯萎"/>
@@ -2284,6 +2536,7 @@
         <text name="fo_mkt_trend" text="趋势，%d 天"/>
         <text name="fo_mkt_vsBase" text="最佳价与基础价对比"/>
         <text name="fo_mkt_where" text="位置"/>
+        <text name="fo_module_advisor" text="顾问"/>
         <text name="fo_module_animals" text="动物"/>
         <text name="fo_module_calendar" text="日历"/>
         <text name="fo_module_contracts" text="合同"/>
@@ -2296,6 +2549,7 @@
         <text name="fo_module_multiplayer" text="多人游戏"/>
         <text name="fo_module_plan" text="种植计划"/>
         <text name="fo_module_production" text="生产"/>
+        <text name="fo_module_reports" text="报告"/>
         <text name="fo_module_settings" text="设置"/>
         <text name="fo_module_storage" text="仓储"/>
         <text name="fo_module_work" text="田间作业"/>
@@ -2911,6 +3165,328 @@
         <text name="fo_prod_value" text="价值"/>
         <text name="fo_prod_viewChart" text="显示为图表"/>
         <text name="fo_prod_viewTable" text="显示为表格"/>
+        <text name="fo_rep_agoToday" text="今天"/>
+        <text name="fo_rep_agoYesterday" text="昨天"/>
+        <text name="fo_rep_amount" text="数量"/>
+        <text name="fo_rep_animalsText" text="出生：%d  ·  出售、死亡或迁出：%d"/>
+        <text name="fo_rep_area" text="面积"/>
+        <text name="fo_rep_avgProfit" text="%d 次收获的平均值"/>
+        <text name="fo_rep_bestCrop" text="此处最佳作物"/>
+        <text name="fo_rep_bestField" text="最佳田地（产量对比基础）"/>
+        <text name="fo_rep_bestMonth" text="最佳月份"/>
+        <text name="fo_rep_births" text="出生"/>
+        <text name="fo_rep_briefingNone" text="这一天没有简报：这台电脑没有保存，服务器的记录中也没有。"/>
+        <text name="fo_rep_briefingStatus" text="简报于每个游戏日 %s 发出（设置 &gt; 模块 &gt; 报告）"/>
+        <text name="fo_rep_brokeText" text="%s 严重损坏（%s）"/>
+        <text name="fo_rep_byMonth" text="每月结余"/>
+        <text name="fo_rep_chartLegend" text="左柱：%s  ·  右柱：%s"/>
+        <text name="fo_rep_chartProfit" text="每次收获的每 ha 利润"/>
+        <text name="fo_rep_chartSub" text="对比 %s"/>
+        <text name="fo_rep_chartTitle" text="每月结余，%s"/>
+        <text name="fo_rep_colBest" text="最佳作物"/>
+        <text name="fo_rep_colChange" text="变化"/>
+        <text name="fo_rep_colField" text="田地"/>
+        <text name="fo_rep_colItem" text="项目"/>
+        <text name="fo_rep_colKind" text="类型"/>
+        <text name="fo_rep_colLast" text="最近作物"/>
+        <text name="fo_rep_colNote" text="原因/位置"/>
+        <text name="fo_rep_colProfit" text="每 ha 利润（平均）"/>
+        <text name="fo_rep_colRank" text="#"/>
+        <text name="fo_rep_colScore" text="分数/加分"/>
+        <text name="fo_rep_colSeasons" text="收获次数"/>
+        <text name="fo_rep_colSection" text="板块"/>
+        <text name="fo_rep_colTopic" text="主题"/>
+        <text name="fo_rep_colTrend" text="产量趋势"/>
+        <text name="fo_rep_colValue" text="数值"/>
+        <text name="fo_rep_colWhat" text="内容"/>
+        <text name="fo_rep_colWhen" text="时间"/>
+        <text name="fo_rep_colYearSoFar" text="第 %d 年至今"/>
+        <text name="fo_rep_contractsPaid" text="已结算合同"/>
+        <text name="fo_rep_costBasis" text="成本来源"/>
+        <text name="fo_rep_costsAdvisor" text="投入成本（顾问）"/>
+        <text name="fo_rep_costsEstimate" text="投入成本（估算）"/>
+        <text name="fo_rep_costsFromAdvisor" text="顾问"/>
+        <text name="fo_rep_costsHa" text="每 ha 投入成本"/>
+        <text name="fo_rep_costsOwnEstimate" text="估算"/>
+        <text name="fo_rep_cropArea" text="%s  ·  田地：%d"/>
+        <text name="fo_rep_cropProfit" text="%s  ·  %s/ha"/>
+        <text name="fo_rep_day" text="日期"/>
+        <text name="fo_rep_dayButton" text="日期：%s"/>
+        <text name="fo_rep_daysAgo" text="%d 天前"/>
+        <text name="fo_rep_daysValue" text="%s 天"/>
+        <text name="fo_rep_earnings" text="收益"/>
+        <text name="fo_rep_expenses" text="支出"/>
+        <text name="fo_rep_fieldSub" text="%s  ·  %s"/>
+        <text name="fo_rep_fieldmapNote" text="你的田地按一项数值着色：Extra 2 可在产量、每 ha 利润和距上次田间作业的天数（闲置天数）之间切换。点击田地即可查看其数值。"/>
+        <text name="fo_rep_fieldmapStatus" text="每 ha 利润为估算  ·  最近田间作业来自你的历史、计划和收获日志"/>
+        <text name="fo_rep_fleetValue" text="车队价值"/>
+        <text name="fo_rep_goThere" text="前往"/>
+        <text name="fo_rep_harvestText" text="%s  ·  田地：%d  ·  %s"/>
+        <text name="fo_rep_headCount" text="动物 %s"/>
+        <text name="fo_rep_headEnd" text="年末数量"/>
+        <text name="fo_rep_headNow" text="当前动物"/>
+        <text name="fo_rep_headStart" text="年初数量"/>
+        <text name="fo_rep_healthHow" text="分数是由五个分项组成的估算，每项 0 到 100：田地 30、动物 20、机械 15、仓储 15、财务 20。你农场没有的分项不计入。提示的加分表示完成该项后分数会提高多少。"/>
+        <text name="fo_rep_healthNone" text="暂无可评估的内容：你的农场需要有田地、动物、机械或资金记录。"/>
+        <text name="fo_rep_healthStatus" text="分数权重：田地 30、动物 20、机械 15、仓储 15、财务 20"/>
+        <text name="fo_rep_highest" text="最高"/>
+        <text name="fo_rep_hlJob" text="1 项田间作业"/>
+        <text name="fo_rep_hlJobs" text="%d 项田间作业"/>
+        <text name="fo_rep_hlMoney" text="昨天 %s"/>
+        <text name="fo_rep_hlPrices" text="价格预警：%d"/>
+        <text name="fo_rep_hlQuiet" text="平静的一天"/>
+        <text name="fo_rep_hlReminder" text="1 条提醒"/>
+        <text name="fo_rep_hlReminders" text="%d 条提醒"/>
+        <text name="fo_rep_homeHealth" text="农场健康度"/>
+        <text name="fo_rep_homeNoTrend" text="报告 &gt; 农场健康"/>
+        <text name="fo_rep_homeTrend" text="7 天内 %s"/>
+        <text name="fo_rep_homeWarnings" text="%d 条警告"/>
+        <text name="fo_rep_hours" text="运行工时"/>
+        <text name="fo_rep_how_animals" text="按建筑计算，每座建筑权重相同：生产力占一半，饲料可维持 7 天以上占 30%，水可维持 3 天以上占 20%。"/>
+        <text name="fo_rep_how_fields" text="你田地面积中没有紧急作业的比例：石灰、肥料、杂草、作物枯萎，或成熟作物已到可收获的最后一个月。"/>
+        <text name="fo_rep_how_finances" text="现金储备与未来运行成本的对比占 60%（3 个月的成本 = 满分，预测余额低于零时更低），最近 3 个完整月份的结余占 40%。"/>
+        <text name="fo_rep_how_machines" text="按机械计算：损坏占 70%（损坏不超过 10% 时满分，60% 起为零），燃油占 30%（油箱 20% 以上为满分）。"/>
+        <text name="fo_rep_how_storage" text="100 减去扣分：某种货物已耗尽 (25)、在仓储的断货警告天数内耗尽 (20) 或一周内耗尽 (8)、筒仓已满 (15) 或将满 (5)。"/>
+        <text name="fo_rep_income" text="收入"/>
+        <text name="fo_rep_investments" text="投资"/>
+        <text name="fo_rep_jobText" text="%s  ·  %s"/>
+        <text name="fo_rep_jobsNone" text="目前没有田地需要作业"/>
+        <text name="fo_rep_jobsOne" text="一块田地需要作业"/>
+        <text name="fo_rep_jobsText" text="%d 块田地需要作业"/>
+        <text name="fo_rep_kindPart" text="分项"/>
+        <text name="fo_rep_kindTip" text="提示"/>
+        <text name="fo_rep_kpiAnimals" text="年末动物"/>
+        <text name="fo_rep_kpiAnimalsSub" text="+%d 出生  ·  -%d 减少"/>
+        <text name="fo_rep_kpiAt" text="将于 %s 发送"/>
+        <text name="fo_rep_kpiAverage" text="平均"/>
+        <text name="fo_rep_kpiAverageSub" text="%d 块有数据的田地"/>
+        <text name="fo_rep_kpiBestField" text="最佳田地"/>
+        <text name="fo_rep_kpiContracts" text="已结算合同"/>
+        <text name="fo_rep_kpiCosts" text="成本来源"/>
+        <text name="fo_rep_kpiCostsSub" text="利润为估算"/>
+        <text name="fo_rep_kpiCrops" text="作物：%d"/>
+        <text name="fo_rep_kpiDay" text="简报"/>
+        <text name="fo_rep_kpiEarnings" text="收益 %s"/>
+        <text name="fo_rep_kpiFarmAvg" text="农场平均"/>
+        <text name="fo_rep_kpiFarmAvgSub" text="每 ha 利润，所有田地"/>
+        <text name="fo_rep_kpiHarvest" text="收获"/>
+        <text name="fo_rep_kpiHarvestSub" text="作物：%d  ·  收获：%d 次"/>
+        <text name="fo_rep_kpiHarvested" text="已收获"/>
+        <text name="fo_rep_kpiHealth" text="农场健康度"/>
+        <text name="fo_rep_kpiHealthSub" text="根据 %d 个分项估算"/>
+        <text name="fo_rep_kpiInOut" text="收入 %s  ·  支出 %s"/>
+        <text name="fo_rep_kpiJobs" text="田间作业"/>
+        <text name="fo_rep_kpiJobsNone" text="所有田地都正常"/>
+        <text name="fo_rep_kpiLogsOnly" text="来自服务器的记录"/>
+        <text name="fo_rep_kpiMetric" text="着色依据"/>
+        <text name="fo_rep_kpiMetricSub" text="Extra 2 切换"/>
+        <text name="fo_rep_kpiNoAnimals" text="无动物记录"/>
+        <text name="fo_rep_kpiNoHarvest" text="昨天没有收获"/>
+        <text name="fo_rep_kpiNoMoney" text="未记录资金变动"/>
+        <text name="fo_rep_kpiNoPrev" text="没有上一年的记录"/>
+        <text name="fo_rep_kpiNotKept" text="这台电脑未保存"/>
+        <text name="fo_rep_kpiNothing" text="无记录"/>
+        <text name="fo_rep_kpiPrevYear" text="%s: %s"/>
+        <text name="fo_rep_kpiRecorded" text="已记录天数"/>
+        <text name="fo_rep_kpiRecordedSub" text="服务器的每日分数"/>
+        <text name="fo_rep_kpiResult" text="%s 结余"/>
+        <text name="fo_rep_kpiSeasons" text="已记录收获"/>
+        <text name="fo_rep_kpiSeasonsSub" text="%d/%d 块田地"/>
+        <text name="fo_rep_kpiSent" text="已于 %s 发送"/>
+        <text name="fo_rep_kpiTips" text="提示"/>
+        <text name="fo_rep_kpiTipsSub" text="最多 +%d 分"/>
+        <text name="fo_rep_kpiTrend" text="趋势"/>
+        <text name="fo_rep_kpiTrendNone" text="尚未记录任何一天"/>
+        <text name="fo_rep_kpiTrendSub" text="自 %s 起"/>
+        <text name="fo_rep_kpiVsPrev" text="比上一年 %s"/>
+        <text name="fo_rep_kpiWeakest" text="最弱分项"/>
+        <text name="fo_rep_kpiWeather" text="天气"/>
+        <text name="fo_rep_kpiWithData" text="有数据的田地"/>
+        <text name="fo_rep_kpiWithDataSub" text="在你的自有田地中"/>
+        <text name="fo_rep_kpiWorstField" text="最弱田地"/>
+        <text name="fo_rep_kpiYesterday" text="昨天"/>
+        <text name="fo_rep_lastHarvest" text="最近收获"/>
+        <text name="fo_rep_lastWork" text="最近田间作业"/>
+        <text name="fo_rep_lastWorkWhen" text="时间"/>
+        <text name="fo_rep_leftText" text="剩余 %s"/>
+        <text name="fo_rep_legAbove" text="%s 及以上"/>
+        <text name="fo_rep_legBelow" text="低于 %s"/>
+        <text name="fo_rep_legCount" text="%s  (%d)"/>
+        <text name="fo_rep_legDaysOver" text="超过 %d 天"/>
+        <text name="fo_rep_legDaysRange" text="%d 至 %d 天"/>
+        <text name="fo_rep_legDaysUpTo" text="最多 %d 天"/>
+        <text name="fo_rep_legLoss" text="亏损"/>
+        <text name="fo_rep_legMoney" text="每 ha %s 至 %s"/>
+        <text name="fo_rep_legMoneyAbove" text="每 ha %s 及以上"/>
+        <text name="fo_rep_legNoHarvest" text="无收获记录"/>
+        <text name="fo_rep_legNoProfit" text="没有田地盈利"/>
+        <text name="fo_rep_legNoWork" text="无作业记录"/>
+        <text name="fo_rep_legRange" text="%s 至 %s"/>
+        <text name="fo_rep_losses" text="减少"/>
+        <text name="fo_rep_lowest" text="最低"/>
+        <text name="fo_rep_made" text="产出数量"/>
+        <text name="fo_rep_madeValue" text="产出价值"/>
+        <text name="fo_rep_metricButton" text="颜色：%s"/>
+        <text name="fo_rep_metric_days" text="闲置天数"/>
+        <text name="fo_rep_metric_profit" text="每 ha 利润"/>
+        <text name="fo_rep_metric_yield" text="产量对比基础"/>
+        <text name="fo_rep_moneyInvest" text="投资 %s"/>
+        <text name="fo_rep_moneyText" text="收入 %s  ·  支出 %s"/>
+        <text name="fo_rep_monthsCounted" text="已记录月份"/>
+        <text name="fo_rep_needLastMonth" text="%s（最后一个月）"/>
+        <text name="fo_rep_needsRepair" text="需要维修"/>
+        <text name="fo_rep_noCrop" text="无作物生长"/>
+        <text name="fo_rep_noFields" text="你的农场还没有田地。"/>
+        <text name="fo_rep_noHarvest" text="无收获记录"/>
+        <text name="fo_rep_noRecord" text="无记录"/>
+        <text name="fo_rep_notKeptText" text="这台电脑没有保存这一天的“今天”部分（简报时间时游戏未运行）。“昨天”来自服务器的记录。"/>
+        <text name="fo_rep_note_animals" text="来自服务器每天的动物统计。减少是指出售、死亡或迁出的动物。"/>
+        <text name="fo_rep_note_contracts" text="收益来自资金日志。“已结算合同”统计的是付款次数：同一游戏小时内结算的两份合同算作一次。"/>
+        <text name="fo_rep_note_harvest" text="来自服务器的收获日志：联合收割机、捡拾装载车和打捆机在你自己田地上的收获。每 ha 产量 = 升数 / 收获面积。"/>
+        <text name="fo_rep_note_machines" text="运行工时和维修来自服务器的机械日志。车队价值是年末时经销商的收购价。"/>
+        <text name="fo_rep_note_money" text="来自服务器保存的资金日志：你农场的每笔收入和支出，按游戏月统计。买卖机械、土地和建筑也计算在内。"/>
+        <text name="fo_rep_note_production" text="FarmOps 会统计你的生产设施的产出（游戏不保存历史），因此这些数字是估算。"/>
+        <text name="fo_rep_notifyText" text="你 %s 的晨间简报。详情见“报告 &gt; 简报”。"/>
+        <text name="fo_rep_now" text="现在"/>
+        <text name="fo_rep_ofArea" text="%s / %s"/>
+        <text name="fo_rep_ofCount" text="%d/%d"/>
+        <text name="fo_rep_partSub" text="权重 %d  ·  占分数的 %s"/>
+        <text name="fo_rep_part_animals" text="动物"/>
+        <text name="fo_rep_part_fields" text="田地"/>
+        <text name="fo_rep_part_finances" text="财务"/>
+        <text name="fo_rep_part_machines" text="机械"/>
+        <text name="fo_rep_part_storage" text="仓储"/>
+        <text name="fo_rep_perMonth" text="每月 %s"/>
+        <text name="fo_rep_point1" text="+1 分"/>
+        <text name="fo_rep_points" text="+%d 分"/>
+        <text name="fo_rep_priceAbove" text="目标 %s 或更高"/>
+        <text name="fo_rep_priceBelow" text="目标 %s 或更低"/>
+        <text name="fo_rep_priceText" text="%s 售价 %s"/>
+        <text name="fo_rep_prodText" text="产出货物价值 %s（估算）"/>
+        <text name="fo_rep_profit" text="利润"/>
+        <text name="fo_rep_profitHa" text="每 ha 利润"/>
+        <text name="fo_rep_profitNoteAdvisor" text="每 ha 利润是估算：收获按今日最佳价格计算，减去顾问模块的每 ha 投入成本（种子、肥料、石灰、除草剂、燃油和工资）。"/>
+        <text name="fo_rep_profitNoteEstimate" text="每 ha 利润是估算：收获按今日最佳价格计算，减去种子、两次施肥、一次除草剂和每三年一次撒石灰（按游戏价格）。不计入燃油、工资和机械。"/>
+        <text name="fo_rep_quietText" text="昨天还没有任何记录。在多人游戏中，服务器的记录可能还在传送途中。"/>
+        <text name="fo_rep_rankingStatus" text="每 ha 利润为估算  ·  产量趋势：最近一次收获对比之前的收获"/>
+        <text name="fo_rep_remLate" text="逾期 %d 天"/>
+        <text name="fo_rep_remToday" text="今天到期"/>
+        <text name="fo_rep_repaintText" text="%s 已喷漆"/>
+        <text name="fo_rep_repairText" text="%s 已维修"/>
+        <text name="fo_rep_repairs" text="维修次数"/>
+        <text name="fo_rep_repairsValue" text="%d  ·  %s"/>
+        <text name="fo_rep_result" text="结余"/>
+        <text name="fo_rep_reviewNone" text="这一年还没有任何记录。"/>
+        <text name="fo_rep_reviewStatus" text="年度回顾来自服务器的记录  ·  Extra 2 选择年份"/>
+        <text name="fo_rep_reviewStatusRunning" text="今年尚未结束：用今年至今的月份对比上一整年"/>
+        <text name="fo_rep_rsnBalance" text="余额"/>
+        <text name="fo_rep_rsnBuffer" text="现金储备"/>
+        <text name="fo_rep_rsnCostsForecast" text="运行成本（预测）"/>
+        <text name="fo_rep_rsnCostsLog" text="运行成本（最近几个月）"/>
+        <text name="fo_rep_rsnCount" text="%s (%d)"/>
+        <text name="fo_rep_rsnDamage" text="损坏 %s"/>
+        <text name="fo_rep_rsnDamaged" text="损坏超过 10%"/>
+        <text name="fo_rep_rsnFieldsOk" text="没有田地有紧急作业"/>
+        <text name="fo_rep_rsnFood" text="饲料可维持 %s 天"/>
+        <text name="fo_rep_rsnFreeArea" text="无紧急作业的面积"/>
+        <text name="fo_rep_rsnFuel" text="燃油 %s"/>
+        <text name="fo_rep_rsnFull" text="%s 已满"/>
+        <text name="fo_rep_rsnLowFuel" text="燃油低于 20%"/>
+        <text name="fo_rep_rsnLowest" text="未来最低余额（%s）"/>
+        <text name="fo_rep_rsnMachines" text="计入的机械"/>
+        <text name="fo_rep_rsnMonths" text="%s 个月的成本"/>
+        <text name="fo_rep_rsnNoFood" text="没有饲料"/>
+        <text name="fo_rep_rsnNoTrend" text="尚未记录完整的月份"/>
+        <text name="fo_rep_rsnNoWater" text="没有水"/>
+        <text name="fo_rep_rsnOk" text="一切正常"/>
+        <text name="fo_rep_rsnOut" text="已耗尽"/>
+        <text name="fo_rep_rsnProd" text="生产力 %s"/>
+        <text name="fo_rep_rsnStorageOk" text="没有即将耗尽的物资，也没有已满的筒仓"/>
+        <text name="fo_rep_rsnTrend" text="每月结余（最近 %d 个月）"/>
+        <text name="fo_rep_rsnWater" text="水可维持 %s 天"/>
+        <text name="fo_rep_sameMonths" text="%s 截至本月"/>
+        <text name="fo_rep_scoreValue" text="%d / 100"/>
+        <text name="fo_rep_secToday" text="今天"/>
+        <text name="fo_rep_secYesterday" text="昨天"/>
+        <text name="fo_rep_sec_animals" text="动物"/>
+        <text name="fo_rep_sec_contracts" text="合同"/>
+        <text name="fo_rep_sec_harvest" text="收获"/>
+        <text name="fo_rep_sec_machines" text="机械"/>
+        <text name="fo_rep_sec_money" text="资金"/>
+        <text name="fo_rep_sec_production" text="生产"/>
+        <text name="fo_rep_sendsAt" text="发送时间"/>
+        <text name="fo_rep_showList" text="返回列表"/>
+        <text name="fo_rep_showParts" text="显示分项"/>
+        <text name="fo_rep_showTrend" text="显示趋势"/>
+        <text name="fo_rep_stockText" text="%s 即将耗尽"/>
+        <text name="fo_rep_tipBuffer" text="建立 3 个月成本的现金储备（还差 %s）"/>
+        <text name="fo_rep_tipDip" text="为 %s 做好准备：预测余额将低于零"/>
+        <text name="fo_rep_tipEmpty" text="补充 %s：已耗尽"/>
+        <text name="fo_rep_tipField" text="%s（%s）"/>
+        <text name="fo_rep_tipFieldMore" text="%s（%s，另有 %d 块）"/>
+        <text name="fo_rep_tipFood" text="为 %s 补充饲料"/>
+        <text name="fo_rep_tipFull" text="出售或转移 %s 中的货物"/>
+        <text name="fo_rep_tipNote" text="加分是完成此项后农场健康度会提高多少：根据今天的数据估算。"/>
+        <text name="fo_rep_tipPoints" text="可提高分数"/>
+        <text name="fo_rep_tipProd" text="提高 %s 的生产力"/>
+        <text name="fo_rep_tipRefuel" text="为 %s 加油"/>
+        <text name="fo_rep_tipRepair" text="维修 %s"/>
+        <text name="fo_rep_tipStock" text="补充 %s"/>
+        <text name="fo_rep_tipSub" text="%s 的提示"/>
+        <text name="fo_rep_tipTrend" text="削减成本或多卖：最近几个月处于亏损"/>
+        <text name="fo_rep_tipWater" text="为 %s 补充水"/>
+        <text name="fo_rep_tipWhere" text="位置"/>
+        <text name="fo_rep_today" text="今天"/>
+        <text name="fo_rep_topicAnimals" text="动物"/>
+        <text name="fo_rep_topicContract" text="合同"/>
+        <text name="fo_rep_topicFieldWork" text="田间作业"/>
+        <text name="fo_rep_topicHarvest" text="收获"/>
+        <text name="fo_rep_topicJob" text="田间作业"/>
+        <text name="fo_rep_topicMachines" text="机械"/>
+        <text name="fo_rep_topicMoney" text="资金"/>
+        <text name="fo_rep_topicPrice" text="价格预警"/>
+        <text name="fo_rep_topicProduction" text="生产"/>
+        <text name="fo_rep_topicReminder" text="提醒"/>
+        <text name="fo_rep_topicStock" text="库存"/>
+        <text name="fo_rep_topicWeather" text="天气"/>
+        <text name="fo_rep_topicYesterday" text="昨天"/>
+        <text name="fo_rep_trendLegend" text="每个游戏日一根柱"/>
+        <text name="fo_rep_trendTitle" text="每日农场健康度"/>
+        <text name="fo_rep_valueHa" text="每 ha 收获价值"/>
+        <text name="fo_rep_viewButton" text="视图：%s"/>
+        <text name="fo_rep_view_parts" text="分项和提示"/>
+        <text name="fo_rep_view_trend" text="趋势"/>
+        <text name="fo_rep_vsBase" text="对比基础产量"/>
+        <text name="fo_rep_win_harvestAll" text="全天可收获"/>
+        <text name="fo_rep_win_harvestNone" text="现在不宜收获"/>
+        <text name="fo_rep_win_harvestUntil" text="可收获至 %s"/>
+        <text name="fo_rep_win_sprayAll" text="全天可喷洒"/>
+        <text name="fo_rep_win_sprayNone" text="现在不宜喷洒"/>
+        <text name="fo_rep_win_sprayUntil" text="可喷洒至 %s"/>
+        <text name="fo_rep_workBaled" text="已打捆或捡拾"/>
+        <text name="fo_rep_worstField" text="最差田地（产量对比基础）"/>
+        <text name="fo_rep_worstMonth" text="最差月份"/>
+        <text name="fo_rep_wxDry" text="全天干燥"/>
+        <text name="fo_rep_wxHarvest" text="收获"/>
+        <text name="fo_rep_wxNext" text="未来 24 小时"/>
+        <text name="fo_rep_wxNow" text="现在"/>
+        <text name="fo_rep_wxRainFrom" text="%s 起下雨"/>
+        <text name="fo_rep_wxSnowFrom" text="%s 起下雪"/>
+        <text name="fo_rep_wxSpray" text="喷洒"/>
+        <text name="fo_rep_wxStormFrom" text="%s 起有雷暴"/>
+        <text name="fo_rep_wxUnknown" text="天气未知"/>
+        <text name="fo_rep_wxWetNow" text="当前潮湿"/>
+        <text name="fo_rep_wx_cloudy" text="多云"/>
+        <text name="fo_rep_wx_fog" text="雾"/>
+        <text name="fo_rep_wx_rain" text="雨"/>
+        <text name="fo_rep_wx_snow" text="雪"/>
+        <text name="fo_rep_wx_storm" text="雷暴"/>
+        <text name="fo_rep_wx_sun" text="晴"/>
+        <text name="fo_rep_wx_unknown" text="未知"/>
+        <text name="fo_rep_yearBefore" text="上一年"/>
+        <text name="fo_rep_yearButton" text="年份：%d"/>
+        <text name="fo_rep_yieldPerHa" text="每 ha 产量"/>
+        <text name="fo_rep_yieldTrend" text="产量趋势（最近对比之前）"/>
         <text name="fo_rot_afterCatch" text="填闲作物之后：土壤良好"/>
         <text name="fo_rot_afterGrass" text="草地之后：肥沃的开端"/>
         <text name="fo_rot_afterLegume" text="豆科作物之后：土壤已获得氮"/>
@@ -2929,6 +3505,14 @@
         <text name="fo_set_accent" text="强调色"/>
         <text name="fo_set_accent_desc" text="按钮、进度条和徽章的高亮颜色；“跟随主题”使用主题自带的颜色。"/>
         <text name="fo_set_active" text="已启用"/>
+        <text name="fo_set_advCountWage" text="计入雇工工资"/>
+        <text name="fo_set_advCountWage_desc" text="将雇工在作业时间内的工资计入作物成本。由雇工替你完成田间作业时请开启。"/>
+        <text name="fo_set_advFuelPerHour" text="每作业小时油耗"/>
+        <text name="fo_set_advFuelPerHour_desc" text="作物成本中每作业小时消耗的柴油升数。“来自机械”：每项作业使用 FarmOps 对执行该作业的机械所掌握的数据（实测或估算），否则使用估算值。"/>
+        <text name="fo_set_advLoanSafety" text="贷款安全余额"/>
+        <text name="fo_set_advLoanSafety_desc" text="“贷款”标签页建议还款时，银行中需保留相当于农场几个月运行成本的资金。"/>
+        <text name="fo_set_advPriceBasis" text="价格基准"/>
+        <text name="fo_set_advPriceBasis_desc" text="作物毛利计算所用的价格：当前最佳价格、这台电脑记录的价格平均值，或按游戏季节价格计算的未来最佳月份。在“作物毛利”中按 Extra 2 可临时切换。"/>
         <text name="fo_set_calRainAlert" text="收获时的降雨警告"/>
         <text name="fo_set_calRainAlert_desc" text="有田地可收获且预报 6 小时内有雨时发出警告。"/>
         <text name="fo_set_calSprayWind" text="喷洒最大风速"/>
@@ -3197,6 +3781,8 @@
         <text name="fo_set_notify" text="弹出通知"/>
         <text name="fo_set_notifyAnimals" text="动物"/>
         <text name="fo_set_notifyAnimals_desc" text="关于你的动物及其畜舍的弹出通知。"/>
+        <text name="fo_set_notifyBriefing" text="晨间简报"/>
+        <text name="fo_set_notifyBriefing_desc" text="每个游戏日早晨，一条通知会汇总昨天和今天：资金、田间作业和天气。无论是否开启，“报告 &gt; 简报”都会保留简报。"/>
         <text name="fo_set_notifyContracts" text="合同"/>
         <text name="fo_set_notifyContracts_desc" text="关于你合同的弹出通知。"/>
         <text name="fo_set_notifyEconomy" text="预算警告"/>
@@ -3210,6 +3796,8 @@
         <text name="fo_set_notifyMarket" text="市场"/>
         <text name="fo_set_notifyMarket_desc" text="关于销售点价格和需求的弹出通知。"/>
         <text name="fo_set_notifyMasterOff" text="“弹出通知”已关闭，因此此开关当前无效。"/>
+        <text name="fo_set_notifyPriceAlerts" text="价格预警"/>
+        <text name="fo_set_notifyPriceAlerts_desc" text="你农场的价格预警达到目标时弹出通知，每条预警每天最多一次。"/>
         <text name="fo_set_notifyProduction" text="生产"/>
         <text name="fo_set_notifyProduction_desc" text="关于你生产设施的弹出通知。"/>
         <text name="fo_set_notifyReminders" text="提醒"/>
@@ -3231,6 +3819,8 @@
         <text name="fo_set_refresh_desc" text="打开的标签页多久重新读取一次游戏数据；间隔越长，对较慢的电脑负担越小。"/>
         <text name="fo_set_rememberTab" text="记住上次的标签页"/>
         <text name="fo_set_rememberTab_desc" text="在你离开的地方打开窗口；关闭时总是从首页开始。"/>
+        <text name="fo_set_repBriefingHour" text="简报时间"/>
+        <text name="fo_set_repBriefingHour_desc" text="晨间简报在游戏时间几点发出。如果你较晚加入，会在你加入时发出。"/>
         <text name="fo_set_reset" text="恢复默认"/>
         <text name="fo_set_selected" text="已选"/>
         <text name="fo_set_serviceAnywhere" text="随处维修"/>
@@ -3514,6 +4104,11 @@
         <text name="fo_store_viewTable" text="显示为表格"/>
         <text name="fo_store_where" text="位置"/>
         <text name="fo_store_wrapped" text="已包膜"/>
+        <text name="fo_tab_advisor_alerts" text="价格预警"/>
+        <text name="fo_tab_advisor_land" text="购地机会"/>
+        <text name="fo_tab_advisor_loan" text="贷款"/>
+        <text name="fo_tab_advisor_margins" text="作物毛利"/>
+        <text name="fo_tab_advisor_overview" text="概览"/>
         <text name="fo_tab_animals_barns" text="建筑"/>
         <text name="fo_tab_animals_breeding" text="繁殖"/>
         <text name="fo_tab_animals_feed" text="饲料"/>
@@ -3597,6 +4192,11 @@
         <text name="fo_tab_production_profit" text="利润"/>
         <text name="fo_tab_production_recipes" text="配方"/>
         <text name="fo_tab_production_stock" text="库存"/>
+        <text name="fo_tab_reports_briefing" text="简报"/>
+        <text name="fo_tab_reports_fieldmap" text="田地地图"/>
+        <text name="fo_tab_reports_health" text="农场健康"/>
+        <text name="fo_tab_reports_ranking" text="田地排名"/>
+        <text name="fo_tab_reports_review" text="年度回顾"/>
         <text name="fo_tab_settings_data" text="数据"/>
         <text name="fo_tab_settings_game" text="游戏"/>
         <text name="fo_tab_settings_hud" text="HUD"/>

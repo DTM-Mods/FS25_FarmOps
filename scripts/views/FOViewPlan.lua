@@ -597,11 +597,33 @@ end
 -- strictness: which rotation scores a suggestion may have, and how much the rotation weighs against the value
 local STRICT = {relaxed = {min = -2, weight = 0.04}, normal = {min = -1, weight = 0.08}, strict = {min = 0, weight = 0.15}}
 
--- the best crop for a field in a year: value per ha, with the rotation as a tie breaker. Returns the crop, its value
--- per ha and every candidate {crop, value, score, verdict, reason ("ok" | "skipped" | "rotation" | "noYield")}
+-- what a crop is worth per ha on a field: the Advisor's margin per ha (an estimate: revenue minus seed, fertilizer,
+-- lime, herbicide, fuel) when FOAdvisor has one, else today's value per ha (expected liters x best price).
+-- Returns the value and the basis: "margin" | "value"
+function FOViewPlan.cropValue(info, crop)
+    if FOAdvisor ~= nil and FOAdvisor.getCropMargin ~= nil then
+        local m = FOAdvisor.getCropMargin(crop.name)
+        if m ~= nil and type(m.marginPerHa) == "number" then
+            return m.marginPerHa, "margin"
+        end
+    end
+    return FOCrops.expectedLiters(crop, 1, info.yieldFactor or 1) * FOCrops.bestPrice(crop), "value"
+end
+
+-- the basis the suggestions use (the Advisor's margins when that module is there)
+function FOViewPlan.valueBasis()
+    if FOAdvisor ~= nil and FOAdvisor.getCropMargin ~= nil then
+        return "margin"
+    end
+    return "value"
+end
+
+-- the best crop for a field in a year: margin (or value) per ha, with the rotation as a tie breaker. Returns the crop,
+-- its value per ha, every candidate {crop, value, basis, score, verdict, reason ("ok" | "skipped" | "rotation" |
+-- "noYield")} and the basis the best one was ranked by ("margin" | "value")
 function FOViewPlan.suggest(info, year)
     local rule = STRICT[strictness()] or STRICT.normal
-    local best, bestScore, bestValue = nil, nil, 0
+    local best, bestScore, bestValue, bestBasis = nil, nil, 0, FOViewPlan.valueBasis()
     local candidates = {}
     for _, crop in ipairs(FOCrops.getPlantable()) do
         if not crop.isCatchCrop then
@@ -613,23 +635,24 @@ function FOViewPlan.suggest(info, year)
             else
                 local v = FOViewPlan.verdict(info, year, crop)
                 c.verdict, c.score = v, v.score
-                c.value = FOCrops.expectedLiters(crop, 1, info.yieldFactor or 1) * FOCrops.bestPrice(crop)
+                c.value, c.basis = FOViewPlan.cropValue(info, crop)
                 if v.score < rule.min then
                     c.reason = "rotation"
                 else
                     c.reason = "ok"
-                    local score = c.value * (1 + rule.weight * v.score)
+                    -- a margin can be negative: the rotation moves it by a share of its size either way
+                    local score = c.value + math.abs(c.value) * rule.weight * v.score
                     c.weighted = score
                     if bestScore == nil or score > bestScore then
-                        best, bestScore, bestValue = crop, score, c.value
+                        best, bestScore, bestValue, bestBasis = crop, score, c.value, c.basis
                     end
                 end
             end
             table.insert(candidates, c)
         end
     end
-    FarmOps.sortBy(candidates, function(c) return -(c.weighted or -1) end)
-    return best, bestValue, candidates
+    FarmOps.sortBy(candidates, function(c) return -(c.weighted or -1e12) end)
+    return best, bestValue, candidates, bestBasis
 end
 
 local function nextOpenYear(info)
@@ -680,11 +703,13 @@ local function buildSuggest(ctx)
     local function apply(ctx2, s)
         return setPlan(ctx2, s.info, s.year, s.crop)
     end
+    local byMargin = FOViewPlan.valueBasis() == "margin"
     return {
         live = false,
         kpis = {
             {label = T("pln_kpiSuggestions"), value = tostring(#rows), sub = T("pln_kpiSuggestionsSub"), icon = "star"},
-            {label = T("pln_kpiHow"), value = T("pln_kpiHowValue"), sub = T("pln_kpiHowSub"), color = "info", icon = "info"},
+            {label = T("pln_kpiHow"), value = byMargin and T("adv_planHowMargin") or T("pln_kpiHowValue"),
+             sub = byMargin and T("adv_planHowMarginSub") or T("pln_kpiHowSub"), color = "info", icon = "info"},
             {label = T("pln_kpiSkipped"), value = tostring(skipped), sub = T("pln_kpiSkippedSub"), color = skipped > 0 and "warn" or "faint",
              icon = "cross"},
             {label = T("pln_kpiStrictness"), value = T("pln_strict_" .. strictness()), sub = T("pln_kpiStrictnessSub"), color = "info",
@@ -695,8 +720,8 @@ local function buildSuggest(ctx)
             {key = "year", title = T("pln_colYear"), w = 60},
             {key = "crop", title = T("pln_colSuggestion"), w = 150},
             {key = "catch", title = T("pln_colCatch"), w = 140},
-            {key = "perHa", title = T("pln_colValuePerHa"), w = 120, align = "right"},
-            {key = "total", title = T("pln_colValue"), w = 120, align = "right"},
+            {key = "perHa", title = byMargin and T("adv_planColMarginHa") or T("pln_colValuePerHa"), w = 120, align = "right"},
+            {key = "total", title = byMargin and T("adv_planColMargin") or T("pln_colValue"), w = 120, align = "right"},
             {key = "rotation", title = T("pln_colRotation"), kind = "badge"},
         },
         rows = rows,
@@ -715,7 +740,7 @@ local function buildSuggest(ctx)
             if s.verdict.catchSuggested ~= nil then
                 notes = notes .. "\n" .. T("pln_catchTip", s.verdict.catchSuggested.title, F.periodName(s.verdict.sowPeriod or 1))
             end
-            detail.notes = notes .. "\n" .. T("pln_suggestNote")
+            detail.notes = notes .. "\n" .. (byMargin and (T("adv_planBasisMargin") .. " ") or "") .. T("pln_suggestNote")
             detail.chart = nil
             detail.actions = {
                 {text = T("pln_apply"), run = function(_, c2) return apply(c2, s) end},
@@ -895,10 +920,11 @@ end
 local function whyDetail(info, year)
     local growing = year == F.now().year and growsNow(info)
     local crop = plannedCrop(info.id, year) or (growing and info.crop or nil)
-    local best, bestValue, candidates = nil, 0, {}
+    local best, bestValue, candidates, basis = nil, 0, {}, nil
     if not growing then
-        best, bestValue, candidates = FOViewPlan.suggest(info, year)
+        best, bestValue, candidates, basis = FOViewPlan.suggest(info, year)
     end
+    local byMargin = basis == "margin"
     local target = crop or best
     local v = FOViewPlan.verdict(info, year, target)
     local lines = {}
@@ -918,7 +944,7 @@ local function whyDetail(info, year)
         table.insert(lines, {label = T("pln_whyVerdict"), value = scoreBadge(v.score).text, color = scoreBadge(v.score).color})
     end
     if #candidates > 0 then
-        table.insert(lines, {label = T("pln_whyRanking"), value = T("pln_whyRankingSub"), header = true})
+        table.insert(lines, {label = T("pln_whyRanking"), value = byMargin and T("adv_planRankingSub") or T("pln_whyRankingSub"), header = true})
     end
     local shown, left = 0, {}
     for _, c in ipairs(candidates) do
@@ -957,8 +983,10 @@ local function whyDetail(info, year)
         table.insert(words, T("pln_stepVerdict", scoreBadge(v.score).text))
     end
     if best ~= nil then
+        -- which value ranked the crops: the Advisor's margin per ha or today's value per ha
+        table.insert(words, byMargin and T("adv_planBasisMargin") or T("adv_planBasisValue"))
         if crop ~= nil and crop.index ~= best.index then
-            table.insert(words, T("pln_stepBetter", best.title, F.formatMoney(bestValue)))
+            table.insert(words, T(byMargin and "adv_planStepBetter" or "pln_stepBetter", best.title, F.formatMoney(bestValue)))
         elseif crop == nil then
             table.insert(words, T("pln_stepSuggest", best.title, F.formatMoney(bestValue)))
         end

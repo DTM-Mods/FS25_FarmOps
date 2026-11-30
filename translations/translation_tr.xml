@@ -12,6 +12,258 @@
         <text name="fo_accent_violet" text="Menekşe"/>
         <text name="fo_act_harvested" text="%s: %s hasat edildi"/>
         <text name="fo_act_sown" text="%s: %s ekildi"/>
+        <text name="fo_adv_above" text="eşit veya üstü"/>
+        <text name="fo_adv_addAbove" text="Alarm: eşit veya üstü"/>
+        <text name="fo_adv_addAlert" text="Alarm ekle"/>
+        <text name="fo_adv_addBelow" text="Alarm: eşit veya altı"/>
+        <text name="fo_adv_addRefused" text="Alarm eklenemedi (dolu veya sizin çiftliğiniz değil)."/>
+        <text name="fo_adv_added" text="%s için fiyat alarmı eklendi"/>
+        <text name="fo_adv_adviceBorrow" text="%s borç alın: 12 aylık tahmin, %s olan güvenlik payınızın altına düşüyor."/>
+        <text name="fo_adv_adviceKeep" text="Krediyi şimdilik tutun: tahmin, %s olan güvenlik payınızın üzerinde kalmak için bu paraya ihtiyaç duyuyor."/>
+        <text name="fo_adv_adviceNone" text="Krediniz yok ve tahmin güvenlik payınızın üzerinde kalıyor."/>
+        <text name="fo_adv_adviceRepay" text="%s geri ödeyin: tahmin bu paraya hiç ihtiyaç duymuyor ve güvenlik payınız olarak yine %s kalıyor."/>
+        <text name="fo_adv_adviceTight" text="12 aylık tahmin, %s olan güvenlik payınızın altına düşüyor ve oyun size daha fazla kredi vermiyor: maliyetleri düşük tutun veya stoğu zamanında satın."/>
+        <text name="fo_adv_alertNote" text="Çiftlik fiyat alarmlarını paylaşır: çiftliğin her oyuncusu onları görür ve değiştirebilir. Fiyatlar en iyi satış noktasında, 1000 l başınadır."/>
+        <text name="fo_adv_alertReached" text="Fiyat alarmı: %s"/>
+        <text name="fo_adv_alertReachedAbove" text="1000 l başına %s, %s noktasında: %s olan hedefinizde veya üstünde."/>
+        <text name="fo_adv_alertReachedBelow" text="1000 l başına %s, %s noktasında: %s olan hedefinizde veya altında."/>
+        <text name="fo_adv_alertSubAbove" text="%s veya üstü"/>
+        <text name="fo_adv_alertSubBelow" text="%s veya altı"/>
+        <text name="fo_adv_alertsForGood" text="Bu ürünün alarmları"/>
+        <text name="fo_adv_alertsHelp" text="Henüz fiyat alarmı yok. Extra 2 bir tane ekler: bir ürün seçin ve hedef fiyatınızı belirleyin. Fiyat oraya ulaştığında, günde en fazla bir kez bildirim alırsınız."/>
+        <text name="fo_adv_askTarget" text="%s için 1000 l başına yeni hedef"/>
+        <text name="fo_adv_askTargetAbove" text="%s 1000 l başına bu fiyata veya daha yükseğe çıktığında uyarı"/>
+        <text name="fo_adv_askTargetBelow" text="%s 1000 l başına bu fiyata veya daha aşağıya düştüğünde uyarı"/>
+        <text name="fo_adv_backToAlerts" text="Alarmlara dön"/>
+        <text name="fo_adv_badAmount" text="Bu bir fiyat değil. Bir sayı yazın, örneğin 450."/>
+        <text name="fo_adv_basisAverageN" text="%d günün ortalaması"/>
+        <text name="fo_adv_basisButton" text="Fiyatlar: %s"/>
+        <text name="fo_adv_basisFallback" text="seçilen temel için veri yok"/>
+        <text name="fo_adv_basisSeasonMonth" text="en iyi ay: %s"/>
+        <text name="fo_adv_basis_average" text="Kayıtlı ortalama"/>
+        <text name="fo_adv_basis_best" text="Şu anki en iyi fiyat"/>
+        <text name="fo_adv_basis_season" text="En iyi ay"/>
+        <text name="fo_adv_below" text="eşit veya altı"/>
+        <text name="fo_adv_bestNow" text="Şu anki en iyi fiyat"/>
+        <text name="fo_adv_borrowNotPays" text="Daha fazla borç almak kazandırmaz: en iyi fırsatınız %s getiriyor, kredinin maliyeti yılda %s."/>
+        <text name="fo_adv_borrowNotPaysShort" text="daha fazla borç kazandırmaz"/>
+        <text name="fo_adv_borrowPays" text="Daha fazla borç almak kazandırabilir: en iyi fırsatınız %s getiriyor, kredinin maliyeti yılda %s."/>
+        <text name="fo_adv_borrowPaysShort" text="daha fazla borç kazandırabilir"/>
+        <text name="fo_adv_borrowUnknown" text="Borç almanın kazandırıp kazandırmadığı, FarmOps bir ekin marjı veya arazi fırsatı bildiğinde görünür."/>
+        <text name="fo_adv_borrowUnknownShort" text="henüz karşılaştırılacak fırsat yok"/>
+        <text name="fo_adv_bufferNote" text="%s × aylık %s işletme maliyeti"/>
+        <text name="fo_adv_buyLand" text="Satın al (Tarlalar)"/>
+        <text name="fo_adv_changeTarget" text="Hedefi değiştir"/>
+        <text name="fo_adv_chartForecast" text="Bakiye tahmini"/>
+        <text name="fo_adv_colAlerts" text="Alarmlar"/>
+        <text name="fo_adv_colArea" text="Alan"/>
+        <text name="fo_adv_colBestNow" text="Şu an en iyi"/>
+        <text name="fo_adv_colCosts" text="Maliyet/ha"/>
+        <text name="fo_adv_colCrop" text="Ekin"/>
+        <text name="fo_adv_colDirection" text="Ne zaman"/>
+        <text name="fo_adv_colDistance" text="Mesafe"/>
+        <text name="fo_adv_colFieldArea" text="Tarla"/>
+        <text name="fo_adv_colGap" text="Fark"/>
+        <text name="fo_adv_colGood" text="Ürün"/>
+        <text name="fo_adv_colHours" text="h/ha"/>
+        <text name="fo_adv_colItem" text="Ne"/>
+        <text name="fo_adv_colKind" text="Öneri"/>
+        <text name="fo_adv_colLand" text="Arazi"/>
+        <text name="fo_adv_colLandPrice" text="Fiyat"/>
+        <text name="fo_adv_colLast" text="Son"/>
+        <text name="fo_adv_colMargin" text="Marj/ha"/>
+        <text name="fo_adv_colMarginYear" text="Marj/yıl"/>
+        <text name="fo_adv_colNote" text="Not"/>
+        <text name="fo_adv_colPayback" text="Amorti"/>
+        <text name="fo_adv_colPerHa" text="Fiyat/ha"/>
+        <text name="fo_adv_colPerHour" text="Saatlik"/>
+        <text name="fo_adv_colPotential" text="Potansiyel"/>
+        <text name="fo_adv_colPrice" text="Fiyat/1000 l"/>
+        <text name="fo_adv_colRevenue" text="Hasılat/ha"/>
+        <text name="fo_adv_colState" text="Durum"/>
+        <text name="fo_adv_colTarget" text="Hedef"/>
+        <text name="fo_adv_colValue" text="Değer"/>
+        <text name="fo_adv_colWhere" text="Nerede"/>
+        <text name="fo_adv_colYield" text="Verim"/>
+        <text name="fo_adv_confirmDelete" text="%s için fiyat alarmı silinsin mi?"/>
+        <text name="fo_adv_costFert" text="Gübre"/>
+        <text name="fo_adv_costFuel" text="Yakıt"/>
+        <text name="fo_adv_costHerbicide" text="Herbisit"/>
+        <text name="fo_adv_costLime" text="Kireç"/>
+        <text name="fo_adv_costSeed" text="Tohum"/>
+        <text name="fo_adv_costWage" text="Yardımcı ücreti"/>
+        <text name="fo_adv_costs" text="Maliyetler"/>
+        <text name="fo_adv_cropMargins" text="Ekin marjları"/>
+        <text name="fo_adv_daysAgo" text="%d gün önce"/>
+        <text name="fo_adv_delete" text="Sil"/>
+        <text name="fo_adv_direction" text="Tetikleme"/>
+        <text name="fo_adv_economyLoan" text="Ekonomi: kredi"/>
+        <text name="fo_adv_estimate" text="Tahmin"/>
+        <text name="fo_adv_farmland" text="Arazi %s"/>
+        <text name="fo_adv_financesPage" text="Oyun finansları"/>
+        <text name="fo_adv_fuelAuto" text="Makinelerden"/>
+        <text name="fo_adv_fuelFrom_fallback" text="tahmini tüketim"/>
+        <text name="fo_adv_fuelFrom_machine" text="makinelerin tüketimi"/>
+        <text name="fo_adv_fuelFrom_setting" text="ayarınız"/>
+        <text name="fo_adv_gap" text="Fiyat eksi hedef"/>
+        <text name="fo_adv_helpAvailable" text="Oyunun şu an çiftliğinize ne kadar daha kredi verdiği."/>
+        <text name="fo_adv_helpBuffer" text="Geri ödeyebileceğiniz tutar, tahmindeki en düşük bakiye eksi güvenlik payıdır (ayarınız: kaç aylık işletme maliyeti), aşağı yuvarlanır."/>
+        <text name="fo_adv_helpForecast" text="Önümüzdeki 12 oyun ayının nakit akışı tahmini (Ekonomi): beklenen hasatlar ile çiftliğin süregelen gelir ve maliyetleri. Bir tahmindir."/>
+        <text name="fo_adv_helpInterest" text="Kredinin bu orandaki faizi (tahmin). Kredi alma ve geri ödeme oyunun finans sayfasında yapılır."/>
+        <text name="fo_adv_helpLoan" text="Çiftliğin şu anki borcu: oyunun kredisi veya çalışıyorsa Enhanced Loan System'in kredileri."/>
+        <text name="fo_adv_helpRate" text="Oyun faiz oranını modlara göstermiyor; bu yüzden FarmOps oranı, oyunun son tam günlerde aldığı faizin krediye bölümünden bir oyun yılı için hesaplar. Kredi yoksa bir oran varsayar."/>
+        <text name="fo_adv_helpReturn" text="Arazi: yıllık marj bölü fiyat. Ekin: sezon başına marj bölü maliyetleri. Herhangi biri faiz oranını geçtiğinde, onun için borç almak kazandırabilir."/>
+        <text name="fo_adv_hours" text="İş süresi"/>
+        <text name="fo_adv_hoursGuessed" text="kısmen tahmin"/>
+        <text name="fo_adv_kindAlert" text="Fiyat alarmı"/>
+        <text name="fo_adv_kindCrop" text="%d. ekin"/>
+        <text name="fo_adv_kindLand" text="Arazi"/>
+        <text name="fo_adv_kindLoan" text="Kredi"/>
+        <text name="fo_adv_kpiAdvice" text="Kredi önerisi"/>
+        <text name="fo_adv_kpiAlerts" text="Fiyat alarmları"/>
+        <text name="fo_adv_kpiAlertsMax" text="en fazla %d"/>
+        <text name="fo_adv_kpiAvailable" text="Alınabilir"/>
+        <text name="fo_adv_kpiAvailableSub" text="oyundan ek kredi"/>
+        <text name="fo_adv_kpiBalance" text="Bakiye"/>
+        <text name="fo_adv_kpiBalanceSub" text="hesaptaki para"/>
+        <text name="fo_adv_kpiBasis" text="Fiyat temeli"/>
+        <text name="fo_adv_kpiBasisSub" text="Extra 2 değiştirir"/>
+        <text name="fo_adv_kpiBestDeal" text="En iyi arazi fırsatı"/>
+        <text name="fo_adv_kpiBestHour" text="Saatlik en iyi"/>
+        <text name="fo_adv_kpiBestMargin" text="En iyi marj"/>
+        <text name="fo_adv_kpiCheapest" text="En ucuz"/>
+        <text name="fo_adv_kpiCrops" text="Ekinler"/>
+        <text name="fo_adv_kpiCropsSub" text="%d tanesi kendi verimiyle"/>
+        <text name="fo_adv_kpiEstimates" text="tüm rakamlar tahmindir"/>
+        <text name="fo_adv_kpiForSale" text="Satılık"/>
+        <text name="fo_adv_kpiForSaleSub" text="arazi"/>
+        <text name="fo_adv_kpiFuel" text="Yakıt kullanımı"/>
+        <text name="fo_adv_kpiFuelSub" text="dizel: 1000 l başına %s"/>
+        <text name="fo_adv_kpiHowPick" text="Yeni alarm"/>
+        <text name="fo_adv_kpiHowPickSub" text="sonra hedefi belirleyin"/>
+        <text name="fo_adv_kpiHowPickValue" text="Bir ürün seçin"/>
+        <text name="fo_adv_kpiInterestMonth" text="Faiz / ay"/>
+        <text name="fo_adv_kpiInterestMonthSub" text="günde %s"/>
+        <text name="fo_adv_kpiLandCrop" text="Hesaba katılan ekin"/>
+        <text name="fo_adv_kpiLoan" text="Kredi"/>
+        <text name="fo_adv_kpiLoanSub" text="çiftliğin borcu"/>
+        <text name="fo_adv_kpiNotify" text="Açılır bildirimler"/>
+        <text name="fo_adv_kpiNotifySub" text="Ayarlar &gt; Modüller &gt; Danışman"/>
+        <text name="fo_adv_kpiPick" text="Ürünler"/>
+        <text name="fo_adv_kpiPickSub" text="satış noktalarının aldığı"/>
+        <text name="fo_adv_kpiRate" text="Faiz oranı"/>
+        <text name="fo_adv_kpiRateSub" text="yıllık faiz %s"/>
+        <text name="fo_adv_kpiReached" text="Hedefteki alarmlar"/>
+        <text name="fo_adv_kpiReachedSub" text="şu an ulaşılan fiyat alarmları"/>
+        <text name="fo_adv_landArea" text="Toplam alan"/>
+        <text name="fo_adv_landCrop" text="En iyi ekin"/>
+        <text name="fo_adv_landDistance" text="En yakın tarlanıza"/>
+        <text name="fo_adv_landFieldArea" text="Tarla alanı"/>
+        <text name="fo_adv_landMarginHa" text="ha başına marj"/>
+        <text name="fo_adv_landMarginYear" text="Yıllık marj"/>
+        <text name="fo_adv_landNoFieldNote" text="Bu arazide tarla yok: oyunun haritasından satın alın."/>
+        <text name="fo_adv_landNote" text="Bir tahmin: en iyi ekinin ha başına marjı × tarla alanı yıllık marjı verir; fiyatın buna bölümü de amorti süresini yıl olarak verir. Tarlası olmayan arazi burada hiçbir şey kazandırmaz."/>
+        <text name="fo_adv_landNotePf" text="Arazinin Precision Farming verim potansiyeli hasılatı ölçeklendirir."/>
+        <text name="fo_adv_landPayback" text="Amorti süresi"/>
+        <text name="fo_adv_landPerFieldHa" text="Tarla hektarı başına fiyat"/>
+        <text name="fo_adv_landPerHa" text="ha başına fiyat"/>
+        <text name="fo_adv_landPotential" text="Verim potansiyeli (PF)"/>
+        <text name="fo_adv_landPrice" text="Fiyat"/>
+        <text name="fo_adv_landReturn" text="Getiri"/>
+        <text name="fo_adv_landSub" text="%s  ·  %s"/>
+        <text name="fo_adv_lastFired" text="En son ulaşıldı"/>
+        <text name="fo_adv_leftOut" text="hariç"/>
+        <text name="fo_adv_limeNone" text="gerekmiyor"/>
+        <text name="fo_adv_limeShare" text="bir kireçlemenin %s kadarı"/>
+        <text name="fo_adv_litersPerHour" text="%s l/h"/>
+        <text name="fo_adv_loanEls" text="Enhanced Loan System"/>
+        <text name="fo_adv_loanOfMax" text="azami %s"/>
+        <text name="fo_adv_lowestNow" text="şimdi"/>
+        <text name="fo_adv_makeAbove" text="Eşit veya üstünde uyar"/>
+        <text name="fo_adv_makeBelow" text="Eşit veya altında uyar"/>
+        <text name="fo_adv_margin" text="Marj"/>
+        <text name="fo_adv_marginHour" text="İş saati başına"/>
+        <text name="fo_adv_marginNote" text="Bir sezon ve bir hektar için tahmin: beklenen verim × fiyat, eksi tohum, gübre, kireç, herbisit ve yakıt (en iyi makinelerinizin iş saatleri × dizel). Makine bakımı sayılmaz."/>
+        <text name="fo_adv_marginSub" text="Marj: ha ve sezon başına %s"/>
+        <text name="fo_adv_monthsN" text="%s × aylık maliyet"/>
+        <text name="fo_adv_never" text="hiç"/>
+        <text name="fo_adv_noAlerts" text="Henüz fiyat alarmı yok: Extra 2 bir tane ekler."/>
+        <text name="fo_adv_noBuyer" text="kimse almıyor"/>
+        <text name="fo_adv_noCrops" text="Çiftliğin ekebileceği ekin bulunamadı."/>
+        <text name="fo_adv_noField" text="üzerinde tarla yok"/>
+        <text name="fo_adv_noGoods" text="Şu an hiçbir satış noktası bir şey satın almıyor."/>
+        <text name="fo_adv_noLand" text="Şu an satılık arazi yok."/>
+        <text name="fo_adv_noLandPayback" text="Tarlalı satılık arazi yok"/>
+        <text name="fo_adv_noLandShort" text="Satılık arazi yok"/>
+        <text name="fo_adv_noSeed" text="yok: yeniden büyür"/>
+        <text name="fo_adv_noneReached" text="Hedefe ulaşan alarm yok (%d kurulu)"/>
+        <text name="fo_adv_notCounted" text="sayılmadı (ayar)"/>
+        <text name="fo_adv_noteCrop" text="iş saati başına %s  ·  %s"/>
+        <text name="fo_adv_noteLoan" text="faiz oranı %s  ·  aylık faiz %s"/>
+        <text name="fo_adv_notePayback" text="%s içinde amorti eder  ·  yılda %s"/>
+        <text name="fo_adv_openTab" text="Aç: %s"/>
+        <text name="fo_adv_orInvest" text="veya yatırın: en iyi fırsatınız daha çok getiriyor"/>
+        <text name="fo_adv_overviewNote" text="Önerilere bir bakışta genel durum. Her rakam çiftliğinizin verilerinden ve bugünkü fiyatlardan bir tahmindir; ayrıntılar ve nasıl hesaplandığı için bir satır seçip sekmesini açın."/>
+        <text name="fo_adv_passes" text="geçiş: %s"/>
+        <text name="fo_adv_perDayNote" text="bir oyun yılı %d gündür"/>
+        <text name="fo_adv_perHour" text="%s/h"/>
+        <text name="fo_adv_perSeason" text="sezonda %s"/>
+        <text name="fo_adv_perYear" text="yılda %s"/>
+        <text name="fo_adv_pickNote" text="Alarmın, fiyat hedefinize yükseldiğinde mi yoksa düştüğünde mi uyaracağını seçin, sonra 1000 l başına fiyatı yazın."/>
+        <text name="fo_adv_pickSub" text="Bu ürünü fiyat alarmı için seçin"/>
+        <text name="fo_adv_planBasisMargin" text="Ekinler hektar başına marjlarına göre sıralanır (Danışman tahmini: hasılat eksi tohum, gübre, kireç, herbisit ve yakıt)."/>
+        <text name="fo_adv_planBasisValue" text="Ekinler bugünkü hektar başına değerlerine göre sıralanır (beklenen verim × en iyi fiyat)."/>
+        <text name="fo_adv_planColMargin" text="Marj"/>
+        <text name="fo_adv_planColMarginHa" text="Marj / ha"/>
+        <text name="fo_adv_planCrops" text="Ekin önerileri"/>
+        <text name="fo_adv_planHowMargin" text="Marj / ha"/>
+        <text name="fo_adv_planHowMarginSub" text="Danışman tahmini, eşitlikte ekim nöbeti"/>
+        <text name="fo_adv_planRankingSub" text="ha başına marj, ekim nöbeti"/>
+        <text name="fo_adv_planStepBetter" text="Hektar başına marja göre %s daha iyi olurdu (ha başına %s)."/>
+        <text name="fo_adv_price" text="Fiyat"/>
+        <text name="fo_adv_priceAlert" text="Fiyat alarmı"/>
+        <text name="fo_adv_rateAssumed" text="varsayılan: son zamanlarda faiz alınmadı"/>
+        <text name="fo_adv_rateEls" text="kredilerinizin faiz oranları"/>
+        <text name="fo_adv_rateFrom" text="Oranın kaynağı"/>
+        <text name="fo_adv_rateMeasured" text="oyunun %d günde aldığı faiz"/>
+        <text name="fo_adv_reached" text="Ulaşıldı"/>
+        <text name="fo_adv_recorded" text="Kayıtlı (%d gün)"/>
+        <text name="fo_adv_repayNote" text="%s adımlarla aşağı yuvarlandı"/>
+        <text name="fo_adv_revenue" text="Hasılat"/>
+        <text name="fo_adv_rowAdvice" text="Öneri"/>
+        <text name="fo_adv_rowAvailable" text="Alabileceğiniz en fazla kredi"/>
+        <text name="fo_adv_rowBalance" text="Şu anki bakiye"/>
+        <text name="fo_adv_rowBuffer" text="Güvenlik payı"/>
+        <text name="fo_adv_rowCropReturn" text="En iyi ekinin getirisi"/>
+        <text name="fo_adv_rowLandReturn" text="En iyi arazi fırsatının getirisi"/>
+        <text name="fo_adv_rowLoan" text="Kredi"/>
+        <text name="fo_adv_rowLowest" text="En düşük bakiye (12 ay)"/>
+        <text name="fo_adv_rowPerDay" text="Günlük faiz"/>
+        <text name="fo_adv_rowPerMonth" text="Aylık faiz"/>
+        <text name="fo_adv_rowPerYear" text="Yıllık faiz"/>
+        <text name="fo_adv_rowRate" text="Faiz oranı"/>
+        <text name="fo_adv_rowRepay" text="Geri ödeyebileceğiniz"/>
+        <text name="fo_adv_rowShortfall" text="Güvenlik payı için eksik"/>
+        <text name="fo_adv_setBy" text="Kuran"/>
+        <text name="fo_adv_shortBorrow" text="%s borç al"/>
+        <text name="fo_adv_shortKeep" text="Krediyi tut"/>
+        <text name="fo_adv_shortNone" text="Krediye gerek yok"/>
+        <text name="fo_adv_shortRepay" text="%s geri öde"/>
+        <text name="fo_adv_shortTight" text="Para daralıyor"/>
+        <text name="fo_adv_shortfallNote" text="tahmin güvenlik payınızın altına düşüyor"/>
+        <text name="fo_adv_skippedNote" text="Çiftliğiniz bu ekini önerilerin dışında bırakıyor (Ekin planı &gt; Ayarlar)."/>
+        <text name="fo_adv_target" text="1000 l başına hedef"/>
+        <text name="fo_adv_toGo" text="%s kaldı"/>
+        <text name="fo_adv_today" text="bugün"/>
+        <text name="fo_adv_whenAbove" text="hedefte veya üstünde"/>
+        <text name="fo_adv_whenBelow" text="hedefte veya altında"/>
+        <text name="fo_adv_where" text="Nerede"/>
+        <text name="fo_adv_years" text="%s yıl"/>
+        <text name="fo_adv_yield" text="Beklenen verim"/>
+        <text name="fo_adv_yieldBase" text="temel verim"/>
+        <text name="fo_adv_yieldNoteBase" text="Bu ekinin henüz kaydedilmiş bir hasadı yok, bu yüzden ekinin temel verimi kullanılır."/>
+        <text name="fo_adv_yieldNoteOwn" text="Verim, kaydedilen %d hasadınızın ortalamasıdır."/>
+        <text name="fo_adv_yieldOwn" text="kendi: %s (%d hasattan)"/>
         <text name="fo_alert_fieldReady" text="%s hasada hazır"/>
         <text name="fo_alert_fieldReadyText" text="%s artık hasat edilebilir (%s)."/>
         <text name="fo_alert_fieldWithered" text="%s: ekin kurudu"/>
@@ -2284,6 +2536,7 @@
         <text name="fo_mkt_trend" text="Eğilim, %d gün"/>
         <text name="fo_mkt_vsBase" text="En iyi fiyat / temel fiyat"/>
         <text name="fo_mkt_where" text="Nerede"/>
+        <text name="fo_module_advisor" text="Danışman"/>
         <text name="fo_module_animals" text="Hayvanlar"/>
         <text name="fo_module_calendar" text="Takvim"/>
         <text name="fo_module_contracts" text="Sözleşmeler"/>
@@ -2296,6 +2549,7 @@
         <text name="fo_module_multiplayer" text="Çok oyunculu"/>
         <text name="fo_module_plan" text="Ekin planı"/>
         <text name="fo_module_production" text="Üretim"/>
+        <text name="fo_module_reports" text="Raporlar"/>
         <text name="fo_module_settings" text="Ayarlar"/>
         <text name="fo_module_storage" text="Depolama"/>
         <text name="fo_module_work" text="Tarla işleri"/>
@@ -2911,6 +3165,328 @@
         <text name="fo_prod_value" text="Değer"/>
         <text name="fo_prod_viewChart" text="Grafik olarak göster"/>
         <text name="fo_prod_viewTable" text="Tablo olarak göster"/>
+        <text name="fo_rep_agoToday" text="bugün"/>
+        <text name="fo_rep_agoYesterday" text="dün"/>
+        <text name="fo_rep_amount" text="Miktar"/>
+        <text name="fo_rep_animalsText" text="Doğan: %d  ·  satılan, ölen veya çıkan: %d"/>
+        <text name="fo_rep_area" text="Alan"/>
+        <text name="fo_rep_avgProfit" text="%d hasadın ortalaması"/>
+        <text name="fo_rep_bestCrop" text="Buradaki en iyi ekin"/>
+        <text name="fo_rep_bestField" text="En iyi tarla (temel verime göre)"/>
+        <text name="fo_rep_bestMonth" text="En iyi ay"/>
+        <text name="fo_rep_births" text="Doğumlar"/>
+        <text name="fo_rep_briefingNone" text="Bu gün için özet yok: bu bilgisayar hiç saklamadı ve sunucunun kayıtlarında bu gün için bir şey yok."/>
+        <text name="fo_rep_briefingStatus" text="Gönderim: her oyun günü saat %s (Ayarlar &gt; Modüller &gt; Raporlar)"/>
+        <text name="fo_rep_brokeText" text="%s ağır hasarlı (%s)"/>
+        <text name="fo_rep_byMonth" text="Aylık sonuç"/>
+        <text name="fo_rep_chartLegend" text="Sol çubuk: %s  ·  sağ çubuk: %s"/>
+        <text name="fo_rep_chartProfit" text="Hasada göre ha başına kâr"/>
+        <text name="fo_rep_chartSub" text="%s ile karşılaştırmalı"/>
+        <text name="fo_rep_chartTitle" text="Aylık sonuç, %s"/>
+        <text name="fo_rep_colBest" text="En iyi ekin"/>
+        <text name="fo_rep_colChange" text="Değişim"/>
+        <text name="fo_rep_colField" text="Tarla"/>
+        <text name="fo_rep_colItem" text="Ne"/>
+        <text name="fo_rep_colKind" text="Tür"/>
+        <text name="fo_rep_colLast" text="Son ekin"/>
+        <text name="fo_rep_colNote" text="Neden / nerede"/>
+        <text name="fo_rep_colProfit" text="Kâr/ha (ort.)"/>
+        <text name="fo_rep_colRank" text="#"/>
+        <text name="fo_rep_colScore" text="Puan"/>
+        <text name="fo_rep_colSeasons" text="Hasatlar"/>
+        <text name="fo_rep_colSection" text="Bölüm"/>
+        <text name="fo_rep_colTopic" text="Konu"/>
+        <text name="fo_rep_colTrend" text="Verim eğilimi"/>
+        <text name="fo_rep_colValue" text="Değer"/>
+        <text name="fo_rep_colWhat" text="Ne"/>
+        <text name="fo_rep_colWhen" text="Ne zaman"/>
+        <text name="fo_rep_colYearSoFar" text="Yıl %d, şimdiye dek"/>
+        <text name="fo_rep_contractsPaid" text="Ödenen sözleşmeler"/>
+        <text name="fo_rep_costBasis" text="Maliyet kaynağı"/>
+        <text name="fo_rep_costsAdvisor" text="Girdi maliyetleri (Danışman)"/>
+        <text name="fo_rep_costsEstimate" text="Girdi maliyetleri (tahmin)"/>
+        <text name="fo_rep_costsFromAdvisor" text="Danışman"/>
+        <text name="fo_rep_costsHa" text="ha başına girdi maliyeti"/>
+        <text name="fo_rep_costsOwnEstimate" text="Tahmin"/>
+        <text name="fo_rep_cropArea" text="%s  ·  tarlalar: %d"/>
+        <text name="fo_rep_cropProfit" text="%s  ·  %s/ha"/>
+        <text name="fo_rep_day" text="Gün"/>
+        <text name="fo_rep_dayButton" text="Gün: %s"/>
+        <text name="fo_rep_daysAgo" text="%d gün önce"/>
+        <text name="fo_rep_daysValue" text="%s gün"/>
+        <text name="fo_rep_earnings" text="Kazanç"/>
+        <text name="fo_rep_expenses" text="Giderler"/>
+        <text name="fo_rep_fieldSub" text="%s  ·  %s"/>
+        <text name="fo_rep_fieldmapNote" text="Tarlalarınız tek bir sayıya göre renklendirilir: Extra 2 verim, ha başına kâr ve son tarla işinden bu yana geçen günler (boş günler) arasında geçiş yapar. Sayılarını görmek için bir tarlaya tıklayın."/>
+        <text name="fo_rep_fieldmapStatus" text="Hektar başına kâr bir tahmindir  ·  son tarla işi geçmişinizden, plandan ve hasat günlüğünden"/>
+        <text name="fo_rep_fleetValue" text="Filo değeri"/>
+        <text name="fo_rep_goThere" text="Oraya git"/>
+        <text name="fo_rep_harvestText" text="%s  ·  tarlalar: %d  ·  %s"/>
+        <text name="fo_rep_headCount" text="%s hayvan"/>
+        <text name="fo_rep_headEnd" text="Sondaki hayvan sayısı"/>
+        <text name="fo_rep_headNow" text="Şu anki hayvanlar"/>
+        <text name="fo_rep_headStart" text="Başlangıçtaki hayvan sayısı"/>
+        <text name="fo_rep_healthHow" text="Puan, her biri 0 ile 100 arasında beş bileşenden oluşan bir tahmindir: tarlalar 30, hayvanlar 20, makineler 15, depolama 15 ve finanslar 20. Çiftliğinizde olmayan bileşenler dışarıda bırakılır. Bir ipucunun puanı, o yapıldığında puanın ne kadar yükseleceğidir."/>
+        <text name="fo_rep_healthNone" text="Henüz değerlendirilecek bir şey yok: çiftliğinizin tarlalara, hayvanlara, makinelere veya para kayıtlarına ihtiyacı var."/>
+        <text name="fo_rep_healthStatus" text="Puan ağırlıkları: tarlalar 30, hayvanlar 20, makineler 15, depolama 15, finanslar 20"/>
+        <text name="fo_rep_highest" text="En yüksek"/>
+        <text name="fo_rep_hlJob" text="1 tarla işi"/>
+        <text name="fo_rep_hlJobs" text="%d tarla işi"/>
+        <text name="fo_rep_hlMoney" text="dün %s"/>
+        <text name="fo_rep_hlPrices" text="fiyat alarmları: %d"/>
+        <text name="fo_rep_hlQuiet" text="Sakin bir gün"/>
+        <text name="fo_rep_hlReminder" text="1 hatırlatıcı"/>
+        <text name="fo_rep_hlReminders" text="%d hatırlatıcı"/>
+        <text name="fo_rep_homeHealth" text="Çiftlik sağlığı"/>
+        <text name="fo_rep_homeNoTrend" text="Raporlar &gt; Çiftlik sağlığı"/>
+        <text name="fo_rep_homeTrend" text="7 günde %s"/>
+        <text name="fo_rep_homeWarnings" text="%d uyarı"/>
+        <text name="fo_rep_hours" text="Çalışma saatleri"/>
+        <text name="fo_rep_how_animals" text="Bina başına, her bina eşit sayılır: verimlilik yarı ağırlıkta, 7 gün veya daha uzun yetecek yem %30, 3 gün veya daha uzun yetecek su %20."/>
+        <text name="fo_rep_how_fields" text="Tarla alanınızın acil işi olmayan payı: kireç, gübre, yabani ot, kurumuş ekin veya hasat edilebileceği son aydaki olgun ekin."/>
+        <text name="fo_rep_how_finances" text="Önümüzdeki işletme maliyetlerine karşı nakit yedeği %60 sayılır (3 aylık maliyet = tam, tahmin sıfırın altına inerse daha düşük), son 3 bitmiş ayın sonucu %40."/>
+        <text name="fo_rep_how_machines" text="Makine başına: hasar %70 sayılır (%10 hasara kadar tam, %60'tan itibaren hiç), yakıt %30 (depoda %20'den itibaren tam)."/>
+        <text name="fo_rep_how_storage" text="100 eksi puanlar: biten bir ürün (25), Depolama modülünün stok bitiş günleri içinde (20) veya bir hafta içinde (8) bitecek bir ürün, dolu (15) veya neredeyse dolu (5) bir silo."/>
+        <text name="fo_rep_income" text="Gelir"/>
+        <text name="fo_rep_investments" text="Yatırımlar"/>
+        <text name="fo_rep_jobText" text="%s  ·  %s"/>
+        <text name="fo_rep_jobsNone" text="Şu an hiçbir tarlanın işe ihtiyacı yok"/>
+        <text name="fo_rep_jobsOne" text="Bir tarlanın işe ihtiyacı var"/>
+        <text name="fo_rep_jobsText" text="%d tarlanın işe ihtiyacı var"/>
+        <text name="fo_rep_kindPart" text="Bileşen"/>
+        <text name="fo_rep_kindTip" text="İpucu"/>
+        <text name="fo_rep_kpiAnimals" text="Sondaki hayvanlar"/>
+        <text name="fo_rep_kpiAnimalsSub" text="+%d doğan  ·  -%d giden"/>
+        <text name="fo_rep_kpiAt" text="gönderim: %s"/>
+        <text name="fo_rep_kpiAverage" text="Ortalama"/>
+        <text name="fo_rep_kpiAverageSub" text="verisi olan %d tarlanın"/>
+        <text name="fo_rep_kpiBestField" text="En iyi tarla"/>
+        <text name="fo_rep_kpiContracts" text="Ödenen sözleşmeler"/>
+        <text name="fo_rep_kpiCosts" text="Maliyet kaynağı"/>
+        <text name="fo_rep_kpiCostsSub" text="kâr bir tahmindir"/>
+        <text name="fo_rep_kpiCrops" text="ekinler: %d"/>
+        <text name="fo_rep_kpiDay" text="Özet"/>
+        <text name="fo_rep_kpiEarnings" text="kazanç %s"/>
+        <text name="fo_rep_kpiFarmAvg" text="Çiftlik ortalaması"/>
+        <text name="fo_rep_kpiFarmAvgSub" text="ha başına kâr, tüm tarlalar"/>
+        <text name="fo_rep_kpiHarvest" text="Hasat"/>
+        <text name="fo_rep_kpiHarvestSub" text="ekinler: %d  ·  hasatlar: %d"/>
+        <text name="fo_rep_kpiHarvested" text="Hasat edilen"/>
+        <text name="fo_rep_kpiHealth" text="Çiftlik sağlığı"/>
+        <text name="fo_rep_kpiHealthSub" text="%d bileşenden bir tahmin"/>
+        <text name="fo_rep_kpiInOut" text="giren %s  ·  çıkan %s"/>
+        <text name="fo_rep_kpiJobs" text="Tarla işleri"/>
+        <text name="fo_rep_kpiJobsNone" text="tüm tarlalar yolunda"/>
+        <text name="fo_rep_kpiLogsOnly" text="sunucunun kayıtlarından"/>
+        <text name="fo_rep_kpiMetric" text="Renk ölçütü"/>
+        <text name="fo_rep_kpiMetricSub" text="Extra 2 değiştirir"/>
+        <text name="fo_rep_kpiNoAnimals" text="kayıtlı hayvan yok"/>
+        <text name="fo_rep_kpiNoHarvest" text="dün hasat yok"/>
+        <text name="fo_rep_kpiNoMoney" text="kayıtlı para hareketi yok"/>
+        <text name="fo_rep_kpiNoPrev" text="önceki yıl kaydı yok"/>
+        <text name="fo_rep_kpiNotKept" text="bu bilgisayarda saklanmadı"/>
+        <text name="fo_rep_kpiNothing" text="kayıt yok"/>
+        <text name="fo_rep_kpiPrevYear" text="%s: %s"/>
+        <text name="fo_rep_kpiRecorded" text="Kayıtlı günler"/>
+        <text name="fo_rep_kpiRecordedSub" text="sunucunun günlük puanları"/>
+        <text name="fo_rep_kpiResult" text="%s sonucu"/>
+        <text name="fo_rep_kpiSeasons" text="Kayıtlı hasatlar"/>
+        <text name="fo_rep_kpiSeasonsSub" text="%d / %d tarlada"/>
+        <text name="fo_rep_kpiSent" text="gönderildi: %s"/>
+        <text name="fo_rep_kpiTips" text="İpuçları"/>
+        <text name="fo_rep_kpiTipsSub" text="en fazla +%d puan"/>
+        <text name="fo_rep_kpiTrend" text="Eğilim"/>
+        <text name="fo_rep_kpiTrendNone" text="henüz kayıtlı gün yok"/>
+        <text name="fo_rep_kpiTrendSub" text="%s tarihinden beri"/>
+        <text name="fo_rep_kpiVsPrev" text="önceki yıla göre %s"/>
+        <text name="fo_rep_kpiWeakest" text="En zayıf bileşen"/>
+        <text name="fo_rep_kpiWeather" text="Hava durumu"/>
+        <text name="fo_rep_kpiWithData" text="Verisi olan tarlalar"/>
+        <text name="fo_rep_kpiWithDataSub" text="kendi tarlalarınızdan"/>
+        <text name="fo_rep_kpiWorstField" text="En zayıf tarla"/>
+        <text name="fo_rep_kpiYesterday" text="Dün"/>
+        <text name="fo_rep_lastHarvest" text="Son hasat"/>
+        <text name="fo_rep_lastWork" text="Son tarla işi"/>
+        <text name="fo_rep_lastWorkWhen" text="Ne zaman"/>
+        <text name="fo_rep_leftText" text="%s kaldı"/>
+        <text name="fo_rep_legAbove" text="%s ve üstü"/>
+        <text name="fo_rep_legBelow" text="%s altı"/>
+        <text name="fo_rep_legCount" text="%s  (%d)"/>
+        <text name="fo_rep_legDaysOver" text="%d günden fazla"/>
+        <text name="fo_rep_legDaysRange" text="%d – %d gün"/>
+        <text name="fo_rep_legDaysUpTo" text="%d güne kadar"/>
+        <text name="fo_rep_legLoss" text="zarar"/>
+        <text name="fo_rep_legMoney" text="ha başına %s – %s"/>
+        <text name="fo_rep_legMoneyAbove" text="ha başına %s ve üstü"/>
+        <text name="fo_rep_legNoHarvest" text="kayıtlı hasat yok"/>
+        <text name="fo_rep_legNoProfit" text="hiçbir tarla kâr etmedi"/>
+        <text name="fo_rep_legNoWork" text="kayıtlı iş yok"/>
+        <text name="fo_rep_legRange" text="%s – %s"/>
+        <text name="fo_rep_losses" text="Kayıplar"/>
+        <text name="fo_rep_lowest" text="En düşük"/>
+        <text name="fo_rep_made" text="Üretilen miktar"/>
+        <text name="fo_rep_madeValue" text="Üretilen değer"/>
+        <text name="fo_rep_metricButton" text="Renk: %s"/>
+        <text name="fo_rep_metric_days" text="Boş günler"/>
+        <text name="fo_rep_metric_profit" text="ha başına kâr"/>
+        <text name="fo_rep_metric_yield" text="Verim / temel"/>
+        <text name="fo_rep_moneyInvest" text="yatırımlar %s"/>
+        <text name="fo_rep_moneyText" text="Gelir %s  ·  giderler %s"/>
+        <text name="fo_rep_monthsCounted" text="Kayıtlı aylar"/>
+        <text name="fo_rep_needLastMonth" text="%s (son ay)"/>
+        <text name="fo_rep_needsRepair" text="onarım gerekli"/>
+        <text name="fo_rep_noCrop" text="büyüyen bir şey yok"/>
+        <text name="fo_rep_noFields" text="Çiftliğinizin henüz tarlası yok."/>
+        <text name="fo_rep_noHarvest" text="Kayıtlı hasat yok"/>
+        <text name="fo_rep_noRecord" text="Kayıt yok"/>
+        <text name="fo_rep_notKeptText" text='Bu bilgisayar bu gün için "bugün" kısmını saklamadı (özet saatinde oyun çalışmıyordu). Dün kısmı sunucunun kayıtlarından gelir.'/>
+        <text name="fo_rep_note_animals" text="Sunucunun günlük hayvan sayımından. Kayıplar satılan, ölen veya çıkan hayvanlardır."/>
+        <text name="fo_rep_note_contracts" text="Kazanç para günlüğünden. Ödenen sözleşmeler ödemeleri sayar: aynı oyun saatinde ödenen iki sözleşme bir sayılır."/>
+        <text name="fo_rep_note_harvest" text="Sunucunun hasat günlüğünden: biçerdöverlerin, ot toplama römorklarının ve balya makinelerinin kendi tarlalarınızdan getirdikleri. ha başına verim = litre / hasat edilen alan."/>
+        <text name="fo_rep_note_machines" text="Çalışma saatleri ve onarımlar sunucunun makine günlüğünden. Filo değeri, yıl sonunda bayinin ödeyeceği tutardır."/>
+        <text name="fo_rep_note_money" text="Sunucunun tuttuğu para günlüğünden: çiftliğinizin her geliri ve gideri, oyun ayına göre. Makine, arazi ve bina alım satımları da sayılır."/>
+        <text name="fo_rep_note_production" text="FarmOps üretimlerinizin ne ürettiğini sayar (oyun bunun geçmişini tutmaz), bu yüzden bu sayılar bir tahmindir."/>
+        <text name="fo_rep_notifyText" text="%s için sabah özetiniz. Ayrıntılar Raporlar &gt; Sabah özeti bölümünde."/>
+        <text name="fo_rep_now" text="Şimdi"/>
+        <text name="fo_rep_ofArea" text="%s / %s"/>
+        <text name="fo_rep_ofCount" text="%d / %d"/>
+        <text name="fo_rep_partSub" text="Ağırlık %d  ·  puanın %s kadarı"/>
+        <text name="fo_rep_part_animals" text="Hayvanlar"/>
+        <text name="fo_rep_part_fields" text="Tarlalar"/>
+        <text name="fo_rep_part_finances" text="Finanslar"/>
+        <text name="fo_rep_part_machines" text="Makineler"/>
+        <text name="fo_rep_part_storage" text="Depolama"/>
+        <text name="fo_rep_perMonth" text="ayda %s"/>
+        <text name="fo_rep_point1" text="+1 puan"/>
+        <text name="fo_rep_points" text="+%d puan"/>
+        <text name="fo_rep_priceAbove" text="hedef %s veya üstü"/>
+        <text name="fo_rep_priceBelow" text="hedef %s veya altı"/>
+        <text name="fo_rep_priceText" text="%s: %s"/>
+        <text name="fo_rep_prodText" text="%s değerinde ürün üretildi (tahmin)"/>
+        <text name="fo_rep_profit" text="Kâr"/>
+        <text name="fo_rep_profitHa" text="ha başına kâr"/>
+        <text name="fo_rep_profitNoteAdvisor" text="Hektar başına kâr bir tahmindir: bugünkü en iyi fiyattan hasat, eksi Danışman modülünün ha başına girdi maliyetleri (tohum, gübre, kireç, herbisit, yakıt ve ücretler)."/>
+        <text name="fo_rep_profitNoteEstimate" text="Hektar başına kâr bir tahmindir: bugünkü en iyi fiyattan hasat, eksi oyunun fiyatlarıyla tohum, iki gübreleme, bir herbisit uygulaması ve üç yılda bir kireç. Yakıt, ücretler ve makineler sayılmaz."/>
+        <text name="fo_rep_quietText" text="Dün için henüz kayıt yok. Çok oyunculu oyunda sunucunun kayıtları hâlâ yolda olabilir."/>
+        <text name="fo_rep_rankingStatus" text="Hektar başına kâr bir tahmindir  ·  verim eğilimi: son hasat öncekilere göre"/>
+        <text name="fo_rep_remLate" text="%d gün gecikti"/>
+        <text name="fo_rep_remToday" text="bugün"/>
+        <text name="fo_rep_repaintText" text="%s boyandı"/>
+        <text name="fo_rep_repairText" text="%s onarıldı"/>
+        <text name="fo_rep_repairs" text="Onarımlar"/>
+        <text name="fo_rep_repairsValue" text="%d  ·  %s"/>
+        <text name="fo_rep_result" text="Sonuç"/>
+        <text name="fo_rep_reviewNone" text="Bu yıl için henüz kayıt yok."/>
+        <text name="fo_rep_reviewStatus" text="Sunucunun kayıtlarından yıl özeti  ·  Extra 2 yılı seçer"/>
+        <text name="fo_rep_reviewStatusRunning" text="Bu yıl hâlâ sürüyor: şimdiye kadarki ayları önceki yılın tamamıyla karşılaştırılır"/>
+        <text name="fo_rep_rsnBalance" text="Bakiye"/>
+        <text name="fo_rep_rsnBuffer" text="Nakit yedeği"/>
+        <text name="fo_rep_rsnCostsForecast" text="İşletme maliyetleri (tahmin)"/>
+        <text name="fo_rep_rsnCostsLog" text="İşletme maliyetleri (son aylar)"/>
+        <text name="fo_rep_rsnCount" text="%s (%d)"/>
+        <text name="fo_rep_rsnDamage" text="hasar %s"/>
+        <text name="fo_rep_rsnDamaged" text="%10'dan fazla hasarlı"/>
+        <text name="fo_rep_rsnFieldsOk" text="Hiçbir tarlanın acil işi yok"/>
+        <text name="fo_rep_rsnFood" text="%s günlük yem"/>
+        <text name="fo_rep_rsnFreeArea" text="Acil işi olmayan alan"/>
+        <text name="fo_rep_rsnFuel" text="yakıt %s"/>
+        <text name="fo_rep_rsnFull" text="%s dolu"/>
+        <text name="fo_rep_rsnLowFuel" text="Yakıt %20'nin altında"/>
+        <text name="fo_rep_rsnLowest" text="Önümüzdeki en düşük bakiye (%s)"/>
+        <text name="fo_rep_rsnMachines" text="Sayılan makineler"/>
+        <text name="fo_rep_rsnMonths" text="%s aylık maliyet"/>
+        <text name="fo_rep_rsnNoFood" text="yem yok"/>
+        <text name="fo_rep_rsnNoTrend" text="Henüz kayıtlı bitmiş ay yok"/>
+        <text name="fo_rep_rsnNoWater" text="su yok"/>
+        <text name="fo_rep_rsnOk" text="her şey yolunda"/>
+        <text name="fo_rep_rsnOut" text="stokta yok"/>
+        <text name="fo_rep_rsnProd" text="verimlilik %s"/>
+        <text name="fo_rep_rsnStorageOk" text="Yakında biten bir şey yok, hiçbir silo dolu değil"/>
+        <text name="fo_rep_rsnTrend" text="Aylık sonuç (son %d)"/>
+        <text name="fo_rep_rsnWater" text="%s günlük su"/>
+        <text name="fo_rep_sameMonths" text="%s, bu aya kadar"/>
+        <text name="fo_rep_scoreValue" text="%d / 100"/>
+        <text name="fo_rep_secToday" text="Bugün"/>
+        <text name="fo_rep_secYesterday" text="Dün"/>
+        <text name="fo_rep_sec_animals" text="Hayvanlar"/>
+        <text name="fo_rep_sec_contracts" text="Sözleşmeler"/>
+        <text name="fo_rep_sec_harvest" text="Hasat"/>
+        <text name="fo_rep_sec_machines" text="Makineler"/>
+        <text name="fo_rep_sec_money" text="Para"/>
+        <text name="fo_rep_sec_production" text="Üretim"/>
+        <text name="fo_rep_sendsAt" text="Gönderim saati"/>
+        <text name="fo_rep_showList" text="Listeye dön"/>
+        <text name="fo_rep_showParts" text="Bileşenleri göster"/>
+        <text name="fo_rep_showTrend" text="Eğilimi göster"/>
+        <text name="fo_rep_stockText" text="%s yakında bitiyor"/>
+        <text name="fo_rep_tipBuffer" text="3 aylık maliyet kadar nakit yedeği oluşturun (%s daha)"/>
+        <text name="fo_rep_tipDip" text="%s ayı için plan yapın: tahmini bakiye sıfırın altına iniyor"/>
+        <text name="fo_rep_tipEmpty" text="%s stoğunu yenileyin: tükendi"/>
+        <text name="fo_rep_tipField" text="%s (%s)"/>
+        <text name="fo_rep_tipFieldMore" text="%s (%s ve %d tane daha)"/>
+        <text name="fo_rep_tipFood" text="%s içindeki yemi doldurun"/>
+        <text name="fo_rep_tipFull" text="%s içinden ürün satın veya taşıyın"/>
+        <text name="fo_rep_tipNote" text="Puanlar, bu yapıldığında çiftlik sağlığı puanının ne kadar yükseleceğidir: bugünkü rakamlardan bir tahmin."/>
+        <text name="fo_rep_tipPoints" text="Puana katkısı"/>
+        <text name="fo_rep_tipProd" text="%s içindeki verimliliği artırın"/>
+        <text name="fo_rep_tipRefuel" text="%s yakıtını doldurun"/>
+        <text name="fo_rep_tipRepair" text="%s makinesini onarın"/>
+        <text name="fo_rep_tipStock" text="%s stoğunu yenileyin"/>
+        <text name="fo_rep_tipSub" text="%s için ipucu"/>
+        <text name="fo_rep_tipTrend" text="Maliyetleri azaltın veya daha çok satın: son aylar zararla geçti"/>
+        <text name="fo_rep_tipWater" text="%s içindeki suyu doldurun"/>
+        <text name="fo_rep_tipWhere" text="Nerede"/>
+        <text name="fo_rep_today" text="Bugün"/>
+        <text name="fo_rep_topicAnimals" text="Hayvanlar"/>
+        <text name="fo_rep_topicContract" text="Sözleşme"/>
+        <text name="fo_rep_topicFieldWork" text="Tarla işleri"/>
+        <text name="fo_rep_topicHarvest" text="Hasat"/>
+        <text name="fo_rep_topicJob" text="Tarla işi"/>
+        <text name="fo_rep_topicMachines" text="Makineler"/>
+        <text name="fo_rep_topicMoney" text="Para"/>
+        <text name="fo_rep_topicPrice" text="Fiyat alarmı"/>
+        <text name="fo_rep_topicProduction" text="Üretim"/>
+        <text name="fo_rep_topicReminder" text="Hatırlatıcı"/>
+        <text name="fo_rep_topicStock" text="Stok"/>
+        <text name="fo_rep_topicWeather" text="Hava durumu"/>
+        <text name="fo_rep_topicYesterday" text="Dün"/>
+        <text name="fo_rep_trendLegend" text="Her oyun günü için bir çubuk"/>
+        <text name="fo_rep_trendTitle" text="Günlük çiftlik sağlığı"/>
+        <text name="fo_rep_valueHa" text="ha başına hasat değeri"/>
+        <text name="fo_rep_viewButton" text="Görünüm: %s"/>
+        <text name="fo_rep_view_parts" text="bileşenler ve ipuçları"/>
+        <text name="fo_rep_view_trend" text="eğilim"/>
+        <text name="fo_rep_vsBase" text="Temel verime göre"/>
+        <text name="fo_rep_win_harvestAll" text="gün boyu hasat"/>
+        <text name="fo_rep_win_harvestNone" text="şu an hasat yok"/>
+        <text name="fo_rep_win_harvestUntil" text="hasat: %s saatine kadar"/>
+        <text name="fo_rep_win_sprayAll" text="gün boyu ilaçlama"/>
+        <text name="fo_rep_win_sprayNone" text="şu an ilaçlama yok"/>
+        <text name="fo_rep_win_sprayUntil" text="ilaçlama: %s saatine kadar"/>
+        <text name="fo_rep_workBaled" text="Balyalandı veya toplandı"/>
+        <text name="fo_rep_worstField" text="En kötü tarla (temel verime göre)"/>
+        <text name="fo_rep_worstMonth" text="En kötü ay"/>
+        <text name="fo_rep_wxDry" text="gün boyu kuru"/>
+        <text name="fo_rep_wxHarvest" text="Hasat"/>
+        <text name="fo_rep_wxNext" text="Önümüzdeki 24 saat"/>
+        <text name="fo_rep_wxNow" text="Şimdi"/>
+        <text name="fo_rep_wxRainFrom" text="%s itibarıyla yağmur"/>
+        <text name="fo_rep_wxSnowFrom" text="%s itibarıyla kar"/>
+        <text name="fo_rep_wxSpray" text="İlaçlama"/>
+        <text name="fo_rep_wxStormFrom" text="%s itibarıyla fırtına"/>
+        <text name="fo_rep_wxUnknown" text="hava durumu bilinmiyor"/>
+        <text name="fo_rep_wxWetNow" text="şu an ıslak"/>
+        <text name="fo_rep_wx_cloudy" text="Bulutlu"/>
+        <text name="fo_rep_wx_fog" text="Sis"/>
+        <text name="fo_rep_wx_rain" text="Yağmur"/>
+        <text name="fo_rep_wx_snow" text="Kar"/>
+        <text name="fo_rep_wx_storm" text="Fırtına"/>
+        <text name="fo_rep_wx_sun" text="Güneşli"/>
+        <text name="fo_rep_wx_unknown" text="Bilinmiyor"/>
+        <text name="fo_rep_yearBefore" text="Önceki yıl"/>
+        <text name="fo_rep_yearButton" text="Yıl: %d"/>
+        <text name="fo_rep_yieldPerHa" text="ha başına verim"/>
+        <text name="fo_rep_yieldTrend" text="Verim eğilimi (son / öncekiler)"/>
         <text name="fo_rot_afterCatch" text="Ara ekinden sonra: iyi toprak"/>
         <text name="fo_rot_afterGrass" text="Çimenden sonra: zengin bir başlangıç"/>
         <text name="fo_rot_afterLegume" text="Baklagilden sonra: toprak azot kazandı"/>
@@ -2929,6 +3505,14 @@
         <text name="fo_set_accent" text="Vurgu rengi"/>
         <text name="fo_set_accent_desc" text="Düğmelerin, çubukların ve rozetlerin vurgu rengi; Temadan seçeneği temanın kendi rengini korur."/>
         <text name="fo_set_active" text="Etkin"/>
+        <text name="fo_set_advCountWage" text="Yardımcı ücretlerini say"/>
+        <text name="fo_set_advCountWage_desc" text="Yardımcının iş saatleri için ücretini ekin maliyetlerine ekler. Tarla işlerinizi yardımcılar yapıyorsa açın."/>
+        <text name="fo_set_advFuelPerHour" text="İş saati başına yakıt"/>
+        <text name="fo_set_advFuelPerHour_desc" text="Ekin maliyetlerinde iş saati başına dizel litresi. Makinelerden: her iş, onu yapacak makineler hakkında FarmOps'un bildiğini (ölçülen veya tahmin edilen) kullanır, yoksa bir tahmin."/>
+        <text name="fo_set_advLoanSafety" text="Kredi güvenlik payı"/>
+        <text name="fo_set_advLoanSafety_desc" text="Kredi sekmesi bir geri ödeme önerdiğinde çiftliğin kaç aylık işletme maliyetinin bankada kalacağı."/>
+        <text name="fo_set_advPriceBasis" text="Fiyat temeli"/>
+        <text name="fo_set_advPriceBasis_desc" text="Ekin marjlarının hangi fiyatla başladığı: şu anki en iyi fiyat, bu bilgisayarın kaydettiği fiyatların ortalaması veya oyunun mevsimsel fiyatlarına göre önümüzdeki en iyi ay. Ekin marjları sekmesinde Extra 2 bunu geçici olarak değiştirir."/>
         <text name="fo_set_calRainAlert" text="Hasatta yağmur uyarısı"/>
         <text name="fo_set_calRainAlert_desc" text="Tarlalar hasada hazırken tahminde 6 saat içinde yağmur varsa bir uyarı."/>
         <text name="fo_set_calSprayWind" text="İlaçlama için en fazla rüzgâr"/>
@@ -3197,6 +3781,8 @@
         <text name="fo_set_notify" text="Açılır bildirimler"/>
         <text name="fo_set_notifyAnimals" text="Hayvanlar"/>
         <text name="fo_set_notifyAnimals_desc" text="Hayvanlarınız ve ahırlarıyla ilgili bildirimler."/>
+        <text name="fo_set_notifyBriefing" text="Sabah özeti"/>
+        <text name="fo_set_notifyBriefing_desc" text="Her oyun sabahı bir bildirim dünü ve bugünü özetler: para, tarla işleri ve hava durumu. Raporlar &gt; Sabah özeti, özeti her durumda saklar."/>
         <text name="fo_set_notifyContracts" text="Sözleşmeler"/>
         <text name="fo_set_notifyContracts_desc" text="Sözleşmelerinizle ilgili bildirimler."/>
         <text name="fo_set_notifyEconomy" text="Bütçe uyarıları"/>
@@ -3210,6 +3796,8 @@
         <text name="fo_set_notifyMarket" text="Piyasa"/>
         <text name="fo_set_notifyMarket_desc" text="Satış noktalarındaki fiyatlar ve taleplerle ilgili bildirimler."/>
         <text name="fo_set_notifyMasterOff" text="Açılır bildirimler kapalı, bu yüzden bu anahtarın şu an bir etkisi yok."/>
+        <text name="fo_set_notifyPriceAlerts" text="Fiyat alarmları"/>
+        <text name="fo_set_notifyPriceAlerts_desc" text="Çiftliğinizin bir fiyat alarmı hedefine ulaştığında bildirim, her alarm için günde en fazla bir kez."/>
         <text name="fo_set_notifyProduction" text="Üretim"/>
         <text name="fo_set_notifyProduction_desc" text="Üretim noktalarınızla ilgili bildirimler."/>
         <text name="fo_set_notifyReminders" text="Hatırlatıcılar"/>
@@ -3231,6 +3819,8 @@
         <text name="fo_set_refresh_desc" text="Açık bir sekmenin oyunu ne sıklıkla yeniden okuduğu; daha uzun bir süre yavaş bilgisayarları daha az yorar."/>
         <text name="fo_set_rememberTab" text="Son sekmeyi hatırla"/>
         <text name="fo_set_rememberTab_desc" text="Pencereyi bıraktığınız yerde açar; kapalıyken her zaman Ana sayfa ile başlar."/>
+        <text name="fo_set_repBriefingHour" text="Özet saati"/>
+        <text name="fo_set_repBriefingHour_desc" text="Sabah özetinin gönderildiği oyun saati. Daha sonra katılırsanız, katıldığınızda gelir."/>
         <text name="fo_set_reset" text="Varsayılana dön"/>
         <text name="fo_set_selected" text="seçili"/>
         <text name="fo_set_serviceAnywhere" text="Her yerden onarım"/>
@@ -3514,6 +4104,11 @@
         <text name="fo_store_viewTable" text="Tablo olarak göster"/>
         <text name="fo_store_where" text="Nerede"/>
         <text name="fo_store_wrapped" text="Sarılı"/>
+        <text name="fo_tab_advisor_alerts" text="Fiyat alarmları"/>
+        <text name="fo_tab_advisor_land" text="Arazi fırsatları"/>
+        <text name="fo_tab_advisor_loan" text="Kredi"/>
+        <text name="fo_tab_advisor_margins" text="Ekin marjları"/>
+        <text name="fo_tab_advisor_overview" text="Genel bakış"/>
         <text name="fo_tab_animals_barns" text="Binalar"/>
         <text name="fo_tab_animals_breeding" text="Üreme"/>
         <text name="fo_tab_animals_feed" text="Yem"/>
@@ -3597,6 +4192,11 @@
         <text name="fo_tab_production_profit" text="Kâr"/>
         <text name="fo_tab_production_recipes" text="Tarifler"/>
         <text name="fo_tab_production_stock" text="Stok"/>
+        <text name="fo_tab_reports_briefing" text="Sabah özeti"/>
+        <text name="fo_tab_reports_fieldmap" text="Tarla haritası"/>
+        <text name="fo_tab_reports_health" text="Çiftlik sağlığı"/>
+        <text name="fo_tab_reports_ranking" text="Tarla sıralaması"/>
+        <text name="fo_tab_reports_review" text="Yıl özeti"/>
         <text name="fo_tab_settings_data" text="Veri"/>
         <text name="fo_tab_settings_game" text="Oyun"/>
         <text name="fo_tab_settings_hud" text="HUD"/>
