@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="Tila"/>
         <text name="fo_pln_forMargin" text="Paras kate"/>
         <text name="fo_pln_forNeed" text="Omaan käyttöön: %s"/>
+        <text name="fo_pln_forShare" text="Jaettu (enimmäisosuus)"/>
         <text name="fo_pln_forValue" text="Paras arvo"/>
         <text name="fo_pln_forecastNote" text="Arvo = perussato x peltokerroin (lannoitus, kalkki, rikkakasvit ...) x paras hinta nyt, miinus siemenet suunnitelluille kasveille. Hinnat muuttuvat vuoden mittaan."/>
         <text name="fo_pln_from_now" text="Kasvaa"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="Suunn. pellot"/>
         <text name="fo_pln_kpiPoor" text="Mietittävää"/>
         <text name="fo_pln_kpiPoorSub" text="sama kasvi uudelleen tai huono jatko"/>
+        <text name="fo_pln_kpiReserveSub" text="suunniteltu ensin, lisäksi %d %% varaa"/>
         <text name="fo_pln_kpiRules" text="Neuvo"/>
         <text name="fo_pln_kpiRulesSub" text="ei pelin sääntö: sinun valintasi"/>
         <text name="fo_pln_kpiRulesValue" text="Nyrkkisäännöt"/>
+        <text name="fo_pln_kpiShareOff" text="ei rajaa: Viljelysuunn. &gt; Asetukset"/>
+        <text name="fo_pln_kpiShareSetSub" text="tilan maasta kasvia ja vuotta kohti"/>
+        <text name="fo_pln_kpiShareSub" text="ehdotusta siirretty toiselle kasville: %d"/>
         <text name="fo_pln_kpiShort" text="Ei katettu"/>
         <text name="fo_pln_kpiShortSub" text="varasto + suunn. sato &lt; vuoden tarve"/>
         <text name="fo_pln_kpiSkipped" text="Pois jätetyt"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="Suunnittele seuraava kasvi nähdäksesi neuvon."/>
         <text name="fo_pln_poor" text="Huono"/>
         <text name="fo_pln_prevCrop" text="&lt; Kasvi"/>
+        <text name="fo_pln_reserveNote" text="Suunniteltu %d %% varmuusvaralla vuosikulutuksen päälle (Viljelysuunn. &gt; Asetukset)."/>
         <text name="fo_pln_rotationNote" text="Viljelykiertoneuvo on nyrkkisääntö (välikasveja viljojen väliin, palkokasvit ennen typpeä vaativia kasveja, ei juurikasvia juurikasvin jälkeen)."/>
-        <text name="fo_pln_settingsNote" text="Vuodet, tiukkuus ja kerääjäkasvit ovat omia asetuksiasi (tämä PC). Ehdotettavat kasvit ovat tilan valinta: kaikki tilan pelaajat näkevät samat."/>
+        <text name="fo_pln_settingsNote" text="Kasvien yläpuolella olevat asetukset ovat omiasi (tämä PC). Ehdotettavat kasvit ovat tilan valinta: kaikki tilan pelaajat näkevät samat."/>
         <text name="fo_pln_settingsSub" text="Viljelysuunnitelman asetus (tämä PC)"/>
+        <text name="fo_pln_shareNote" text="%s tuottaisi tässä enemmän, mutta tämän lohkon kanssa se veisi tänä vuonna %d %% tilan maasta, enemmän kuin yhden kasvin enimmäisosuus %d %% (Viljelysuunn. &gt; Asetukset)."/>
         <text name="fo_pln_short" text="Vajaa"/>
         <text name="fo_pln_skipNote" text="Kasvia, jonka tila jättää pois (ei koneita sille, ei ostajaa lähellä), ei koskaan ehdoteta. Voit silti suunnitella sen käsin."/>
         <text name="fo_pln_source_last" text="viime sato"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="Kun pelto on vapaana vähintään kaksi kuukautta sadonkorjuun ja seuraavan kylvön välillä, FarmOps ehdottaa kerääjäkasvia (esim. öljyretikka) ja laskee sen viljelykiertoon."/>
         <text name="fo_set_planForNeeds" text="Suunnittele oma tarve"/>
         <text name="fo_set_planForNeeds_desc" text="Ehdotukset viljelevät ensin sitä, mitä tilan eläimet ja tuotannot käyttävät vuodessa (Viljelysuunnitelma &gt; Tarve), vähennettynä varastolla ja jo suunnitellulla, sitten kannattavimpia kasveja muilla pelloilla."/>
+        <text name="fo_set_planMaxShare" text="Yhden kasvin enimmäisosuus"/>
+        <text name="fo_set_planMaxShare_desc" text="Jakaa ehdotukset: katteensa vuoksi valittu kasvi saa vuodessa viedä enintään tämän osuuden tilan maasta; lohko, jolla se ylittäisi sen, saa seuraavaksi parhaan kasvinsa. Jo suunnitellut tai kasvavat kasvit ja oman tarpeen kasvit lasketaan mukaan, mutta niitä ei koskaan siirretä. Pois: jokainen lohko saa parhaan kasvinsa."/>
+        <text name="fo_set_planReserve" text="Oman tarpeen varmuusvara"/>
+        <text name="fo_set_planReserve_desc" text="Tilan oman tarpeen ehdotukset viljelevät näin paljon enemmän kuin eläimet ja tuotannot käyttävät vuodessa, puskuriksi heikkoa satoa tai suurempaa karjaa varten."/>
         <text name="fo_set_planRotation" text="Kierron tiukkuus"/>
         <text name="fo_set_planRotation_desc" text="Väljä: sama kasvi uudelleen on vain kohtalainen ja ehdotukset seuraavat lähinnä hintaa. Tiukka: jokainen epäilyttävä jatko on huono, eikä sitä koskaan ehdoteta."/>
         <text name="fo_set_planYears" text="Suunniteltavat vuodet"/>

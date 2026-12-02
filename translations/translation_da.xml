@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="Gård"/>
         <text name="fo_pln_forMargin" text="Bedste margin"/>
         <text name="fo_pln_forNeed" text="Eget forbrug: %s"/>
+        <text name="fo_pln_forShare" text="Spredt (maks. andel)"/>
         <text name="fo_pln_forValue" text="Bedste værdi"/>
         <text name="fo_pln_forecastNote" text="Værdi = basisudbytte x markfaktor (gødning, kalk, ukrudt ...) x bedste pris nu, minus såsæd for planlagte afgrøder. Priserne ændrer sig gennem året."/>
         <text name="fo_pln_from_now" text="Vokser"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="Planlagte marker"/>
         <text name="fo_pln_kpiPoor" text="Overvej igen"/>
         <text name="fo_pln_kpiPoorSub" text="samme afgrøde igen eller en dårlig efterfølger"/>
+        <text name="fo_pln_kpiReserveSub" text="planlagt først, plus %d %% reserve"/>
         <text name="fo_pln_kpiRules" text="Råd"/>
         <text name="fo_pln_kpiRulesSub" text="ikke en spilregel: dit valg"/>
         <text name="fo_pln_kpiRulesValue" text="Tommelfingerregler"/>
+        <text name="fo_pln_kpiShareOff" text="ingen grænse: Afgrødeplan &gt; Indstillinger"/>
+        <text name="fo_pln_kpiShareSetSub" text="af gårdens jord pr. afgrøde og år"/>
+        <text name="fo_pln_kpiShareSub" text="%d forslag flyttet til en anden afgrøde"/>
         <text name="fo_pln_kpiShort" text="Ikke dækket"/>
         <text name="fo_pln_kpiShortSub" text="lager + planlagt høst &lt; et års behov"/>
         <text name="fo_pln_kpiSkipped" text="Udeladt"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="Planlæg den næste afgrøde for at se rådet."/>
         <text name="fo_pln_poor" text="Dårlig"/>
         <text name="fo_pln_prevCrop" text="&lt; Afgrøde"/>
+        <text name="fo_pln_reserveNote" text="Planlagt med %d %% reserve oven i årsforbruget (Afgrødeplan &gt; Indstillinger)."/>
         <text name="fo_pln_rotationNote" text="Sædskifteråd er en tommelfingerregel (skifteafgrøder mellem korn, bælgplanter før kvælstofkrævende afgrøder, ingen rodfrugt efter rodfrugt)."/>
-        <text name="fo_pln_settingsNote" text="År, strenghed og efterafgrøder er dine egne indstillinger (denne pc). Hvilke afgrøder der foreslås, er gårdens valg: alle gårdens spillere ser det samme."/>
+        <text name="fo_pln_settingsNote" text="Indstillingerne over afgrøderne er dine egne (denne pc). Hvilke afgrøder der foreslås, er gårdens valg: alle gårdens spillere ser det samme."/>
         <text name="fo_pln_settingsSub" text="Afgrødeplanindstilling (denne pc)"/>
+        <text name="fo_pln_shareNote" text="%s ville give mere her, men med denne mark ville den dække %d %% af gårdens jord i år, mere end den maks. andel pr. afgrøde på %d %% (Afgrødeplan &gt; Indstillinger)."/>
         <text name="fo_pln_short" text="Mangler"/>
         <text name="fo_pln_skipNote" text="En afgrøde, som gården udelader (ingen maskiner til den, ingen køber i nærheden), bliver aldrig foreslået. Du kan stadig planlægge den manuelt."/>
         <text name="fo_pln_source_last" text="seneste høst"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="Hvor marken ligger fri i to måneder eller mere mellem høst og næste såning, foreslår FarmOps en efterafgrøde (f.eks. olieræddike) og regner den med i sædskiftet."/>
         <text name="fo_set_planForNeeds" text="Planlæg gårdens eget behov"/>
         <text name="fo_set_planForNeeds_desc" text="Forslag dyrker først det, gårdens dyr og produktioner bruger om året (Afgrødeplan &gt; Behov), minus lager og det allerede planlagte, derefter de mest rentable afgrøder på de andre marker."/>
+        <text name="fo_set_planMaxShare" text="Maks. andel pr. afgrøde"/>
+        <text name="fo_set_planMaxShare_desc" text="Spreder forslagene: en afgrøde valgt for sin margin må højst dække denne andel af gårdens jord på et år; en mark, hvor den ville komme over, får sin næstbedste afgrøde. Afgrøder, der allerede er planlagt eller vokser, og afgrøder til eget behov tæller med, men flyttes aldrig. Fra: hver mark får sin bedste afgrøde."/>
+        <text name="fo_set_planReserve" text="Reserve til eget behov"/>
+        <text name="fo_set_planReserve_desc" text="Forslag til gårdens eget behov dyrker så meget mere, end dyrene og produktionerne bruger på et år, som buffer for en svag høst eller en større besætning."/>
         <text name="fo_set_planRotation" text="Sædskiftets strenghed"/>
         <text name="fo_set_planRotation_desc" text="Lempelig: samme afgrøde igen er kun middel, og forslagene følger mest prisen. Streng: enhver tvivlsom efterfølger er dårlig og bliver aldrig foreslået."/>
         <text name="fo_set_planYears" text="År at planlægge"/>

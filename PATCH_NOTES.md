@@ -4,6 +4,20 @@
 
 # Patch notes
 
+## 1.3.3.0
+
+- **Crop share limit** (Crop plan > Settings, default 35 %, choices off / 20 to 60 %): a crop picked for its margin
+  may cover at most this share of the farm's land in a year. Where it would go over, the field gets its next best
+  crop instead, so the suggestions no longer put the same high-margin crop on half the farm. Bigger fields choose
+  first. Crops already planned or growing and crops grown for the farm's own needs count towards the share, but are
+  never moved. A crop's first field may go over it on its own (one big field), and when no crop fits the limit the
+  best one stays. In Suggestions such a field reads "Spread (share limit)", its card says which crop would have
+  earned more, and a tile counts them.
+- **Needs reserve** (Crop plan > Settings, default 10 %, 0 to 30 %): the farm's own needs are planned at their yearly
+  use plus this reserve, as a buffer for a weak harvest or a bigger herd.
+- Suggested by a player comparing FarmOps's plan with another farm manager mod. Both settings are your own (this PC);
+  set the share limit to Off for the old behaviour.
+
 ## 1.3.2.0
 
 - **Crop plan > Suggestions plans ahead**: it now proposes a crop for every open year of every field, up to the years

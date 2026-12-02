@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="Fazenda"/>
         <text name="fo_pln_forMargin" text="Melhor margem"/>
         <text name="fo_pln_forNeed" text="Uso próprio: %s"/>
+        <text name="fo_pln_forShare" text="Distribuído (cota máx.)"/>
         <text name="fo_pln_forValue" text="Melhor valor"/>
         <text name="fo_pln_forecastNote" text="Valor = rendimento base x fator do campo (fertilizante, calcário, ervas daninhas ...) x melhor preço agora, menos as sementes das culturas planejadas. Os preços mudam ao longo do ano."/>
         <text name="fo_pln_from_now" text="Crescendo"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="Campos planejados"/>
         <text name="fo_pln_kpiPoor" text="Para repensar"/>
         <text name="fo_pln_kpiPoorSub" text="mesma cultura de novo ou uma sucessão ruim"/>
+        <text name="fo_pln_kpiReserveSub" text="planejado primeiro, mais %d %% de reserva"/>
         <text name="fo_pln_kpiRules" text="Sugestão"/>
         <text name="fo_pln_kpiRulesSub" text="não é regra do jogo: você escolhe"/>
         <text name="fo_pln_kpiRulesValue" text="Regras práticas"/>
+        <text name="fo_pln_kpiShareOff" text="sem limite: Plano de cultivo &gt; Configurações"/>
+        <text name="fo_pln_kpiShareSetSub" text="das terras da fazenda por cultura e ano"/>
+        <text name="fo_pln_kpiShareSub" text="%d sugestões trocadas por outra cultura"/>
         <text name="fo_pln_kpiShort" text="Não cobertos"/>
         <text name="fo_pln_kpiShortSub" text="estoque + colheita planejada &lt; necessidade de um ano"/>
         <text name="fo_pln_kpiSkipped" text="Deixadas de fora"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="Planeje a próxima cultura para ver a sugestão."/>
         <text name="fo_pln_poor" text="Ruim"/>
         <text name="fo_pln_prevCrop" text="&lt; Cultura"/>
+        <text name="fo_pln_reserveNote" text="Planejado com %d %% de reserva acima do consumo anual (Plano de cultivo &gt; Configurações)."/>
         <text name="fo_pln_rotationNote" text="A sugestão de rotação é uma regra prática (culturas de rotação entre cereais, leguminosas antes de culturas que exigem muito nitrogênio, nada de raiz após raiz)."/>
-        <text name="fo_pln_settingsNote" text="Anos, rigor e culturas de cobertura são configurações suas (este PC). Quais culturas são sugeridas é escolha da fazenda: todos os jogadores da fazenda veem o mesmo."/>
+        <text name="fo_pln_settingsNote" text="As configurações acima das culturas são suas (este PC). Quais culturas são sugeridas é escolha da fazenda: todos os jogadores da fazenda veem o mesmo."/>
         <text name="fo_pln_settingsSub" text="Configuração do plano de cultivo (este PC)"/>
+        <text name="fo_pln_shareNote" text="%s renderia mais aqui, mas com este campo ocuparia %d %% das terras da fazenda este ano, mais que a cota máx. por cultura de %d %% (Plano de cultivo &gt; Configurações)."/>
         <text name="fo_pln_short" text="Em falta"/>
         <text name="fo_pln_skipNote" text="Uma cultura que a fazenda deixa de fora (sem máquinas para ela, sem comprador perto) nunca é sugerida. Você ainda pode planejá-la à mão."/>
         <text name="fo_pln_source_last" text="última colheita"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="Onde o campo fica livre por dois meses ou mais entre a colheita e a próxima semeadura, o FarmOps sugere uma cultura de cobertura (por ex. nabo forrageiro) e a conta na rotação."/>
         <text name="fo_set_planForNeeds" text="Planejar o consumo próprio"/>
         <text name="fo_set_planForNeeds_desc" text="As sugestões cultivam primeiro o que os animais e as produções da fazenda usam por ano (Plano de cultivo &gt; Demanda), descontando o estoque e o que já está planejado; depois, as culturas mais lucrativas nos demais campos."/>
+        <text name="fo_set_planMaxShare" text="Cota máx. por cultura"/>
+        <text name="fo_set_planMaxShare_desc" text="Distribui as sugestões: uma cultura escolhida pela margem pode ocupar no máximo essa parte das terras da fazenda em um ano; um campo onde ela passaria disso recebe a próxima melhor cultura. Culturas já planejadas ou plantadas e as do consumo próprio contam, mas nunca são trocadas. Desligado: cada campo recebe sua melhor cultura."/>
+        <text name="fo_set_planReserve" text="Reserva no consumo próprio"/>
+        <text name="fo_set_planReserve_desc" text="As sugestões para o consumo próprio da fazenda cultivam essa parte a mais do que os animais e as produções gastam em um ano, como margem para uma colheita fraca ou um rebanho maior."/>
         <text name="fo_set_planRotation" text="Rigor da rotação"/>
         <text name="fo_set_planRotation_desc" text="Flexível: a mesma cultura de novo é só razoável e as sugestões seguem mais o preço. Rigoroso: qualquer sucessão duvidosa é ruim e nunca é sugerida."/>
         <text name="fo_set_planYears" text="Anos a planejar"/>

@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="Quinta"/>
         <text name="fo_pln_forMargin" text="Melhor margem"/>
         <text name="fo_pln_forNeed" text="Uso próprio: %s"/>
+        <text name="fo_pln_forShare" text="Distribuído (quota máx.)"/>
         <text name="fo_pln_forValue" text="Melhor valor"/>
         <text name="fo_pln_forecastNote" text="Valor = rendimento base x fator do campo (fertilizante, cal, ervas daninhas ...) x melhor preço atual, menos a semente nas culturas planeadas. Os preços mudam ao longo do ano."/>
         <text name="fo_pln_from_now" text="A crescer"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="Campos planeados"/>
         <text name="fo_pln_kpiPoor" text="A repensar"/>
         <text name="fo_pln_kpiPoorSub" text="a mesma cultura outra vez ou uma má sucessão"/>
+        <text name="fo_pln_kpiReserveSub" text="planeado primeiro, mais %d %% de reserva"/>
         <text name="fo_pln_kpiRules" text="Conselho"/>
         <text name="fo_pln_kpiRulesSub" text="não é regra do jogo: a escolha é sua"/>
         <text name="fo_pln_kpiRulesValue" text="Regras práticas"/>
+        <text name="fo_pln_kpiShareOff" text="sem limite: Plano de culturas &gt; Definições"/>
+        <text name="fo_pln_kpiShareSetSub" text="das terras da quinta por cultura e ano"/>
+        <text name="fo_pln_kpiShareSub" text="%d sugestões passadas para outra cultura"/>
         <text name="fo_pln_kpiShort" text="Não cobertos"/>
         <text name="fo_pln_kpiShortSub" text="stock + colheita planeada &lt; necessidade de um ano"/>
         <text name="fo_pln_kpiSkipped" text="Excluídas"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="Planeie a próxima cultura para ver o conselho."/>
         <text name="fo_pln_poor" text="Fraco"/>
         <text name="fo_pln_prevCrop" text="&lt; Cultura"/>
+        <text name="fo_pln_reserveNote" text="Planeado com %d %% de reserva acima do consumo anual (Plano de culturas &gt; Definições)."/>
         <text name="fo_pln_rotationNote" text="O conselho de rotação é uma regra prática (culturas de rotação entre cereais, leguminosas antes de culturas exigentes em azoto, nada de cultura de raiz após cultura de raiz)."/>
-        <text name="fo_pln_settingsNote" text="Os anos, o rigor e as culturas de cobertura são definições suas (este PC). As culturas sugeridas são escolha da quinta: todos os jogadores da quinta veem o mesmo."/>
+        <text name="fo_pln_settingsNote" text="As definições acima das culturas são suas (este PC). As culturas sugeridas são escolha da quinta: todos os jogadores da quinta veem o mesmo."/>
         <text name="fo_pln_settingsSub" text="Definição do plano de culturas (este PC)"/>
+        <text name="fo_pln_shareNote" text="%s renderia mais aqui, mas com este campo ocuparia %d %% das terras da quinta este ano, mais do que a quota máx. por cultura de %d %% (Plano de culturas &gt; Definições)."/>
         <text name="fo_pln_short" text="Em falta"/>
         <text name="fo_pln_skipNote" text="Uma cultura que a quinta exclui (sem máquinas para ela, sem comprador perto) nunca é sugerida. Pode na mesma planeá-la à mão."/>
         <text name="fo_pln_source_last" text="última colheita"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="Quando o campo fica livre dois meses ou mais entre a colheita e a próxima sementeira, o FarmOps sugere uma cultura de cobertura (p. ex. rabanete oleaginoso) e conta-a na rotação."/>
         <text name="fo_set_planForNeeds" text="Planear o consumo próprio"/>
         <text name="fo_set_planForNeeds_desc" text="As sugestões cultivam primeiro o que os animais e as produções da quinta usam por ano (Plano de culturas &gt; Necessidades), descontando o stock e o que já está planeado; depois, as culturas mais rentáveis nos restantes campos."/>
+        <text name="fo_set_planMaxShare" text="Quota máx. por cultura"/>
+        <text name="fo_set_planMaxShare_desc" text="Distribui as sugestões: uma cultura escolhida pela sua margem pode ocupar no máximo esta parte das terras da quinta num ano; um campo onde a ultrapassaria recebe a cultura seguinte melhor. As culturas já planeadas ou semeadas e as do consumo próprio contam, mas nunca são mudadas. Desligado: cada campo recebe a sua melhor cultura."/>
+        <text name="fo_set_planReserve" text="Reserva no consumo próprio"/>
+        <text name="fo_set_planReserve_desc" text="As sugestões para o consumo próprio da quinta cultivam esta parte a mais do que os animais e as produções gastam num ano, como margem para uma colheita fraca ou um rebanho maior."/>
         <text name="fo_set_planRotation" text="Rigor da rotação"/>
         <text name="fo_set_planRotation_desc" text="Flexível: a mesma cultura outra vez é apenas razoável e as sugestões seguem sobretudo o preço. Rigoroso: qualquer sucessão duvidosa é fraca e nunca é sugerida."/>
         <text name="fo_set_planYears" text="Anos a planear"/>

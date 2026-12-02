@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="Hof"/>
         <text name="fo_pln_forMargin" text="Beste Marge"/>
         <text name="fo_pln_forNeed" text="Eigenbedarf: %s"/>
+        <text name="fo_pln_forShare" text="Verteilt (Höchstanteil)"/>
         <text name="fo_pln_forValue" text="Bester Wert"/>
         <text name="fo_pln_forecastNote" text="Wert = Basisertrag x Feldfaktor (Dünger, Kalk, Unkraut ...) x bester Preis jetzt, abzüglich Saatgut für geplante Früchte. Preise ändern sich übers Jahr."/>
         <text name="fo_pln_from_now" text="Wächst"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="Geplante Felder"/>
         <text name="fo_pln_kpiPoor" text="Überdenken"/>
         <text name="fo_pln_kpiPoorSub" text="gleiche Frucht oder schlechte Nachfrucht"/>
+        <text name="fo_pln_kpiReserveSub" text="zuerst eingeplant, plus %d %% Reserve"/>
         <text name="fo_pln_kpiRules" text="Tipps"/>
         <text name="fo_pln_kpiRulesSub" text="keine Spielregel: deine Wahl"/>
         <text name="fo_pln_kpiRulesValue" text="Faustregeln"/>
+        <text name="fo_pln_kpiShareOff" text="keine Grenze: Anbauplan &gt; Einstellungen"/>
+        <text name="fo_pln_kpiShareSetSub" text="der Hofflächen je Frucht und Jahr"/>
+        <text name="fo_pln_kpiShareSub" text="%d Vorschläge auf eine andere Frucht verteilt"/>
         <text name="fo_pln_kpiShort" text="Nicht gedeckt"/>
         <text name="fo_pln_kpiShortSub" text="Lager + geplante Ernte &lt; Jahresbedarf"/>
         <text name="fo_pln_kpiSkipped" text="Ausgelassen"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="Plane die nächste Frucht, um den Tipp zu sehen."/>
         <text name="fo_pln_poor" text="Schlecht"/>
         <text name="fo_pln_prevCrop" text="&lt; Frucht"/>
+        <text name="fo_pln_reserveNote" text="Geplant mit %d %% Reserve über dem Jahresverbrauch (Anbauplan &gt; Einstellungen)."/>
         <text name="fo_pln_rotationNote" text="Die Fruchtfolge-Tipps sind Faustregeln (Blattfrucht zwischen Getreide, Leguminosen vor stickstoffhungrigen Früchten, keine Hackfrucht nach Hackfrucht)."/>
-        <text name="fo_pln_settingsNote" text="Jahre, Strenge und Zwischenfrüchte sind deine eigenen Einstellungen (dieser PC). Welche Früchte vorgeschlagen werden, wählt der Hof: alle Spieler des Hofs sehen dasselbe."/>
+        <text name="fo_pln_settingsNote" text="Die Einstellungen über den Früchten sind deine eigenen (dieser PC). Welche Früchte vorgeschlagen werden, wählt der Hof: alle Spieler des Hofs sehen dasselbe."/>
         <text name="fo_pln_settingsSub" text="Einstellung des Anbauplans (dieser PC)"/>
+        <text name="fo_pln_shareNote" text="%s brächte hier mehr, aber mit diesem Feld läge sie dieses Jahr auf %d %% der Hofflächen, mehr als der Höchstanteil je Frucht von %d %% (Anbauplan &gt; Einstellungen)."/>
         <text name="fo_pln_short" text="Zu wenig"/>
         <text name="fo_pln_skipNote" text="Eine ausgelassene Frucht (keine Maschinen dafür, kein Käufer in der Nähe) wird nie vorgeschlagen. Von Hand planen geht weiter."/>
         <text name="fo_pln_source_last" text="letzte Ernte"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="Wo das Feld zwischen Ernte und nächster Saat zwei Monate oder länger frei liegt, schlägt FarmOps eine Zwischenfrucht vor (z. B. Ölrettich) und rechnet sie in die Fruchtfolge."/>
         <text name="fo_set_planForNeeds" text="Eigenbedarf einplanen"/>
         <text name="fo_set_planForNeeds_desc" text="Vorschläge bauen zuerst an, was Tiere und Produktionen des Hofs im Jahr verbrauchen (Anbauplan &gt; Bedarf), abzüglich Lager und schon Geplantem, danach die einträglichsten Früchte auf den übrigen Feldern."/>
+        <text name="fo_set_planMaxShare" text="Höchstanteil je Frucht"/>
+        <text name="fo_set_planMaxShare_desc" text="Verteilt die Vorschläge: eine Frucht, die wegen ihrer Marge gewählt wird, darf im Jahr höchstens diesen Anteil der Hofflächen belegen; ein Feld, auf dem sie darüber käme, bekommt stattdessen seine nächstbeste Frucht. Schon geplante oder wachsende Früchte und Früchte für den Eigenbedarf zählen mit, werden aber nie verschoben. Aus: jedes Feld bekommt seine beste Frucht."/>
+        <text name="fo_set_planReserve" text="Reserve beim Eigenbedarf"/>
+        <text name="fo_set_planReserve_desc" text="Vorschläge für den Eigenbedarf bauen so viel mehr an, als Tiere und Produktionen im Jahr verbrauchen, als Puffer für eine schwache Ernte oder eine größere Herde."/>
         <text name="fo_set_planRotation" text="Strenge der Fruchtfolge"/>
         <text name="fo_set_planRotation_desc" text="Locker: die gleiche Frucht ist nur mäßig, Vorschläge folgen vor allem dem Preis. Streng: jede zweifelhafte Nachfrucht ist schlecht und wird nie vorgeschlagen."/>
         <text name="fo_set_planYears" text="Jahre planen"/>

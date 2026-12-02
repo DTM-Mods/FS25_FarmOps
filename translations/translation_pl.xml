@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="Gospodarstwo"/>
         <text name="fo_pln_forMargin" text="Najlepsza marża"/>
         <text name="fo_pln_forNeed" text="Na własne potrzeby: %s"/>
+        <text name="fo_pln_forShare" text="Rozłożone (maks. udział)"/>
         <text name="fo_pln_forValue" text="Najlepsza wartość"/>
         <text name="fo_pln_forecastNote" text="Wartość = plon bazowy x współczynnik pola (nawóz, wapno, chwasty ...) x najlepsza cena teraz, minus nasiona dla zaplanowanych upraw. Ceny zmieniają się w ciągu roku."/>
         <text name="fo_pln_from_now" text="Rośnie"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="Zaplanowane pola"/>
         <text name="fo_pln_kpiPoor" text="Do przemyślenia"/>
         <text name="fo_pln_kpiPoorSub" text="ta sama uprawa ponownie lub słaby następca"/>
+        <text name="fo_pln_kpiReserveSub" text="planowane najpierw, plus %d %% zapasu"/>
         <text name="fo_pln_kpiRules" text="Porada"/>
         <text name="fo_pln_kpiRulesSub" text="nie zasada gry: Twój wybór"/>
         <text name="fo_pln_kpiRulesValue" text="Praktyczne zasady"/>
+        <text name="fo_pln_kpiShareOff" text="bez limitu: Plan upraw &gt; Ustawienia"/>
+        <text name="fo_pln_kpiShareSetSub" text="gruntów gospodarstwa na uprawę i rok"/>
+        <text name="fo_pln_kpiShareSub" text="%d sugestii zmienionych na inną uprawę"/>
         <text name="fo_pln_kpiShort" text="Niepokryte"/>
         <text name="fo_pln_kpiShortSub" text="zapas + planowany zbiór &lt; roczna potrzeba"/>
         <text name="fo_pln_kpiSkipped" text="Pominięte"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="Zaplanuj następną uprawę, aby zobaczyć poradę."/>
         <text name="fo_pln_poor" text="Słaby"/>
         <text name="fo_pln_prevCrop" text="&lt; Uprawa"/>
+        <text name="fo_pln_reserveNote" text="Zaplanowano z zapasem %d %% ponad roczne zużycie (Plan upraw &gt; Ustawienia)."/>
         <text name="fo_pln_rotationNote" text="Porady płodozmianu to praktyczne zasady (rośliny przerywające między zbożami, strączkowe przed uprawami potrzebującymi azotu, żadnej okopowej po okopowej)."/>
-        <text name="fo_pln_settingsNote" text="Lata, surowość i międzyplony to Twoje własne ustawienia (ten komputer). To, które uprawy są sugerowane, wybiera gospodarstwo: każdy gracz gospodarstwa widzi to samo."/>
+        <text name="fo_pln_settingsNote" text="Ustawienia nad uprawami są Twoje własne (ten komputer). To, które uprawy są sugerowane, wybiera gospodarstwo: każdy gracz gospodarstwa widzi to samo."/>
         <text name="fo_pln_settingsSub" text="Ustawienie planu upraw (ten komputer)"/>
+        <text name="fo_pln_shareNote" text="%s dałaby tu więcej, ale z tym polem zajęłaby w tym roku %d %% gruntów gospodarstwa, więcej niż maks. udział jednej uprawy %d %% (Plan upraw &gt; Ustawienia)."/>
         <text name="fo_pln_short" text="Brakuje"/>
         <text name="fo_pln_skipNote" text="Uprawa pominięta przez gospodarstwo (brak maszyn do niej, brak kupca w pobliżu) nigdy nie jest sugerowana. Nadal możesz zaplanować ją ręcznie."/>
         <text name="fo_pln_source_last" text="ostatni zbiór"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="Tam, gdzie pole leży wolne przez dwa miesiące lub dłużej między zbiorem a następnym siewem, FarmOps sugeruje międzyplon (np. rzodkiew oleistą) i liczy go w płodozmianie."/>
         <text name="fo_set_planForNeeds" text="Planuj potrzeby własne"/>
         <text name="fo_set_planForNeeds_desc" text="Propozycje najpierw uprawiają to, co zwierzęta i produkcje gospodarstwa zużywają rocznie (Plan upraw &gt; Potrzeby), minus zapasy i to, co już zaplanowane, potem najbardziej opłacalne uprawy na pozostałych polach."/>
+        <text name="fo_set_planMaxShare" text="Maks. udział jednej uprawy"/>
+        <text name="fo_set_planMaxShare_desc" text="Rozkłada sugestie: uprawa wybrana ze względu na marżę może zająć w roku najwyżej taki udział gruntów gospodarstwa; pole, na którym by go przekroczyła, dostaje swoją następną najlepszą uprawę. Uprawy już zaplanowane lub rosnące i uprawy na potrzeby własne się liczą, ale nigdy nie są przesuwane. Wył.: każde pole dostaje swoją najlepszą uprawę."/>
+        <text name="fo_set_planReserve" text="Zapas na potrzeby własne"/>
+        <text name="fo_set_planReserve_desc" text="Sugestie na potrzeby własne gospodarstwa uprawiają o tyle więcej, niż zwierzęta i produkcje zużywają w roku, jako zapas na słabe zbiory lub większe stado."/>
         <text name="fo_set_planRotation" text="Surowość płodozmianu"/>
         <text name="fo_set_planRotation_desc" text="Łagodne: ta sama uprawa ponownie jest tylko średnia, a sugestie głównie idą za ceną. Surowe: każdy wątpliwy następca jest słaby i nigdy nie jest sugerowany."/>
         <text name="fo_set_planYears" text="Lata do zaplanowania"/>

@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="Gård"/>
         <text name="fo_pln_forMargin" text="Bästa marginal"/>
         <text name="fo_pln_forNeed" text="Eget bruk: %s"/>
+        <text name="fo_pln_forShare" text="Spridd (max. andel)"/>
         <text name="fo_pln_forValue" text="Bästa värde"/>
         <text name="fo_pln_forecastNote" text="Värde = basavkastning x fältfaktor (gödsling, kalk, ogräs ...) x bästa pris nu, minus utsäde för planerade grödor. Priserna ändras under året."/>
         <text name="fo_pln_from_now" text="Växer"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="Planerade fält"/>
         <text name="fo_pln_kpiPoor" text="Att tänka om"/>
         <text name="fo_pln_kpiPoorSub" text="samma gröda igen eller en dålig efterföljare"/>
+        <text name="fo_pln_kpiReserveSub" text="planeras först, plus %d %% reserv"/>
         <text name="fo_pln_kpiRules" text="Råd"/>
         <text name="fo_pln_kpiRulesSub" text="ingen spelregel: ditt val"/>
         <text name="fo_pln_kpiRulesValue" text="Tumregler"/>
+        <text name="fo_pln_kpiShareOff" text="ingen gräns: Odlingsplan &gt; Inställningar"/>
+        <text name="fo_pln_kpiShareSetSub" text="av gårdens mark per gröda och år"/>
+        <text name="fo_pln_kpiShareSub" text="%d förslag flyttade till en annan gröda"/>
         <text name="fo_pln_kpiShort" text="Ej täckt"/>
         <text name="fo_pln_kpiShortSub" text="lager + planerad skörd &lt; ett års behov"/>
         <text name="fo_pln_kpiSkipped" text="Utelämnade"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="Planera nästa gröda för att se rådet."/>
         <text name="fo_pln_poor" text="Dålig"/>
         <text name="fo_pln_prevCrop" text="&lt; Gröda"/>
+        <text name="fo_pln_reserveNote" text="Planerat med %d %% reserv utöver årsförbrukningen (Odlingsplan &gt; Inställningar)."/>
         <text name="fo_pln_rotationNote" text="Växtföljdsråden är tumregler (avbrottsgrödor mellan stråsäd, baljväxter före kvävekrävande grödor, ingen rotfrukt efter rotfrukt)."/>
-        <text name="fo_pln_settingsNote" text="År, stränghet och fånggrödor är dina egna inställningar (denna dator). Vilka grödor som föreslås är gårdens val: alla spelare på gården ser samma."/>
+        <text name="fo_pln_settingsNote" text="Inställningarna ovanför grödorna är dina egna (denna dator). Vilka grödor som föreslås är gårdens val: alla spelare på gården ser samma."/>
         <text name="fo_pln_settingsSub" text="Odlingsplansinställning (denna dator)"/>
+        <text name="fo_pln_shareNote" text="%s skulle ge mer här, men med det här fältet skulle den täcka %d %% av gårdens mark i år, mer än max. andelen per gröda på %d %% (Odlingsplan &gt; Inställningar)."/>
         <text name="fo_pln_short" text="Saknas"/>
         <text name="fo_pln_skipNote" text="En gröda som gården utelämnar (inga maskiner för den, ingen köpare i närheten) föreslås aldrig. Du kan ändå planera den för hand."/>
         <text name="fo_pln_source_last" text="senaste skörd"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="Där fältet ligger fritt i två månader eller mer mellan skörd och nästa sådd föreslår FarmOps en fånggröda (t.ex. oljerättika) och räknar med den i växtföljden."/>
         <text name="fo_set_planForNeeds" text="Planera gårdens eget behov"/>
         <text name="fo_set_planForNeeds_desc" text="Förslagen odlar först det som gårdens djur och produktioner använder per år (Odlingsplan &gt; Behov), minus lager och det som redan är planerat, sedan de mest lönsamma grödorna på de andra fälten."/>
+        <text name="fo_set_planMaxShare" text="Max. andel per gröda"/>
+        <text name="fo_set_planMaxShare_desc" text="Sprider förslagen: en gröda som väljs för sin marginal får täcka högst den här andelen av gårdens mark på ett år; ett fält där den skulle gå över får sin näst bästa gröda. Grödor som redan är planerade eller växer och grödor för eget behov räknas med men flyttas aldrig. Av: varje fält får sin bästa gröda."/>
+        <text name="fo_set_planReserve" text="Reserv för eget behov"/>
+        <text name="fo_set_planReserve_desc" text="Förslag för gårdens eget behov odlar så mycket mer än djuren och produktionerna använder på ett år, som buffert för en svag skörd eller en större besättning."/>
         <text name="fo_set_planRotation" text="Växtföljdens stränghet"/>
         <text name="fo_set_planRotation_desc" text="Avslappnad: samma gröda igen är bara godtagbar och förslagen följer mest priset. Strikt: varje tveksam efterföljare är dålig och föreslås aldrig."/>
         <text name="fo_set_planYears" text="År att planera"/>

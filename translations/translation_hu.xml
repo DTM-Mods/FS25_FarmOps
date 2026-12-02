@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="Farm"/>
         <text name="fo_pln_forMargin" text="Legjobb árrés"/>
         <text name="fo_pln_forNeed" text="Saját célra: %s"/>
+        <text name="fo_pln_forShare" text="Elosztva (max. arány)"/>
         <text name="fo_pln_forValue" text="Legjobb érték"/>
         <text name="fo_pln_forecastNote" text="Érték = alaphozam x szántóföld-tényező (műtrágya, mész, gyomok ...) x mostani legjobb ár, mínusz a tervezett termények vetőmagja. Az árak az év során változnak."/>
         <text name="fo_pln_from_now" text="Nő"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="Tervezett szántóföldek"/>
         <text name="fo_pln_kpiPoor" text="Átgondolandó"/>
         <text name="fo_pln_kpiPoorSub" text="ugyanaz a termény újra vagy gyenge utódnövény"/>
+        <text name="fo_pln_kpiReserveSub" text="elsőként tervezve, plusz %d %% tartalék"/>
         <text name="fo_pln_kpiRules" text="Tanács"/>
         <text name="fo_pln_kpiRulesSub" text="nem játékszabály: te döntesz"/>
         <text name="fo_pln_kpiRulesValue" text="Ökölszabályok"/>
+        <text name="fo_pln_kpiShareOff" text="nincs korlát: Vetésterv &gt; Beállítások"/>
+        <text name="fo_pln_kpiShareSetSub" text="a farm földjeiből terményenként és évente"/>
+        <text name="fo_pln_kpiShareSub" text="%d javaslat másik terményre téve"/>
         <text name="fo_pln_kpiShort" text="Nincs fedezve"/>
         <text name="fo_pln_kpiShortSub" text="készlet + tervezett termés &lt; egy évi igény"/>
         <text name="fo_pln_kpiSkipped" text="Kihagyva"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="Tervezd be a következő terményt, hogy lásd a tanácsot."/>
         <text name="fo_pln_poor" text="Gyenge"/>
         <text name="fo_pln_prevCrop" text="&lt; Termény"/>
+        <text name="fo_pln_reserveNote" text="%d %% tartalékkal tervezve az éves felhasználás felett (Vetésterv &gt; Beállítások)."/>
         <text name="fo_pln_rotationNote" text="A vetésforgó-tanács ökölszabály (váltónövény a gabonák között, pillangós a nitrogénigényes termények előtt, nincs gyökérgumós gyökérgumós után)."/>
-        <text name="fo_pln_settingsNote" text="Az évek, a szigorúság és a takarónövények a saját beállításaid (ez a PC). Hogy mely terményeket javasolja, azt a farm dönti el: a farm minden játékosa ugyanazt látja."/>
+        <text name="fo_pln_settingsNote" text="A termények feletti beállítások a sajátjaid (ez a PC). Hogy mely terményeket javasolja, azt a farm dönti el: a farm minden játékosa ugyanazt látja."/>
         <text name="fo_pln_settingsSub" text="Vetésterv-beállítás (ez a PC)"/>
+        <text name="fo_pln_shareNote" text="%s többet hozna itt, de ezzel a táblával idén a farm földjeinek %d %%-át foglalná el, többet, mint az egy termény max. aránya, %d %% (Vetésterv &gt; Beállítások)."/>
         <text name="fo_pln_short" text="Hiányos"/>
         <text name="fo_pln_skipNote" text="Egy terményt, amelyet a farm kihagy (nincs hozzá gép, nincs közeli vevő), sosem javasol. Kézzel azért betervezheted."/>
         <text name="fo_pln_source_last" text="utolsó betakarítás"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="Ahol a szántóföld két hónapig vagy tovább szabadon áll a betakarítás és a következő vetés között, a FarmOps takarónövényt javasol (pl. olajretket), és beszámítja a vetésforgóba."/>
         <text name="fo_set_planForNeeds" text="Saját szükséglet betervezése"/>
         <text name="fo_set_planForNeeds_desc" text="A javaslatok előbb azt termesztik, amit a gazdaság állatai és termelései évente felhasználnak (Vetésterv &gt; Igény), levonva a készletet és a már betervezettet, majd a legjövedelmezőbb növényeket a többi földön."/>
+        <text name="fo_set_planMaxShare" text="Egy termény max. aránya"/>
+        <text name="fo_set_planMaxShare_desc" text="Elosztja a javaslatokat: az árrése miatt választott termény egy évben legfeljebb ekkora részét foglalhatja el a farm földjeinek; az a tábla, ahol túllépné, a következő legjobb terményét kapja. A már betervezett vagy növő termények és a saját szükségletre szántak beszámítanak, de sosem kerülnek át. Ki: minden tábla a legjobb terményét kapja."/>
+        <text name="fo_set_planReserve" text="Saját szükséglet tartaléka"/>
+        <text name="fo_set_planReserve_desc" text="A farm saját szükségletére tett javaslatok ennyivel többet termesztenek, mint amennyit az állatok és a termelések egy év alatt felhasználnak, tartalékként egy gyenge termésre vagy nagyobb állományra."/>
         <text name="fo_set_planRotation" text="Vetésforgó szigorúsága"/>
         <text name="fo_set_planRotation_desc" text="Laza: ugyanaz a termény újra csak közepes, és a javaslatok főleg az árat követik. Szigorú: minden kétes utódnövény gyenge, és sosem javasolja."/>
         <text name="fo_set_planYears" text="Tervezett évek"/>

@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="Gård"/>
         <text name="fo_pln_forMargin" text="Beste margin"/>
         <text name="fo_pln_forNeed" text="Eget bruk: %s"/>
+        <text name="fo_pln_forShare" text="Spredt (maks. andel)"/>
         <text name="fo_pln_forValue" text="Beste verdi"/>
         <text name="fo_pln_forecastNote" text="Verdi = grunnavling x jordefaktor (gjødsel, kalk, ugress ...) x beste pris nå, minus såfrø for planlagte avlinger. Prisene endrer seg gjennom året."/>
         <text name="fo_pln_from_now" text="Vokser"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="Planlagte jorder"/>
         <text name="fo_pln_kpiPoor" text="Tenk nytt"/>
         <text name="fo_pln_kpiPoorSub" text="samme avling igjen eller en dårlig etterfølger"/>
+        <text name="fo_pln_kpiReserveSub" text="planlagt først, pluss %d %% reserve"/>
         <text name="fo_pln_kpiRules" text="Råd"/>
         <text name="fo_pln_kpiRulesSub" text="ikke en spillregel: ditt valg"/>
         <text name="fo_pln_kpiRulesValue" text="Tommelfingerregler"/>
+        <text name="fo_pln_kpiShareOff" text="ingen grense: Avlingsplan &gt; Innstillinger"/>
+        <text name="fo_pln_kpiShareSetSub" text="av gårdens jord per avling og år"/>
+        <text name="fo_pln_kpiShareSub" text="%d forslag flyttet til en annen avling"/>
         <text name="fo_pln_kpiShort" text="Ikke dekket"/>
         <text name="fo_pln_kpiShortSub" text="lager + planlagt avling &lt; ett års behov"/>
         <text name="fo_pln_kpiSkipped" text="Utelatt"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="Planlegg neste avling for å se rådet."/>
         <text name="fo_pln_poor" text="Dårlig"/>
         <text name="fo_pln_prevCrop" text="&lt; Avling"/>
+        <text name="fo_pln_reserveNote" text="Planlagt med %d %% reserve i tillegg til årsforbruket (Avlingsplan &gt; Innstillinger)."/>
         <text name="fo_pln_rotationNote" text="Vekstskifteråd er tommelfingerregler (avbrekksvekster mellom korn, belgvekster før nitrogenkrevende avlinger, ikke rotvekst etter rotvekst)."/>
-        <text name="fo_pln_settingsNote" text="År, strenghet og fangvekster er dine egne innstillinger (denne PC-en). Hvilke avlinger som foreslås er gårdens valg: alle spillere på gården ser det samme."/>
+        <text name="fo_pln_settingsNote" text="Innstillingene over avlingene er dine egne (denne PC-en). Hvilke avlinger som foreslås er gårdens valg: alle spillere på gården ser det samme."/>
         <text name="fo_pln_settingsSub" text="Avlingsplaninnstilling (denne PC-en)"/>
+        <text name="fo_pln_shareNote" text="%s ville gitt mer her, men med dette jordet ville den dekke %d %% av gårdens jord i år, mer enn maks. andel per avling på %d %% (Avlingsplan &gt; Innstillinger)."/>
         <text name="fo_pln_short" text="Knapt"/>
         <text name="fo_pln_skipNote" text="En avling gården utelater (ingen maskiner for den, ingen kjøper i nærheten) blir aldri foreslått. Du kan fortsatt planlegge den for hånd."/>
         <text name="fo_pln_source_last" text="siste høsting"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="Der jordet ligger brakk i to måneder eller mer mellom høsting og neste såing, foreslår FarmOps en fangvekst (f.eks. oljereddik) og regner den med i vekstskiftet."/>
         <text name="fo_set_planForNeeds" text="Planlegg gårdens eget behov"/>
         <text name="fo_set_planForNeeds_desc" text="Forslag dyrker først det gårdens dyr og produksjoner bruker i året (Avlingsplan &gt; Behov), minus lager og det som allerede er planlagt, deretter de mest lønnsomme vekstene på de andre jordene."/>
+        <text name="fo_set_planMaxShare" text="Maks. andel per avling"/>
+        <text name="fo_set_planMaxShare_desc" text="Sprer forslagene: en avling valgt for marginen sin kan dekke høyst denne andelen av gårdens jord i et år; et jorde der den ville gått over, får sin nest beste avling. Avlinger som allerede er planlagt eller vokser og avlinger for eget behov telles med, men flyttes aldri. Av: hvert jorde får sin beste avling."/>
+        <text name="fo_set_planReserve" text="Reserve for eget behov"/>
+        <text name="fo_set_planReserve_desc" text="Forslag for gårdens eget behov dyrker så mye mer enn dyrene og produksjonene bruker på et år, som buffer for en svak avling eller en større besetning."/>
         <text name="fo_set_planRotation" text="Strenghet for vekstskifte"/>
         <text name="fo_set_planRotation_desc" text="Avslappet: samme avling igjen er bare middels, og forslagene følger mest prisen. Streng: enhver tvilsom etterfølger er dårlig og blir aldri foreslått."/>
         <text name="fo_set_planYears" text="År å planlegge"/>

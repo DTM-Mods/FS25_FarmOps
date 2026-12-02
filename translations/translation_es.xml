@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="Granja"/>
         <text name="fo_pln_forMargin" text="Mejor margen"/>
         <text name="fo_pln_forNeed" text="Uso propio: %s"/>
+        <text name="fo_pln_forShare" text="Repartido (cuota máx.)"/>
         <text name="fo_pln_forValue" text="Mejor valor"/>
         <text name="fo_pln_forecastNote" text="Valor = rendimiento base x factor del campo (fertilizante, cal, malas hierbas ...) x mejor precio actual, menos la semilla de los cultivos planificados. Los precios cambian a lo largo del año."/>
         <text name="fo_pln_from_now" text="Creciendo"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="Campos planificados"/>
         <text name="fo_pln_kpiPoor" text="A repensar"/>
         <text name="fo_pln_kpiPoorSub" text="el mismo cultivo otra vez o un mal sucesor"/>
+        <text name="fo_pln_kpiReserveSub" text="primero en el plan, más un %d %% de reserva"/>
         <text name="fo_pln_kpiRules" text="Consejo"/>
         <text name="fo_pln_kpiRulesSub" text="no es una regla del juego: tú decides"/>
         <text name="fo_pln_kpiRulesValue" text="Reglas prácticas"/>
+        <text name="fo_pln_kpiShareOff" text="sin límite: Plan de cultivos &gt; Ajustes"/>
+        <text name="fo_pln_kpiShareSetSub" text="de las tierras de la granja por cultivo y año"/>
+        <text name="fo_pln_kpiShareSub" text="%d sugerencias pasadas a otro cultivo"/>
         <text name="fo_pln_kpiShort" text="Sin cubrir"/>
         <text name="fo_pln_kpiShortSub" text="existencias + cosecha planificada &lt; necesidad anual"/>
         <text name="fo_pln_kpiSkipped" text="Excluidos"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="Planifica el próximo cultivo para ver el consejo."/>
         <text name="fo_pln_poor" text="Mala"/>
         <text name="fo_pln_prevCrop" text="&lt; Cultivo"/>
+        <text name="fo_pln_reserveNote" text="Planificado con un %d %% de reserva sobre el consumo anual (Plan de cultivos &gt; Ajustes)."/>
         <text name="fo_pln_rotationNote" text="El consejo de rotación es una regla práctica (cultivos alternativos entre cereales, leguminosas antes de cultivos que piden mucho nitrógeno, ningún cultivo de raíz tras otro cultivo de raíz)."/>
-        <text name="fo_pln_settingsNote" text="Los años, el rigor y los cultivos intermedios son tus propios ajustes (este PC). Qué cultivos se sugieren lo decide la granja: todos los jugadores de la granja ven lo mismo."/>
+        <text name="fo_pln_settingsNote" text="Los ajustes por encima de los cultivos son tuyos (este PC). Qué cultivos se sugieren lo decide la granja: todos los jugadores de la granja ven lo mismo."/>
         <text name="fo_pln_settingsSub" text="Ajuste del plan de cultivos (este PC)"/>
+        <text name="fo_pln_shareNote" text="%s daría más aquí, pero con este campo ocuparía el %d %% de las tierras de la granja este año, más que la cuota máx. por cultivo del %d %% (Plan de cultivos &gt; Ajustes)."/>
         <text name="fo_pln_short" text="Falta"/>
         <text name="fo_pln_skipNote" text="Un cultivo que la granja excluye (sin máquinas para él, sin comprador cerca) nunca se sugiere. Aún puedes planificarlo a mano."/>
         <text name="fo_pln_source_last" text="última cosecha"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="Donde el campo queda libre dos meses o más entre la cosecha y la próxima siembra, FarmOps sugiere un cultivo intermedio (p. ej. rábano oleaginoso) y lo cuenta en la rotación."/>
         <text name="fo_set_planForNeeds" text="Planificar el consumo propio"/>
         <text name="fo_set_planForNeeds_desc" text="Las sugerencias cultivan primero lo que los animales y las producciones de la granja usan cada año (Plan de cultivos &gt; Demanda), menos el almacén y lo ya planificado; después, los cultivos más rentables en los demás campos."/>
+        <text name="fo_set_planMaxShare" text="Cuota máx. por cultivo"/>
+        <text name="fo_set_planMaxShare_desc" text="Reparte las sugerencias: un cultivo elegido por su margen puede ocupar como mucho esta parte de las tierras de la granja en un año; un campo donde la superaría recibe su siguiente mejor cultivo. Los cultivos ya planificados o sembrados y los del consumo propio cuentan, pero nunca se cambian. Desactivado: cada campo recibe su mejor cultivo."/>
+        <text name="fo_set_planReserve" text="Reserva para el consumo propio"/>
+        <text name="fo_set_planReserve_desc" text="Las sugerencias para el consumo propio de la granja cultivan esto más de lo que los animales y las producciones gastan en un año, como margen ante una mala cosecha o un rebaño mayor."/>
         <text name="fo_set_planRotation" text="Rigor de rotación"/>
         <text name="fo_set_planRotation_desc" text="Flexible: repetir el mismo cultivo es solo regular y las sugerencias siguen sobre todo el precio. Estricta: cualquier sucesor dudoso es malo y nunca se sugiere."/>
         <text name="fo_set_planYears" text="Años a planificar"/>

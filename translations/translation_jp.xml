@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="農場"/>
         <text name="fo_pln_forMargin" text="最良の利益"/>
         <text name="fo_pln_forNeed" text="自家用: %s"/>
+        <text name="fo_pln_forShare" text="分散（上限割合）"/>
         <text name="fo_pln_forValue" text="最良の価値"/>
         <text name="fo_pln_forecastNote" text="価値 = 基準収量 x 畑係数（肥料、石灰、雑草 ...）x 現在の最高価格 − 計画作物の種子代。価格は1年を通して変わります。"/>
         <text name="fo_pln_from_now" text="生育中"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="計画済みの畑"/>
         <text name="fo_pln_kpiPoor" text="要再検討"/>
         <text name="fo_pln_kpiPoorSub" text="連作か相性の悪い後作"/>
+        <text name="fo_pln_kpiReserveSub" text="最優先、さらに %d %% の予備"/>
         <text name="fo_pln_kpiRules" text="助言"/>
         <text name="fo_pln_kpiRulesSub" text="ゲームのルールではありません：自由に選べます"/>
         <text name="fo_pln_kpiRulesValue" text="目安"/>
+        <text name="fo_pln_kpiShareOff" text="上限なし: 作付計画 &gt; 設定"/>
+        <text name="fo_pln_kpiShareSetSub" text="作物ごと・年ごとの農場の土地"/>
+        <text name="fo_pln_kpiShareSub" text="%d 件の提案を別の作物に変更"/>
         <text name="fo_pln_kpiShort" text="不足"/>
         <text name="fo_pln_kpiShortSub" text="在庫 + 計画収穫 &lt; 1年分の必要量"/>
         <text name="fo_pln_kpiSkipped" text="対象外"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="次の作物を計画すると助言が表示されます。"/>
         <text name="fo_pln_poor" text="不良"/>
         <text name="fo_pln_prevCrop" text="&lt; 作物"/>
+        <text name="fo_pln_reserveNote" text="年間使用量に %d %% の予備を加えて計画しています（作付計画 &gt; 設定）。"/>
         <text name="fo_pln_rotationNote" text="輪作の助言は目安です（穀物の間に別の作物を挟む、窒素を多く必要とする作物の前にマメ科、根菜の後に根菜は避ける）。"/>
-        <text name="fo_pln_settingsNote" text="年数、厳しさ、緑肥作物は自分の設定です（このPC）。どの作物を提案するかは農場の選択で、農場の全プレイヤーに同じものが表示されます。"/>
+        <text name="fo_pln_settingsNote" text="作物より上の設定は自分の設定です（このPC）。どの作物を提案するかは農場の選択で、農場の全プレイヤーに同じものが表示されます。"/>
         <text name="fo_pln_settingsSub" text="作付計画の設定（このPC）"/>
+        <text name="fo_pln_shareNote" text="%s の方がここでは儲かりますが、この畑を加えると今年は農場の土地の %d %% になり、1作物の上限割合 %d %% を超えます（作付計画 &gt; 設定）。"/>
         <text name="fo_pln_short" text="不足"/>
         <text name="fo_pln_skipNote" text="農場が対象外にした作物（専用機械がない、近くに買い手がないなど）は提案されません。手動で計画することはできます。"/>
         <text name="fo_pln_source_last" text="前回の収穫"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="収穫から次の種まきまで畑が2か月以上空く場合、FarmOps は緑肥作物（例：オイルラディッシュ）を提案し、輪作に含めます。"/>
         <text name="fo_set_planForNeeds" text="自家需要を計画に入れる"/>
         <text name="fo_set_planForNeeds_desc" text="提案はまず農場の動物と生産施設が年間に使うもの（作付計画 &gt; 需要）から在庫と計画済みの分を引いて栽培し、その後ほかの畑で最も利益の出る作物を選びます。"/>
+        <text name="fo_set_planMaxShare" text="1作物の上限割合"/>
+        <text name="fo_set_planMaxShare_desc" text="提案を分散させます。利益で選ばれた作物は、1年に農場の土地のこの割合までしか使えません。超えてしまう畑には次に良い作物が入ります。計画済み・栽培中の作物と自家需要の作物は数に入りますが、移されることはありません。オフ: どの畑にも最良の作物が入ります。"/>
+        <text name="fo_set_planReserve" text="自家需要の予備"/>
+        <text name="fo_set_planReserve_desc" text="自家需要のための提案は、動物と生産設備が1年に使う量よりこの割合だけ多く作付けします。不作や群れの増加に備える余裕です。"/>
         <text name="fo_set_planRotation" text="輪作の厳しさ"/>
         <text name="fo_set_planRotation_desc" text="緩い：同じ作物の連作も「やや悪い」止まりで、提案は主に価格に従います。厳しい：疑わしい後作はすべて「不良」で、提案されません。"/>
         <text name="fo_set_planYears" text="計画する年数"/>

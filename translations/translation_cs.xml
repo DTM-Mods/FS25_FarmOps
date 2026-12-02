@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="农场"/>
         <text name="fo_pln_forMargin" text="最佳利润"/>
         <text name="fo_pln_forNeed" text="自用：%s"/>
+        <text name="fo_pln_forShare" text="分散（最高占比）"/>
         <text name="fo_pln_forValue" text="最佳价值"/>
         <text name="fo_pln_forecastNote" text="价值 = 基础产量 x 田地系数（肥料、石灰、杂草……）x 当前最佳价格，计划作物再减去种子费用。价格全年都会变动。"/>
         <text name="fo_pln_from_now" text="生长中"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="已计划田地"/>
         <text name="fo_pln_kpiPoor" text="需重新考虑"/>
         <text name="fo_pln_kpiPoorSub" text="重茬或后茬较差"/>
+        <text name="fo_pln_kpiReserveSub" text="优先计划，另加 %d %% 储备"/>
         <text name="fo_pln_kpiRules" text="建议"/>
         <text name="fo_pln_kpiRulesSub" text="不是游戏规则：由你决定"/>
         <text name="fo_pln_kpiRulesValue" text="经验法则"/>
+        <text name="fo_pln_kpiShareOff" text="无限制：种植计划 &gt; 设置"/>
+        <text name="fo_pln_kpiShareSetSub" text="每种作物每年占农场土地"/>
+        <text name="fo_pln_kpiShareSub" text="%d 条建议改为其他作物"/>
         <text name="fo_pln_kpiShort" text="未满足"/>
         <text name="fo_pln_kpiShortSub" text="库存 + 计划收获 &lt; 一年需求"/>
         <text name="fo_pln_kpiSkipped" text="已排除"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="规划下一季作物即可查看建议。"/>
         <text name="fo_pln_poor" text="较差"/>
         <text name="fo_pln_prevCrop" text="&lt; 作物"/>
+        <text name="fo_pln_reserveNote" text="已在年用量之上加 %d %% 储备进行计划（种植计划 &gt; 设置）。"/>
         <text name="fo_pln_rotationNote" text="轮作建议只是经验法则（谷物之间插入换茬作物，需氮多的作物之前种豆科作物，根茎作物不接根茎作物）。"/>
-        <text name="fo_pln_settingsNote" text="年数、严格程度和填闲作物是你自己的设置（这台电脑）。建议哪些作物由农场决定：农场的每位玩家看到的都一样。"/>
+        <text name="fo_pln_settingsNote" text="作物上方的设置是你自己的（这台电脑）。建议哪些作物由农场决定：农场的每位玩家看到的都一样。"/>
         <text name="fo_pln_settingsSub" text="种植计划设置（这台电脑）"/>
+        <text name="fo_pln_shareNote" text="%s 在这里收益更高，但加上这块田后今年会占农场土地的 %d %%，超过单一作物最高占比 %d %%（种植计划 &gt; 设置）。"/>
         <text name="fo_pln_short" text="短缺"/>
         <text name="fo_pln_skipNote" text="农场排除的作物（没有相应机械、附近没有买家）永远不会被建议。你仍然可以手动规划它。"/>
         <text name="fo_pln_source_last" text="上次收获"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="当田地在收获和下次播种之间空闲两个月或更久时，FarmOps 会建议一种填闲作物（例如油萝卜），并将其计入轮作。"/>
         <text name="fo_set_planForNeeds" text="计划农场自用需求"/>
         <text name="fo_set_planForNeeds_desc" text="建议先种农场的动物和生产设施每年要用的（种植计划 &gt; 需求），扣除库存和已计划的部分，然后在其他田地种最赚钱的作物。"/>
+        <text name="fo_set_planMaxShare" text="单一作物最高占比"/>
+        <text name="fo_set_planMaxShare_desc" text="分散建议：因利润而选中的作物一年内最多占农场土地的这个比例；会超出的田地改种其次最好的作物。已计划或正在生长的作物以及自用需求的作物会计入，但绝不会被调整。关闭：每块田都种它最好的作物。"/>
+        <text name="fo_set_planReserve" text="自用需求储备"/>
+        <text name="fo_set_planReserve_desc" text="针对农场自用需求的建议会比动物和生产设施一年的用量多种这么多，作为歉收或畜群扩大的缓冲。"/>
         <text name="fo_set_planRotation" text="轮作严格程度"/>
         <text name="fo_set_planRotation_desc" text="宽松：重茬只算一般，建议主要看价格。严格：任何有疑问的后茬都算较差，且永远不会被建议。"/>
         <text name="fo_set_planYears" text="计划年数"/>

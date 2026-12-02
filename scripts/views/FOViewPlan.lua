@@ -9,19 +9,24 @@
 --             farm's own needs (Demand: what the animals and productions use, less stock and what is already planned)
 --             with the fields and crops that suit them best, then the margin (or value) per ha for the other fields;
 --             each year's rotation follows the year before, proposals included. Crops the farm left out are never
---             suggested; a catch crop for the gap after the harvest when the setting wants them. Apply all fills it in.
+--             suggested; a catch crop for the gap after the harvest when the setting wants them. Settings: a safety
+--             reserve on top of the needs, a max. share of the farm's land per crop and year. Apply all fills it in.
 --   calendar  the plan per field as a 12-month strip for the selected year: sowing and harvest months of the planned
 --             crop, the harvest of what grows now, the catch crop window
 --   why       for each field and the selected year: why the rotation verdict and the suggestion, step by step
---   settings  the module's settings (group "plan": years to plan, rotation strictness, prefer catch crops) and the crops
---             the farm leaves out of suggestions (FOShared kind "planSkip", shared by the farm)
+--   settings  the module's settings (group "plan": years to plan, rotation strictness, prefer catch crops, own needs,
+--             safety reserve, max. share of one crop) and the crops the farm leaves out of suggestions (FOShared kind
+--             "planSkip", shared by the farm)
 
 local T = function(key, ...) return FarmOps.text(key, ...) end
 local F = FarmOps
 
 FOViewPlan = {}
 
-FOViewPlan.SETTING_KEYS = {"planYears", "planRotation", "planCatchCrops", "planForNeeds"}
+FOViewPlan.SETTING_KEYS = {"planYears", "planRotation", "planCatchCrops", "planForNeeds", "planReserve", "planMaxShare"}
+-- percent choices: the safety reserve on top of a need, the max. share of the farm's land per crop (0 = no limit)
+FOViewPlan.RESERVES = {0, 5, 10, 15, 20, 25, 30}
+FOViewPlan.MAX_SHARES = {0, 20, 25, 30, 35, 40, 50, 60}
 if FOSettings ~= nil and FOSettings.register ~= nil then
     FOSettings.register({key = "planYears", kind = "choice", default = 5, choices = {2, 3, 4, 5}, group = "plan",
         show = function(v) return T("pln_yearsN", v) end})
@@ -29,6 +34,13 @@ if FOSettings ~= nil and FOSettings.register ~= nil then
         show = function(v) return T("pln_strict_" .. tostring(v)) end})
     FOSettings.register({key = "planCatchCrops", kind = "bool", default = false, group = "plan"})
     FOSettings.register({key = "planForNeeds", kind = "bool", default = true, group = "plan"})
+    FOSettings.register({key = "planReserve", kind = "choice", default = 10, choices = FOViewPlan.RESERVES, group = "plan",
+        show = function(v) return string.format("%d %%", math.floor((tonumber(v) or 0) + 0.5)) end})
+    FOSettings.register({key = "planMaxShare", kind = "choice", default = 35, choices = FOViewPlan.MAX_SHARES, group = "plan",
+        show = function(v)
+            local n = math.floor((tonumber(v) or 0) + 0.5)
+            return n <= 0 and T("ui_off") or string.format("%d %%", n)
+        end})
 end
 
 local function setting(key)
@@ -54,6 +66,17 @@ end
 
 local function preferCatch()
     return setting("planCatchCrops") == true
+end
+
+-- the safety reserve on top of a need (0 .. 0.3)
+local function reserve()
+    return math.max(0, (tonumber(setting("planReserve")) or 0) / 100)
+end
+
+-- the max. share of the farm's land one crop may take in a year (0.2 .. 0.6), nil = no limit
+local function maxShare()
+    local v = tonumber(setting("planMaxShare")) or 0
+    return v > 0 and v / 100 or nil
 end
 
 -- extra = proposals not in the plan yet ([fieldId][year] = crop, Plan ahead): they count like planned crops
@@ -688,7 +711,12 @@ end
 -- least covered need next with the open field whose best fitting crop for it scores highest (margin + rotation, as
 -- suggest ranks them); then every other open field gets its best crop by margin (or value). The next year's rotation
 -- follows these proposals. Returns {proposals = {{key, info, year, crop, perHa, score, verdict, reason = "need" |
--- "margin", need = demand entry, liters}, ...}, needs = n, covered = needs covered in every year, years = n}
+-- "margin" | "share", need = demand entry, liters, limited = {crop, share} (reason "share")}, ...}, needs = n,
+-- covered = needs covered in every year, years = n, maxShare = 0.2 .. 0.6 or nil, reserve = 0 .. 0.3}
+-- Safety reserve (setting): a need counts as covered at its yearly use plus the reserve. Max. share (setting): a crop
+-- chosen by margin may not take more of the farm's land in a year than the share (planned and growing crops and the
+-- crops for the farm's needs count, but are never held back); the field gets its next best crop instead, bigger
+-- fields choose first. A crop's first field may go over it (one big field), and when no crop fits it the best stays.
 function FOViewPlan.planAhead()
     local now = F.now()
     local years = planYears()
@@ -717,15 +745,21 @@ function FOViewPlan.planAhead()
     end
     local stock = FOStorage ~= nil and FOStorage.getTotals ~= nil and FOStorage.getTotals() or {}
     local extra, proposals = {}, {}
+    local cap, spare = maxShare(), 1 + reserve()
+    local totalArea = 0
+    for _, info in ipairs(fields) do
+        totalArea = totalArea + (info.areaHa or 0)
+    end
     for year = now.year, now.year + years - 1 do
-        -- what is planned or growing already, and the fields still open this year
-        local supply, open = {}, {}
+        -- what is planned or growing already, and the fields still open this year; the land per crop
+        local supply, open, land = {}, {}, {}
         for _, info in ipairs(fields) do
             local fixed = plannedCrop(info.id, year)
             if fixed == nil and year == now.year and growsNow(info) then
                 fixed = info.crop
             end
             if fixed ~= nil then
+                land[fixed.index] = (land[fixed.index] or 0) + (info.areaHa or 0)
                 if fixed.fillTypeIndex ~= nil then
                     supply[fixed.fillTypeIndex] = (supply[fixed.fillTypeIndex] or 0)
                         + FOCrops.expectedLiters(fixed, info.areaHa, info.yieldFactor or 1)
@@ -741,16 +775,18 @@ function FOViewPlan.planAhead()
             for index in pairs(n.set) do
                 have = have + (supply[index] or 0) + (year == now.year and (stock[index] or 0) or 0)
             end
-            table.insert(state, {need = n, short = n.entry.perYear - have})
+            local target = n.entry.perYear * spare
+            table.insert(state, {need = n, target = target, short = target - have})
         end
-        local function propose(o, c, reason, need)
+        local function propose(o, c, reason, need, limited)
             local liters = FOCrops.expectedLiters(c.crop, o.info.areaHa, o.info.yieldFactor or 1)
             extra[o.info.id] = extra[o.info.id] or {}
             extra[o.info.id][year] = c.crop
+            land[c.crop.index] = (land[c.crop.index] or 0) + (o.info.areaHa or 0)
             local v = c.verdict or FOViewPlan.verdict(o.info, year, c.crop, extra)
             table.insert(proposals, {key = tostring(o.info.id) .. "_" .. tostring(year), info = o.info, year = year, crop = c.crop,
                                      perHa = c.value or 0, score = v.score or 0, verdict = v, reason = reason, need = need,
-                                     liters = liters})
+                                     liters = liters, limited = limited})
             if c.crop.fillTypeIndex ~= nil then
                 for _, st in ipairs(state) do
                     if st.need.set[c.crop.fillTypeIndex] then
@@ -765,7 +801,7 @@ function FOViewPlan.planAhead()
             local pick, pickShare = nil, nil
             for _, st in ipairs(state) do
                 if st.short > 0 and not st.stuck then
-                    local share = st.short / st.need.entry.perYear
+                    local share = st.short / st.target
                     if pick == nil or share > pickShare then
                         pick, pickShare = st, share
                     end
@@ -800,16 +836,43 @@ function FOViewPlan.planAhead()
                 st.need.coveredAll = false
             end
         end
-        -- every other open field: its best crop
+        -- every other open field: its best crop (with a max. share: the best that keeps within it, bigger fields first)
+        local order = {}
         for i, o in ipairs(open) do
             if not taken[i] and o.best ~= nil then
-                local chosen
-                for _, c in ipairs(o.candidates) do
-                    if c.crop == o.best then
+                table.insert(order, o)
+            end
+        end
+        if cap ~= nil then
+            table.sort(order, function(a, b)
+                if (a.info.areaHa or 0) ~= (b.info.areaHa or 0) then
+                    return (a.info.areaHa or 0) > (b.info.areaHa or 0)
+                end
+                return (a.info.number or 0) < (b.info.number or 0)
+            end)
+        end
+        for _, o in ipairs(order) do
+            local best, chosen = nil, nil
+            for _, c in ipairs(o.candidates) do
+                if c.reason == "ok" then
+                    best = best or c
+                    local used = land[c.crop.index] or 0
+                    if cap == nil or used <= 0 or totalArea <= 0
+                        or (used + (o.info.areaHa or 0)) / totalArea <= cap + 1e-9 then
                         chosen = c
+                        break
                     end
                 end
-                propose(o, chosen or {crop = o.best, value = o.perHa}, "margin", nil)
+            end
+            if best == nil or best.crop ~= o.best then
+                -- (suggest's best is its first "ok" candidate; should they ever differ, suggest wins)
+                best, chosen = {crop = o.best, value = o.perHa}, nil
+            end
+            if chosen == nil or chosen.crop == best.crop then
+                propose(o, chosen or best, "margin", nil)
+            else
+                local share = ((land[best.crop.index] or 0) + (o.info.areaHa or 0)) / totalArea
+                propose(o, chosen, "share", nil, {crop = best.crop, share = share})
             end
         end
     end
@@ -819,7 +882,7 @@ function FOViewPlan.planAhead()
             covered = covered + 1
         end
     end
-    return {proposals = proposals, needs = #needs, covered = covered, years = years}
+    return {proposals = proposals, needs = #needs, covered = covered, years = years, maxShare = cap, reserve = spare - 1}
 end
 
 local function buildSuggest(ctx)
@@ -833,13 +896,19 @@ local function buildSuggest(ctx)
         end
     end
     local byMargin = FOViewPlan.valueBasis() == "margin"
+    local limitedCount = 0
     for _, s in ipairs(plan.proposals) do
         byKey[s.key] = s
+        if s.limited ~= nil then
+            limitedCount = limitedCount + 1
+        end
         local info = s.info
         local reason
         if s.reason == "need" then
             forNeeds = forNeeds + 1
             reason = {text = T("pln_forNeed", s.need.title), color = "info"}
+        elseif s.reason == "share" then
+            reason = {text = T("pln_forShare"), color = "warn"}
         else
             reason = {text = T(byMargin and "pln_forMargin" or "pln_forValue"), color = "dim"}
         end
@@ -856,7 +925,8 @@ local function buildSuggest(ctx)
                 rotation = scoreBadge(s.score),
             },
             sort = {field = info.number * 10 + (s.year - now.year), year = s.year * 100000 + info.number, perHa = s.perHa,
-                    total = s.perHa * info.areaHa, rotation = s.score, reason = s.reason == "need" and 0 or 1},
+                    total = s.perHa * info.areaHa, rotation = s.score,
+                    reason = s.reason == "need" and 0 or (s.reason == "share" and 2 or 1)},
         })
     end
     local function apply(ctx2, s)
@@ -875,8 +945,10 @@ local function buildSuggest(ctx)
              sub = byMargin and T("adv_planHowMarginSub") or T("pln_kpiHowSub"), color = "info", icon = "info"},
             {label = T("pln_kpiSkipped"), value = tostring(skipped), sub = T("pln_kpiSkippedSub"), color = skipped > 0 and "warn" or "faint",
              icon = "cross"},
-            {label = T("pln_kpiStrictness"), value = T("pln_strict_" .. strictness()), sub = T("pln_kpiStrictnessSub"), color = "info",
-             icon = "gear"},
+            {label = T("set_planMaxShare"), value = FOSettings.showValue("planMaxShare"),
+             sub = plan.maxShare ~= nil and T("pln_kpiShareSub", limitedCount) or T("pln_kpiShareOff"),
+             color = plan.maxShare ~= nil and (limitedCount > 0 and "warn" or "info") or "faint", icon = "gear",
+             open = {module = "plan", tab = "settings"}},
         },
         columns = {
             {key = "field", title = T("fld_colField"), w = 80},
@@ -908,6 +980,13 @@ local function buildSuggest(ctx)
                 table.sort(sources)
                 table.insert(notes, T("pln_needNote", s.need.title, table.concat(sources, ", "), F.formatVolumeShort(s.liters),
                     F.formatVolumeShort(s.need.perYear)))
+                if (plan.reserve or 0) > 0 then
+                    table.insert(notes, T("pln_reserveNote", math.floor(plan.reserve * 100 + 0.5)))
+                end
+            end
+            if s.limited ~= nil then
+                table.insert(notes, T("pln_shareNote", s.limited.crop.title, math.floor(s.limited.share * 100 + 0.5),
+                    math.floor((plan.maxShare or 0) * 100 + 0.5)))
             end
             table.insert(notes, T(s.verdict.reason or "pln_ok"))
             if s.verdict.catchSuggested ~= nil then
@@ -1288,10 +1367,12 @@ local function buildSettings(ctx)
             {label = T("set_planYears"), value = T("pln_yearsN", planYears()), sub = T("pln_kpiYearsSub"), icon = "calendar"},
             {label = T("set_planRotation"), value = T("pln_strict_" .. strictness()), sub = T("pln_kpiStrictnessSub"), color = "info",
              icon = "gear"},
-            {label = T("set_planCatchCrops"), value = preferCatch() and T("ui_on") or T("ui_off"), sub = T("pln_kpiCatchSetSub"),
-             color = preferCatch() and "lime" or "faint", icon = "leaf"},
+            {label = T("set_planMaxShare"), value = FOSettings.showValue("planMaxShare"), sub = T("pln_kpiShareSetSub"),
+             color = maxShare() ~= nil and "info" or "faint", icon = "leaf"},
             {label = T("set_planForNeeds"), value = setting("planForNeeds") ~= false and T("ui_on") or T("ui_off"),
-             sub = T("pln_kpiForNeedsSub"), color = setting("planForNeeds") ~= false and "info" or "faint", icon = "box"},
+             sub = setting("planForNeeds") ~= false and T("pln_kpiReserveSub", math.floor(reserve() * 100 + 0.5))
+                 or T("pln_kpiForNeedsSub"),
+             color = setting("planForNeeds") ~= false and "info" or "faint", icon = "box"},
             {label = T("pln_kpiSkipped"), value = tostring(skipped), sub = T("pln_kpiSkippedSub"), color = skipped > 0 and "warn" or "faint",
              icon = "cross"},
         },

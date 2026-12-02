@@ -25,6 +25,9 @@ HUD : solde, l'alerte la plus urgente, le champ sur lequel vous êtes, ce que fa
 Precision Farming : type de sol, pH et azote s'affichent dans la liste des champs, les détails du champ, la carte et le HUD quand le DLC est actif.
 Multijoueur : pris en charge. L'assolement, le tableau des tâches, les repères de carte, le plan de traitement, les rappels, les objectifs, les budgets, les alertes de prix et les surfaces des champs appartiennent à la ferme et sont enregistrés par le serveur ; seuls les joueurs de la ferme (ou un admin) peuvent les modifier. Le serveur conserve aussi les journaux d'argent, de récoltes, de machines et d'inventaire de la ferme, pour que chaque joueur de la ferme voie le même historique.
 
+Changelog 1.3.3.0:
+- Suggestions de cultures : une part max. par culture répartit les cultures sur les terres de la ferme, plus une réserve pour les besoins de la ferme (Assolement > Paramètres)
+
 Changelog 1.3.2.0:
 - Les suggestions de cultures planifient toutes les années libres d'un coup et cultivent d'abord ce qu'utilisent vos animaux et productions
 - L'analyse de production montre combien de temps chaque recette est restée arrêtée bien qu'activée

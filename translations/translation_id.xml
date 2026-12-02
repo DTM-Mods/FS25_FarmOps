@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="Pertanian"/>
         <text name="fo_pln_forMargin" text="Margin terbaik"/>
         <text name="fo_pln_forNeed" text="Pakai sendiri: %s"/>
+        <text name="fo_pln_forShare" text="Disebar (porsi maks.)"/>
         <text name="fo_pln_forValue" text="Nilai terbaik"/>
         <text name="fo_pln_forecastNote" text="Nilai = hasil dasar x faktor ladang (pupuk, kapur, gulma ...) x harga terbaik sekarang, dikurangi benih untuk tanaman rencana. Harga berubah sepanjang tahun."/>
         <text name="fo_pln_from_now" text="Tumbuh"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="Ladang terencana"/>
         <text name="fo_pln_kpiPoor" text="Perlu ditinjau"/>
         <text name="fo_pln_kpiPoorSub" text="tanaman sama lagi atau penerus yang buruk"/>
+        <text name="fo_pln_kpiReserveSub" text="direncanakan dulu, plus cadangan %d %%"/>
         <text name="fo_pln_kpiRules" text="Saran"/>
         <text name="fo_pln_kpiRulesSub" text="bukan aturan game: pilihan Anda"/>
         <text name="fo_pln_kpiRulesValue" text="Aturan praktis"/>
+        <text name="fo_pln_kpiShareOff" text="tanpa batas: Rencana tanam &gt; Pengaturan"/>
+        <text name="fo_pln_kpiShareSetSub" text="dari lahan pertanian per tanaman dan tahun"/>
+        <text name="fo_pln_kpiShareSub" text="%d saran dipindah ke tanaman lain"/>
         <text name="fo_pln_kpiShort" text="Tidak tercukupi"/>
         <text name="fo_pln_kpiShortSub" text="stok + panen rencana &lt; kebutuhan setahun"/>
         <text name="fo_pln_kpiSkipped" text="Dikecualikan"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="Rencanakan tanaman berikutnya untuk melihat sarannya."/>
         <text name="fo_pln_poor" text="Buruk"/>
         <text name="fo_pln_prevCrop" text="&lt; Tanaman"/>
+        <text name="fo_pln_reserveNote" text="Direncanakan dengan cadangan %d %% di atas pemakaian tahunan (Rencana tanam &gt; Pengaturan)."/>
         <text name="fo_pln_rotationNote" text="Saran rotasi adalah aturan praktis (tanaman pemutus di antara serealia, legum sebelum tanaman yang rakus nitrogen, tidak ada tanaman umbi setelah tanaman umbi)."/>
-        <text name="fo_pln_settingsNote" text="Tahun, tingkat ketat, dan tanaman sela adalah pengaturan Anda sendiri (PC ini). Tanaman mana yang disarankan adalah pilihan pertanian: setiap pemain pertanian melihat hal yang sama."/>
+        <text name="fo_pln_settingsNote" text="Pengaturan di atas tanaman adalah milik Anda sendiri (PC ini). Tanaman mana yang disarankan adalah pilihan pertanian: setiap pemain pertanian melihat hal yang sama."/>
         <text name="fo_pln_settingsSub" text="Pengaturan rencana tanam (PC ini)"/>
+        <text name="fo_pln_shareNote" text="%s akan memberi lebih di sini, tetapi dengan ladang ini tanaman itu akan menempati %d %% lahan pertanian tahun ini, lebih dari porsi maks. per tanaman %d %% (Rencana tanam &gt; Pengaturan)."/>
         <text name="fo_pln_short" text="Kurang"/>
         <text name="fo_pln_skipNote" text="Tanaman yang dikecualikan pertanian (tidak ada mesinnya, tidak ada pembeli di dekat) tidak pernah disarankan. Anda tetap bisa merencanakannya secara manual."/>
         <text name="fo_pln_source_last" text="panen terakhir"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="Jika ladang kosong selama dua bulan atau lebih antara panen dan penanaman berikutnya, FarmOps menyarankan tanaman sela (mis. lobak minyak) dan menghitungnya dalam rotasi."/>
         <text name="fo_set_planForNeeds" text="Rencanakan kebutuhan sendiri"/>
         <text name="fo_set_planForNeeds_desc" text="Saran menanam dulu yang dipakai hewan dan produksi pertanian per tahun (Rencana tanam &gt; Kebutuhan), dikurangi stok dan yang sudah direncanakan, lalu tanaman paling menguntungkan di ladang lain."/>
+        <text name="fo_set_planMaxShare" text="Porsi maks. per tanaman"/>
+        <text name="fo_set_planMaxShare_desc" text="Menyebar saran: tanaman yang dipilih karena marginnya boleh menempati paling banyak porsi lahan pertanian ini dalam setahun; ladang yang akan melewatinya mendapat tanaman terbaik berikutnya. Tanaman yang sudah direncanakan atau sedang tumbuh dan tanaman untuk kebutuhan sendiri ikut dihitung, tetapi tidak pernah dipindah. Mati: setiap ladang mendapat tanaman terbaiknya."/>
+        <text name="fo_set_planReserve" text="Cadangan kebutuhan sendiri"/>
+        <text name="fo_set_planReserve_desc" text="Saran untuk kebutuhan sendiri pertanian menanam sebanyak ini lebih dari yang dipakai hewan dan produksi dalam setahun, sebagai cadangan untuk panen buruk atau ternak yang bertambah."/>
         <text name="fo_set_planRotation" text="Tingkat ketat rotasi"/>
         <text name="fo_set_planRotation_desc" text="Longgar: tanaman yang sama lagi hanya bernilai cukup dan saran sebagian besar mengikuti harga. Ketat: setiap penerus yang meragukan dinilai buruk dan tidak pernah disarankan."/>
         <text name="fo_set_planYears" text="Tahun direncanakan"/>

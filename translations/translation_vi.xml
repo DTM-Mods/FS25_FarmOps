@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="Trang trại"/>
         <text name="fo_pln_forMargin" text="Biên lợi nhuận tốt nhất"/>
         <text name="fo_pln_forNeed" text="Tự dùng: %s"/>
+        <text name="fo_pln_forShare" text="Phân tán (tỷ lệ tối đa)"/>
         <text name="fo_pln_forValue" text="Giá trị tốt nhất"/>
         <text name="fo_pln_forecastNote" text="Giá trị = năng suất cơ bản x hệ số ruộng (phân bón, vôi, cỏ dại ...) x giá tốt nhất hiện tại, trừ hạt giống cho cây theo kế hoạch. Giá thay đổi trong năm."/>
         <text name="fo_pln_from_now" text="Đang lớn"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="Ruộng đã lên KH"/>
         <text name="fo_pln_kpiPoor" text="Cần xem lại"/>
         <text name="fo_pln_kpiPoorSub" text="lặp lại cùng cây hoặc cây sau kém"/>
+        <text name="fo_pln_kpiReserveSub" text="ưu tiên trước, thêm %d %% dự phòng"/>
         <text name="fo_pln_kpiRules" text="Lời khuyên"/>
         <text name="fo_pln_kpiRulesSub" text="không phải luật game: tùy bạn"/>
         <text name="fo_pln_kpiRulesValue" text="Kinh nghiệm"/>
+        <text name="fo_pln_kpiShareOff" text="không giới hạn: Kế hoạch trồng &gt; Cài đặt"/>
+        <text name="fo_pln_kpiShareSetSub" text="đất trang trại mỗi cây mỗi năm"/>
+        <text name="fo_pln_kpiShareSub" text="%d gợi ý đổi sang cây khác"/>
         <text name="fo_pln_kpiShort" text="Chưa đủ"/>
         <text name="fo_pln_kpiShortSub" text="kho + thu hoạch KH &lt; nhu cầu một năm"/>
         <text name="fo_pln_kpiSkipped" text="Bỏ ra"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="Lên kế hoạch cây tiếp theo để xem lời khuyên."/>
         <text name="fo_pln_poor" text="Kém"/>
         <text name="fo_pln_prevCrop" text="&lt; Cây"/>
+        <text name="fo_pln_reserveNote" text="Đã lên kế hoạch với %d %% dự phòng trên lượng dùng hằng năm (Kế hoạch trồng &gt; Cài đặt)."/>
         <text name="fo_pln_rotationNote" text="Lời khuyên luân canh chỉ là kinh nghiệm (xen cây khác giữa các vụ ngũ cốc, cây họ đậu trước cây cần nhiều nitơ, không trồng cây lấy củ sau cây lấy củ)."/>
-        <text name="fo_pln_settingsNote" text="Số năm, mức nghiêm và cây che phủ là cài đặt riêng của bạn (máy này). Cây nào được gợi ý là lựa chọn của trang trại: mọi người chơi của trang trại đều thấy như nhau."/>
+        <text name="fo_pln_settingsNote" text="Các cài đặt phía trên các loại cây là của riêng bạn (máy này). Cây nào được gợi ý là lựa chọn của trang trại: mọi người chơi của trang trại đều thấy như nhau."/>
         <text name="fo_pln_settingsSub" text="Cài đặt kế hoạch trồng (máy này)"/>
+        <text name="fo_pln_shareNote" text="%s sẽ lời hơn ở đây, nhưng thêm ruộng này thì năm nay nó sẽ chiếm %d %% đất trang trại, vượt tỷ lệ tối đa mỗi cây là %d %% (Kế hoạch trồng &gt; Cài đặt)."/>
         <text name="fo_pln_short" text="Thiếu"/>
         <text name="fo_pln_skipNote" text="Cây trồng mà trang trại bỏ ra (không có máy cho nó, không có người mua gần) sẽ không bao giờ được gợi ý. Bạn vẫn có thể tự lên kế hoạch cho nó."/>
         <text name="fo_pln_source_last" text="lần thu hoạch trước"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="Khi ruộng bỏ trống từ hai tháng trở lên giữa thu hoạch và lần gieo tiếp theo, FarmOps gợi ý một cây che phủ (ví dụ củ cải dầu) và tính nó vào luân canh."/>
         <text name="fo_set_planForNeeds" text="Lên kế hoạch nhu cầu của trang trại"/>
         <text name="fo_set_planForNeeds_desc" text="Gợi ý trồng trước những gì vật nuôi và cơ sở sản xuất của trang trại dùng mỗi năm (Kế hoạch trồng &gt; Nhu cầu), trừ kho và phần đã lên kế hoạch, sau đó là cây trồng có lãi nhất trên các ruộng còn lại."/>
+        <text name="fo_set_planMaxShare" text="Tỷ lệ tối đa mỗi cây"/>
+        <text name="fo_set_planMaxShare_desc" text="Phân tán gợi ý: cây được chọn vì biên lợi nhuận chỉ được chiếm tối đa tỷ lệ này của đất trang trại trong một năm; ruộng nào làm vượt mức sẽ nhận cây tốt kế tiếp. Cây đã lên kế hoạch hoặc đang mọc và cây cho nhu cầu riêng vẫn được tính nhưng không bao giờ bị đổi. Tắt: mọi ruộng đều nhận cây tốt nhất."/>
+        <text name="fo_set_planReserve" text="Dự phòng nhu cầu riêng"/>
+        <text name="fo_set_planReserve_desc" text="Gợi ý cho nhu cầu riêng của trang trại sẽ trồng nhiều hơn lượng vật nuôi và dây chuyền sản xuất dùng trong một năm chừng này, làm dự phòng cho vụ mất mùa hoặc đàn lớn hơn."/>
         <text name="fo_set_planRotation" text="Mức nghiêm luân canh"/>
         <text name="fo_set_planRotation_desc" text="Thoải mái: lặp lại cùng cây chỉ là tạm được và gợi ý chủ yếu theo giá. Nghiêm ngặt: mọi cây sau đáng ngờ đều là kém và không bao giờ được gợi ý."/>
         <text name="fo_set_planYears" text="Số năm lập kế hoạch"/>

@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="Çiftlik"/>
         <text name="fo_pln_forMargin" text="En iyi marj"/>
         <text name="fo_pln_forNeed" text="Kendi kullanım: %s"/>
+        <text name="fo_pln_forShare" text="Dağıtıldı (azami pay)"/>
         <text name="fo_pln_forValue" text="En iyi değer"/>
         <text name="fo_pln_forecastNote" text="Değer = temel verim x tarla çarpanı (gübre, kireç, yabani ot ...) x şu anki en iyi fiyat, eksi planlı ekinler için tohum. Fiyatlar yıl boyunca değişir."/>
         <text name="fo_pln_from_now" text="Büyüyor"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="Planlanan tarlalar"/>
         <text name="fo_pln_kpiPoor" text="Yeniden düşünün"/>
         <text name="fo_pln_kpiPoorSub" text="yine aynı ekin veya zayıf bir ardıl"/>
+        <text name="fo_pln_kpiReserveSub" text="önce planlanır, artı %d %% yedek"/>
         <text name="fo_pln_kpiRules" text="Öneri"/>
         <text name="fo_pln_kpiRulesSub" text="oyun kuralı değil: seçim sizin"/>
         <text name="fo_pln_kpiRulesValue" text="Pratik kurallar"/>
+        <text name="fo_pln_kpiShareOff" text="sınır yok: Ekin planı &gt; Ayarlar"/>
+        <text name="fo_pln_kpiShareSetSub" text="ekin ve yıl başına çiftlik arazisinden"/>
+        <text name="fo_pln_kpiShareSub" text="%d öneri başka bir ekine kaydırıldı"/>
         <text name="fo_pln_kpiShort" text="Karşılanmayan"/>
         <text name="fo_pln_kpiShortSub" text="stok + planlı hasat &lt; bir yıllık ihtiyaç"/>
         <text name="fo_pln_kpiSkipped" text="Dışarıda bırakılan"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="Öneriyi görmek için sonraki ekini planlayın."/>
         <text name="fo_pln_poor" text="Zayıf"/>
         <text name="fo_pln_prevCrop" text="&lt; Ekin"/>
+        <text name="fo_pln_reserveNote" text="Yıllık kullanımın üstüne %d %% yedekle planlandı (Ekin planı &gt; Ayarlar)."/>
         <text name="fo_pln_rotationNote" text="Ekim nöbeti önerisi pratik bir kuraldır (tahıllar arasına nöbet ekinleri, azota aç ekinlerden önce baklagiller, kök bitkisinden sonra kök bitkisi yok)."/>
-        <text name="fo_pln_settingsNote" text="Yıllar, katılık ve ara ekinler kendi ayarlarınızdır (bu bilgisayar). Hangi ekinlerin önerileceği çiftliğin seçimidir: çiftliğin tüm oyuncuları aynısını görür."/>
+        <text name="fo_pln_settingsNote" text="Ekinlerin üstündeki ayarlar sizin kendi ayarlarınızdır (bu bilgisayar). Hangi ekinlerin önerileceği çiftliğin seçimidir: çiftliğin tüm oyuncuları aynısını görür."/>
         <text name="fo_pln_settingsSub" text="Ekin planı ayarı (bu bilgisayar)"/>
+        <text name="fo_pln_shareNote" text="%s burada daha çok kazandırırdı ama bu tarlayla bu yıl çiftlik arazisinin %d %% kadarını kaplardı, bir ekinin %d %% azami payından fazla (Ekin planı &gt; Ayarlar)."/>
         <text name="fo_pln_short" text="Eksik"/>
         <text name="fo_pln_skipNote" text="Çiftliğin dışarıda bıraktığı bir ekin (makinesi yok, yakında alıcısı yok) asla önerilmez. Yine de elle planlayabilirsiniz."/>
         <text name="fo_pln_source_last" text="son hasat"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="Tarlanın hasat ile sonraki ekim arasında iki ay veya daha uzun süre boş kaldığı yerlerde FarmOps bir ara ekin (ör. yağ turbu) önerir ve bunu ekim nöbetine katar."/>
         <text name="fo_set_planForNeeds" text="Çiftliğin kendi ihtiyacını planla"/>
         <text name="fo_set_planForNeeds_desc" text="Öneriler önce çiftliğin hayvanlarının ve üretimlerinin yılda kullandığını (Ekin planı &gt; İhtiyaç), stok ve zaten planlanan düşülerek yetiştirir; sonra diğer tarlalarda en kârlı ürünleri."/>
+        <text name="fo_set_planMaxShare" text="Bir ekinin azami payı"/>
+        <text name="fo_set_planMaxShare_desc" text="Önerileri dağıtır: marjı için seçilen bir ekin bir yılda çiftlik arazisinin en fazla bu payını kaplayabilir; onu aşacağı tarla bir sonraki en iyi ekinini alır. Zaten planlanmış ya da büyüyen ekinler ve kendi ihtiyaç için olanlar sayılır ama asla kaydırılmaz. Kapalı: her tarla en iyi ekinini alır."/>
+        <text name="fo_set_planReserve" text="Kendi ihtiyaç yedeği"/>
+        <text name="fo_set_planReserve_desc" text="Çiftliğin kendi ihtiyacı için öneriler, hayvanların ve üretimlerin bir yılda kullandığından bu kadar fazlasını eker; zayıf bir hasat ya da daha büyük bir sürü için yedek olarak."/>
         <text name="fo_set_planRotation" text="Nöbet katılığı"/>
         <text name="fo_set_planRotation_desc" text="Esnek: aynı ekinin tekrarı yalnızca orta sayılır ve öneriler çoğunlukla fiyatı izler. Katı: şüpheli her ardıl zayıf sayılır ve asla önerilmez."/>
         <text name="fo_set_planYears" text="Planlanacak yıllar"/>

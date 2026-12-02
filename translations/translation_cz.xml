@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="Farma"/>
         <text name="fo_pln_forMargin" text="Nejlepší marže"/>
         <text name="fo_pln_forNeed" text="Vlastní potřeba: %s"/>
+        <text name="fo_pln_forShare" text="Rozloženo (max. podíl)"/>
         <text name="fo_pln_forValue" text="Nejlepší hodnota"/>
         <text name="fo_pln_forecastNote" text="Hodnota = základní výnos x faktor pole (hnojivo, vápno, plevel ...) x nejlepší cena nyní, minus osivo u plánovaných plodin. Ceny se během roku mění."/>
         <text name="fo_pln_from_now" text="Roste"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="Naplánovaná pole"/>
         <text name="fo_pln_kpiPoor" text="K přehodnocení"/>
         <text name="fo_pln_kpiPoorSub" text="znovu stejná plodina nebo špatný následník"/>
+        <text name="fo_pln_kpiReserveSub" text="naplánováno přednostně, plus %d %% rezerva"/>
         <text name="fo_pln_kpiRules" text="Rady"/>
         <text name="fo_pln_kpiRulesSub" text="není to pravidlo hry: volba je na vás"/>
         <text name="fo_pln_kpiRulesValue" text="Praktická pravidla"/>
+        <text name="fo_pln_kpiShareOff" text="bez limitu: Osevní plán &gt; Nastavení"/>
+        <text name="fo_pln_kpiShareSetSub" text="půdy farmy na plodinu a rok"/>
+        <text name="fo_pln_kpiShareSub" text="%d návrhů přesunuto na jinou plodinu"/>
         <text name="fo_pln_kpiShort" text="Nepokryto"/>
         <text name="fo_pln_kpiShortSub" text="zásoba + plánovaná sklizeň &lt; roční potřeba"/>
         <text name="fo_pln_kpiSkipped" text="Vynecháno"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="Naplánujte další plodinu a uvidíte doporučení."/>
         <text name="fo_pln_poor" text="Špatné"/>
         <text name="fo_pln_prevCrop" text="&lt; Plodina"/>
+        <text name="fo_pln_reserveNote" text="Naplánováno s rezervou %d %% nad roční spotřebu (Osevní plán &gt; Nastavení)."/>
         <text name="fo_pln_rotationNote" text="Rada ke střídání je praktické pravidlo (zlepšující plodiny mezi obilninami, luskoviny před plodinami náročnými na dusík, žádná okopanina po okopanině)."/>
-        <text name="fo_pln_settingsNote" text="Roky, přísnost a meziplodiny jsou vaše vlastní nastavení (toto PC). Které plodiny se navrhují, je volba farmy: všichni hráči farmy vidí totéž."/>
+        <text name="fo_pln_settingsNote" text="Nastavení nad plodinami jsou vaše vlastní (toto PC). Které plodiny se navrhují, je volba farmy: všichni hráči farmy vidí totéž."/>
         <text name="fo_pln_settingsSub" text="Nastavení osevního plánu (toto PC)"/>
+        <text name="fo_pln_shareNote" text="%s by tu vynesla víc, ale s tímto polem by letos zabrala %d %% půdy farmy, víc než max. podíl jedné plodiny %d %% (Osevní plán &gt; Nastavení)."/>
         <text name="fo_pln_short" text="Nedostatek"/>
         <text name="fo_pln_skipNote" text="Plodina, kterou farma vynechává (nemá pro ni stroje, poblíž není kupec), se nikdy nenavrhuje. Ručně ji naplánovat stále můžete."/>
         <text name="fo_pln_source_last" text="poslední sklizeň"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="Kde pole mezi sklizní a dalším setím leží ladem dva měsíce nebo déle, FarmOps navrhne meziplodinu (např. ředkev olejnou) a započítá ji do střídání."/>
         <text name="fo_set_planForNeeds" text="Plánovat vlastní potřebu"/>
         <text name="fo_set_planForNeeds_desc" text="Návrhy nejdřív pěstují to, co zvířata a výroby farmy ročně spotřebují (Osevní plán &gt; Poptávka), bez zásob a již naplánovaného, potom nejvýnosnější plodiny na ostatních polích."/>
+        <text name="fo_set_planMaxShare" text="Max. podíl jedné plodiny"/>
+        <text name="fo_set_planMaxShare_desc" text="Rozkládá návrhy: plodina zvolená kvůli marži smí za rok zabrat nejvýše tento podíl půdy farmy; pole, na kterém by ho překročila, dostane svou další nejlepší plodinu. Plodiny už naplánované nebo rostoucí a plodiny pro vlastní potřebu se započítají, ale nikdy se nepřesouvají. Vyp.: každé pole dostane svou nejlepší plodinu."/>
+        <text name="fo_set_planReserve" text="Rezerva vlastní potřeby"/>
+        <text name="fo_set_planReserve_desc" text="Návrhy pro vlastní potřebu farmy pěstují o tolik víc, než zvířata a výroby spotřebují za rok, jako rezervu pro slabou sklizeň nebo větší stádo."/>
         <text name="fo_set_planRotation" text="Přísnost střídání"/>
         <text name="fo_set_planRotation_desc" text="Volná: stejná plodina znovu je jen přijatelná a návrhy se řídí hlavně cenou. Přísná: každý pochybný následník je špatný a nikdy se nenavrhuje."/>
         <text name="fo_set_planYears" text="Roky k plánování"/>

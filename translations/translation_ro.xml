@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="Fermă"/>
         <text name="fo_pln_forMargin" text="Cea mai bună marjă"/>
         <text name="fo_pln_forNeed" text="Uz propriu: %s"/>
+        <text name="fo_pln_forShare" text="Împărțit (cotă max.)"/>
         <text name="fo_pln_forValue" text="Cea mai bună valoare"/>
         <text name="fo_pln_forecastNote" text="Valoare = randament de bază x factorul câmpului (îngrășământ, var, buruieni ...) x cel mai bun preț acum, minus sămânța pentru culturile planificate. Prețurile se schimbă pe parcursul anului."/>
         <text name="fo_pln_from_now" text="Crește"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="Câmpuri planificate"/>
         <text name="fo_pln_kpiPoor" text="De regândit"/>
         <text name="fo_pln_kpiPoorSub" text="aceeași cultură sau succesiune slabă"/>
+        <text name="fo_pln_kpiReserveSub" text="planificate primele, plus %d %% rezervă"/>
         <text name="fo_pln_kpiRules" text="Sfat"/>
         <text name="fo_pln_kpiRulesSub" text="nu e o regulă a jocului: alegerea ta"/>
         <text name="fo_pln_kpiRulesValue" text="Reguli practice"/>
+        <text name="fo_pln_kpiShareOff" text="fără limită: Plan culturi &gt; Setări"/>
+        <text name="fo_pln_kpiShareSetSub" text="din terenurile fermei pe cultură și an"/>
+        <text name="fo_pln_kpiShareSub" text="%d sugestii mutate pe altă cultură"/>
         <text name="fo_pln_kpiShort" text="Neacoperite"/>
         <text name="fo_pln_kpiShortSub" text="stoc + recoltă planif. &lt; necesar anual"/>
         <text name="fo_pln_kpiSkipped" text="Lăsate deoparte"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="Planifică următoarea cultură ca să vezi sfatul."/>
         <text name="fo_pln_poor" text="Slabă"/>
         <text name="fo_pln_prevCrop" text="&lt; Cultură"/>
+        <text name="fo_pln_reserveNote" text="Planificat cu o rezervă de %d %% peste consumul anual (Plan culturi &gt; Setări)."/>
         <text name="fo_pln_rotationNote" text="Sfatul de rotație e o regulă practică (culturi de rotație între cereale, leguminoase înaintea culturilor care cer mult azot, nicio rădăcinoasă după rădăcinoasă)."/>
-        <text name="fo_pln_settingsNote" text="Anii, stricteța și culturile intermediare sunt setările tale (acest PC). Ce culturi se sugerează e alegerea fermei: fiecare jucător al fermei vede la fel."/>
+        <text name="fo_pln_settingsNote" text="Setările de deasupra culturilor sunt ale tale (acest PC). Ce culturi se sugerează e alegerea fermei: fiecare jucător al fermei vede la fel."/>
         <text name="fo_pln_settingsSub" text="Setare plan culturi (acest PC)"/>
+        <text name="fo_pln_shareNote" text="%s ar aduce mai mult aici, dar cu acest câmp ar ocupa anul acesta %d %% din terenurile fermei, mai mult decât cota max. pe cultură de %d %% (Plan culturi &gt; Setări)."/>
         <text name="fo_pln_short" text="Lipsă"/>
         <text name="fo_pln_skipNote" text="O cultură pe care ferma o lasă deoparte (fără utilaje pentru ea, fără cumpărător în apropiere) nu e sugerată niciodată. O poți planifica totuși manual."/>
         <text name="fo_pln_source_last" text="ultima recoltă"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="Unde câmpul stă liber două luni sau mai mult între recoltare și următorul semănat, FarmOps sugerează o cultură intermediară (de ex. ridiche furajeră) și o numără în rotație."/>
         <text name="fo_set_planForNeeds" text="Planifică nevoile proprii"/>
         <text name="fo_set_planForNeeds_desc" text="Sugestiile cultivă întâi ce folosesc anual animalele și producțiile fermei (Plan culturi &gt; Necesar), minus stocul și ce e deja planificat, apoi culturile cele mai profitabile pe celelalte câmpuri."/>
+        <text name="fo_set_planMaxShare" text="Cotă max. pe cultură"/>
+        <text name="fo_set_planMaxShare_desc" text="Împarte sugestiile: o cultură aleasă pentru marja ei poate ocupa cel mult această parte din terenurile fermei într-un an; un câmp unde ar depăși-o primește următoarea cea mai bună cultură. Culturile deja planificate sau care cresc și cele pentru nevoile proprii contează, dar nu sunt mutate niciodată. Oprit: fiecare câmp primește cea mai bună cultură."/>
+        <text name="fo_set_planReserve" text="Rezervă la nevoile proprii"/>
+        <text name="fo_set_planReserve_desc" text="Sugestiile pentru nevoile proprii ale fermei cultivă cu atât mai mult decât consumă animalele și producțiile într-un an, ca rezervă pentru o recoltă slabă sau o turmă mai mare."/>
         <text name="fo_set_planRotation" text="Strictețea rotației"/>
         <text name="fo_set_planRotation_desc" text="Relaxat: aceeași cultură din nou e doar acceptabilă și sugestiile urmează mai ales prețul. Strict: orice succesiune îndoielnică e slabă și nu e sugerată niciodată."/>
         <text name="fo_set_planYears" text="Ani de planificat"/>

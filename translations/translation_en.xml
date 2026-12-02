@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="Farm"/>
         <text name="fo_pln_forMargin" text="Best margin"/>
         <text name="fo_pln_forNeed" text="Own use: %s"/>
+        <text name="fo_pln_forShare" text="Spread (share limit)"/>
         <text name="fo_pln_forValue" text="Best value"/>
         <text name="fo_pln_forecastNote" text="Value = base yield x field factor (fertilizer, lime, weeds ...) x best price now, minus seed for planned crops. Prices change through the year."/>
         <text name="fo_pln_from_now" text="Growing"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="Planned fields"/>
         <text name="fo_pln_kpiPoor" text="To rethink"/>
         <text name="fo_pln_kpiPoorSub" text="same crop again or a poor follow-up"/>
+        <text name="fo_pln_kpiReserveSub" text="planned first, plus a %d %% reserve"/>
         <text name="fo_pln_kpiRules" text="Advice"/>
         <text name="fo_pln_kpiRulesSub" text="not a game rule: your choice"/>
         <text name="fo_pln_kpiRulesValue" text="Rules of thumb"/>
+        <text name="fo_pln_kpiShareOff" text="no limit: Crop plan &gt; Settings"/>
+        <text name="fo_pln_kpiShareSetSub" text="of the farm's land per crop and year"/>
+        <text name="fo_pln_kpiShareSub" text="%d suggestions moved to another crop"/>
         <text name="fo_pln_kpiShort" text="Not covered"/>
         <text name="fo_pln_kpiShortSub" text="stock + planned harvest &lt; a year's need"/>
         <text name="fo_pln_kpiSkipped" text="Left out"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="Plan the next crop to see the advice."/>
         <text name="fo_pln_poor" text="Poor"/>
         <text name="fo_pln_prevCrop" text="&lt; Crop"/>
+        <text name="fo_pln_reserveNote" text="Planned with a %d %% reserve on top of the yearly use (Crop plan &gt; Settings)."/>
         <text name="fo_pln_rotationNote" text="Rotation advice is a rule of thumb (break crops between cereals, legumes before nitrogen-hungry crops, no root crop after root crop)."/>
-        <text name="fo_pln_settingsNote" text="Years, strictness and catch crops are your own settings (this PC). Which crops are suggested is the farm's choice: every player of the farm sees the same."/>
+        <text name="fo_pln_settingsNote" text="The settings above the crops are your own (this PC). Which crops are suggested is the farm's choice: every player of the farm sees the same."/>
         <text name="fo_pln_settingsSub" text="Crop plan setting (this PC)"/>
+        <text name="fo_pln_shareNote" text="%s would earn more here, but with this field it would cover %d %% of the farm's land this year, more than the crop share limit of %d %% (Crop plan &gt; Settings)."/>
         <text name="fo_pln_short" text="Short"/>
         <text name="fo_pln_skipNote" text="A crop the farm leaves out (no machines for it, no buyer near) is never suggested. You can still plan it by hand."/>
         <text name="fo_pln_source_last" text="last harvest"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="Where the field lies free for two months or more between harvest and the next sowing, FarmOps suggests a catch crop (e.g. oilseed radish) and counts it in the rotation."/>
         <text name="fo_set_planForNeeds" text="Plan for the farm's own needs"/>
         <text name="fo_set_planForNeeds_desc" text="Suggestions first grow what the farm's animals and productions use each year (Crop plan &gt; Demand), less the stock and what is already planned, then the most profitable crops on the other fields."/>
+        <text name="fo_set_planMaxShare" text="Crop share limit"/>
+        <text name="fo_set_planMaxShare_desc" text="Spreads the suggestions: a crop picked for its margin may cover at most this share of the farm's land in a year; a field where it would go over gets its next best crop instead. Crops already planned or growing and crops for the farm's own needs count, but are never moved. Off: every field gets its best crop."/>
+        <text name="fo_set_planReserve" text="Needs reserve"/>
+        <text name="fo_set_planReserve_desc" text="Suggestions for the farm's own needs grow this much more than the animals and productions use in a year, as a buffer for a weak harvest or a bigger herd."/>
         <text name="fo_set_planRotation" text="Rotation strictness"/>
         <text name="fo_set_planRotation_desc" text="Relaxed: the same crop again is only fair and suggestions mostly follow the price. Strict: any doubtful follow-up is poor and is never suggested."/>
         <text name="fo_set_planYears" text="Years to plan"/>

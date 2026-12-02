@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="Ferme"/>
         <text name="fo_pln_forMargin" text="Meilleure marge"/>
         <text name="fo_pln_forNeed" text="Usage propre : %s"/>
+        <text name="fo_pln_forShare" text="Réparti (part max.)"/>
         <text name="fo_pln_forValue" text="Meilleure valeur"/>
         <text name="fo_pln_forecastNote" text="Valeur = rendement de base x facteur du champ (engrais, chaux, mauvaises herbes ...) x meilleur prix actuel, moins les semences pour les cultures prévues. Les prix changent au fil de l'année."/>
         <text name="fo_pln_from_now" text="En croissance"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="Champs planifiés"/>
         <text name="fo_pln_kpiPoor" text="À revoir"/>
         <text name="fo_pln_kpiPoorSub" text="même culture à nouveau ou mauvaise succession"/>
+        <text name="fo_pln_kpiReserveSub" text="planifiés d'abord, plus %d %% de réserve"/>
         <text name="fo_pln_kpiRules" text="Conseil"/>
         <text name="fo_pln_kpiRulesSub" text="pas une règle du jeu : à vous de choisir"/>
         <text name="fo_pln_kpiRulesValue" text="Règles empiriques"/>
+        <text name="fo_pln_kpiShareOff" text="aucune limite : Assolement &gt; Paramètres"/>
+        <text name="fo_pln_kpiShareSetSub" text="des terres de la ferme par culture et par année"/>
+        <text name="fo_pln_kpiShareSub" text="%d suggestions passées à une autre culture"/>
         <text name="fo_pln_kpiShort" text="Non couverts"/>
         <text name="fo_pln_kpiShortSub" text="inventaire + récolte prévue &lt; besoin d'un an"/>
         <text name="fo_pln_kpiSkipped" text="Écartées"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="Planifiez la culture suivante pour voir le conseil."/>
         <text name="fo_pln_poor" text="Mauvaise"/>
         <text name="fo_pln_prevCrop" text="&lt; Culture"/>
+        <text name="fo_pln_reserveNote" text="Planifié avec %d %% de réserve en plus de la consommation annuelle (Assolement &gt; Paramètres)."/>
         <text name="fo_pln_rotationNote" text="Le conseil de rotation est une règle empirique (têtes de rotation entre les céréales, légumineuses avant les cultures gourmandes en azote, pas de culture racinaire après une culture racinaire)."/>
-        <text name="fo_pln_settingsNote" text="Les années, la sévérité et les cultures intermédiaires sont vos propres paramètres (ce PC). Les cultures suggérées sont le choix de la ferme : chaque joueur de la ferme voit la même chose."/>
+        <text name="fo_pln_settingsNote" text="Les paramètres au-dessus des cultures sont les vôtres (ce PC). Les cultures suggérées sont le choix de la ferme : chaque joueur de la ferme voit la même chose."/>
         <text name="fo_pln_settingsSub" text="Paramètre de l'assolement (ce PC)"/>
+        <text name="fo_pln_shareNote" text="%s rapporterait plus ici, mais avec ce champ elle couvrirait %d %% des terres de la ferme cette année, plus que la part max. par culture de %d %% (Assolement &gt; Paramètres)."/>
         <text name="fo_pln_short" text="Insuffisant"/>
         <text name="fo_pln_skipNote" text="Une culture que la ferme écarte (pas de machines pour elle, pas d'acheteur à proximité) n'est jamais suggérée. Vous pouvez toujours la planifier à la main."/>
         <text name="fo_pln_source_last" text="dernière récolte"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="Là où le champ reste libre deux mois ou plus entre la récolte et le semis suivant, FarmOps suggère une culture intermédiaire (p. ex. radis fourrager) et la compte dans la rotation."/>
         <text name="fo_set_planForNeeds" text="Planifier les besoins de la ferme"/>
         <text name="fo_set_planForNeeds_desc" text="Les suggestions cultivent d'abord ce que les animaux et les productions de la ferme consomment chaque année (Assolement &gt; Besoins), moins le stock et ce qui est déjà planifié, puis les cultures les plus rentables sur les autres champs."/>
+        <text name="fo_set_planMaxShare" text="Part max. par culture"/>
+        <text name="fo_set_planMaxShare_desc" text="Répartit les suggestions : une culture choisie pour sa marge peut couvrir au plus cette part des terres de la ferme par année; un champ où elle dépasserait reçoit sa culture suivante la plus rentable. Les cultures déjà planifiées ou en place et celles pour les besoins de la ferme comptent, mais ne sont jamais déplacées. Désactivé : chaque champ reçoit sa meilleure culture."/>
+        <text name="fo_set_planReserve" text="Réserve pour les besoins"/>
+        <text name="fo_set_planReserve_desc" text="Les suggestions pour les besoins de la ferme cultivent d'autant plus que ce que les animaux et les productions consomment en un an, comme marge pour une mauvaise récolte ou un troupeau plus grand."/>
         <text name="fo_set_planRotation" text="Sévérité de la rotation"/>
         <text name="fo_set_planRotation_desc" text="Souple : la même culture à nouveau n'est que passable et les suggestions suivent surtout le prix. Stricte : toute succession douteuse est mauvaise et n'est jamais suggérée."/>
         <text name="fo_set_planYears" text="Années à planifier"/>

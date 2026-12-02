@@ -2834,6 +2834,7 @@
         <text name="fo_pln_farmSetting" text="Fattoria"/>
         <text name="fo_pln_forMargin" text="Miglior margine"/>
         <text name="fo_pln_forNeed" text="Uso proprio: %s"/>
+        <text name="fo_pln_forShare" text="Distribuito (quota max.)"/>
         <text name="fo_pln_forValue" text="Miglior valore"/>
         <text name="fo_pln_forecastNote" text="Valore = resa base x fattore del campo (fertilizzante, calce, erbacce ...) x miglior prezzo attuale, meno il seme per le colture pianificate. I prezzi cambiano durante l'anno."/>
         <text name="fo_pln_from_now" text="In crescita"/>
@@ -2886,9 +2887,13 @@
         <text name="fo_pln_kpiPlanned" text="Campi pianificati"/>
         <text name="fo_pln_kpiPoor" text="Da rivedere"/>
         <text name="fo_pln_kpiPoorSub" text="stessa coltura di nuovo o un seguito scarso"/>
+        <text name="fo_pln_kpiReserveSub" text="pianificato prima, più il %d %% di riserva"/>
         <text name="fo_pln_kpiRules" text="Consiglio"/>
         <text name="fo_pln_kpiRulesSub" text="non è una regola del gioco: scegli tu"/>
         <text name="fo_pln_kpiRulesValue" text="Regole pratiche"/>
+        <text name="fo_pln_kpiShareOff" text="nessun limite: Piano colture &gt; Impostazioni"/>
+        <text name="fo_pln_kpiShareSetSub" text="dei terreni della fattoria per coltura e anno"/>
+        <text name="fo_pln_kpiShareSub" text="%d suggerimenti spostati su un'altra coltura"/>
         <text name="fo_pln_kpiShort" text="Non coperte"/>
         <text name="fo_pln_kpiShortSub" text="scorte + raccolto previsto &lt; fabbisogno annuo"/>
         <text name="fo_pln_kpiSkipped" text="Escluse"/>
@@ -2919,9 +2924,11 @@
         <text name="fo_pln_planToRate" text="Pianifica la prossima coltura per vedere il consiglio."/>
         <text name="fo_pln_poor" text="Scarsa"/>
         <text name="fo_pln_prevCrop" text="&lt; Coltura"/>
+        <text name="fo_pln_reserveNote" text="Pianificato con una riserva del %d %% oltre il consumo annuo (Piano colture &gt; Impostazioni)."/>
         <text name="fo_pln_rotationNote" text="Il consiglio sulla rotazione è una regola pratica (colture di alternanza tra i cereali, leguminose prima delle colture affamate di azoto, niente coltura a radice dopo coltura a radice)."/>
-        <text name="fo_pln_settingsNote" text="Anni, severità e colture intercalari sono impostazioni tue (questo PC). Quali colture vengono suggerite lo sceglie la fattoria: ogni giocatore della fattoria vede lo stesso."/>
+        <text name="fo_pln_settingsNote" text="Le impostazioni sopra le colture sono tue (questo PC). Quali colture vengono suggerite lo sceglie la fattoria: ogni giocatore della fattoria vede lo stesso."/>
         <text name="fo_pln_settingsSub" text="Impostazione piano colture (questo PC)"/>
+        <text name="fo_pln_shareNote" text="%s renderebbe di più qui, ma con questo campo occuperebbe il %d %% dei terreni della fattoria quest'anno, più della quota max. per coltura del %d %% (Piano colture &gt; Impostazioni)."/>
         <text name="fo_pln_short" text="Mancante"/>
         <text name="fo_pln_skipNote" text="Una coltura che la fattoria esclude (nessuna macchina adatta, nessun acquirente vicino) non viene mai suggerita. Puoi comunque pianificarla a mano."/>
         <text name="fo_pln_source_last" text="ultimo raccolto"/>
@@ -3837,6 +3844,10 @@
         <text name="fo_set_planCatchCrops_desc" text="Dove il campo resta libero per due mesi o più tra il raccolto e la prossima semina, FarmOps suggerisce una coltura intercalare (ad es. ravanello oleifero) e la conta nella rotazione."/>
         <text name="fo_set_planForNeeds" text="Pianifica il fabbisogno della fattoria"/>
         <text name="fo_set_planForNeeds_desc" text="I suggerimenti coltivano prima ciò che animali e produzioni della fattoria consumano ogni anno (Piano colture &gt; Fabbisogno), meno le scorte e quanto già pianificato, poi le colture più redditizie sugli altri campi."/>
+        <text name="fo_set_planMaxShare" text="Quota max. per coltura"/>
+        <text name="fo_set_planMaxShare_desc" text="Distribuisce i suggerimenti: una coltura scelta per il suo margine può occupare al massimo questa quota dei terreni della fattoria in un anno; un campo dove la supererebbe riceve la coltura successiva migliore. Le colture già pianificate o in campo e quelle per il fabbisogno della fattoria contano, ma non vengono mai spostate. Disattivato: ogni campo riceve la sua coltura migliore."/>
+        <text name="fo_set_planReserve" text="Riserva sul fabbisogno"/>
+        <text name="fo_set_planReserve_desc" text="I suggerimenti per il fabbisogno della fattoria coltivano questa quota in più di quanto animali e produzioni consumano in un anno, come margine per un raccolto scarso o una mandria più grande."/>
         <text name="fo_set_planRotation" text="Severità rotazione"/>
         <text name="fo_set_planRotation_desc" text="Morbida: la stessa coltura di nuovo è solo discreta e i suggerimenti seguono per lo più il prezzo. Severa: ogni seguito dubbio è scarso e non viene mai suggerito."/>
         <text name="fo_set_planYears" text="Anni da pianificare"/>
