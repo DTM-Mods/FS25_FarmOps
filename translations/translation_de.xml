@@ -1441,10 +1441,12 @@
         <text name="fo_fld_colWhen" text="Wann"/>
         <text name="fo_fld_crop" text="Frucht"/>
         <text name="fo_fld_expected" text="Erwartete Ernte"/>
+        <text name="fo_fld_farmAgain" text="Wieder bewirtschaften"/>
         <text name="fo_fld_fertilizer" text="Düngung"/>
         <text name="fo_fld_filter_all" text="Alle"/>
         <text name="fo_fld_filter_empty" text="Leer"/>
         <text name="fo_fld_filter_needs" text="Braucht Arbeit"/>
+        <text name="fo_fld_filter_notFarmed" text="Nicht bewirtschaftet"/>
         <text name="fo_fld_filter_ready" text="Erntebereit"/>
         <text name="fo_fld_growth" text="Wachstum"/>
         <text name="fo_fld_historyNote" text="Wird beim Spielen auf diesem PC aufgezeichnet: Saat, Ernte, Dünger, Kalk, Pflügen."/>
@@ -1461,6 +1463,7 @@
         <text name="fo_fld_kpiFert" text="Gedüngt"/>
         <text name="fo_fld_kpiFertSub" text="durchschnittliche Düngestufe"/>
         <text name="fo_fld_kpiFields" text="Eigene Felder"/>
+        <text name="fo_fld_kpiFieldsIdle" text="%s  ·  %d nicht bewirtschaftet"/>
         <text name="fo_fld_kpiForSale" text="Felder zu verkaufen"/>
         <text name="fo_fld_kpiForSaleSub" text="Grundstücke ohne Besitzer"/>
         <text name="fo_fld_kpiGrowing" text="Im Wachstum"/>
@@ -1486,6 +1489,7 @@
         <text name="fo_fld_kpiWorst" text="Schwächstes Feld"/>
         <text name="fo_fld_lastHarvests" text="Letzte Ernten"/>
         <text name="fo_fld_lime" text="Kalk"/>
+        <text name="fo_fld_markNotFarmed" text="Nicht bewirtschaftet"/>
         <text name="fo_fld_needed" text="Nötig"/>
         <text name="fo_fld_needsLime" text="Braucht Kalk"/>
         <text name="fo_fld_nitrogen" text="Stickstoff"/>
@@ -1494,6 +1498,8 @@
         <text name="fo_fld_noRecords" text="Noch keine Aufzeichnungen"/>
         <text name="fo_fld_noRecordsYet" text="Noch keine Ernte aufgezeichnet: ab jetzt zeichnet der Server jede Ernte auf deinen Feldern auf."/>
         <text name="fo_fld_none" text="Keine"/>
+        <text name="fo_fld_notFarmed" text="Nicht bewirtschaftet"/>
+        <text name="fo_fld_notFarmedNote" text="Nicht bewirtschaftet: nicht im Anbauplan, in der Feldarbeit, in Hinweisen und in den Summen des Hofs."/>
         <text name="fo_fld_noteLine" text="Notiz: %s"/>
         <text name="fo_fld_nothingToDo" text="Auf diesem Feld ist gerade nichts zu tun."/>
         <text name="fo_fld_ok" text="OK"/>
@@ -1508,6 +1514,8 @@
         <text name="fo_fld_seasonsN" text="%d Saisons"/>
         <text name="fo_fld_soilType" text="Bodenart"/>
         <text name="fo_fld_stones" text="Steine"/>
+        <text name="fo_fld_toastFarmed" text="%s wird wieder bewirtschaftet"/>
+        <text name="fo_fld_toastNotFarmed" text="%s wird jetzt nicht bewirtschaftet"/>
         <text name="fo_fld_totalHarvested" text="Gesamt geerntet"/>
         <text name="fo_fld_weeds" text="Unkraut"/>
         <text name="fo_fld_workList" text="Feldarbeit"/>

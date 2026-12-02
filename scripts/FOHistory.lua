@@ -73,7 +73,7 @@ end
 -- compares the own fields with the last sample and writes what changed
 function FOHistory.sampleFields()
     local T = FarmOps.text
-    for _, info in ipairs(FOFields.getOwn()) do
+    for _, info in ipairs(FOFields.getOwn(true)) do
         local last = FOHistory.lastFieldState[info.id]
         local cropName = info.crop ~= nil and info.crop.name or nil
         local now = {crop = cropName, kind = info.growthKind, spray = info.spray, lime = info.limeLevel, plow = info.plowLevel}

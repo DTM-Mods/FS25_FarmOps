@@ -1441,10 +1441,12 @@
         <text name="fo_fld_colWhen" text="Khi nào"/>
         <text name="fo_fld_crop" text="Cây trồng"/>
         <text name="fo_fld_expected" text="Dự kiến thu hoạch"/>
+        <text name="fo_fld_farmAgain" text="Canh tác lại"/>
         <text name="fo_fld_fertilizer" text="Phân bón"/>
         <text name="fo_fld_filter_all" text="Tất cả"/>
         <text name="fo_fld_filter_empty" text="Trống"/>
         <text name="fo_fld_filter_needs" text="Cần làm"/>
+        <text name="fo_fld_filter_notFarmed" text="Không canh tác"/>
         <text name="fo_fld_filter_ready" text="Sẵn sàng"/>
         <text name="fo_fld_growth" text="Sinh trưởng"/>
         <text name="fo_fld_historyNote" text="Ghi trên máy này khi bạn chơi: gieo hạt, thu hoạch, phân bón, vôi, cày."/>
@@ -1461,6 +1463,7 @@
         <text name="fo_fld_kpiFert" text="Đã bón phân"/>
         <text name="fo_fld_kpiFertSub" text="mức phân bón trung bình"/>
         <text name="fo_fld_kpiFields" text="Ruộng của mình"/>
+        <text name="fo_fld_kpiFieldsIdle" text="%s  ·  %d không canh tác"/>
         <text name="fo_fld_kpiForSale" text="Ruộng đang bán"/>
         <text name="fo_fld_kpiForSaleSub" text="khu đất chưa có chủ"/>
         <text name="fo_fld_kpiGrowing" text="Đang lớn"/>
@@ -1486,6 +1489,7 @@
         <text name="fo_fld_kpiWorst" text="Ruộng kém nhất"/>
         <text name="fo_fld_lastHarvests" text="Lần thu hoạch gần đây"/>
         <text name="fo_fld_lime" text="Vôi"/>
+        <text name="fo_fld_markNotFarmed" text="Không canh tác"/>
         <text name="fo_fld_needed" text="Cần"/>
         <text name="fo_fld_needsLime" text="Cần bón vôi"/>
         <text name="fo_fld_nitrogen" text="Nitơ"/>
@@ -1494,6 +1498,8 @@
         <text name="fo_fld_noRecords" text="Chưa có bản ghi"/>
         <text name="fo_fld_noRecordsYet" text="Chưa ghi lần thu hoạch nào: từ giờ máy chủ sẽ ghi lại mọi lần thu hoạch trên ruộng của bạn."/>
         <text name="fo_fld_none" text="Không có"/>
+        <text name="fo_fld_notFarmed" text="Không canh tác"/>
+        <text name="fo_fld_notFarmedNote" text="Không canh tác: không tính vào kế hoạch cây trồng, việc đồng áng, cảnh báo và tổng số của trang trại."/>
         <text name="fo_fld_noteLine" text="Ghi chú: %s"/>
         <text name="fo_fld_nothingToDo" text="Hiện không có việc gì trên ruộng này."/>
         <text name="fo_fld_ok" text="OK"/>
@@ -1508,6 +1514,8 @@
         <text name="fo_fld_seasonsN" text="%d vụ"/>
         <text name="fo_fld_soilType" text="Loại đất"/>
         <text name="fo_fld_stones" text="Đá"/>
+        <text name="fo_fld_toastFarmed" text="%s được canh tác lại"/>
+        <text name="fo_fld_toastNotFarmed" text="%s giờ không canh tác"/>
         <text name="fo_fld_totalHarvested" text="Tổng đã thu hoạch"/>
         <text name="fo_fld_weeds" text="Cỏ dại"/>
         <text name="fo_fld_workList" text="Việc đồng áng"/>

@@ -1441,10 +1441,12 @@
         <text name="fo_fld_colWhen" text="Ne zaman"/>
         <text name="fo_fld_crop" text="Ekin"/>
         <text name="fo_fld_expected" text="Beklenen hasat"/>
+        <text name="fo_fld_farmAgain" text="Yeniden ek"/>
         <text name="fo_fld_fertilizer" text="Gübre"/>
         <text name="fo_fld_filter_all" text="Tümü"/>
         <text name="fo_fld_filter_empty" text="Boş"/>
         <text name="fo_fld_filter_needs" text="İş gerekli"/>
+        <text name="fo_fld_filter_notFarmed" text="Ekilmeyen"/>
         <text name="fo_fld_filter_ready" text="Hazır"/>
         <text name="fo_fld_growth" text="Büyüme"/>
         <text name="fo_fld_historyNote" text="Oynarken bu bilgisayarda kaydedilir: ekim, hasat, gübre, kireç, sürme."/>
@@ -1461,6 +1463,7 @@
         <text name="fo_fld_kpiFert" text="Gübrelenmiş"/>
         <text name="fo_fld_kpiFertSub" text="ortalama gübre seviyesi"/>
         <text name="fo_fld_kpiFields" text="Kendi tarlalarım"/>
+        <text name="fo_fld_kpiFieldsIdle" text="%s  ·  %d ekilmiyor"/>
         <text name="fo_fld_kpiForSale" text="Satılık tarlalar"/>
         <text name="fo_fld_kpiForSaleSub" text="kimsenin sahip olmadığı araziler"/>
         <text name="fo_fld_kpiGrowing" text="Büyüyen"/>
@@ -1486,6 +1489,7 @@
         <text name="fo_fld_kpiWorst" text="En zayıf tarla"/>
         <text name="fo_fld_lastHarvests" text="Son hasatlar"/>
         <text name="fo_fld_lime" text="Kireç"/>
+        <text name="fo_fld_markNotFarmed" text="Ekilmiyor"/>
         <text name="fo_fld_needed" text="Gerekli"/>
         <text name="fo_fld_needsLime" text="Kireç gerekli"/>
         <text name="fo_fld_nitrogen" text="Azot"/>
@@ -1494,6 +1498,8 @@
         <text name="fo_fld_noRecords" text="Henüz kayıt yok"/>
         <text name="fo_fld_noRecordsYet" text="Henüz hasat kaydedilmedi: bundan sonra sunucu tarlalarınızdaki her hasadı kaydeder."/>
         <text name="fo_fld_none" text="Yok"/>
+        <text name="fo_fld_notFarmed" text="Ekilmiyor"/>
+        <text name="fo_fld_notFarmedNote" text="Ekilmiyor: ekim planına, tarla işlerine, uyarılara ve çiftlik toplamlarına dahil edilmez."/>
         <text name="fo_fld_noteLine" text="Not: %s"/>
         <text name="fo_fld_nothingToDo" text="Şu an bu tarlada yapılacak bir şey yok."/>
         <text name="fo_fld_ok" text="Tamam"/>
@@ -1508,6 +1514,8 @@
         <text name="fo_fld_seasonsN" text="%d sezon"/>
         <text name="fo_fld_soilType" text="Toprak türü"/>
         <text name="fo_fld_stones" text="Taşlar"/>
+        <text name="fo_fld_toastFarmed" text="%s yeniden ekiliyor"/>
+        <text name="fo_fld_toastNotFarmed" text="%s artık ekilmiyor"/>
         <text name="fo_fld_totalHarvested" text="Toplam hasat"/>
         <text name="fo_fld_weeds" text="Yabani ot"/>
         <text name="fo_fld_workList" text="Tarla işleri"/>

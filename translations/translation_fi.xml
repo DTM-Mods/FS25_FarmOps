@@ -1441,10 +1441,12 @@
         <text name="fo_fld_colWhen" text="Milloin"/>
         <text name="fo_fld_crop" text="Kasvi"/>
         <text name="fo_fld_expected" text="Odotettu sato"/>
+        <text name="fo_fld_farmAgain" text="Viljele taas"/>
         <text name="fo_fld_fertilizer" text="Lannoitus"/>
         <text name="fo_fld_filter_all" text="Kaikki"/>
         <text name="fo_fld_filter_empty" text="Tyhjät"/>
         <text name="fo_fld_filter_needs" text="Vaatii työtä"/>
+        <text name="fo_fld_filter_notFarmed" text="Viljelemättömät"/>
         <text name="fo_fld_filter_ready" text="Valmiit"/>
         <text name="fo_fld_growth" text="Kasvu"/>
         <text name="fo_fld_historyNote" text="Kirjattu tällä PC:llä pelatessasi: kylvö, sadonkorjuu, lannoitus, kalkitus, kyntö."/>
@@ -1461,6 +1463,7 @@
         <text name="fo_fld_kpiFert" text="Lannoitus"/>
         <text name="fo_fld_kpiFertSub" text="lannoitustason keskiarvo"/>
         <text name="fo_fld_kpiFields" text="Omat pellot"/>
+        <text name="fo_fld_kpiFieldsIdle" text="%s  ·  %d ei viljelyssä"/>
         <text name="fo_fld_kpiForSale" text="Myytävät pellot"/>
         <text name="fo_fld_kpiForSaleSub" text="maa-alueet, joita kukaan ei omista"/>
         <text name="fo_fld_kpiGrowing" text="Kasvaa"/>
@@ -1486,6 +1489,7 @@
         <text name="fo_fld_kpiWorst" text="Heikoin pelto"/>
         <text name="fo_fld_lastHarvests" text="Viimeisimmät sadot"/>
         <text name="fo_fld_lime" text="Kalkki"/>
+        <text name="fo_fld_markNotFarmed" text="Ei viljelyssä"/>
         <text name="fo_fld_needed" text="Tarvitaan"/>
         <text name="fo_fld_needsLime" text="Tarvitsee kalkkia"/>
         <text name="fo_fld_nitrogen" text="Typpi"/>
@@ -1494,6 +1498,8 @@
         <text name="fo_fld_noRecords" text="Ei vielä kirjauksia"/>
         <text name="fo_fld_noRecordsYet" text="Satoa ei ole vielä kirjattu: tästä lähtien palvelin kirjaa jokaisen sadonkorjuun pelloillasi."/>
         <text name="fo_fld_none" text="Ei"/>
+        <text name="fo_fld_notFarmed" text="Ei viljelyssä"/>
+        <text name="fo_fld_notFarmedNote" text="Ei viljelyssä: jätetään pois viljelysuunnitelmasta, peltotöistä, hälytyksistä ja tilan summista."/>
         <text name="fo_fld_noteLine" text="Huom: %s"/>
         <text name="fo_fld_nothingToDo" text="Tällä pellolla ei ole juuri nyt tehtävää."/>
         <text name="fo_fld_ok" text="OK"/>
@@ -1508,6 +1514,8 @@
         <text name="fo_fld_seasonsN" text="%d kautta"/>
         <text name="fo_fld_soilType" text="Maalaji"/>
         <text name="fo_fld_stones" text="Kivet"/>
+        <text name="fo_fld_toastFarmed" text="%s on taas viljelyssä"/>
+        <text name="fo_fld_toastNotFarmed" text="%s ei ole nyt viljelyssä"/>
         <text name="fo_fld_totalHarvested" text="Korjattu yhteensä"/>
         <text name="fo_fld_weeds" text="Rikkakasvit"/>
         <text name="fo_fld_workList" text="Peltotyöt"/>

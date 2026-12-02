@@ -162,7 +162,7 @@ function FOMain:consoleInfo()
     add("FarmOps %s  farm %d  server %s  multiplayer %s", FarmOps.VERSION, FarmOps.getFarmId(),
         tostring(FarmOps.isServer()), tostring(FarmOps.isMultiplayer()))
     local fields = FOFields.getAll()
-    add("fields %d (own %d), crops %d, plantable %d", #fields, #FOFields.getOwn(), #FOCrops.getAll(),
+    add("fields %d (own %d, not farmed %d), crops %d, plantable %d", #fields, #FOFields.getOwn(), #FOFields.getOwn(true) - #FOFields.getOwn(), #FOCrops.getAll(),
         #FOCrops.getPlantable())
     local own = FOFields.getOwn()[1]
     if own ~= nil then

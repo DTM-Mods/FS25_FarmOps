@@ -1441,10 +1441,12 @@
         <text name="fo_fld_colWhen" text="時間"/>
         <text name="fo_fld_crop" text="作物"/>
         <text name="fo_fld_expected" text="預計收穫"/>
+        <text name="fo_fld_farmAgain" text="重新耕作"/>
         <text name="fo_fld_fertilizer" text="肥料"/>
         <text name="fo_fld_filter_all" text="全部"/>
         <text name="fo_fld_filter_empty" text="空地"/>
         <text name="fo_fld_filter_needs" text="需要作業"/>
+        <text name="fo_fld_filter_notFarmed" text="不耕作"/>
         <text name="fo_fld_filter_ready" text="可收穫"/>
         <text name="fo_fld_growth" text="生長"/>
         <text name="fo_fld_historyNote" text="遊戲時記錄於此電腦：播種、收穫、肥料、石灰、犁田。"/>
@@ -1461,6 +1463,7 @@
         <text name="fo_fld_kpiFert" text="已施肥"/>
         <text name="fo_fld_kpiFertSub" text="平均施肥等級"/>
         <text name="fo_fld_kpiFields" text="自有田地"/>
+        <text name="fo_fld_kpiFieldsIdle" text="%s  ·  %d 塊不耕作"/>
         <text name="fo_fld_kpiForSale" text="出售中的田地"/>
         <text name="fo_fld_kpiForSaleSub" text="無人擁有的農地"/>
         <text name="fo_fld_kpiGrowing" text="生長中"/>
@@ -1486,6 +1489,7 @@
         <text name="fo_fld_kpiWorst" text="最弱田地"/>
         <text name="fo_fld_lastHarvests" text="最近收穫"/>
         <text name="fo_fld_lime" text="石灰"/>
+        <text name="fo_fld_markNotFarmed" text="不耕作"/>
         <text name="fo_fld_needed" text="需要"/>
         <text name="fo_fld_needsLime" text="需要石灰"/>
         <text name="fo_fld_nitrogen" text="氮"/>
@@ -1494,6 +1498,8 @@
         <text name="fo_fld_noRecords" text="尚無紀錄"/>
         <text name="fo_fld_noRecordsYet" text="尚未記錄任何收穫：從現在起，伺服器會記錄你田地上的每次收穫。"/>
         <text name="fo_fld_none" text="無"/>
+        <text name="fo_fld_notFarmed" text="不耕作"/>
+        <text name="fo_fld_notFarmedNote" text="不耕作：不列入作物計畫、田間作業、提醒及農場總計。"/>
         <text name="fo_fld_noteLine" text="備註：%s"/>
         <text name="fo_fld_nothingToDo" text="這塊田地目前沒有需要做的事。"/>
         <text name="fo_fld_ok" text="良好"/>
@@ -1508,6 +1514,8 @@
         <text name="fo_fld_seasonsN" text="%d 季"/>
         <text name="fo_fld_soilType" text="土壤類型"/>
         <text name="fo_fld_stones" text="石頭"/>
+        <text name="fo_fld_toastFarmed" text="%s 重新耕作"/>
+        <text name="fo_fld_toastNotFarmed" text="%s 現在不耕作"/>
         <text name="fo_fld_totalHarvested" text="總收穫量"/>
         <text name="fo_fld_weeds" text="雜草"/>
         <text name="fo_fld_workList" text="田間作業"/>

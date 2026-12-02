@@ -1441,10 +1441,12 @@
         <text name="fo_fld_colWhen" text="Wanneer"/>
         <text name="fo_fld_crop" text="Gewas"/>
         <text name="fo_fld_expected" text="Verwachte oogst"/>
+        <text name="fo_fld_farmAgain" text="Weer bewerken"/>
         <text name="fo_fld_fertilizer" text="Bemesting"/>
         <text name="fo_fld_filter_all" text="Alle"/>
         <text name="fo_fld_filter_empty" text="Leeg"/>
         <text name="fo_fld_filter_needs" text="Werk nodig"/>
+        <text name="fo_fld_filter_notFarmed" text="Niet bewerkt"/>
         <text name="fo_fld_filter_ready" text="Klaar"/>
         <text name="fo_fld_growth" text="Groei"/>
         <text name="fo_fld_historyNote" text="Vastgelegd op deze pc terwijl je speelt: zaaien, oogsten, bemesten, kalken, ploegen."/>
@@ -1461,6 +1463,7 @@
         <text name="fo_fld_kpiFert" text="Bemest"/>
         <text name="fo_fld_kpiFertSub" text="gemiddeld bemestingsniveau"/>
         <text name="fo_fld_kpiFields" text="Eigen velden"/>
+        <text name="fo_fld_kpiFieldsIdle" text="%s  ·  %d niet bewerkt"/>
         <text name="fo_fld_kpiForSale" text="Velden te koop"/>
         <text name="fo_fld_kpiForSaleSub" text="percelen zonder eigenaar"/>
         <text name="fo_fld_kpiGrowing" text="Groeit"/>
@@ -1486,6 +1489,7 @@
         <text name="fo_fld_kpiWorst" text="Zwakste veld"/>
         <text name="fo_fld_lastHarvests" text="Laatste oogsten"/>
         <text name="fo_fld_lime" text="Kalk"/>
+        <text name="fo_fld_markNotFarmed" text="Niet bewerkt"/>
         <text name="fo_fld_needed" text="Nodig"/>
         <text name="fo_fld_needsLime" text="Kalk nodig"/>
         <text name="fo_fld_nitrogen" text="Stikstof"/>
@@ -1494,6 +1498,8 @@
         <text name="fo_fld_noRecords" text="Nog geen gegevens"/>
         <text name="fo_fld_noRecordsYet" text="Nog geen oogst vastgelegd: vanaf nu legt de server elke oogst op je velden vast."/>
         <text name="fo_fld_none" text="Geen"/>
+        <text name="fo_fld_notFarmed" text="Niet bewerkt"/>
+        <text name="fo_fld_notFarmedNote" text="Niet bewerkt: niet in het teeltplan, het veldwerk, de meldingen en de totalen van de boerderij."/>
         <text name="fo_fld_noteLine" text="Notitie: %s"/>
         <text name="fo_fld_nothingToDo" text="Op dit veld is nu niets te doen."/>
         <text name="fo_fld_ok" text="OK"/>
@@ -1508,6 +1514,8 @@
         <text name="fo_fld_seasonsN" text="%d seizoenen"/>
         <text name="fo_fld_soilType" text="Grondsoort"/>
         <text name="fo_fld_stones" text="Stenen"/>
+        <text name="fo_fld_toastFarmed" text="%s wordt weer bewerkt"/>
+        <text name="fo_fld_toastNotFarmed" text="%s wordt nu niet bewerkt"/>
         <text name="fo_fld_totalHarvested" text="Totaal geoogst"/>
         <text name="fo_fld_weeds" text="Onkruid"/>
         <text name="fo_fld_workList" text="Veldwerk"/>

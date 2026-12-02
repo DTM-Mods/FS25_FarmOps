@@ -1441,10 +1441,12 @@
         <text name="fo_fld_colWhen" text="Коли"/>
         <text name="fo_fld_crop" text="Культура"/>
         <text name="fo_fld_expected" text="Очікуваний урожай"/>
+        <text name="fo_fld_farmAgain" text="Обробляти знову"/>
         <text name="fo_fld_fertilizer" text="Добриво"/>
         <text name="fo_fld_filter_all" text="Усі"/>
         <text name="fo_fld_filter_empty" text="Порожні"/>
         <text name="fo_fld_filter_needs" text="Потрібна робота"/>
+        <text name="fo_fld_filter_notFarmed" text="Не обробляються"/>
         <text name="fo_fld_filter_ready" text="Готові"/>
         <text name="fo_fld_growth" text="Ріст"/>
         <text name="fo_fld_historyNote" text="Записується на цьому ПК під час гри: посів, збирання, добрива, вапно, оранка."/>
@@ -1461,6 +1463,7 @@
         <text name="fo_fld_kpiFert" text="Удобрено"/>
         <text name="fo_fld_kpiFertSub" text="середній рівень добрив"/>
         <text name="fo_fld_kpiFields" text="Власні поля"/>
+        <text name="fo_fld_kpiFieldsIdle" text="%s  ·  не обробляється: %d"/>
         <text name="fo_fld_kpiForSale" text="Поля на продаж"/>
         <text name="fo_fld_kpiForSaleSub" text="ділянки без власника"/>
         <text name="fo_fld_kpiGrowing" text="Ростуть"/>
@@ -1486,6 +1489,7 @@
         <text name="fo_fld_kpiWorst" text="Найслабше поле"/>
         <text name="fo_fld_lastHarvests" text="Останні збирання"/>
         <text name="fo_fld_lime" text="Вапно"/>
+        <text name="fo_fld_markNotFarmed" text="Не обробляти"/>
         <text name="fo_fld_needed" text="Потрібно"/>
         <text name="fo_fld_needsLime" text="Потрібне вапно"/>
         <text name="fo_fld_nitrogen" text="Азот"/>
@@ -1494,6 +1498,8 @@
         <text name="fo_fld_noRecords" text="Записів поки немає"/>
         <text name="fo_fld_noRecordsYet" text="Збирань ще не записано: відтепер сервер записує кожне збирання на ваших полях."/>
         <text name="fo_fld_none" text="Немає"/>
+        <text name="fo_fld_notFarmed" text="Не обробляється"/>
+        <text name="fo_fld_notFarmedNote" text="Не обробляється: не входить до плану посівів, польових робіт, сповіщень і підсумків ферми."/>
         <text name="fo_fld_noteLine" text="Примітка: %s"/>
         <text name="fo_fld_nothingToDo" text="На цьому полі зараз нічого робити."/>
         <text name="fo_fld_ok" text="OK"/>
@@ -1508,6 +1514,8 @@
         <text name="fo_fld_seasonsN" text="Сезонів: %d"/>
         <text name="fo_fld_soilType" text="Тип ґрунту"/>
         <text name="fo_fld_stones" text="Каміння"/>
+        <text name="fo_fld_toastFarmed" text="%s знову обробляється"/>
+        <text name="fo_fld_toastNotFarmed" text="%s більше не обробляється"/>
         <text name="fo_fld_totalHarvested" text="Зібрано всього"/>
         <text name="fo_fld_weeds" text="Бур'яни"/>
         <text name="fo_fld_workList" text="Польові роботи"/>

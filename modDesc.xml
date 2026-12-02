@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="116" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
     <author>DTM Mods, Fennell</author>
-    <version>1.3.0.1</version>
+    <version>1.3.1.0</version>
     <title>
         <en>FarmOps</en>
     </title>
@@ -32,6 +32,9 @@ Modules:
 HUD: balance, the most urgent alert, the field you stand on, what your machine is doing and the nearest field that needs work.
 Precision Farming: soil type, pH and nitrogen show in the field list, field details, the map and the HUD when the DLC is active.
 Multiplayer: supported. The crop plan, task board, map pins, treatment plan, reminders, goals, budgets, price alerts and field areas belong to the farm and are saved by the server; only the farm's own players (or an admin) can change them. The server also keeps the farm's money, harvest, machine and stock logs, so every player of the farm sees the same history.
+
+Changelog 1.3.1.0:
+- Fields can be marked "Not farmed" (e.g. land only used for buildings): left out of the crop plan, field work, alerts and totals
 
 Changelog 1.3.0.1:
 - Bottom bar fixed: the Close button shows its text and the R button (Extra 2) is back instead of a white bar
@@ -70,6 +73,9 @@ HUD: Kontostand, die dringendste Meldung, das Feld unter dir, was deine Maschine
 Precision Farming: Bodenart, pH-Wert und Stickstoff erscheinen in der Feldliste, den Felddetails, auf der Karte und im HUD, wenn das DLC aktiv ist.
 Mehrspieler: unterstützt. Anbauplan, Aufgabentafel, Kartenmarkierungen, Arbeitsplan, Erinnerungen, Ziele, Budgets, Preisalarme und Feldflächen gehören dem Hof und werden vom Server gespeichert; ändern können sie nur die Spieler des Hofs (oder ein Admin). Der Server führt auch die Protokolle des Hofs zu Geld, Ernten, Maschinen und Beständen, so sieht jeder Spieler des Hofs denselben Verlauf.
 
+Changelog 1.3.1.0:
+- Felder lassen sich als "Nicht bewirtschaftet" markieren (z. B. Land nur für Gebäude): nicht mehr im Anbauplan, in der Feldarbeit, in Hinweisen und Summen
+
 Changelog 1.3.0.1:
 - Untere Leiste repariert: der Schließen-Knopf zeigt seinen Text, und statt eines weißen Balkens ist der R-Knopf (Extra 2) wieder da
 
@@ -106,6 +112,9 @@ Modules :
 HUD : solde, l'alerte la plus urgente, le champ sur lequel vous êtes, ce que fait votre machine et le champ le plus proche qui a besoin d'un travail.
 Precision Farming : type de sol, pH et azote s'affichent dans la liste des champs, les détails du champ, la carte et le HUD quand le DLC est actif.
 Multijoueur : pris en charge. L'assolement, le tableau des tâches, les repères de carte, le plan de traitement, les rappels, les objectifs, les budgets, les alertes de prix et les surfaces des champs appartiennent à la ferme et sont enregistrés par le serveur ; seuls les joueurs de la ferme (ou un admin) peuvent les modifier. Le serveur conserve aussi les journaux d'argent, de récoltes, de machines et de stock de la ferme, pour que chaque joueur de la ferme voie le même historique.
+
+Changelog 1.3.1.0:
+- Les champs peuvent être marqués « Non cultivé » (p. ex. terrain servant seulement aux bâtiments) : exclus du plan de cultures, des travaux, des alertes et des totaux
 
 Changelog 1.3.0.1:
 - Barre du bas corrigée : le bouton Fermer affiche son texte et le bouton R (Extra 2) remplace la barre blanche
@@ -144,6 +153,9 @@ HUD : solde, l'alerte la plus urgente, le champ sur lequel vous êtes, ce que fa
 Precision Farming : type de sol, pH et azote s'affichent dans la liste des champs, les détails du champ, la carte et le HUD quand le DLC est actif.
 Multijoueur : pris en charge. L'assolement, le tableau des tâches, les repères de carte, le plan de traitement, les rappels, les objectifs, les budgets, les alertes de prix et les surfaces des champs appartiennent à la ferme et sont enregistrés par le serveur ; seuls les joueurs de la ferme (ou un admin) peuvent les modifier. Le serveur conserve aussi les journaux d'argent, de récoltes, de machines et d'inventaire de la ferme, pour que chaque joueur de la ferme voie le même historique.
 
+Changelog 1.3.1.0:
+- Les champs peuvent être marqués « Non cultivé » (p. ex. terrain servant seulement aux bâtiments) : exclus du plan de cultures, des travaux, des alertes et des totaux
+
 Changelog 1.3.0.1:
 - Barre du bas corrigée : le bouton Fermer affiche son texte et le bouton R (Extra 2) remplace la barre blanche
 
@@ -180,6 +192,9 @@ Módulos:
 HUD: saldo, el aviso más urgente, el campo en el que estás, lo que está haciendo tu máquina y el campo más cercano que necesita trabajo.
 Precision Farming: el tipo de suelo, el pH y el nitrógeno aparecen en la lista de campos, los detalles del campo, el mapa y el HUD cuando el DLC está activo.
 Multijugador: compatible. El plan de cultivos, el tablón de tareas, los marcadores del mapa, el plan de tratamientos, los recordatorios, los objetivos, los presupuestos, los avisos de precio y las zonas de campo pertenecen a la granja y los guarda el servidor; solo los jugadores de la granja (o un administrador) pueden cambiarlos. El servidor también guarda los registros de dinero, cosechas, máquinas y existencias de la granja, así que todos los jugadores de la granja ven el mismo historial.
+
+Changelog 1.3.1.0:
+- Los campos se pueden marcar como "Sin cultivar" (p. ej. terreno solo para edificios): quedan fuera del plan de cultivos, el trabajo de campo, los avisos y los totales
 
 Changelog 1.3.0.1:
 - Barra inferior corregida: el botón Cerrar muestra su texto y el botón R (Extra 2) sustituye a la barra blanca
@@ -218,6 +233,9 @@ HUD: saldo, el aviso más urgente, el campo en el que estás, lo que está hacie
 Precision Farming: el tipo de suelo, el pH y el nitrógeno aparecen en la lista de campos, los detalles del campo, el mapa y el HUD cuando el DLC está activo.
 Multijugador: compatible. El plan de cultivos, el tablero de tareas, los marcadores del mapa, el plan de tratamientos, los recordatorios, los objetivos, los presupuestos, los avisos de precio y las zonas de campo pertenecen a la granja y los guarda el servidor; solo los jugadores de la granja (o un administrador) pueden cambiarlos. El servidor también guarda los registros de dinero, cosechas, máquinas y existencias de la granja, así que todos los jugadores de la granja ven el mismo historial.
 
+Changelog 1.3.1.0:
+- Los campos se pueden marcar como "Sin cultivar" (p. ej. terreno solo para edificios): quedan fuera del plan de cultivos, el trabajo de campo, los avisos y los totales
+
 Changelog 1.3.0.1:
 - Barra inferior corregida: el botón Cerrar muestra su texto y el botón R (Extra 2) reemplaza la barra blanca
 
@@ -254,6 +272,9 @@ Moduli:
 HUD: saldo, l'avviso più urgente, il campo su cui ti trovi, cosa sta facendo la tua macchina e il campo più vicino che ha bisogno di lavoro.
 Precision Farming: tipo di suolo, pH e azoto compaiono nell'elenco dei campi, nei dettagli del campo, sulla mappa e nell'HUD quando il DLC è attivo.
 Multigiocatore: supportato. Piano colture, bacheca compiti, segnaposto, piano trattamenti, promemoria, obiettivi, budget, avvisi prezzo e aree dei campi appartengono alla fattoria e vengono salvati dal server; solo i giocatori della fattoria (o un admin) possono modificarli. Il server tiene anche i registri di denaro, raccolti, macchine e scorte della fattoria, così ogni giocatore della fattoria vede lo stesso storico.
+
+Changelog 1.3.1.0:
+- I campi si possono segnare come "Non coltivato" (es. terreno usato solo per edifici): esclusi dal piano colturale, dai lavori, dagli avvisi e dai totali
 
 Changelog 1.3.0.1:
 - Barra inferiore corretta: il pulsante Chiudi mostra il suo testo e il pulsante R (Extra 2) sostituisce la barra bianca
@@ -292,6 +313,9 @@ HUD: saldo, o alerta mais urgente, o campo onde está, o que a sua máquina est�
 Precision Farming: o tipo de solo, o pH e o azoto aparecem na lista de campos, nos detalhes do campo, no mapa e no HUD quando o DLC está ativo.
 Multijogador: suportado. O plano de culturas, o quadro de tarefas, os marcadores do mapa, o plano de tratamentos, os lembretes, os objetivos, os orçamentos, os alertas de preço e as áreas de campo pertencem à quinta e são guardados pelo servidor; só os jogadores da própria quinta (ou um admin) os podem alterar. O servidor também guarda os registos de dinheiro, colheitas, máquinas e stock da quinta, para que todos os jogadores da quinta vejam o mesmo histórico.
 
+Changelog 1.3.1.0:
+- Os campos podem ser marcados como "Não cultivado" (ex.: terreno só para edifícios): ficam fora do plano de culturas, trabalhos de campo, alertas e totais
+
 Changelog 1.3.0.1:
 - Barra inferior corrigida: o botão Fechar mostra o seu texto e o botão R (Extra 2) substitui a barra branca
 
@@ -328,6 +352,9 @@ Módulos:
 HUD: saldo, o alerta mais urgente, o campo em que você está, o que a sua máquina está fazendo e o campo mais próximo que precisa de trabalho.
 Precision Farming: tipo de solo, pH e nitrogênio aparecem na lista de campos, nos detalhes do campo, no mapa e no HUD quando o DLC está ativo.
 Multijogador: suportado. O plano de cultivo, o quadro de tarefas, os marcadores do mapa, o plano de trabalho, os lembretes, as metas, os orçamentos, os alertas de preço e as áreas de campo pertencem à fazenda e são salvos pelo servidor; só os jogadores da própria fazenda (ou um admin) podem mudá-los. O servidor também guarda os registros de dinheiro, colheita, máquinas e estoque da fazenda, então todos os jogadores da fazenda veem o mesmo histórico.
+
+Changelog 1.3.1.0:
+- Campos podem ser marcados como "Não cultivado" (ex.: terra só para construções): ficam fora do plano de culturas, trabalhos de campo, alertas e totais
 
 Changelog 1.3.0.1:
 - Barra inferior corrigida: o botão Fechar mostra seu texto e o botão R (Extra 2) substitui a barra branca
@@ -366,6 +393,9 @@ HUD: saldo, de dringendste waarschuwing, het veld waarop je staat, wat je machin
 Precision Farming: grondsoort, pH en stikstof verschijnen in de veldlijst, de velddetails, de kaart en de HUD als de DLC actief is.
 Multiplayer: ondersteund. Het bouwplan, takenbord, kaartmarkers, behandelplan, herinneringen, doelen, budgetten, prijsalarmen en veldgebieden horen bij de boerderij en worden door de server opgeslagen; alleen de eigen spelers van de boerderij (of een admin) kunnen ze wijzigen. De server houdt ook de logboeken van geld, oogst, machines en voorraad van de boerderij bij, zodat elke speler van de boerderij dezelfde historie ziet.
 
+Changelog 1.3.1.0:
+- Velden kunnen als "Niet bewerkt" worden gemarkeerd (bv. grond alleen voor gebouwen): niet meer in het teeltplan, veldwerk, meldingen en totalen
+
 Changelog 1.3.0.1:
 - Onderbalk hersteld: de knop Sluiten toont zijn tekst en de R-knop (Extra 2) vervangt de witte balk
 
@@ -402,6 +432,9 @@ Moduły:
 HUD: saldo, najpilniejszy alert, pole, na którym stoisz, co robi Twoja maszyna i najbliższe pole wymagające pracy.
 Precision Farming: rodzaj gleby, pH i azot są widoczne na liście pól, w szczegółach pola, na mapie i w HUD, gdy DLC jest aktywne.
 Multiplayer: obsługiwany. Plan upraw, tablica zadań, pinezki na mapie, plan zabiegów, przypomnienia, cele, budżety, alerty cenowe i obszary pól należą do gospodarstwa i są zapisywane przez serwer; zmieniać je mogą tylko gracze tego gospodarstwa (lub admin). Serwer prowadzi też dzienniki pieniędzy, zbiorów, maszyn i zapasów gospodarstwa, więc każdy gracz gospodarstwa widzi tę samą historię.
+
+Changelog 1.3.1.0:
+- Pola można oznaczyć jako "Nieuprawiane" (np. teren tylko pod budynki): pominięte w planie upraw, pracach polowych, alertach i sumach
 
 Changelog 1.3.0.1:
 - Poprawiony dolny pasek: przycisk Zamknij pokazuje swój tekst, a przycisk R (Extra 2) zastępuje biały pasek
@@ -440,6 +473,9 @@ HUD: zůstatek, nejnaléhavější upozornění, pole, na kterém stojíte, co d
 Precision Farming: typ půdy, pH a dusík se zobrazují v seznamu polí, v podrobnostech pole, na mapě a v HUD, když je DLC aktivní.
 Multiplayer: podporován. Osevní plán, nástěnka úkolů, značky na mapě, plán ošetření, připomínky, cíle, rozpočty, cenové alarmy a plochy polí patří farmě a ukládá je server; měnit je mohou jen hráči dané farmy (nebo admin). Server také vede deníky peněz, sklizní, strojů a zásob farmy, takže všichni hráči farmy vidí stejnou historii.
 
+Changelog 1.3.1.0:
+- Pole lze označit jako "Neobdělávané" (např. pozemek jen pro budovy): není v plánu plodin, polních pracích, upozorněních ani součtech
+
 Changelog 1.3.0.1:
 - Opravená spodní lišta: tlačítko Zavřít zobrazuje svůj text a tlačítko R (Extra 2) nahrazuje bílý pruh
 
@@ -476,6 +512,9 @@ Modulok:
 HUD: egyenleg, a legsürgősebb figyelmeztetés, a szántóföld, amelyen állsz, mit csinál a géped, és a legközelebbi munkát igénylő szántóföld.
 Precision Farming: a talajtípus, a pH és a nitrogén megjelenik a szántóföldlistában, a szántóföld részleteiben, a térképen és a HUD-on, ha a DLC aktív.
 Többjátékos: támogatott. A vetésterv, a feladattábla, a térképjelölők, a kezelési terv, az emlékeztetők, a célok, a költségvetések, az árfigyelők és a szántóföld-területek a farmhoz tartoznak, és a szerver menti őket; csak a farm saját játékosai (vagy egy admin) módosíthatják őket. A szerver a farm pénz-, betakarítási, gép- és készletnaplóit is vezeti, így a farm minden játékosa ugyanazokat az előzményeket látja.
+
+Changelog 1.3.1.0:
+- A földek megjelölhetők "Nem művelt"-ként (pl. csak épületeknek használt terület): kimaradnak a vetéstervből, a munkákból, a figyelmeztetésekből és az összesítésekből
 
 Changelog 1.3.0.1:
 - Javított alsó sáv: a Bezárás gomb mutatja a feliratát, és a fehér sáv helyett újra ott az R gomb (Extra 2)
@@ -514,6 +553,9 @@ HUD: soldul, cea mai urgentă alertă, câmpul pe care stai, ce face utilajul t�
 Precision Farming: tipul de sol, pH-ul și azotul apar în lista de câmpuri, în detaliile câmpului, pe hartă și în HUD când DLC-ul e activ.
 Multiplayer: suportat. Planul de culturi, panoul de sarcini, marcajele de pe hartă, planul de tratamente, mementourile, obiectivele, bugetele, alertele de preț și zonele câmpurilor aparțin fermei și sunt salvate de server; doar jucătorii fermei (sau un admin) le pot schimba. Serverul păstrează și jurnalele de bani, recolte, utilaje și stocuri ale fermei, așa că fiecare jucător al fermei vede același istoric.
 
+Changelog 1.3.1.0:
+- Câmpurile pot fi marcate "Nelucrat" (ex. teren folosit doar pentru clădiri): excluse din planul de culturi, lucrări, alerte și totaluri
+
 Changelog 1.3.0.1:
 - Bara de jos reparată: butonul Închide își afișează textul, iar butonul R (Extra 2) înlocuiește bara albă
 
@@ -550,6 +592,9 @@ Modüller:
 HUD: bakiye, en acil uyarı, üzerinde durduğunuz tarla, makinenizin ne yaptığı ve iş gerektiren en yakın tarla.
 Precision Farming: DLC etkin olduğunda toprak türü, pH ve azot tarla listesinde, tarla ayrıntılarında, haritada ve HUD'da görünür.
 Çok oyunculu: desteklenir. Ekin planı, görev panosu, harita işaretleri, uygulama planı, hatırlatıcılar, hedefler, bütçeler, fiyat alarmları ve tarla alanları çiftliğe aittir ve sunucu tarafından kaydedilir; bunları yalnızca çiftliğin kendi oyuncuları (veya bir yönetici) değiştirebilir. Sunucu ayrıca çiftliğin para, hasat, makine ve stok günlüklerini tutar, böylece çiftliğin her oyuncusu aynı geçmişi görür.
+
+Changelog 1.3.1.0:
+- Tarlalar "Ekilmiyor" olarak işaretlenebilir (ör. yalnızca binalar için kullanılan arazi): ekim planına, tarla işlerine, uyarılara ve toplamlara dahil edilmez
 
 Changelog 1.3.0.1:
 - Alt çubuk düzeltildi: Kapat düğmesi metnini gösteriyor ve beyaz çubuğun yerine R düğmesi (Extra 2) geldi
@@ -588,6 +633,9 @@ HUD: баланс, самое срочное оповещение, поле, н�
 Precision Farming: тип почвы, pH и азот показываются в списке полей, в подробностях поля, на карте и в HUD, когда DLC активно.
 Мультиплеер: поддерживается. План посевов, доска задач, метки на карте, план обработок, напоминания, цели, бюджеты, ценовые оповещения и площади полей принадлежат ферме и сохраняются сервером; изменять их могут только игроки этой фермы (или админ). Сервер также ведёт журналы денег, урожая, техники и запасов фермы, поэтому все игроки фермы видят одну и ту же историю.
 
+Changelog 1.3.1.0:
+- Поля можно отметить как "Не обрабатывается" (например, земля только под постройки): не входят в план посевов, полевые работы, оповещения и итоги
+
 Changelog 1.3.0.1:
 - Исправлена нижняя панель: кнопка «Закрыть» показывает свой текст, а вместо белой полосы снова кнопка R (Extra 2)
 
@@ -624,6 +672,9 @@ GitHub: https://github.com/DTM-Mods/FS25_FarmOps
 HUD: баланс, найтерміновіше попередження, поле, на якому ви стоїте, що робить ваша техніка, і найближче поле, яке потребує роботи.
 Precision Farming: тип ґрунту, pH і азот показуються у списку полів, подробицях поля, на карті й у HUD, коли DLC активний.
 Мультиплеєр: підтримується. План посівів, дошка завдань, мітки на карті, план обробок, нагадування, цілі, бюджети, цінові сигнали й зони полів належать фермі й зберігаються сервером; змінювати їх можуть лише гравці цієї ферми (або адмін). Сервер також веде журнали грошей, збирань, техніки й запасів ферми, тож кожен гравець ферми бачить ту саму історію.
+
+Changelog 1.3.1.0:
+- Поля можна позначити як "Не обробляється" (наприклад, земля лише під будівлі): не входять до плану посівів, польових робіт, сповіщень і підсумків
 
 Changelog 1.3.0.1:
 - Виправлено нижню панель: кнопка «Закрити» показує свій текст, а замість білої смуги знову кнопка R (Extra 2)
@@ -662,6 +713,9 @@ HUD: saldo, den mest hastende advarsel, marken du står på, hvad din maskine la
 Precision Farming: jordtype, pH og kvælstof vises i marklisten, markdetaljerne, på kortet og i HUD'en, når DLC'en er aktiv.
 Multiplayer: understøttet. Afgrødeplanen, opgavetavlen, kortnålene, behandlingsplanen, påmindelser, mål, budgetter, prisalarmer og markarealer tilhører gården og gemmes af serveren; kun gårdens egne spillere (eller en admin) kan ændre dem. Serveren gemmer også gårdens logge over penge, høst, maskiner og lager, så alle gårdens spillere ser den samme historik.
 
+Changelog 1.3.1.0:
+- Marker kan markeres som "Ikke dyrket" (f.eks. jord kun til bygninger): udeladt af afgrødeplanen, markarbejdet, advarsler og totaler
+
 Changelog 1.3.0.1:
 - Nederste bjælke rettet: Luk-knappen viser sin tekst, og R-knappen (Extra 2) erstatter den hvide bjælke
 
@@ -698,6 +752,9 @@ Moduulit:
 HUD: saldo, kiireellisin hälytys, pelto, jolla seisot, mitä koneesi tekee ja lähin pelto, joka tarvitsee työtä.
 Precision Farming: maalaji, pH ja typpi näkyvät peltolistassa, pellon tiedoissa, kartalla ja HUDissa, kun DLC on käytössä.
 Moninpeli: tuettu. Viljelysuunnitelma, tehtävätaulu, karttamerkit, hoitosuunnitelma, muistutukset, tavoitteet, budjetit, hintahälytykset ja peltoalueet kuuluvat tilalle, ja palvelin tallentaa ne; vain tilan omat pelaajat (tai ylläpitäjä) voivat muuttaa niitä. Palvelin pitää myös tilan raha-, sato-, kone- ja varastolokeja, joten jokainen tilan pelaaja näkee saman historian.
+
+Changelog 1.3.1.0:
+- Pellot voi merkitä "Ei viljelyssä" (esim. maa vain rakennuksille): jätetään pois viljelysuunnitelmasta, peltotöistä, hälytyksistä ja summista
 
 Changelog 1.3.0.1:
 - Alapalkki korjattu: Sulje-painike näyttää tekstinsä ja R-painike (Extra 2) korvaa valkoisen palkin
@@ -736,6 +793,9 @@ HUD: saldo, det mest presserende varselet, jordet du står på, hva maskinen din
 Precision Farming: jordtype, pH og nitrogen vises i jordlisten, jordedetaljene, på kartet og i HUD-en når DLC-en er aktiv.
 Flerspiller: støttet. Avlingsplanen, oppgavetavlen, kartmarkørene, behandlingsplanen, påminnelsene, målene, budsjettene, prisvarslene og jordeområdene tilhører gården og lagres av serveren; bare gårdens egne spillere (eller en administrator) kan endre dem. Serveren fører også gårdens logger for penger, høsting, maskiner og lager, så alle spillere på gården ser den samme historikken.
 
+Changelog 1.3.1.0:
+- Jorder kan merkes som "Ikke dyrket" (f.eks. jord bare til bygninger): utelatt fra vekstplanen, jordarbeidet, varsler og summer
+
 Changelog 1.3.0.1:
 - Nederste linje rettet: Lukk-knappen viser teksten sin, og R-knappen (Extra 2) erstatter den hvite linjen
 
@@ -772,6 +832,9 @@ Moduler:
 HUD: saldo, den mest brådskande varningen, fältet du står på, vad din maskin gör och närmaste fält som behöver arbete.
 Precision Farming: jordart, pH och kväve visas i fältlistan, fältdetaljerna, kartan och HUD:en när DLC:n är aktiv.
 Flerspelare: stöds. Odlingsplanen, uppgiftstavlan, kartnålarna, åtgärdsplanen, påminnelserna, målen, budgetarna, prislarmen och fältområdena tillhör gården och sparas av servern; bara gårdens egna spelare (eller en admin) kan ändra dem. Servern sparar också gårdens loggar för pengar, skörd, maskiner och lager, så alla spelare på gården ser samma historik.
+
+Changelog 1.3.1.0:
+- Fält kan markeras som "Ej brukat" (t.ex. mark bara för byggnader): utelämnas från odlingsplanen, fältarbetet, varningar och summor
 
 Changelog 1.3.0.1:
 - Nedre listen åtgärdad: Stäng-knappen visar sin text och R-knappen (Extra 2) ersätter den vita listen
@@ -810,6 +873,9 @@ HUD：残高、最も緊急の警告、足元の畑、運転中の機械の作�
 Precision Farming：DLC が有効な場合、土壌タイプ、pH、窒素が畑の一覧、畑の詳細、マップ、HUDに表示されます。
 マルチプレイ：対応。作付計画、タスクボード、マップピン、管理計画、リマインダー、目標、予算、価格アラート、畑の区域は農場のもので、サーバーが保存します。変更できるのはその農場のプレイヤー（または管理者）だけです。サーバーは農場のお金、収穫、機械、在庫のログも保存するため、農場の全プレイヤーが同じ履歴を見られます。
 
+Changelog 1.3.1.0:
+- 畑を「未耕作」にできます（建物専用の土地など）：作付計画、農作業、通知、合計から除外
+
 Changelog 1.3.0.1:
 - 下部バーを修正：「閉じる」ボタンに文字が表示され、白いバーの代わりにRボタン（Extra 2）が表示されます
 
@@ -846,6 +912,9 @@ GitHub: https://github.com/DTM-Mods/FS25_FarmOps
 HUD: 잔액, 가장 긴급한 경고, 서 있는 밭, 내 기계가 하고 있는 작업, 작업이 필요한 가장 가까운 밭.
 Precision Farming: DLC가 활성화되어 있으면 토양 유형, pH, 질소가 밭 목록, 밭 상세, 지도, HUD에 표시됩니다.
 멀티플레이: 지원됩니다. 작물 계획, 과제 게시판, 지도 핀, 작업 계획, 미리 알림, 목표, 예산, 가격 알림, 밭 구역은 농장에 속하며 서버에 저장됩니다. 그 농장의 플레이어 (또는 관리자)만 변경할 수 있습니다. 서버는 농장의 자금, 수확, 기계, 재고 기록도 보관하므로 농장의 모든 플레이어가 같은 기록을 봅니다.
+
+Changelog 1.3.1.0:
+- 밭을 "경작 안 함"으로 표시할 수 있음(예: 건물 전용 땅): 작물 계획, 밭 작업, 알림, 합계에서 제외
 
 Changelog 1.3.0.1:
 - 하단 바 수정: 닫기 버튼에 글자가 표시되고, 흰색 막대 대신 R 버튼(Extra 2)이 나타납니다
@@ -884,6 +953,9 @@ HUD：余额、最紧急的警告、你所站的田地、你的机械正在做�
 Precision Farming：DLC 启用时，土壤类型、pH 和氮含量会显示在田地列表、田地详情、地图和 HUD 中。
 多人游戏：支持。种植计划、任务板、地图标记、作业计划、提醒、目标、预算、价格预警和田地区域属于农场，由服务器保存；只有本农场的玩家（或管理员）可以更改。服务器还会保存农场的资金、收获、机械和库存日志，因此农场的每位玩家看到的历史都相同。
 
+Changelog 1.3.1.0:
+- 田地可标记为"不耕种"（例如只用于建筑的土地）：不计入作物计划、田间作业、提醒和总计
+
 Changelog 1.3.0.1:
 - 修复底部栏：“关闭”按钮显示文字，白条处恢复为 R 键按钮（Extra 2）
 
@@ -920,6 +992,9 @@ GitHub: https://github.com/DTM-Mods/FS25_FarmOps
 HUD：餘額、最緊急的警示、你所在的田地、你的機具正在做什麼，以及最近需要作業的田地。
 Precision Farming：DLC 啟用時，土壤類型、pH 和氮會顯示在田地清單、田地詳情、地圖和 HUD 中。
 多人遊戲：支援。作物計畫、任務板、地圖標記、處理計畫、提醒、目標、預算、價格警示和田地區域屬於農場，由伺服器保存；只有該農場的玩家（或管理員）可以變更。伺服器也會保存農場的資金、收穫、機具和庫存紀錄，讓農場的每位玩家看到相同的歷史。
+
+Changelog 1.3.1.0:
+- 田地可標記為「不耕作」（例如只用於建築的土地）：不列入作物計畫、田間作業、提醒及總計
 
 Changelog 1.3.0.1:
 - 修正底部列：「關閉」按鈕會顯示文字，白色長條改回 R 鍵按鈕（Extra 2）
@@ -958,6 +1033,9 @@ HUD: saldo, peringatan paling mendesak, ladang tempat Anda berdiri, apa yang dik
 Precision Farming: jenis tanah, pH, dan nitrogen tampil di daftar ladang, detail ladang, peta, dan HUD saat DLC aktif.
 Multiplayer: didukung. Rencana tanam, papan tugas, penanda peta, rencana perawatan, pengingat, target, anggaran, peringatan harga, dan area ladang adalah milik pertanian dan disimpan oleh server; hanya pemain pertanian itu sendiri (atau admin) yang bisa mengubahnya. Server juga menyimpan log uang, panen, mesin, dan stok pertanian, sehingga setiap pemain pertanian melihat riwayat yang sama.
 
+Changelog 1.3.1.0:
+- Ladang bisa ditandai "Tidak digarap" (mis. lahan hanya untuk bangunan): tidak masuk rencana tanam, pekerjaan ladang, peringatan, dan total
+
 Changelog 1.3.0.1:
 - Bilah bawah diperbaiki: tombol Tutup menampilkan teksnya dan tombol R (Extra 2) menggantikan bilah putih
 
@@ -994,6 +1072,9 @@ Mô-đun:
 HUD: số dư, cảnh báo gấp nhất, ruộng bạn đang đứng, máy của bạn đang làm gì và ruộng gần nhất cần làm việc.
 Precision Farming: loại đất, pH và nitơ hiện trong danh sách ruộng, chi tiết ruộng, bản đồ và HUD khi DLC đang hoạt động.
 Nhiều người chơi: được hỗ trợ. Kế hoạch trồng, bảng nhiệm vụ, ghim bản đồ, kế hoạch chăm sóc, lời nhắc, mục tiêu, ngân sách, cảnh báo giá và vùng ruộng thuộc về trang trại và được máy chủ lưu lại; chỉ người chơi của trang trại (hoặc quản trị viên) mới có thể thay đổi chúng. Máy chủ cũng lưu nhật ký tiền, thu hoạch, máy móc và tồn kho của trang trại, nên mọi người chơi của trang trại đều thấy cùng một lịch sử.
+
+Changelog 1.3.1.0:
+- Có thể đánh dấu ruộng "Không canh tác" (vd. đất chỉ dùng cho công trình): không tính vào kế hoạch cây trồng, việc đồng áng, cảnh báo và tổng số
 
 Changelog 1.3.0.1:
 - Sửa thanh dưới cùng: nút Đóng hiển thị chữ và nút R (Extra 2) thay cho thanh màu trắng

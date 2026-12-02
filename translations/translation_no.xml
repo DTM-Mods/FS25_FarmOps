@@ -1441,10 +1441,12 @@
         <text name="fo_fld_colWhen" text="Når"/>
         <text name="fo_fld_crop" text="Avling"/>
         <text name="fo_fld_expected" text="Forventet avling"/>
+        <text name="fo_fld_farmAgain" text="Dyrk igjen"/>
         <text name="fo_fld_fertilizer" text="Gjødsel"/>
         <text name="fo_fld_filter_all" text="Alle"/>
         <text name="fo_fld_filter_empty" text="Tomme"/>
         <text name="fo_fld_filter_needs" text="Trenger arbeid"/>
+        <text name="fo_fld_filter_notFarmed" text="Ikke dyrket"/>
         <text name="fo_fld_filter_ready" text="Klare"/>
         <text name="fo_fld_growth" text="Vekst"/>
         <text name="fo_fld_historyNote" text="Registrert på denne PC-en mens du spiller: såing, høsting, gjødsel, kalk, pløying."/>
@@ -1461,6 +1463,7 @@
         <text name="fo_fld_kpiFert" text="Gjødslet"/>
         <text name="fo_fld_kpiFertSub" text="snittlig gjødslingsnivå"/>
         <text name="fo_fld_kpiFields" text="Egne jorder"/>
+        <text name="fo_fld_kpiFieldsIdle" text="%s  ·  %d ikke dyrket"/>
         <text name="fo_fld_kpiForSale" text="Jorder til salgs"/>
         <text name="fo_fld_kpiForSaleSub" text="eiendommer ingen eier"/>
         <text name="fo_fld_kpiGrowing" text="Vokser"/>
@@ -1486,6 +1489,7 @@
         <text name="fo_fld_kpiWorst" text="Svakeste jorde"/>
         <text name="fo_fld_lastHarvests" text="Siste høstinger"/>
         <text name="fo_fld_lime" text="Kalk"/>
+        <text name="fo_fld_markNotFarmed" text="Ikke dyrket"/>
         <text name="fo_fld_needed" text="Trengs"/>
         <text name="fo_fld_needsLime" text="Trenger kalk"/>
         <text name="fo_fld_nitrogen" text="Nitrogen"/>
@@ -1494,6 +1498,8 @@
         <text name="fo_fld_noRecords" text="Ingen data ennå"/>
         <text name="fo_fld_noRecordsYet" text="Ingen høsting registrert ennå: fra nå av registrerer serveren hver høsting på jordene dine."/>
         <text name="fo_fld_none" text="Ingen"/>
+        <text name="fo_fld_notFarmed" text="Ikke dyrket"/>
+        <text name="fo_fld_notFarmedNote" text="Ikke dyrket: utelatt fra vekstplanen, jordarbeidet, varslene og gårdens summer."/>
         <text name="fo_fld_noteLine" text="Notat: %s"/>
         <text name="fo_fld_nothingToDo" text="Ingenting å gjøre på dette jordet akkurat nå."/>
         <text name="fo_fld_ok" text="OK"/>
@@ -1508,6 +1514,8 @@
         <text name="fo_fld_seasonsN" text="%d sesonger"/>
         <text name="fo_fld_soilType" text="Jordtype"/>
         <text name="fo_fld_stones" text="Stein"/>
+        <text name="fo_fld_toastFarmed" text="%s dyrkes igjen"/>
+        <text name="fo_fld_toastNotFarmed" text="%s dyrkes nå ikke"/>
         <text name="fo_fld_totalHarvested" text="Totalt høstet"/>
         <text name="fo_fld_weeds" text="Ugress"/>
         <text name="fo_fld_workList" text="Markarbeid"/>

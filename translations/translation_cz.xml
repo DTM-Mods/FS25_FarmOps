@@ -1441,10 +1441,12 @@
         <text name="fo_fld_colWhen" text="Kdy"/>
         <text name="fo_fld_crop" text="Plodina"/>
         <text name="fo_fld_expected" text="Očekávaná sklizeň"/>
+        <text name="fo_fld_farmAgain" text="Znovu obdělávat"/>
         <text name="fo_fld_fertilizer" text="Hnojivo"/>
         <text name="fo_fld_filter_all" text="Vše"/>
         <text name="fo_fld_filter_empty" text="Prázdné"/>
         <text name="fo_fld_filter_needs" text="Potřebuje práci"/>
+        <text name="fo_fld_filter_notFarmed" text="Neobdělávaná"/>
         <text name="fo_fld_filter_ready" text="Připravené"/>
         <text name="fo_fld_growth" text="Růst"/>
         <text name="fo_fld_historyNote" text="Zaznamenáno na tomto PC, když hrajete: setí, sklizeň, hnojení, vápnění, orba."/>
@@ -1461,6 +1463,7 @@
         <text name="fo_fld_kpiFert" text="Pohnojeno"/>
         <text name="fo_fld_kpiFertSub" text="průměrná úroveň hnojení"/>
         <text name="fo_fld_kpiFields" text="Vlastní pole"/>
+        <text name="fo_fld_kpiFieldsIdle" text="%s  ·  %d neobdělávaných"/>
         <text name="fo_fld_kpiForSale" text="Pole na prodej"/>
         <text name="fo_fld_kpiForSaleSub" text="pozemky bez vlastníka"/>
         <text name="fo_fld_kpiGrowing" text="Roste"/>
@@ -1486,6 +1489,7 @@
         <text name="fo_fld_kpiWorst" text="Nejslabší pole"/>
         <text name="fo_fld_lastHarvests" text="Poslední sklizně"/>
         <text name="fo_fld_lime" text="Vápno"/>
+        <text name="fo_fld_markNotFarmed" text="Neobdělávat"/>
         <text name="fo_fld_needed" text="Potřeba"/>
         <text name="fo_fld_needsLime" text="Potřebuje vápno"/>
         <text name="fo_fld_nitrogen" text="Dusík"/>
@@ -1494,6 +1498,8 @@
         <text name="fo_fld_noRecords" text="Zatím žádné záznamy"/>
         <text name="fo_fld_noRecordsYet" text="Zatím není zaznamenána žádná sklizeň: od teď server zaznamenává každou sklizeň na vašich polích."/>
         <text name="fo_fld_none" text="Žádné"/>
+        <text name="fo_fld_notFarmed" text="Neobdělávané"/>
+        <text name="fo_fld_notFarmedNote" text="Neobdělávané: není v plánu plodin, polních pracích, upozorněních ani v součtech farmy."/>
         <text name="fo_fld_noteLine" text="Poznámka: %s"/>
         <text name="fo_fld_nothingToDo" text="Na tomto poli teď není co dělat."/>
         <text name="fo_fld_ok" text="OK"/>
@@ -1508,6 +1514,8 @@
         <text name="fo_fld_seasonsN" text="%d sez."/>
         <text name="fo_fld_soilType" text="Typ půdy"/>
         <text name="fo_fld_stones" text="Kameny"/>
+        <text name="fo_fld_toastFarmed" text="%s se znovu obdělává"/>
+        <text name="fo_fld_toastNotFarmed" text="%s se teď neobdělává"/>
         <text name="fo_fld_totalHarvested" text="Celkem sklizeno"/>
         <text name="fo_fld_weeds" text="Plevel"/>
         <text name="fo_fld_workList" text="Polní práce"/>

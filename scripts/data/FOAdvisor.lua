@@ -440,7 +440,7 @@ function FOAdvisor.getLand()
         end
         local best = FOAdvisor.getBestCrops(1)[1]
         local all = FOFields ~= nil and FOFields.getAll() or {}
-        local own = FOFields ~= nil and FOFields.getOwn() or {}
+        local own = FOFields ~= nil and FOFields.getOwn(true) or {}
         for _, farmland in pairs(manager:getFarmlands() or {}) do
             local id = type(farmland) == "table" and farmland.id or nil
             local price = id ~= nil and tonumber(farmland.price) or nil

@@ -703,7 +703,7 @@ local function buildOverview(ctx)
     local rows, shapes, entries, picks = {}, {}, {}, {}
     local cards = {}
     local mergeCount, memberCount, customCount, customHa, noteCount, usedHa, excludedHa = 0, 0, 0, 0, 0, 0, 0
-    for _, info in ipairs(FOFields.getOwn()) do
+    for _, info in ipairs(FOFields.getOwn(true)) do
         local key = fieldKey(info.id)
         local kind, color = kindOf(info)
         usedHa = usedHa + (info.areaHa or 0)

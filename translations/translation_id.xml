@@ -1441,10 +1441,12 @@
         <text name="fo_fld_colWhen" text="Kapan"/>
         <text name="fo_fld_crop" text="Tanaman"/>
         <text name="fo_fld_expected" text="Perkiraan panen"/>
+        <text name="fo_fld_farmAgain" text="Garap lagi"/>
         <text name="fo_fld_fertilizer" text="Pupuk"/>
         <text name="fo_fld_filter_all" text="Semua"/>
         <text name="fo_fld_filter_empty" text="Kosong"/>
         <text name="fo_fld_filter_needs" text="Perlu dikerjakan"/>
+        <text name="fo_fld_filter_notFarmed" text="Tidak digarap"/>
         <text name="fo_fld_filter_ready" text="Siap"/>
         <text name="fo_fld_growth" text="Pertumbuhan"/>
         <text name="fo_fld_historyNote" text="Dicatat di PC ini selama Anda bermain: penanaman, panen, pupuk, kapur, pembajakan."/>
@@ -1461,6 +1463,7 @@
         <text name="fo_fld_kpiFert" text="Dipupuk"/>
         <text name="fo_fld_kpiFertSub" text="rata-rata tingkat pupuk"/>
         <text name="fo_fld_kpiFields" text="Ladang sendiri"/>
+        <text name="fo_fld_kpiFieldsIdle" text="%s  ·  %d tidak digarap"/>
         <text name="fo_fld_kpiForSale" text="Ladang dijual"/>
         <text name="fo_fld_kpiForSaleSub" text="lahan tanpa pemilik"/>
         <text name="fo_fld_kpiGrowing" text="Tumbuh"/>
@@ -1486,6 +1489,7 @@
         <text name="fo_fld_kpiWorst" text="Ladang terlemah"/>
         <text name="fo_fld_lastHarvests" text="Panen terakhir"/>
         <text name="fo_fld_lime" text="Kapur"/>
+        <text name="fo_fld_markNotFarmed" text="Tidak digarap"/>
         <text name="fo_fld_needed" text="Diperlukan"/>
         <text name="fo_fld_needsLime" text="Perlu kapur"/>
         <text name="fo_fld_nitrogen" text="Nitrogen"/>
@@ -1494,6 +1498,8 @@
         <text name="fo_fld_noRecords" text="Belum ada catatan"/>
         <text name="fo_fld_noRecordsYet" text="Belum ada panen tercatat: mulai sekarang server mencatat setiap panen di ladang Anda."/>
         <text name="fo_fld_none" text="Tidak ada"/>
+        <text name="fo_fld_notFarmed" text="Tidak digarap"/>
+        <text name="fo_fld_notFarmedNote" text="Tidak digarap: tidak masuk rencana tanam, pekerjaan ladang, peringatan, dan total peternakan."/>
         <text name="fo_fld_noteLine" text="Catatan: %s"/>
         <text name="fo_fld_nothingToDo" text="Saat ini tidak ada pekerjaan di ladang ini."/>
         <text name="fo_fld_ok" text="OK"/>
@@ -1508,6 +1514,8 @@
         <text name="fo_fld_seasonsN" text="%d musim"/>
         <text name="fo_fld_soilType" text="Jenis tanah"/>
         <text name="fo_fld_stones" text="Batu"/>
+        <text name="fo_fld_toastFarmed" text="%s digarap lagi"/>
+        <text name="fo_fld_toastNotFarmed" text="%s sekarang tidak digarap"/>
         <text name="fo_fld_totalHarvested" text="Total dipanen"/>
         <text name="fo_fld_weeds" text="Gulma"/>
         <text name="fo_fld_workList" text="Kerja ladang"/>

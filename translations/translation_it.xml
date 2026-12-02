@@ -1441,10 +1441,12 @@
         <text name="fo_fld_colWhen" text="Quando"/>
         <text name="fo_fld_crop" text="Coltura"/>
         <text name="fo_fld_expected" text="Raccolto previsto"/>
+        <text name="fo_fld_farmAgain" text="Coltiva di nuovo"/>
         <text name="fo_fld_fertilizer" text="Fertilizzante"/>
         <text name="fo_fld_filter_all" text="Tutti"/>
         <text name="fo_fld_filter_empty" text="Vuoti"/>
         <text name="fo_fld_filter_needs" text="Da lavorare"/>
+        <text name="fo_fld_filter_notFarmed" text="Non coltivati"/>
         <text name="fo_fld_filter_ready" text="Pronti"/>
         <text name="fo_fld_growth" text="Crescita"/>
         <text name="fo_fld_historyNote" text="Registrato su questo PC mentre giochi: semina, raccolta, fertilizzante, calce, aratura."/>
@@ -1461,6 +1463,7 @@
         <text name="fo_fld_kpiFert" text="Fertilizzati"/>
         <text name="fo_fld_kpiFertSub" text="livello medio di fertilizzante"/>
         <text name="fo_fld_kpiFields" text="Campi propri"/>
+        <text name="fo_fld_kpiFieldsIdle" text="%s  ·  %d non coltivati"/>
         <text name="fo_fld_kpiForSale" text="Campi in vendita"/>
         <text name="fo_fld_kpiForSaleSub" text="terreni senza proprietario"/>
         <text name="fo_fld_kpiGrowing" text="In crescita"/>
@@ -1486,6 +1489,7 @@
         <text name="fo_fld_kpiWorst" text="Campo più debole"/>
         <text name="fo_fld_lastHarvests" text="Ultimi raccolti"/>
         <text name="fo_fld_lime" text="Calce"/>
+        <text name="fo_fld_markNotFarmed" text="Non coltivato"/>
         <text name="fo_fld_needed" text="Serve"/>
         <text name="fo_fld_needsLime" text="Serve calce"/>
         <text name="fo_fld_nitrogen" text="Azoto"/>
@@ -1494,6 +1498,8 @@
         <text name="fo_fld_noRecords" text="Ancora nessun dato"/>
         <text name="fo_fld_noRecordsYet" text="Ancora nessun raccolto registrato: d'ora in poi il server registra ogni raccolto sui tuoi campi."/>
         <text name="fo_fld_none" text="Nessuna"/>
+        <text name="fo_fld_notFarmed" text="Non coltivato"/>
+        <text name="fo_fld_notFarmedNote" text="Non coltivato: escluso dal piano colturale, dai lavori nei campi, dagli avvisi e dai totali della fattoria."/>
         <text name="fo_fld_noteLine" text="Nota: %s"/>
         <text name="fo_fld_nothingToDo" text="Ora non c'è niente da fare su questo campo."/>
         <text name="fo_fld_ok" text="OK"/>
@@ -1508,6 +1514,8 @@
         <text name="fo_fld_seasonsN" text="%d stagioni"/>
         <text name="fo_fld_soilType" text="Tipo di suolo"/>
         <text name="fo_fld_stones" text="Pietre"/>
+        <text name="fo_fld_toastFarmed" text="%s è di nuovo coltivato"/>
+        <text name="fo_fld_toastNotFarmed" text="%s ora non è coltivato"/>
         <text name="fo_fld_totalHarvested" text="Totale raccolto"/>
         <text name="fo_fld_weeds" text="Erbacce"/>
         <text name="fo_fld_workList" text="Lavorazioni"/>

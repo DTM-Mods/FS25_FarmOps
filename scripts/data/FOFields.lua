@@ -391,19 +391,87 @@ function FOFields.getAll()
             if info.id ~= nil then
                 FOFields.index[info.id] = info
             end
+            -- a field the farm marked "not farmed": no needs, left out of getOwn()
+            if info.isOwn and FOFields.isNotFarmed(info.id) then
+                info.notFarmed = true
+                info.needs = {}
+                info.topNeed = nil
+            end
         end
         return list
     end)
 end
 
-function FOFields.getOwn()
+-- the farm's own fields it farms; includeNotFarmed = also those marked "not farmed" (Fields list, map, areas)
+function FOFields.getOwn(includeNotFarmed)
     local list = {}
     for _, info in ipairs(FOFields.getAll()) do
-        if info.isOwn then
+        if info.isOwn and (includeNotFarmed or not info.notFarmed) then
             table.insert(list, info)
         end
     end
     return list
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- "Not farmed": a field the farm keeps out of the plan, field work, alerts and totals (e.g. one only used for
+-- buildings). Shared through the server (FOShared kind, gid = field id), so every player of the farm sees it.
+---------------------------------------------------------------------------------------------------------------------
+
+FOFields.KIND_NOT_FARMED = "fieldNotFarmed"
+
+local function ownsFieldId(farmId, id)
+    if FOFieldAreas ~= nil and FOFieldAreas.farmOwnsFieldId ~= nil then
+        return FOFieldAreas.farmOwnsFieldId(farmId, id) == true
+    end
+    local n = tonumber(id)
+    if n == nil or g_fieldManager == nil or g_farmlandManager == nil then
+        return false
+    end
+    for _, field in ipairs(g_fieldManager.getFields ~= nil and g_fieldManager:getFields() or {}) do
+        if field ~= nil and field.getId ~= nil and field:getId() == n and field.farmland ~= nil then
+            return g_farmlandManager:getFarmlandOwner(field.farmland.id) == farmId
+        end
+    end
+    return false
+end
+
+if FOShared ~= nil and FOShared.registerKind ~= nil then
+    FOShared.registerKind(FOFields.KIND_NOT_FARMED, {max = 250, validate = function(record)
+        return record.gid ~= nil and ownsFieldId(record.farmId, tonumber(record.gid) or record.gid)
+    end})
+end
+
+function FOFields.isNotFarmed(fieldId, farmId)
+    if fieldId == nil or FOShared == nil or FOShared.get == nil then
+        return false
+    end
+    return FOShared.get(FOFields.KIND_NOT_FARMED, tostring(fieldId), farmId) ~= nil
+end
+
+-- mark / unmark an own field; ok (in multiplayer: sent, the server checks again)
+function FOFields.setNotFarmed(info, notFarmed)
+    if info == nil or not info.isOwn or info.id == nil or FOShared == nil then
+        return false
+    end
+    if notFarmed then
+        return FOShared.put(FOFields.KIND_NOT_FARMED, tostring(info.id), {on = true}) == true
+    end
+    return FOShared.remove(FOFields.KIND_NOT_FARMED, tostring(info.id)) == true
+end
+
+-- the detail action that switches it (with a toast)
+function FOFields.notFarmedAction(info)
+    local T = FarmOps.text
+    local on = info.notFarmed == true
+    return {text = T(on and "fld_farmAgain" or "fld_markNotFarmed"), run = function(_, c)
+        if FOFields.setNotFarmed(info, not on) then
+            c.toast(T(on and "fld_toastFarmed" or "fld_toastNotFarmed", FOFields.displayName(info)), "good")
+            return true
+        end
+        c.toast(T("ui_notAllowed"), "bad")
+        return false
+    end}
 end
 
 -- a field by id (number for the game's fields, "c<gid>" for own drawn ones); the id of a field merged into another
@@ -616,7 +684,7 @@ function FOFields.addPlanAlerts(alerts)
     local me = FOShared ~= nil and FOShared.getOwnName ~= nil and FarmOps.lower(FOShared.getOwnName()) or nil
     for _, entry in ipairs(FOTreatments.getOverdue()) do
         local info = FOFields.byId(entry.fieldId)
-        if info ~= nil and info.isOwn then
+        if info ~= nil and info.isOwn and not info.notFarmed then
             local mine = entry.assignee ~= nil and entry.assignee ~= "" and FarmOps.lower(entry.assignee) == me
             table.insert(alerts, {key = "field_planLate_" .. tostring(entry.gid),
                 severity = mine and FOData.SEVERITY_WARN or FOData.SEVERITY_INFO, module = "work", tab = "plan",

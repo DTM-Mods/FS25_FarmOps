@@ -547,7 +547,7 @@ local function diagnostics()
     add("pf", pf and T("set_active") or T("set_notActive"), pf and "good" or "faint",
         {{label = T("set_usePrecisionFarming"), value = FOSettings.showValue("usePrecisionFarming")}})
     local fields = FOFields ~= nil and FOFields.getAll() or {}
-    local own = FOFields ~= nil and FOFields.getOwn() or {}
+    local own = FOFields ~= nil and FOFields.getOwn(true) or {}
     add("fields", T("set_diagFieldsValue", #fields, #own), "info")
     local crops = FOCrops ~= nil and FOCrops.getAll() or {}
     local plantable = FOCrops ~= nil and FOCrops.getPlantable ~= nil and FOCrops.getPlantable() or {}

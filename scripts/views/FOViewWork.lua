@@ -460,7 +460,7 @@ local function planItems()
     for key, entry in pairs(FOTreatments.activeByJob()) do
         if not seen[key] then
             local info = FOFields.byId(entry.fieldId)
-            if info ~= nil and info.isOwn then
+            if info ~= nil and info.isOwn and not info.notFarmed then
                 table.insert(items, {key = key, info = info, need = {key = entry.work, priority = 0}, priority = 0,
                                      status = entry.status, entry = entry, gone = true})
             end

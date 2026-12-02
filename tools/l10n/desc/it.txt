@@ -25,6 +25,9 @@ HUD: saldo, l'avviso più urgente, il campo su cui ti trovi, cosa sta facendo la
 Precision Farming: tipo di suolo, pH e azoto compaiono nell'elenco dei campi, nei dettagli del campo, sulla mappa e nell'HUD quando il DLC è attivo.
 Multigiocatore: supportato. Piano colture, bacheca compiti, segnaposto, piano trattamenti, promemoria, obiettivi, budget, avvisi prezzo e aree dei campi appartengono alla fattoria e vengono salvati dal server; solo i giocatori della fattoria (o un admin) possono modificarli. Il server tiene anche i registri di denaro, raccolti, macchine e scorte della fattoria, così ogni giocatore della fattoria vede lo stesso storico.
 
+Changelog 1.3.1.0:
+- I campi si possono segnare come "Non coltivato" (es. terreno usato solo per edifici): esclusi dal piano colturale, dai lavori, dagli avvisi e dai totali
+
 Changelog 1.3.0.1:
 - Barra inferiore corretta: il pulsante Chiudi mostra il suo testo e il pulsante R (Extra 2) sostituisce la barra bianca
 

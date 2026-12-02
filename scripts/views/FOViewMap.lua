@@ -106,6 +106,9 @@ local function fieldCard(info, ctx, soilTab)
     if soilTest ~= nil then
         table.insert(actions, soilTest)
         table.insert(actions, {text = T("ui_details"), run = function(_, c) c.open("fields", "list", info.id) end})
+    elseif info.notFarmed then
+        table.insert(actions, FOFields.notFarmedAction(info))
+        table.insert(actions, {text = T("ui_details"), run = function(_, c) c.open("fields", "list", info.id) end})
     elseif info.isOwn then
         table.insert(actions, {text = T("fld_planCrop"), run = function(_, c) c.open("plan", "plan", info.id) end})
         table.insert(actions, {text = T("ui_details"), run = function(_, c) c.open("fields", "list", info.id) end})

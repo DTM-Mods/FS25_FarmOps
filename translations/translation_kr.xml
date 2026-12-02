@@ -1441,10 +1441,12 @@
         <text name="fo_fld_colWhen" text="시기"/>
         <text name="fo_fld_crop" text="작물"/>
         <text name="fo_fld_expected" text="예상 수확량"/>
+        <text name="fo_fld_farmAgain" text="다시 경작"/>
         <text name="fo_fld_fertilizer" text="비료"/>
         <text name="fo_fld_filter_all" text="전체"/>
         <text name="fo_fld_filter_empty" text="비어 있음"/>
         <text name="fo_fld_filter_needs" text="작업 필요"/>
+        <text name="fo_fld_filter_notFarmed" text="경작 안 함"/>
         <text name="fo_fld_filter_ready" text="수확 가능"/>
         <text name="fo_fld_growth" text="생장"/>
         <text name="fo_fld_historyNote" text="플레이하는 동안 이 PC에 기록됩니다: 파종, 수확, 비료, 석회, 쟁기질."/>
@@ -1461,6 +1463,7 @@
         <text name="fo_fld_kpiFert" text="비료 상태"/>
         <text name="fo_fld_kpiFertSub" text="평균 비료 단계"/>
         <text name="fo_fld_kpiFields" text="내 밭"/>
+        <text name="fo_fld_kpiFieldsIdle" text="%s  ·  경작 안 함 %d개"/>
         <text name="fo_fld_kpiForSale" text="판매 중인 밭"/>
         <text name="fo_fld_kpiForSaleSub" text="소유자 없는 토지"/>
         <text name="fo_fld_kpiGrowing" text="생장 중"/>
@@ -1486,6 +1489,7 @@
         <text name="fo_fld_kpiWorst" text="가장 약한 밭"/>
         <text name="fo_fld_lastHarvests" text="최근 수확"/>
         <text name="fo_fld_lime" text="석회"/>
+        <text name="fo_fld_markNotFarmed" text="경작 안 함"/>
         <text name="fo_fld_needed" text="필요"/>
         <text name="fo_fld_needsLime" text="석회 필요"/>
         <text name="fo_fld_nitrogen" text="질소"/>
@@ -1494,6 +1498,8 @@
         <text name="fo_fld_noRecords" text="아직 기록 없음"/>
         <text name="fo_fld_noRecordsYet" text="아직 기록된 수확이 없습니다. 지금부터 서버가 내 밭의 모든 수확을 기록합니다."/>
         <text name="fo_fld_none" text="없음"/>
+        <text name="fo_fld_notFarmed" text="경작 안 함"/>
+        <text name="fo_fld_notFarmedNote" text="경작 안 함: 작물 계획, 밭 작업, 알림, 농장 합계에서 제외됩니다."/>
         <text name="fo_fld_noteLine" text="메모: %s"/>
         <text name="fo_fld_nothingToDo" text="지금 이 밭에서 할 일이 없습니다."/>
         <text name="fo_fld_ok" text="양호"/>
@@ -1508,6 +1514,8 @@
         <text name="fo_fld_seasonsN" text="%d시즌"/>
         <text name="fo_fld_soilType" text="토양 유형"/>
         <text name="fo_fld_stones" text="돌"/>
+        <text name="fo_fld_toastFarmed" text="%s: 다시 경작함"/>
+        <text name="fo_fld_toastNotFarmed" text="%s: 이제 경작하지 않음"/>
         <text name="fo_fld_totalHarvested" text="총 수확량"/>
         <text name="fo_fld_weeds" text="잡초"/>
         <text name="fo_fld_workList" text="밭 작업"/>

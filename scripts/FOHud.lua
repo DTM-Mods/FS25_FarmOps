@@ -429,7 +429,9 @@ local function collectLines(settings)
         if field.crop ~= nil and field.growthKind == "growing" then
             table.insert(lines, {kind = "bar", value = field.growthFraction or 0, color = "good"})
         end
-        if info.isOwn then
+        if info.notFarmed then
+            table.insert(lines, {kind = "small", text = T("fld_notFarmed"), color = "faint"})
+        elseif info.isOwn then
             local needs = FOFields.computeNeeds({id = info.id, crop = field.crop, growthKind = field.growthKind,
                 growthFraction = field.growthFraction, spray = field.spray, sprayMax = field.sprayMax,
                 needsLime = field.needsLime, needsPlow = field.needsPlow, needsRolling = field.needsRolling,

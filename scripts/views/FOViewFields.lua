@@ -10,7 +10,7 @@
 local T = function(key, ...) return FarmOps.text(key, ...) end
 local F = FarmOps
 
-local FILTERS = {"all", "needs", "ready", "empty"}
+local FILTERS = {"all", "needs", "ready", "empty", "notFarmed"}
 
 local function cropIcon(info)
     if info.crop ~= nil and info.crop.icon ~= nil then
@@ -20,6 +20,9 @@ local function cropIcon(info)
 end
 
 local function growthBadge(info)
+    if info.notFarmed then
+        return {text = T("fld_notFarmed"), color = "faint"}
+    end
     return {text = info.growthText or "-", color = FOFields.growthColor(info.growthKind)}
 end
 
@@ -43,7 +46,11 @@ local function fertBar(info)
 end
 
 local function passes(info, filter)
-    if filter == "needs" then
+    if filter == "notFarmed" then
+        return info.notFarmed == true
+    elseif info.notFarmed then
+        return filter == "all"
+    elseif filter == "needs" then
         return #info.needs > 0
     elseif filter == "ready" then
         return info.growthKind == "ready" or info.growthKind == "prepare"
@@ -121,7 +128,9 @@ function FOFields.detail(info, ctx)
         local need = info.needs[i]
         table.insert(notes, FOFields.needText(need) .. ": " .. FOFields.needWhy(info, need))
     end
-    if #info.needs == 0 and info.isOwn then
+    if info.notFarmed then
+        table.insert(notes, T("fld_notFarmedNote"))
+    elseif #info.needs == 0 and info.isOwn then
         table.insert(notes, T("fld_nothingToDo"))
     elseif not info.isOwn then
         table.insert(notes, T("fld_owner", FOFields.ownerName(info)))
@@ -133,7 +142,9 @@ function FOFields.detail(info, ctx)
     table.insert(actions, {text = T("ui_showOnMap"), run = function(_, c)
         c.open("map", "crops", info.id)
     end})
-    if info.isOwn then
+    if info.notFarmed then
+        table.insert(actions, FOFields.notFarmedAction(info))
+    elseif info.isOwn then
         table.insert(actions, {text = T("fld_planCrop"), run = function(_, c)
             c.open("plan", "plan", info.id)
         end})
@@ -159,24 +170,29 @@ end
 
 local function buildList(ctx)
     local own = FOFields.getOwn()
+    local idle = 0
     local state = ctx.state
     state.filter = state.filter or 1
     local filter = FILTERS[state.filter]
     local rows = {}
     local totalHa, ready, readyHa, needing, growing, fertSum, fertN = 0, 0, 0, 0, 0, 0, 0
-    for _, info in ipairs(own) do
-        totalHa = totalHa + info.areaHa
-        if info.growthKind == "ready" or info.growthKind == "prepare" then
+    for _, info in ipairs(FOFields.getOwn(true)) do
+        if info.notFarmed then
+            idle = idle + 1
+        else
+            totalHa = totalHa + info.areaHa
+        end
+        if not info.notFarmed and (info.growthKind == "ready" or info.growthKind == "prepare") then
             ready = ready + 1
             readyHa = readyHa + info.areaHa
         end
         if #info.needs > 0 then
             needing = needing + 1
         end
-        if info.growthKind == "growing" then
+        if not info.notFarmed and info.growthKind == "growing" then
             growing = growing + 1
         end
-        if info.sprayMax ~= nil and info.sprayMax > 0 then
+        if not info.notFarmed and info.sprayMax ~= nil and info.sprayMax > 0 then
             fertSum = fertSum + (info.fertFraction or 0)
             fertN = fertN + 1
         end
@@ -184,6 +200,7 @@ local function buildList(ctx)
             table.insert(rows, {
                 key = info.id,
                 icon = cropIcon(info),
+                dim = info.notFarmed == true,
                 cells = {
                     field = FOFields.displayName(info),
                     crop = info.crop ~= nil and info.crop.title or {text = "-", color = "faint"},
@@ -202,7 +219,8 @@ local function buildList(ctx)
     end
     return {
         kpis = {
-            {label = T("fld_kpiFields"), value = tostring(#own), sub = F.formatArea(totalHa, 1), icon = "field"},
+            {label = T("fld_kpiFields"), value = tostring(#own), icon = "field",
+             sub = idle > 0 and T("fld_kpiFieldsIdle", F.formatArea(totalHa, 1), idle) or F.formatArea(totalHa, 1)},
             {label = T("fld_kpiReady"), value = tostring(ready), sub = F.formatArea(readyHa, 1),
              color = ready > 0 and "accent" or "faint", icon = "wheat"},
             {label = T("fld_kpiGrowing"), value = tostring(growing), sub = T("fld_kpiOf", #own), color = "good", icon = "leaf",
@@ -223,8 +241,16 @@ local function buildList(ctx)
         },
         rows = rows,
         sort = {key = "field"},
-        empty = #own == 0 and T("fld_noFields") or T("fld_noMatch"),
-        detail = function(row, c) return FOFields.detail(FOFields.byId(row.key), c) end,
+        empty = #own + idle == 0 and T("fld_noFields") or T("fld_noMatch"),
+        detail = function(row, c)
+            local info = FOFields.byId(row.key)
+            local detail = FOFields.detail(info, c)
+            -- the list's own card: the third action switches "not farmed" (Field work has the work list)
+            if detail ~= nil and info.isOwn and not info.notFarmed then
+                detail.actions[3] = FOFields.notFarmedAction(info)
+            end
+            return detail
+        end,
         tabAction = {text = T("ui_filter", T("fld_filter_" .. filter)), run = function(c)
             c.state.filter = c.state.filter % #FILTERS + 1
             return true

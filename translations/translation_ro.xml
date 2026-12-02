@@ -1441,10 +1441,12 @@
         <text name="fo_fld_colWhen" text="Când"/>
         <text name="fo_fld_crop" text="Cultură"/>
         <text name="fo_fld_expected" text="Recoltă așteptată"/>
+        <text name="fo_fld_farmAgain" text="Lucrează din nou"/>
         <text name="fo_fld_fertilizer" text="Îngrășământ"/>
         <text name="fo_fld_filter_all" text="Toate"/>
         <text name="fo_fld_filter_empty" text="Goale"/>
         <text name="fo_fld_filter_needs" text="Necesită lucru"/>
+        <text name="fo_fld_filter_notFarmed" text="Nelucrate"/>
         <text name="fo_fld_filter_ready" text="Gata"/>
         <text name="fo_fld_growth" text="Creștere"/>
         <text name="fo_fld_historyNote" text="Înregistrat pe acest PC în timp ce joci: semănat, recoltare, îngrășământ, var, arat."/>
@@ -1461,6 +1463,7 @@
         <text name="fo_fld_kpiFert" text="Fertilizate"/>
         <text name="fo_fld_kpiFertSub" text="nivel mediu de îngrășământ"/>
         <text name="fo_fld_kpiFields" text="Câmpuri proprii"/>
+        <text name="fo_fld_kpiFieldsIdle" text="%s  ·  %d nelucrate"/>
         <text name="fo_fld_kpiForSale" text="Câmpuri de vânzare"/>
         <text name="fo_fld_kpiForSaleSub" text="terenuri fără proprietar"/>
         <text name="fo_fld_kpiGrowing" text="În creștere"/>
@@ -1486,6 +1489,7 @@
         <text name="fo_fld_kpiWorst" text="Cel mai slab câmp"/>
         <text name="fo_fld_lastHarvests" text="Ultimele recolte"/>
         <text name="fo_fld_lime" text="Var"/>
+        <text name="fo_fld_markNotFarmed" text="Nelucrat"/>
         <text name="fo_fld_needed" text="Necesar"/>
         <text name="fo_fld_needsLime" text="Necesită var"/>
         <text name="fo_fld_nitrogen" text="Azot"/>
@@ -1494,6 +1498,8 @@
         <text name="fo_fld_noRecords" text="Încă fără înregistrări"/>
         <text name="fo_fld_noRecordsYet" text="Încă nicio recoltă înregistrată: de acum serverul înregistrează fiecare recoltare de pe câmpurile tale."/>
         <text name="fo_fld_none" text="Nimic"/>
+        <text name="fo_fld_notFarmed" text="Nelucrat"/>
+        <text name="fo_fld_notFarmedNote" text="Nelucrat: exclus din planul de culturi, lucrările pe câmp, alerte și totalurile fermei."/>
         <text name="fo_fld_noteLine" text="Notă: %s"/>
         <text name="fo_fld_nothingToDo" text="Nimic de făcut pe acest câmp acum."/>
         <text name="fo_fld_ok" text="OK"/>
@@ -1508,6 +1514,8 @@
         <text name="fo_fld_seasonsN" text="%d sezoane"/>
         <text name="fo_fld_soilType" text="Tip de sol"/>
         <text name="fo_fld_stones" text="Pietre"/>
+        <text name="fo_fld_toastFarmed" text="%s este lucrat din nou"/>
+        <text name="fo_fld_toastNotFarmed" text="%s nu mai este lucrat"/>
         <text name="fo_fld_totalHarvested" text="Total recoltat"/>
         <text name="fo_fld_weeds" text="Buruieni"/>
         <text name="fo_fld_workList" text="Lucrări câmp"/>

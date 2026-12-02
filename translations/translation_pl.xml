@@ -1441,10 +1441,12 @@
         <text name="fo_fld_colWhen" text="Kiedy"/>
         <text name="fo_fld_crop" text="Uprawa"/>
         <text name="fo_fld_expected" text="Oczekiwany plon"/>
+        <text name="fo_fld_farmAgain" text="Uprawiaj znowu"/>
         <text name="fo_fld_fertilizer" text="Nawóz"/>
         <text name="fo_fld_filter_all" text="Wszystkie"/>
         <text name="fo_fld_filter_empty" text="Puste"/>
         <text name="fo_fld_filter_needs" text="Do pracy"/>
+        <text name="fo_fld_filter_notFarmed" text="Nieuprawiane"/>
         <text name="fo_fld_filter_ready" text="Gotowe"/>
         <text name="fo_fld_growth" text="Wzrost"/>
         <text name="fo_fld_historyNote" text="Zapisywane na tym komputerze podczas gry: siew, zbiór, nawóz, wapno, orka."/>
@@ -1461,6 +1463,7 @@
         <text name="fo_fld_kpiFert" text="Nawożenie"/>
         <text name="fo_fld_kpiFertSub" text="średni poziom nawożenia"/>
         <text name="fo_fld_kpiFields" text="Własne pola"/>
+        <text name="fo_fld_kpiFieldsIdle" text="%s  ·  %d nieuprawianych"/>
         <text name="fo_fld_kpiForSale" text="Pola na sprzedaż"/>
         <text name="fo_fld_kpiForSaleSub" text="działki bez właściciela"/>
         <text name="fo_fld_kpiGrowing" text="Rośnie"/>
@@ -1486,6 +1489,7 @@
         <text name="fo_fld_kpiWorst" text="Najsłabsze pole"/>
         <text name="fo_fld_lastHarvests" text="Ostatnie zbiory"/>
         <text name="fo_fld_lime" text="Wapno"/>
+        <text name="fo_fld_markNotFarmed" text="Nieuprawiane"/>
         <text name="fo_fld_needed" text="Potrzebne"/>
         <text name="fo_fld_needsLime" text="Wymaga wapna"/>
         <text name="fo_fld_nitrogen" text="Azot"/>
@@ -1494,6 +1498,8 @@
         <text name="fo_fld_noRecords" text="Brak zapisów"/>
         <text name="fo_fld_noRecordsYet" text="Brak zapisanych zbiorów: od teraz serwer zapisuje każdy zbiór na Twoich polach."/>
         <text name="fo_fld_none" text="Brak"/>
+        <text name="fo_fld_notFarmed" text="Nieuprawiane"/>
+        <text name="fo_fld_notFarmedNote" text="Nieuprawiane: pominięte w planie upraw, pracach polowych, alertach i sumach gospodarstwa."/>
         <text name="fo_fld_noteLine" text="Uwaga: %s"/>
         <text name="fo_fld_nothingToDo" text="Na tym polu nie ma teraz nic do zrobienia."/>
         <text name="fo_fld_ok" text="OK"/>
@@ -1508,6 +1514,8 @@
         <text name="fo_fld_seasonsN" text="Sezony: %d"/>
         <text name="fo_fld_soilType" text="Rodzaj gleby"/>
         <text name="fo_fld_stones" text="Kamienie"/>
+        <text name="fo_fld_toastFarmed" text="%s jest znowu uprawiane"/>
+        <text name="fo_fld_toastNotFarmed" text="%s nie jest teraz uprawiane"/>
         <text name="fo_fld_totalHarvested" text="Zebrano łącznie"/>
         <text name="fo_fld_weeds" text="Chwasty"/>
         <text name="fo_fld_workList" text="Prace polowe"/>

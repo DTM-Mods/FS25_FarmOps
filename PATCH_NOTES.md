@@ -4,6 +4,15 @@
 
 # Patch notes
 
+## 1.3.1.0
+
+- **Not farmed fields**: an own field can be marked "Not farmed" (Fields > Field list, its third button), for land
+  that only carries buildings or productions. It drops out of the crop plan and its suggestions ("Apply all" no longer
+  plans it), field work and planned jobs, field alerts, the HUD's job finder and needs, the calendar, forecasts,
+  reports and the farm's hectare totals. It stays in the Field list (dimmed, new filter "Not farmed"), on the map and
+  in Areas, and "Farm it again" (field list or map card) brings it back. Shared through the server, so every player of
+  the farm sees it. Asked for by a player on Whitcombe.
+
 ## 1.3.0.1
 
 - The bottom bar works in the game: the Close button shows its text (it asked for a text key from before the rename)

@@ -1441,10 +1441,12 @@
         <text name="fo_fld_colWhen" text="När"/>
         <text name="fo_fld_crop" text="Gröda"/>
         <text name="fo_fld_expected" text="Förväntad skörd"/>
+        <text name="fo_fld_farmAgain" text="Bruka igen"/>
         <text name="fo_fld_fertilizer" text="Gödsling"/>
         <text name="fo_fld_filter_all" text="Alla"/>
         <text name="fo_fld_filter_empty" text="Tomma"/>
         <text name="fo_fld_filter_needs" text="Behöver arbete"/>
+        <text name="fo_fld_filter_notFarmed" text="Ej brukade"/>
         <text name="fo_fld_filter_ready" text="Redo"/>
         <text name="fo_fld_growth" text="Tillväxt"/>
         <text name="fo_fld_historyNote" text="Registreras på denna dator medan du spelar: sådd, skörd, gödsling, kalk, plöjning."/>
@@ -1461,6 +1463,7 @@
         <text name="fo_fld_kpiFert" text="Gödslat"/>
         <text name="fo_fld_kpiFertSub" text="genomsnittlig gödslingsnivå"/>
         <text name="fo_fld_kpiFields" text="Egna fält"/>
+        <text name="fo_fld_kpiFieldsIdle" text="%s  ·  %d ej brukade"/>
         <text name="fo_fld_kpiForSale" text="Fält till salu"/>
         <text name="fo_fld_kpiForSaleSub" text="markområden som ingen äger"/>
         <text name="fo_fld_kpiGrowing" text="Växer"/>
@@ -1486,6 +1489,7 @@
         <text name="fo_fld_kpiWorst" text="Svagaste fält"/>
         <text name="fo_fld_lastHarvests" text="Senaste skördar"/>
         <text name="fo_fld_lime" text="Kalk"/>
+        <text name="fo_fld_markNotFarmed" text="Ej brukat"/>
         <text name="fo_fld_needed" text="Behövs"/>
         <text name="fo_fld_needsLime" text="Behöver kalk"/>
         <text name="fo_fld_nitrogen" text="Kväve"/>
@@ -1494,6 +1498,8 @@
         <text name="fo_fld_noRecords" text="Inga data än"/>
         <text name="fo_fld_noRecordsYet" text="Ingen skörd registrerad än: från och med nu registrerar servern varje skörd på dina fält."/>
         <text name="fo_fld_none" text="Inga"/>
+        <text name="fo_fld_notFarmed" text="Ej brukat"/>
+        <text name="fo_fld_notFarmedNote" text="Ej brukat: utelämnas från odlingsplanen, fältarbetet, varningarna och gårdens summor."/>
         <text name="fo_fld_noteLine" text="Obs: %s"/>
         <text name="fo_fld_nothingToDo" text="Inget att göra på det här fältet just nu."/>
         <text name="fo_fld_ok" text="OK"/>
@@ -1508,6 +1514,8 @@
         <text name="fo_fld_seasonsN" text="%d säsonger"/>
         <text name="fo_fld_soilType" text="Jordart"/>
         <text name="fo_fld_stones" text="Stenar"/>
+        <text name="fo_fld_toastFarmed" text="%s brukas igen"/>
+        <text name="fo_fld_toastNotFarmed" text="%s brukas nu inte"/>
         <text name="fo_fld_totalHarvested" text="Totalt skördat"/>
         <text name="fo_fld_weeds" text="Ogräs"/>
         <text name="fo_fld_workList" text="Fältarbete"/>
