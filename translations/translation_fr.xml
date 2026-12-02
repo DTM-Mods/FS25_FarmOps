@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="C'est vous. La ferme et le véhicule viennent directement du jeu."/>
         <text name="fo_mp_yourFarm" text="Votre ferme"/>
         <text name="fo_pf_soil" text="Sol %d"/>
+        <text name="fo_pln_aheadNote" text="Ceci s'appuie sur la suggestion de l'année précédente : appliquez les deux, sinon le conseil de rotation peut changer."/>
         <text name="fo_pln_allPlanned" text="Chaque champ est planifié pour les cinq prochaines années."/>
         <text name="fo_pln_apply" text="Appliquer"/>
         <text name="fo_pln_applyAll" text="Tout appliquer"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="Conseil"/>
         <text name="fo_pln_colCatch" text="Interculture"/>
         <text name="fo_pln_colCover" text="Couvert"/>
+        <text name="fo_pln_colFor" text="Cultivé pour"/>
         <text name="fo_pln_colFrom" text="Source"/>
         <text name="fo_pln_colGood" text="Produit"/>
         <text name="fo_pln_colHarvest" text="Récolte prévue"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="Récolte attendue"/>
         <text name="fo_pln_fair" text="Passable"/>
         <text name="fo_pln_farmSetting" text="Ferme"/>
+        <text name="fo_pln_forMargin" text="Meilleure marge"/>
+        <text name="fo_pln_forNeed" text="Usage propre : %s"/>
+        <text name="fo_pln_forValue" text="Meilleure valeur"/>
         <text name="fo_pln_forecastNote" text="Valeur = rendement de base x facteur du champ (engrais, chaux, mauvaises herbes ...) x meilleur prix actuel, moins les semences pour les cultures prévues. Les prix changent au fil de l'année."/>
         <text name="fo_pln_from_now" text="En croissance"/>
         <text name="fo_pln_from_plan" text="Prévu"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="légume"/>
         <text name="fo_pln_harvestNow" text="Récolte de la culture actuelle"/>
         <text name="fo_pln_howTo" text="Choisissez une culture avec &lt; Culture et Culture &gt;. Toute la ferme partage ce plan ; Travaux et le calendrier l'utilisent."/>
+        <text name="fo_pln_kpiAheadSub" text="chaque année libre, %d ans à l'avance"/>
         <text name="fo_pln_kpiArea" text="Surface comptée"/>
         <text name="fo_pln_kpiAreaSub" text="en croissance ou prévue"/>
         <text name="fo_pln_kpiBest" text="Meilleure culture"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="créneaux où une culture intermédiaire tient"/>
         <text name="fo_pln_kpiDiffer" text="Meilleure culture possible"/>
         <text name="fo_pln_kpiDifferSub" text="champs où la suggestion diffère"/>
+        <text name="fo_pln_kpiForNeedsSub" text="Les suggestions cultivent d'abord ce que la ferme utilise"/>
         <text name="fo_pln_kpiGood" text="Bonnes rotations"/>
         <text name="fo_pln_kpiGoodSub" text="champs où la culture suivante convient bien"/>
         <text name="fo_pln_kpiGoods" text="Produits nécessaires"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="Valeur / ha"/>
         <text name="fo_pln_kpiIncome" text="Revenu attendu"/>
         <text name="fo_pln_kpiIncomeSub" text="récolte de l'année aux meilleurs prix"/>
+        <text name="fo_pln_kpiNeeds" text="Besoins de la ferme"/>
+        <text name="fo_pln_kpiNeedsNone" text="rien que les champs produisent"/>
+        <text name="fo_pln_kpiNeedsOff" text="non planifiés (réglage)"/>
+        <text name="fo_pln_kpiNeedsSub" text="couverts chaque année  ·  %d cultures pour eux"/>
         <text name="fo_pln_kpiOf" text="sur %d champs"/>
         <text name="fo_pln_kpiOpen" text="Non planifiés"/>
         <text name="fo_pln_kpiOpenForecast" text="champs sans rien à compter"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="I"/>
         <text name="fo_pln_letterNow" text="M"/>
         <text name="fo_pln_missing" text="Manquant"/>
+        <text name="fo_pln_needNote" text="Cultivé pour les besoins de la ferme : %s (%s). Ce champ : environ %s des %s nécessaires par an."/>
         <text name="fo_pln_nextCrop" text="Culture &gt;"/>
         <text name="fo_pln_nextSowing" text="Prochain semis"/>
         <text name="fo_pln_noDemand" text="Vos animaux et productions n'ont besoin de rien venant des champs (ou la ferme n'en a pas)."/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="Bénéfice"/>
         <text name="fo_prod_anaRunning" text="En marche"/>
         <text name="fo_prod_anaRunningLine" text="%s par jour  ·  %s du temps"/>
+        <text name="fo_prod_anaStopped" text="Arrêtée bien qu'activée"/>
+        <text name="fo_prod_anaStoppedLine" text="%s par jour  ·  %s du temps activée"/>
         <text name="fo_prod_anaView" text="Vue : %s"/>
         <text name="fo_prod_cannotChange" text="Ceci ne peut pas être modifié d'ici."/>
         <text name="fo_prod_capacity" text="Capacité"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="Rôle"/>
         <text name="fo_prod_colRun" text="En marche"/>
         <text name="fo_prod_colStatus" text="État"/>
+        <text name="fo_prod_colStopped" text="Arrêt"/>
         <text name="fo_prod_colTime" text="Dure / plein dans"/>
         <text name="fo_prod_colTrend" text="Tendance"/>
         <text name="fo_prod_comesFrom" text="Vient de"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="Temps de marche"/>
         <text name="fo_prod_kpiAnaRunSub" text="du temps des recettes"/>
         <text name="fo_prod_kpiAnaSince" text="depuis %s"/>
+        <text name="fo_prod_kpiAnaStopped" text="Arrêtée bien qu'activée"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="du temps activée  ·  tourne %s au total"/>
         <text name="fo_prod_kpiBest" text="Meilleure recette"/>
         <text name="fo_prod_kpiBestOff" text="Meilleure désactivée"/>
         <text name="fo_prod_kpiBought" text="Pas faits ici"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="Attend des intrants"/>
         <text name="fo_prod_status_running" text="En marche"/>
         <text name="fo_prod_stockShort" text="stock"/>
+        <text name="fo_prod_stoppedOff" text="jamais activée"/>
         <text name="fo_prod_storage" text="Stockage utilisé"/>
         <text name="fo_prod_summarySub" text="bénéfice estimé par heure"/>
         <text name="fo_prod_summaryTitle" text="Recettes les plus rentables"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="L'interrupteur principal : désactivé, aucune alerte ne s'affiche (elles vont quand même dans Accueil &gt; Notifications)."/>
         <text name="fo_set_planCatchCrops" text="Préférer les cultures intermédiaires"/>
         <text name="fo_set_planCatchCrops_desc" text="Là où le champ reste libre deux mois ou plus entre la récolte et le semis suivant, FarmOps suggère une culture intermédiaire (p. ex. radis fourrager) et la compte dans la rotation."/>
+        <text name="fo_set_planForNeeds" text="Planifier les besoins de la ferme"/>
+        <text name="fo_set_planForNeeds_desc" text="Les suggestions cultivent d'abord ce que les animaux et les productions de la ferme consomment chaque année (Assolement &gt; Besoins), moins le stock et ce qui est déjà planifié, puis les cultures les plus rentables sur les autres champs."/>
         <text name="fo_set_planRotation" text="Sévérité de la rotation"/>
         <text name="fo_set_planRotation_desc" text="Souple : la même culture à nouveau n'est que passable et les suggestions suivent surtout le prix. Stricte : toute succession douteuse est mauvaise et n'est jamais suggérée."/>
         <text name="fo_set_planYears" text="Années à planifier"/>

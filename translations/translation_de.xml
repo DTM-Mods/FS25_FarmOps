@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="Das bist du. Hof und Fahrzeug kommen direkt aus dem Spiel."/>
         <text name="fo_mp_yourFarm" text="Dein Hof"/>
         <text name="fo_pf_soil" text="Boden %d"/>
+        <text name="fo_pln_aheadNote" text="Das baut auf dem Vorschlag fürs Vorjahr auf: beide übernehmen, sonst kann sich die Fruchtfolge-Empfehlung ändern."/>
         <text name="fo_pln_allPlanned" text="Jedes Feld ist für die nächsten fünf Jahre geplant."/>
         <text name="fo_pln_apply" text="Übernehmen"/>
         <text name="fo_pln_applyAll" text="Alle übernehmen"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="Tipp"/>
         <text name="fo_pln_colCatch" text="Zwischenfrucht"/>
         <text name="fo_pln_colCover" text="Gedeckt"/>
+        <text name="fo_pln_colFor" text="Angebaut für"/>
         <text name="fo_pln_colFrom" text="Quelle"/>
         <text name="fo_pln_colGood" text="Ware"/>
         <text name="fo_pln_colHarvest" text="Geplante Ernte"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="Erwartete Ernte"/>
         <text name="fo_pln_fair" text="Mäßig"/>
         <text name="fo_pln_farmSetting" text="Hof"/>
+        <text name="fo_pln_forMargin" text="Beste Marge"/>
+        <text name="fo_pln_forNeed" text="Eigenbedarf: %s"/>
+        <text name="fo_pln_forValue" text="Bester Wert"/>
         <text name="fo_pln_forecastNote" text="Wert = Basisertrag x Feldfaktor (Dünger, Kalk, Unkraut ...) x bester Preis jetzt, abzüglich Saatgut für geplante Früchte. Preise ändern sich übers Jahr."/>
         <text name="fo_pln_from_now" text="Wächst"/>
         <text name="fo_pln_from_plan" text="Geplant"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="Gemüse"/>
         <text name="fo_pln_harvestNow" text="Ernte der jetzigen Frucht"/>
         <text name="fo_pln_howTo" text="Wähle eine Frucht mit &lt; Frucht und Frucht &gt;. Der ganze Hof teilt diesen Plan; Feldarbeit und Kalender nutzen ihn."/>
+        <text name="fo_pln_kpiAheadSub" text="jedes offene Jahr, %d Jahre voraus"/>
         <text name="fo_pln_kpiArea" text="Gezählte Fläche"/>
         <text name="fo_pln_kpiAreaSub" text="wächst oder geplant"/>
         <text name="fo_pln_kpiBest" text="Beste Frucht"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="Lücken für eine Zwischenfrucht"/>
         <text name="fo_pln_kpiDiffer" text="Bessere Frucht möglich"/>
         <text name="fo_pln_kpiDifferSub" text="Felder, wo der Vorschlag abweicht"/>
+        <text name="fo_pln_kpiForNeedsSub" text="Vorschläge bauen zuerst an, was der Hof braucht"/>
         <text name="fo_pln_kpiGood" text="Gute Fruchtfolgen"/>
         <text name="fo_pln_kpiGoodSub" text="Felder, auf die die nächste Frucht gut passt"/>
         <text name="fo_pln_kpiGoods" text="Benötigte Waren"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="Wert / ha"/>
         <text name="fo_pln_kpiIncome" text="Erwartete Einnahmen"/>
         <text name="fo_pln_kpiIncomeSub" text="Ernte dieses Jahres zu Bestpreisen"/>
+        <text name="fo_pln_kpiNeeds" text="Eigenbedarf des Hofs"/>
+        <text name="fo_pln_kpiNeedsNone" text="nichts, was die Felder liefern"/>
+        <text name="fo_pln_kpiNeedsOff" text="nicht eingeplant (Einstellung)"/>
+        <text name="fo_pln_kpiNeedsSub" text="jedes Jahr gedeckt  ·  %d Früchte dafür"/>
         <text name="fo_pln_kpiOf" text="von %d Feldern"/>
         <text name="fo_pln_kpiOpen" text="Nicht geplant"/>
         <text name="fo_pln_kpiOpenForecast" text="Felder ohne Wert"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="Z"/>
         <text name="fo_pln_letterNow" text="J"/>
         <text name="fo_pln_missing" text="Fehlt"/>
+        <text name="fo_pln_needNote" text="Angebaut für den Eigenbedarf: %s (%s). Dieses Feld: etwa %s der %s, die im Jahr gebraucht werden."/>
         <text name="fo_pln_nextCrop" text="Frucht &gt;"/>
         <text name="fo_pln_nextSowing" text="Nächste Saat"/>
         <text name="fo_pln_noDemand" text="Deine Tiere und Produktionen brauchen nichts von den Feldern (oder der Hof hat keine)."/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="Gewinn"/>
         <text name="fo_prod_anaRunning" text="Läuft"/>
         <text name="fo_prod_anaRunningLine" text="%s pro Tag  ·  %s der Zeit"/>
+        <text name="fo_prod_anaStopped" text="Stillstand trotz an"/>
+        <text name="fo_prod_anaStoppedLine" text="%s pro Tag  ·  %s der An-Zeit"/>
         <text name="fo_prod_anaView" text="Ansicht: %s"/>
         <text name="fo_prod_cannotChange" text="Das lässt sich hier nicht ändern."/>
         <text name="fo_prod_capacity" text="Kapazität"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="Rolle"/>
         <text name="fo_prod_colRun" text="Laufzeit"/>
         <text name="fo_prod_colStatus" text="Status"/>
+        <text name="fo_prod_colStopped" text="Stillstand"/>
         <text name="fo_prod_colTime" text="Reicht / voll in"/>
         <text name="fo_prod_colTrend" text="Trend"/>
         <text name="fo_prod_comesFrom" text="Kommt von"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="Laufzeit"/>
         <text name="fo_prod_kpiAnaRunSub" text="der Zeit der Rezepte"/>
         <text name="fo_prod_kpiAnaSince" text="seit %s"/>
+        <text name="fo_prod_kpiAnaStopped" text="Stillstand trotz an"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="der An-Zeit  ·  läuft %s insgesamt"/>
         <text name="fo_prod_kpiBest" text="Bestes Rezept"/>
         <text name="fo_prod_kpiBestOff" text="Bestes ausgeschaltetes"/>
         <text name="fo_prod_kpiBought" text="Nicht vom Hof"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="Wartet auf Rohstoffe"/>
         <text name="fo_prod_status_running" text="Läuft"/>
         <text name="fo_prod_stockShort" text="Lager"/>
+        <text name="fo_prod_stoppedOff" text="nie an"/>
         <text name="fo_prod_storage" text="Lager belegt"/>
         <text name="fo_prod_summarySub" text="geschätzter Gewinn pro Stunde"/>
         <text name="fo_prod_summaryTitle" text="Die rentabelsten Rezepte"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="Der Hauptschalter: aus, erscheint keine Warnung (sie landen trotzdem unter Start &gt; Meldungen)."/>
         <text name="fo_set_planCatchCrops" text="Zwischenfrüchte bevorzugen"/>
         <text name="fo_set_planCatchCrops_desc" text="Wo das Feld zwischen Ernte und nächster Saat zwei Monate oder länger frei liegt, schlägt FarmOps eine Zwischenfrucht vor (z. B. Ölrettich) und rechnet sie in die Fruchtfolge."/>
+        <text name="fo_set_planForNeeds" text="Eigenbedarf einplanen"/>
+        <text name="fo_set_planForNeeds_desc" text="Vorschläge bauen zuerst an, was Tiere und Produktionen des Hofs im Jahr verbrauchen (Anbauplan &gt; Bedarf), abzüglich Lager und schon Geplantem, danach die einträglichsten Früchte auf den übrigen Feldern."/>
         <text name="fo_set_planRotation" text="Strenge der Fruchtfolge"/>
         <text name="fo_set_planRotation_desc" text="Locker: die gleiche Frucht ist nur mäßig, Vorschläge folgen vor allem dem Preis. Streng: jede zweifelhafte Nachfrucht ist schlecht und wird nie vorgeschlagen."/>
         <text name="fo_set_planYears" text="Jahre planen"/>

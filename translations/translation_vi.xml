@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="Đây là bạn. Trang trại và xe lấy trực tiếp từ game."/>
         <text name="fo_mp_yourFarm" text="Trang trại của bạn"/>
         <text name="fo_pf_soil" text="Đất %d"/>
+        <text name="fo_pln_aheadNote" text="Điều này dựa trên gợi ý cho năm trước: hãy áp dụng cả hai, nếu không lời khuyên luân canh có thể thay đổi."/>
         <text name="fo_pln_allPlanned" text="Mọi ruộng đã có kế hoạch cho năm năm tới."/>
         <text name="fo_pln_apply" text="Áp dụng"/>
         <text name="fo_pln_applyAll" text="Áp dụng tất cả"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="Lời khuyên"/>
         <text name="fo_pln_colCatch" text="Cây che phủ"/>
         <text name="fo_pln_colCover" text="Đáp ứng"/>
+        <text name="fo_pln_colFor" text="Trồng cho"/>
         <text name="fo_pln_colFrom" text="Từ"/>
         <text name="fo_pln_colGood" text="Hàng"/>
         <text name="fo_pln_colHarvest" text="Thu hoạch theo KH"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="Dự kiến thu hoạch"/>
         <text name="fo_pln_fair" text="Tạm được"/>
         <text name="fo_pln_farmSetting" text="Trang trại"/>
+        <text name="fo_pln_forMargin" text="Biên lợi nhuận tốt nhất"/>
+        <text name="fo_pln_forNeed" text="Tự dùng: %s"/>
+        <text name="fo_pln_forValue" text="Giá trị tốt nhất"/>
         <text name="fo_pln_forecastNote" text="Giá trị = năng suất cơ bản x hệ số ruộng (phân bón, vôi, cỏ dại ...) x giá tốt nhất hiện tại, trừ hạt giống cho cây theo kế hoạch. Giá thay đổi trong năm."/>
         <text name="fo_pln_from_now" text="Đang lớn"/>
         <text name="fo_pln_from_plan" text="Kế hoạch"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="rau"/>
         <text name="fo_pln_harvestNow" text="Thu hoạch cây hiện tại"/>
         <text name="fo_pln_howTo" text="Chọn cây trồng bằng &lt; Cây và Cây &gt;. Cả trang trại dùng chung kế hoạch này; Việc đồng áng và lịch sử dụng nó."/>
+        <text name="fo_pln_kpiAheadSub" text="mọi năm còn trống, %d năm tới"/>
         <text name="fo_pln_kpiArea" text="Diện tích được tính"/>
         <text name="fo_pln_kpiAreaSub" text="đang lớn hoặc đã lên KH"/>
         <text name="fo_pln_kpiBest" text="Cây tốt nhất"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="khoảng trống hợp cây che phủ"/>
         <text name="fo_pln_kpiDiffer" text="Có cây tốt hơn"/>
         <text name="fo_pln_kpiDifferSub" text="ruộng có gợi ý khác kế hoạch"/>
+        <text name="fo_pln_kpiForNeedsSub" text="Gợi ý trồng trước những gì trang trại dùng"/>
         <text name="fo_pln_kpiGood" text="Luân canh tốt"/>
         <text name="fo_pln_kpiGoodSub" text="ruộng mà cây tiếp theo rất hợp"/>
         <text name="fo_pln_kpiGoods" text="Hàng cần dùng"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="Giá trị / ha"/>
         <text name="fo_pln_kpiIncome" text="Thu nhập dự kiến"/>
         <text name="fo_pln_kpiIncomeSub" text="thu hoạch năm nay theo giá tốt nhất"/>
+        <text name="fo_pln_kpiNeeds" text="Nhu cầu của trang trại"/>
+        <text name="fo_pln_kpiNeedsNone" text="không có gì ruộng trồng được"/>
+        <text name="fo_pln_kpiNeedsOff" text="không lên kế hoạch (cài đặt)"/>
+        <text name="fo_pln_kpiNeedsSub" text="đủ mỗi năm  ·  %d cây trồng cho nó"/>
         <text name="fo_pln_kpiOf" text="trên %d ruộng"/>
         <text name="fo_pln_kpiOpen" text="Chưa lên KH"/>
         <text name="fo_pln_kpiOpenForecast" text="ruộng không có gì để tính"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="C"/>
         <text name="fo_pln_letterNow" text="H"/>
         <text name="fo_pln_missing" text="Còn thiếu"/>
+        <text name="fo_pln_needNote" text="Trồng cho nhu cầu của trang trại: %s (%s). Ruộng này: khoảng %s trên %s cần mỗi năm."/>
         <text name="fo_pln_nextCrop" text="Cây &gt;"/>
         <text name="fo_pln_nextSowing" text="Lần gieo tới"/>
         <text name="fo_pln_noDemand" text="Vật nuôi và cơ sở sản xuất của bạn không cần gì từ ruộng (hoặc trang trại không có)."/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="Lợi nhuận"/>
         <text name="fo_prod_anaRunning" text="Đang chạy"/>
         <text name="fo_prod_anaRunningLine" text="%s mỗi ngày  ·  %s thời gian"/>
+        <text name="fo_prod_anaStopped" text="Dừng khi đang bật"/>
+        <text name="fo_prod_anaStoppedLine" text="%s mỗi ngày  ·  %s thời gian bật"/>
         <text name="fo_prod_anaView" text="Xem: %s"/>
         <text name="fo_prod_cannotChange" text="Không thể thay đổi mục này từ đây."/>
         <text name="fo_prod_capacity" text="Sức chứa"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="Vai trò"/>
         <text name="fo_prod_colRun" text="Đang chạy"/>
         <text name="fo_prod_colStatus" text="Trạng thái"/>
+        <text name="fo_prod_colStopped" text="Dừng"/>
         <text name="fo_prod_colTime" text="Đủ dùng / đầy sau"/>
         <text name="fo_prod_colTrend" text="Xu hướng"/>
         <text name="fo_prod_comesFrom" text="Đến từ"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="Thời gian chạy"/>
         <text name="fo_prod_kpiAnaRunSub" text="trên thời gian của các công thức"/>
         <text name="fo_prod_kpiAnaSince" text="từ %s"/>
+        <text name="fo_prod_kpiAnaStopped" text="Dừng khi đang bật"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="thời gian bật  ·  chạy %s tổng cộng"/>
         <text name="fo_prod_kpiBest" text="Công thức tốt nhất"/>
         <text name="fo_prod_kpiBestOff" text="Công thức tốt nhất đang tắt"/>
         <text name="fo_prod_kpiBought" text="Không tạo ở đây"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="Chờ nguyên liệu"/>
         <text name="fo_prod_status_running" text="Đang chạy"/>
         <text name="fo_prod_stockShort" text="kho"/>
+        <text name="fo_prod_stoppedOff" text="chưa bật"/>
         <text name="fo_prod_storage" text="Kho đã dùng"/>
         <text name="fo_prod_summarySub" text="lợi nhuận ước tính mỗi giờ"/>
         <text name="fo_prod_summaryTitle" text="Công thức có lời nhất"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="Công tắc chính: khi tắt, không có cảnh báo nào bật lên (chúng vẫn vào Trang chủ &gt; Thông báo)."/>
         <text name="fo_set_planCatchCrops" text="Ưu tiên cây che phủ"/>
         <text name="fo_set_planCatchCrops_desc" text="Khi ruộng bỏ trống từ hai tháng trở lên giữa thu hoạch và lần gieo tiếp theo, FarmOps gợi ý một cây che phủ (ví dụ củ cải dầu) và tính nó vào luân canh."/>
+        <text name="fo_set_planForNeeds" text="Lên kế hoạch nhu cầu của trang trại"/>
+        <text name="fo_set_planForNeeds_desc" text="Gợi ý trồng trước những gì vật nuôi và cơ sở sản xuất của trang trại dùng mỗi năm (Kế hoạch trồng &gt; Nhu cầu), trừ kho và phần đã lên kế hoạch, sau đó là cây trồng có lãi nhất trên các ruộng còn lại."/>
         <text name="fo_set_planRotation" text="Mức nghiêm luân canh"/>
         <text name="fo_set_planRotation_desc" text="Thoải mái: lặp lại cùng cây chỉ là tạm được và gợi ý chủ yếu theo giá. Nghiêm ngặt: mọi cây sau đáng ngờ đều là kém và không bao giờ được gợi ý."/>
         <text name="fo_set_planYears" text="Số năm lập kế hoạch"/>

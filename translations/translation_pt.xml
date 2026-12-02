@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="É você. A quinta e o veículo vêm diretamente do jogo."/>
         <text name="fo_mp_yourFarm" text="A sua quinta"/>
         <text name="fo_pf_soil" text="Solo %d"/>
+        <text name="fo_pln_aheadNote" text="Isto baseia-se na sugestão do ano anterior: aplique ambas, ou a recomendação de rotação pode mudar."/>
         <text name="fo_pln_allPlanned" text="Todos os campos estão planeados para os próximos cinco anos."/>
         <text name="fo_pln_apply" text="Aplicar"/>
         <text name="fo_pln_applyAll" text="Aplicar todas"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="Conselho"/>
         <text name="fo_pln_colCatch" text="Cobertura"/>
         <text name="fo_pln_colCover" text="Coberto"/>
+        <text name="fo_pln_colFor" text="Cultivado para"/>
         <text name="fo_pln_colFrom" text="Origem"/>
         <text name="fo_pln_colGood" text="Produto"/>
         <text name="fo_pln_colHarvest" text="Colheita planeada"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="Colheita prevista"/>
         <text name="fo_pln_fair" text="Razoável"/>
         <text name="fo_pln_farmSetting" text="Quinta"/>
+        <text name="fo_pln_forMargin" text="Melhor margem"/>
+        <text name="fo_pln_forNeed" text="Uso próprio: %s"/>
+        <text name="fo_pln_forValue" text="Melhor valor"/>
         <text name="fo_pln_forecastNote" text="Valor = rendimento base x fator do campo (fertilizante, cal, ervas daninhas ...) x melhor preço atual, menos a semente nas culturas planeadas. Os preços mudam ao longo do ano."/>
         <text name="fo_pln_from_now" text="A crescer"/>
         <text name="fo_pln_from_plan" text="Planeado"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="hortícola"/>
         <text name="fo_pln_harvestNow" text="Colheita da cultura atual"/>
         <text name="fo_pln_howTo" text="Escolha uma cultura com &lt; Cultura e Cultura &gt;. Toda a quinta partilha este plano; o Trabalho de campo e o calendário usam-no."/>
+        <text name="fo_pln_kpiAheadSub" text="cada ano livre, %d anos à frente"/>
         <text name="fo_pln_kpiArea" text="Área contada"/>
         <text name="fo_pln_kpiAreaSub" text="a crescer ou planeada"/>
         <text name="fo_pln_kpiBest" text="Melhor cultura"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="intervalos onde cabe uma cultura de cobertura"/>
         <text name="fo_pln_kpiDiffer" text="Cultura melhor possível"/>
         <text name="fo_pln_kpiDifferSub" text="campos onde a sugestão é diferente"/>
+        <text name="fo_pln_kpiForNeedsSub" text="As sugestões cultivam primeiro o que a quinta usa"/>
         <text name="fo_pln_kpiGood" text="Boas rotações"/>
         <text name="fo_pln_kpiGoodSub" text="campos onde a próxima cultura encaixa bem"/>
         <text name="fo_pln_kpiGoods" text="Produtos necessários"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="Valor / ha"/>
         <text name="fo_pln_kpiIncome" text="Receita prevista"/>
         <text name="fo_pln_kpiIncomeSub" text="colheita deste ano aos melhores preços"/>
+        <text name="fo_pln_kpiNeeds" text="Consumo próprio"/>
+        <text name="fo_pln_kpiNeedsNone" text="nada que os campos produzam"/>
+        <text name="fo_pln_kpiNeedsOff" text="não planeado (definição)"/>
+        <text name="fo_pln_kpiNeedsSub" text="coberto todos os anos  ·  %d culturas para isso"/>
         <text name="fo_pln_kpiOf" text="de %d campos"/>
         <text name="fo_pln_kpiOpen" text="Não planeados"/>
         <text name="fo_pln_kpiOpenForecast" text="campos sem nada para contar"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="I"/>
         <text name="fo_pln_letterNow" text="A"/>
         <text name="fo_pln_missing" text="Falta"/>
+        <text name="fo_pln_needNote" text="Cultivado para uso próprio da quinta: %s (%s). Este campo: cerca de %s dos %s necessários por ano."/>
         <text name="fo_pln_nextCrop" text="Cultura &gt;"/>
         <text name="fo_pln_nextSowing" text="Próxima sementeira"/>
         <text name="fo_pln_noDemand" text="Os seus animais e produções não precisam de nada dos campos (ou a quinta não os tem)."/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="Lucro"/>
         <text name="fo_prod_anaRunning" text="A funcionar"/>
         <text name="fo_prod_anaRunningLine" text="%s por dia  ·  %s do tempo"/>
+        <text name="fo_prod_anaStopped" text="Parada enquanto ligada"/>
+        <text name="fo_prod_anaStoppedLine" text="%s por dia  ·  %s do tempo ligada"/>
         <text name="fo_prod_anaView" text="Vista: %s"/>
         <text name="fo_prod_cannotChange" text="Isto não pode ser alterado a partir daqui."/>
         <text name="fo_prod_capacity" text="Capacidade"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="Função"/>
         <text name="fo_prod_colRun" text="A funcionar"/>
         <text name="fo_prod_colStatus" text="Estado"/>
+        <text name="fo_prod_colStopped" text="Parada"/>
         <text name="fo_prod_colTime" text="Dura / cheio em"/>
         <text name="fo_prod_colTrend" text="Tendência"/>
         <text name="fo_prod_comesFrom" text="Vem de"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="Tempo a funcionar"/>
         <text name="fo_prod_kpiAnaRunSub" text="do tempo das receitas"/>
         <text name="fo_prod_kpiAnaSince" text="desde %s"/>
+        <text name="fo_prod_kpiAnaStopped" text="Parada enquanto ligada"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="do tempo ligada  ·  funciona %s no total"/>
         <text name="fo_prod_kpiBest" text="Melhor receita"/>
         <text name="fo_prod_kpiBestOff" text="A melhor está desligada"/>
         <text name="fo_prod_kpiBought" text="Não feitas aqui"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="Sem matérias-primas"/>
         <text name="fo_prod_status_running" text="A funcionar"/>
         <text name="fo_prod_stockShort" text="stock"/>
+        <text name="fo_prod_stoppedOff" text="nunca ligada"/>
         <text name="fo_prod_storage" text="Armazém usado"/>
         <text name="fo_prod_summarySub" text="lucro estimado por hora"/>
         <text name="fo_prod_summaryTitle" text="Receitas mais rentáveis"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="O interruptor principal: desligado, nenhum aviso aparece (continuam a ir para Início &gt; Notificações)."/>
         <text name="fo_set_planCatchCrops" text="Preferir culturas de cobertura"/>
         <text name="fo_set_planCatchCrops_desc" text="Quando o campo fica livre dois meses ou mais entre a colheita e a próxima sementeira, o FarmOps sugere uma cultura de cobertura (p. ex. rabanete oleaginoso) e conta-a na rotação."/>
+        <text name="fo_set_planForNeeds" text="Planear o consumo próprio"/>
+        <text name="fo_set_planForNeeds_desc" text="As sugestões cultivam primeiro o que os animais e as produções da quinta usam por ano (Plano de culturas &gt; Necessidades), descontando o stock e o que já está planeado; depois, as culturas mais rentáveis nos restantes campos."/>
         <text name="fo_set_planRotation" text="Rigor da rotação"/>
         <text name="fo_set_planRotation_desc" text="Flexível: a mesma cultura outra vez é apenas razoável e as sugestões seguem sobretudo o preço. Rigoroso: qualquer sucessão duvidosa é fraca e nunca é sugerida."/>
         <text name="fo_set_planYears" text="Anos a planear"/>

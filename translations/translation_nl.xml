@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="Dit ben jij. Boerderij en voertuig komen rechtstreeks uit het spel."/>
         <text name="fo_mp_yourFarm" text="Je boerderij"/>
         <text name="fo_pf_soil" text="Bodem %d"/>
+        <text name="fo_pln_aheadNote" text="Dit bouwt voort op de suggestie voor het jaar ervoor: neem beide over, anders kan het vruchtwisselingsadvies veranderen."/>
         <text name="fo_pln_allPlanned" text="Elk veld is gepland voor de komende vijf jaar."/>
         <text name="fo_pln_apply" text="Toepassen"/>
         <text name="fo_pln_applyAll" text="Alles toepassen"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="Advies"/>
         <text name="fo_pln_colCatch" text="Vanggewas"/>
         <text name="fo_pln_colCover" text="Gedekt"/>
+        <text name="fo_pln_colFor" text="Geteeld voor"/>
         <text name="fo_pln_colFrom" text="Bron"/>
         <text name="fo_pln_colGood" text="Product"/>
         <text name="fo_pln_colHarvest" text="Geplande oogst"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="Verwachte oogst"/>
         <text name="fo_pln_fair" text="Matig"/>
         <text name="fo_pln_farmSetting" text="Boerderij"/>
+        <text name="fo_pln_forMargin" text="Beste marge"/>
+        <text name="fo_pln_forNeed" text="Eigen gebruik: %s"/>
+        <text name="fo_pln_forValue" text="Beste waarde"/>
         <text name="fo_pln_forecastNote" text="Waarde = basisopbrengst x veldfactor (bemesting, kalk, onkruid ...) x beste prijs nu, min zaad voor geplande gewassen. Prijzen veranderen door het jaar."/>
         <text name="fo_pln_from_now" text="Groeit"/>
         <text name="fo_pln_from_plan" text="Gepland"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="groente"/>
         <text name="fo_pln_harvestNow" text="Oogst van het huidige gewas"/>
         <text name="fo_pln_howTo" text="Kies een gewas met &lt; Gewas en Gewas &gt;. De hele boerderij deelt dit plan; Veldwerk en de kalender gebruiken het."/>
+        <text name="fo_pln_kpiAheadSub" text="elk open jaar, %d jaar vooruit"/>
         <text name="fo_pln_kpiArea" text="Geteld oppervlak"/>
         <text name="fo_pln_kpiAreaSub" text="groeiend of gepland"/>
         <text name="fo_pln_kpiBest" text="Beste gewas"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="gaten waar een vanggewas in past"/>
         <text name="fo_pln_kpiDiffer" text="Beter gewas mogelijk"/>
         <text name="fo_pln_kpiDifferSub" text="velden waar de suggestie afwijkt"/>
+        <text name="fo_pln_kpiForNeedsSub" text="Suggesties telen eerst wat de boerderij gebruikt"/>
         <text name="fo_pln_kpiGood" text="Goede rotaties"/>
         <text name="fo_pln_kpiGoodSub" text="velden waar het volgende gewas goed past"/>
         <text name="fo_pln_kpiGoods" text="Benodigde producten"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="Waarde / ha"/>
         <text name="fo_pln_kpiIncome" text="Verwachte inkomsten"/>
         <text name="fo_pln_kpiIncomeSub" text="oogst van dit jaar tegen de beste prijzen"/>
+        <text name="fo_pln_kpiNeeds" text="Eigen behoefte"/>
+        <text name="fo_pln_kpiNeedsNone" text="niets wat de velden opleveren"/>
+        <text name="fo_pln_kpiNeedsOff" text="niet ingepland (instelling)"/>
+        <text name="fo_pln_kpiNeedsSub" text="elk jaar gedekt  ·  %d gewassen ervoor"/>
         <text name="fo_pln_kpiOf" text="van %d velden"/>
         <text name="fo_pln_kpiOpen" text="Niet gepland"/>
         <text name="fo_pln_kpiOpenForecast" text="velden zonder iets om te tellen"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="V"/>
         <text name="fo_pln_letterNow" text="N"/>
         <text name="fo_pln_missing" text="Ontbreekt"/>
+        <text name="fo_pln_needNote" text="Geteeld voor eigen gebruik van de boerderij: %s (%s). Dit veld: ongeveer %s van de %s die per jaar nodig is."/>
         <text name="fo_pln_nextCrop" text="Gewas &gt;"/>
         <text name="fo_pln_nextSowing" text="Volgende zaaiing"/>
         <text name="fo_pln_noDemand" text="Je dieren en producties hebben niets van de velden nodig (of de boerderij heeft er geen)."/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="Winst"/>
         <text name="fo_prod_anaRunning" text="Draait"/>
         <text name="fo_prod_anaRunningLine" text="%s per dag  ·  %s van de tijd"/>
+        <text name="fo_prod_anaStopped" text="Stilstand terwijl aan"/>
+        <text name="fo_prod_anaStoppedLine" text="%s per dag  ·  %s van de tijd aan"/>
         <text name="fo_prod_anaView" text="Weergave: %s"/>
         <text name="fo_prod_cannotChange" text="Dit kan hier niet gewijzigd worden."/>
         <text name="fo_prod_capacity" text="Capaciteit"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="Rol"/>
         <text name="fo_prod_colRun" text="Draait"/>
         <text name="fo_prod_colStatus" text="Status"/>
+        <text name="fo_prod_colStopped" text="Stilstand"/>
         <text name="fo_prod_colTime" text="Reikt / vol over"/>
         <text name="fo_prod_colTrend" text="Trend"/>
         <text name="fo_prod_comesFrom" text="Komt van"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="Looptijd"/>
         <text name="fo_prod_kpiAnaRunSub" text="van de tijd van de recepten"/>
         <text name="fo_prod_kpiAnaSince" text="sinds %s"/>
+        <text name="fo_prod_kpiAnaStopped" text="Stilstand terwijl aan"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="van de tijd aan  ·  draait %s in totaal"/>
         <text name="fo_prod_kpiBest" text="Beste recept"/>
         <text name="fo_prod_kpiBestOff" text="Beste staat uit"/>
         <text name="fo_prod_kpiBought" text="Niet hier gemaakt"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="Wacht op grondstoffen"/>
         <text name="fo_prod_status_running" text="Draait"/>
         <text name="fo_prod_stockShort" text="voorraad"/>
+        <text name="fo_prod_stoppedOff" text="nooit aan"/>
         <text name="fo_prod_storage" text="Opslag gebruikt"/>
         <text name="fo_prod_summarySub" text="geschatte winst per uur"/>
         <text name="fo_prod_summaryTitle" text="Meest winstgevende recepten"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="De hoofdschakelaar: als dit uit staat, verschijnt er geen waarschuwing (ze komen nog wel in Start &gt; Meldingen)."/>
         <text name="fo_set_planCatchCrops" text="Vanggewassen voorstellen"/>
         <text name="fo_set_planCatchCrops_desc" text="Waar het veld twee maanden of langer vrij ligt tussen oogst en de volgende zaaiing, stelt FarmOps een vanggewas voor (bijv. bladrammenas) en telt het mee in de rotatie."/>
+        <text name="fo_set_planForNeeds" text="Eigen behoefte inplannen"/>
+        <text name="fo_set_planForNeeds_desc" text="Suggesties telen eerst wat de dieren en producties van de boerderij per jaar gebruiken (Bouwplan &gt; Behoefte), min de voorraad en wat al gepland is, daarna de meest winstgevende gewassen op de andere velden."/>
         <text name="fo_set_planRotation" text="Strengheid rotatie"/>
         <text name="fo_set_planRotation_desc" text="Soepel: hetzelfde gewas opnieuw is slechts matig en suggesties volgen vooral de prijs. Streng: elke twijfelachtige opvolger is slecht en wordt nooit voorgesteld."/>
         <text name="fo_set_planYears" text="Jaren om te plannen"/>

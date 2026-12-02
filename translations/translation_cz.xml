@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="To jste vy. Farma a vozidlo pocházejí přímo ze hry."/>
         <text name="fo_mp_yourFarm" text="Vaše farma"/>
         <text name="fo_pf_soil" text="Půda %d"/>
+        <text name="fo_pln_aheadNote" text="Navazuje na návrh pro předchozí rok: použijte oba, jinak se doporučení osevního postupu může změnit."/>
         <text name="fo_pln_allPlanned" text="Všechna pole jsou naplánována na příštích pět let."/>
         <text name="fo_pln_apply" text="Použít"/>
         <text name="fo_pln_applyAll" text="Použít vše"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="Rada"/>
         <text name="fo_pln_colCatch" text="Meziplodina"/>
         <text name="fo_pln_colCover" text="Pokryto"/>
+        <text name="fo_pln_colFor" text="Pěstováno pro"/>
         <text name="fo_pln_colFrom" text="Zdroj"/>
         <text name="fo_pln_colGood" text="Zboží"/>
         <text name="fo_pln_colHarvest" text="Plánovaná sklizeň"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="Očekávaná sklizeň"/>
         <text name="fo_pln_fair" text="Přijatelné"/>
         <text name="fo_pln_farmSetting" text="Farma"/>
+        <text name="fo_pln_forMargin" text="Nejlepší marže"/>
+        <text name="fo_pln_forNeed" text="Vlastní potřeba: %s"/>
+        <text name="fo_pln_forValue" text="Nejlepší hodnota"/>
         <text name="fo_pln_forecastNote" text="Hodnota = základní výnos x faktor pole (hnojivo, vápno, plevel ...) x nejlepší cena nyní, minus osivo u plánovaných plodin. Ceny se během roku mění."/>
         <text name="fo_pln_from_now" text="Roste"/>
         <text name="fo_pln_from_plan" text="Plánováno"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="zelenina"/>
         <text name="fo_pln_harvestNow" text="Sklizeň současné plodiny"/>
         <text name="fo_pln_howTo" text="Plodinu vyberte tlačítky &lt; Plodina a Plodina &gt;. Tento plán sdílí celá farma; používají ho Polní práce i kalendář."/>
+        <text name="fo_pln_kpiAheadSub" text="každý volný rok, %d let dopředu"/>
         <text name="fo_pln_kpiArea" text="Započtená plocha"/>
         <text name="fo_pln_kpiAreaSub" text="roste nebo je naplánováno"/>
         <text name="fo_pln_kpiBest" text="Nejlepší plodina"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="mezery, kam se vejde meziplodina"/>
         <text name="fo_pln_kpiDiffer" text="Možná lepší plodina"/>
         <text name="fo_pln_kpiDifferSub" text="pole, kde se návrh liší"/>
+        <text name="fo_pln_kpiForNeedsSub" text="Návrhy nejdřív pěstují, co farma spotřebuje"/>
         <text name="fo_pln_kpiGood" text="Dobré střídání"/>
         <text name="fo_pln_kpiGoodSub" text="pole, kam další plodina dobře sedí"/>
         <text name="fo_pln_kpiGoods" text="Potřebné zboží"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="Hodnota / ha"/>
         <text name="fo_pln_kpiIncome" text="Očekávané příjmy"/>
         <text name="fo_pln_kpiIncomeSub" text="letošní sklizeň za nejlepší ceny"/>
+        <text name="fo_pln_kpiNeeds" text="Vlastní potřeba"/>
+        <text name="fo_pln_kpiNeedsNone" text="nic, co pole dají"/>
+        <text name="fo_pln_kpiNeedsOff" text="neplánuje se (nastavení)"/>
+        <text name="fo_pln_kpiNeedsSub" text="pokryto každý rok  ·  %d plodin pro ni"/>
         <text name="fo_pln_kpiOf" text="z %d polí"/>
         <text name="fo_pln_kpiOpen" text="Nenaplánováno"/>
         <text name="fo_pln_kpiOpenForecast" text="pole, kde není co počítat"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="M"/>
         <text name="fo_pln_letterNow" text="N"/>
         <text name="fo_pln_missing" text="Chybí"/>
+        <text name="fo_pln_needNote" text="Pěstováno pro vlastní potřebu farmy: %s (%s). Toto pole: asi %s z %s potřebných za rok."/>
         <text name="fo_pln_nextCrop" text="Plodina &gt;"/>
         <text name="fo_pln_nextSowing" text="Další setí"/>
         <text name="fo_pln_noDemand" text="Vaše zvířata a výrobny nepotřebují nic z polí (nebo je farma nemá)."/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="Zisk"/>
         <text name="fo_prod_anaRunning" text="V provozu"/>
         <text name="fo_prod_anaRunningLine" text="%s za den  ·  %s času"/>
+        <text name="fo_prod_anaStopped" text="Stojí, ač zapnuto"/>
+        <text name="fo_prod_anaStoppedLine" text="%s denně  ·  %s doby zapnutí"/>
         <text name="fo_prod_anaView" text="Zobrazení: %s"/>
         <text name="fo_prod_cannotChange" text="Toto odsud změnit nelze."/>
         <text name="fo_prod_capacity" text="Kapacita"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="Role"/>
         <text name="fo_prod_colRun" text="V provozu"/>
         <text name="fo_prod_colStatus" text="Stav"/>
+        <text name="fo_prod_colStopped" text="Stání"/>
         <text name="fo_prod_colTime" text="Vydrží / plné za"/>
         <text name="fo_prod_colTrend" text="Trend"/>
         <text name="fo_prod_comesFrom" text="Pochází z"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="Doba provozu"/>
         <text name="fo_prod_kpiAnaRunSub" text="z času receptů"/>
         <text name="fo_prod_kpiAnaSince" text="od %s"/>
+        <text name="fo_prod_kpiAnaStopped" text="Stojí, ač zapnuto"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="doby zapnutí  ·  běží %s celkem"/>
         <text name="fo_prod_kpiBest" text="Nejlepší recept"/>
         <text name="fo_prod_kpiBestOff" text="Nejlepší je vypnutý"/>
         <text name="fo_prod_kpiBought" text="Nevyrábí se zde"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="Čeká na suroviny"/>
         <text name="fo_prod_status_running" text="V provozu"/>
         <text name="fo_prod_stockShort" text="zásoba"/>
+        <text name="fo_prod_stoppedOff" text="nikdy zapnuto"/>
         <text name="fo_prod_storage" text="Využitý sklad"/>
         <text name="fo_prod_summarySub" text="odhadovaný zisk za hodinu"/>
         <text name="fo_prod_summaryTitle" text="Nejziskovější recepty"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="Hlavní vypínač: když je vypnutý, žádné varování nevyskočí (stále jdou do Domů &gt; Oznámení)."/>
         <text name="fo_set_planCatchCrops" text="Upřednostnit meziplodiny"/>
         <text name="fo_set_planCatchCrops_desc" text="Kde pole mezi sklizní a dalším setím leží ladem dva měsíce nebo déle, FarmOps navrhne meziplodinu (např. ředkev olejnou) a započítá ji do střídání."/>
+        <text name="fo_set_planForNeeds" text="Plánovat vlastní potřebu"/>
+        <text name="fo_set_planForNeeds_desc" text="Návrhy nejdřív pěstují to, co zvířata a výroby farmy ročně spotřebují (Osevní plán &gt; Poptávka), bez zásob a již naplánovaného, potom nejvýnosnější plodiny na ostatních polích."/>
         <text name="fo_set_planRotation" text="Přísnost střídání"/>
         <text name="fo_set_planRotation_desc" text="Volná: stejná plodina znovu je jen přijatelná a návrhy se řídí hlavně cenou. Přísná: každý pochybný následník je špatný a nikdy se nenavrhuje."/>
         <text name="fo_set_planYears" text="Roky k plánování"/>

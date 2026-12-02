@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="Det er dig. Gård og køretøj kommer direkte fra spillet."/>
         <text name="fo_mp_yourFarm" text="Din gård"/>
         <text name="fo_pf_soil" text="Jord %d"/>
+        <text name="fo_pln_aheadNote" text="Dette bygger på forslaget for året før: anvend begge, ellers kan sædskifterådet ændre sig."/>
         <text name="fo_pln_allPlanned" text="Alle marker er planlagt for de næste fem år."/>
         <text name="fo_pln_apply" text="Anvend"/>
         <text name="fo_pln_applyAll" text="Anvend alle"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="Råd"/>
         <text name="fo_pln_colCatch" text="Efterafgrøde"/>
         <text name="fo_pln_colCover" text="Dækket"/>
+        <text name="fo_pln_colFor" text="Dyrket til"/>
         <text name="fo_pln_colFrom" text="Fra"/>
         <text name="fo_pln_colGood" text="Vare"/>
         <text name="fo_pln_colHarvest" text="Planlagt høst"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="Forventet høst"/>
         <text name="fo_pln_fair" text="Middel"/>
         <text name="fo_pln_farmSetting" text="Gård"/>
+        <text name="fo_pln_forMargin" text="Bedste margin"/>
+        <text name="fo_pln_forNeed" text="Eget forbrug: %s"/>
+        <text name="fo_pln_forValue" text="Bedste værdi"/>
         <text name="fo_pln_forecastNote" text="Værdi = basisudbytte x markfaktor (gødning, kalk, ukrudt ...) x bedste pris nu, minus såsæd for planlagte afgrøder. Priserne ændrer sig gennem året."/>
         <text name="fo_pln_from_now" text="Vokser"/>
         <text name="fo_pln_from_plan" text="Planlagt"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="grøntsag"/>
         <text name="fo_pln_harvestNow" text="Høst af den nuværende afgrøde"/>
         <text name="fo_pln_howTo" text="Vælg en afgrøde med &lt; Afgrøde og Afgrøde &gt;. Hele gården deler denne plan; Markarbejde og kalenderen bruger den."/>
+        <text name="fo_pln_kpiAheadSub" text="hvert ledigt år, %d år frem"/>
         <text name="fo_pln_kpiArea" text="Areal medregnet"/>
         <text name="fo_pln_kpiAreaSub" text="vokser eller planlagt"/>
         <text name="fo_pln_kpiBest" text="Bedste afgrøde"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="huller, en efterafgrøde passer i"/>
         <text name="fo_pln_kpiDiffer" text="Bedre afgrøde mulig"/>
         <text name="fo_pln_kpiDifferSub" text="marker, hvor forslaget er anderledes"/>
+        <text name="fo_pln_kpiForNeedsSub" text="Forslag dyrker først det, gården bruger"/>
         <text name="fo_pln_kpiGood" text="Gode sædskifter"/>
         <text name="fo_pln_kpiGoodSub" text="marker, hvor den næste afgrøde passer godt"/>
         <text name="fo_pln_kpiGoods" text="Nødvendige varer"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="Værdi / ha"/>
         <text name="fo_pln_kpiIncome" text="Forventet indtægt"/>
         <text name="fo_pln_kpiIncomeSub" text="årets høst til bedste priser"/>
+        <text name="fo_pln_kpiNeeds" text="Gårdens eget behov"/>
+        <text name="fo_pln_kpiNeedsNone" text="intet, markerne kan give"/>
+        <text name="fo_pln_kpiNeedsOff" text="planlægges ikke (indstilling)"/>
+        <text name="fo_pln_kpiNeedsSub" text="dækket hvert år  ·  %d afgrøder til det"/>
         <text name="fo_pln_kpiOf" text="af %d marker"/>
         <text name="fo_pln_kpiOpen" text="Ikke planlagt"/>
         <text name="fo_pln_kpiOpenForecast" text="marker uden noget at regne med"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="E"/>
         <text name="fo_pln_letterNow" text="N"/>
         <text name="fo_pln_missing" text="Mangler"/>
+        <text name="fo_pln_needNote" text="Dyrket til gårdens eget forbrug: %s (%s). Denne mark: ca. %s af de %s, der skal bruges om året."/>
         <text name="fo_pln_nextCrop" text="Afgrøde &gt;"/>
         <text name="fo_pln_nextSowing" text="Næste såning"/>
         <text name="fo_pln_noDemand" text="Dine dyr og produktioner har ikke brug for noget fra markerne (eller gården har ingen)."/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="Fortjeneste"/>
         <text name="fo_prod_anaRunning" text="Kører"/>
         <text name="fo_prod_anaRunningLine" text="%s om dagen  ·  %s af tiden"/>
+        <text name="fo_prod_anaStopped" text="Stop mens tændt"/>
+        <text name="fo_prod_anaStoppedLine" text="%s om dagen  ·  %s af tændt tid"/>
         <text name="fo_prod_anaView" text="Visning: %s"/>
         <text name="fo_prod_cannotChange" text="Dette kan ikke ændres herfra."/>
         <text name="fo_prod_capacity" text="Kapacitet"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="Rolle"/>
         <text name="fo_prod_colRun" text="Kører"/>
         <text name="fo_prod_colStatus" text="Status"/>
+        <text name="fo_prod_colStopped" text="Stop"/>
         <text name="fo_prod_colTime" text="Rækker / fuld om"/>
         <text name="fo_prod_colTrend" text="Tendens"/>
         <text name="fo_prod_comesFrom" text="Kommer fra"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="Driftstid"/>
         <text name="fo_prod_kpiAnaRunSub" text="af opskrifternes tid"/>
         <text name="fo_prod_kpiAnaSince" text="siden %s"/>
+        <text name="fo_prod_kpiAnaStopped" text="Stop mens tændt"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="af tændt tid  ·  kører %s i alt"/>
         <text name="fo_prod_kpiBest" text="Bedste opskrift"/>
         <text name="fo_prod_kpiBestOff" text="Bedste er slået fra"/>
         <text name="fo_prod_kpiBought" text="Laves ikke her"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="Venter på råvarer"/>
         <text name="fo_prod_status_running" text="Kører"/>
         <text name="fo_prod_stockShort" text="lager"/>
+        <text name="fo_prod_stoppedOff" text="aldrig tændt"/>
         <text name="fo_prod_storage" text="Brugt lager"/>
         <text name="fo_prod_summarySub" text="anslået fortjeneste pr. time"/>
         <text name="fo_prod_summaryTitle" text="Mest rentable opskrifter"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="Hovedkontakten: når den er slået fra, dukker ingen advarsel op (de kommer stadig i Hjem &gt; Beskeder)."/>
         <text name="fo_set_planCatchCrops" text="Foretræk efterafgrøder"/>
         <text name="fo_set_planCatchCrops_desc" text="Hvor marken ligger fri i to måneder eller mere mellem høst og næste såning, foreslår FarmOps en efterafgrøde (f.eks. olieræddike) og regner den med i sædskiftet."/>
+        <text name="fo_set_planForNeeds" text="Planlæg gårdens eget behov"/>
+        <text name="fo_set_planForNeeds_desc" text="Forslag dyrker først det, gårdens dyr og produktioner bruger om året (Afgrødeplan &gt; Behov), minus lager og det allerede planlagte, derefter de mest rentable afgrøder på de andre marker."/>
         <text name="fo_set_planRotation" text="Sædskiftets strenghed"/>
         <text name="fo_set_planRotation_desc" text="Lempelig: samme afgrøde igen er kun middel, og forslagene følger mest prisen. Streng: enhver tvivlsom efterfølger er dårlig og bliver aldrig foreslået."/>
         <text name="fo_set_planYears" text="År at planlægge"/>

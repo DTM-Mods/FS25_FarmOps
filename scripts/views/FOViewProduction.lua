@@ -5,8 +5,9 @@
 --   profit   the recipes ranked by estimated profit per hour (table, or a chart with the tab button)
 --   chains   for every input where it comes from on the farm (own fields' crops, animals' products, other
 --            productions, bunker silos, storage) and where every product goes; flags inputs nothing on the farm makes
---   analysis the server's daily counts (FOSnapshots): made and used per day, running time, profit and its trend;
---            table, or charts of value / costs and profit per day (tab button)
+--   analysis the server's daily counts (FOSnapshots): made and used per day, running time, the share of its switched-on
+--            time a recipe stood still (no inputs, or no room for its products), profit and its trend; table, or charts
+--            of value / costs and profit per day (tab button)
 -- Data: FOProduction (scripts/data/FOProduction.lua), FOSnapshots, FOFields / FOCrops, FOAnimals, FOStorage, FOMarket
 -- (all with nil checks). Changes go through the game's own functions/events after ctx.confirm
 -- (FOProduction.setRecipeEnabled / setOutputMode).
@@ -1010,6 +1011,9 @@ local function analyse(snaps)
         local span = math.max(#snaps - a.first + 1, 1)
         a.span = span
         a.runShare = F.clamp(a.run / (span * 1440), 0, 1)
+        -- stopped while switched on (no inputs, or no room for the products): of the time it was on
+        a.stoppedShare = a.on > 0 and F.clamp((a.on - a.run) / a.on, 0, 1) or nil
+        a.stoppedHoursPerDay = math.max(a.on - a.run, 0) / span / 60
         a.hoursPerDay = a.run / span / 60
         a.profitPerDay = (a.value - a.inputValue - a.costs) / span
         local outTotal, inTotal = 0, 0
@@ -1050,6 +1054,15 @@ local function trendBadge(trend)
     return {text = T("prod_trendFlat"), color = "dim"}
 end
 
+-- the share of its switched-on time a recipe stood still
+local function stoppedCell(a)
+    if a.stoppedShare == nil then
+        return {text = T("prod_stoppedOff"), color = "faint"}
+    end
+    local color = a.stoppedShare >= 0.2 and "bad" or (a.stoppedShare >= 0.05 and "warn" or "good")
+    return {text = F.formatPercent(a.stoppedShare), color = color}
+end
+
 local function perDayText(liters)
     return T("prod_perDay", F.formatVolumeShort(liters))
 end
@@ -1067,6 +1080,11 @@ local function analysisDetail(a)
     add({label = T("prod_anaDays"), value = T("prod_anaDaysLine", a.days, a.span)})
     add({label = T("prod_anaRunning"), value = T("prod_anaRunningLine", F.formatHours(a.hoursPerDay), F.formatPercent(a.runShare)),
          bar = a.runShare, barColor = "good"})
+    if a.stoppedShare ~= nil then
+        local cell = stoppedCell(a)
+        add({label = T("prod_anaStopped"), value = T("prod_anaStoppedLine", F.formatHours(a.stoppedHoursPerDay), cell.text),
+             color = cell.color})
+    end
     add({label = T("prod_anaProfit"), value = T("prod_perDay", F.formatSignedMoney(a.profitPerDay)), color = moneyColor(a.profitPerDay)})
     add({label = T("prod_outputs"), value = T("prod_anaPerDay"), header = true})
     for _, out in pairs(a.outputs) do
@@ -1110,10 +1128,13 @@ local function buildAnalysis(ctx)
     local mode = ANALYSIS_MODES[ctx.state.mode]
     local rows = {}
     local totalProfit, totalRun, totalSpan, best = 0, 0, 0, nil
+    local totalOn, totalOnRun = 0, 0
     for _, a in ipairs(list) do
         totalProfit = totalProfit + a.profitPerDay * a.span
         totalRun = totalRun + a.run
         totalSpan = totalSpan + a.span * 1440
+        totalOn = totalOn + a.on
+        totalOnRun = totalOnRun + math.min(a.run, a.on)
         if best == nil or a.profitPerDay > best.profitPerDay then
             best = a
         end
@@ -1124,12 +1145,13 @@ local function buildAnalysis(ctx)
                 recipe = a.name,
                 plant = {text = a.plant, color = "dim"},
                 run = {value = a.runShare, text = T("prod_hoursDay", F.formatNumber(a.hoursPerDay, 1)), color = "good"},
+                stopped = stoppedCell(a),
                 out = perDayText(a.outPerDay),
                 inp = perDayText(a.inPerDay),
                 profit = {text = F.formatSignedMoney(a.profitPerDay), color = moneyColor(a.profitPerDay)},
                 trend = trendBadge(a.trend),
             },
-            sort = {recipe = F.lower(a.name), plant = F.lower(a.plant), run = a.runShare, out = a.outPerDay, inp = a.inPerDay,
+            sort = {recipe = F.lower(a.name), plant = F.lower(a.plant), run = a.runShare, stopped = a.stoppedShare or -1, out = a.outPerDay, inp = a.inPerDay,
                     profit = a.profitPerDay, trend = a.trend or -99},
         })
     end
@@ -1144,13 +1166,17 @@ local function buildAnalysis(ctx)
              icon = "up", color = moneyColor(totalProfit)},
             {label = T("prod_kpiBest"), value = best ~= nil and T("prod_perDay", F.formatSignedMoney(best.profitPerDay)) or "-",
              sub = best ~= nil and best.name or T("prod_noneShort"), icon = "star", color = "accent"},
-            {label = T("prod_kpiAnaRun"), value = totalSpan > 0 and F.formatPercent(totalRun / totalSpan) or "-", sub = T("prod_kpiAnaRunSub"),
-             icon = "clock", color = "good", progress = totalSpan > 0 and totalRun / totalSpan or 0},
+            -- stopped while switched on (all recipes together); the running time of all time is its second line
+            {label = T("prod_kpiAnaStopped"), value = totalOn > 0 and F.formatPercent((totalOn - totalOnRun) / totalOn) or "-",
+             sub = T("prod_kpiAnaStoppedSub", totalSpan > 0 and F.formatPercent(totalRun / totalSpan) or "-"), icon = "clock",
+             color = totalOn > 0 and (totalOn - totalOnRun) / totalOn >= 0.05 and "warn" or "good",
+             progress = totalOn > 0 and (totalOn - totalOnRun) / totalOn or 0},
         },
         columns = {
-            {key = "recipe", title = T("prod_colRecipe"), w = 150},
-            {key = "plant", title = T("prod_colPlant"), w = 140},
-            {key = "run", title = T("prod_colRun"), w = 140, kind = "bar"},
+            {key = "recipe", title = T("prod_colRecipe"), w = 130},
+            {key = "plant", title = T("prod_colPlant"), w = 110},
+            {key = "run", title = T("prod_colRun"), w = 120, kind = "bar"},
+            {key = "stopped", title = T("prod_colStopped"), w = 70, kind = "badge"},
             {key = "out", title = T("prod_colOutDay")},
             {key = "inp", title = T("prod_colInDay"), w = 110, align = "right"},
             {key = "profit", title = T("prod_colProfitDay"), w = 110, align = "right"},

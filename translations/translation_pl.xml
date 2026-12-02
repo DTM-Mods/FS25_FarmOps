@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="To Ty. Gospodarstwo i pojazd pochodzą prosto z gry."/>
         <text name="fo_mp_yourFarm" text="Twoje gospodarstwo"/>
         <text name="fo_pf_soil" text="Gleba %d"/>
+        <text name="fo_pln_aheadNote" text="To opiera się na propozycji na rok wcześniej: zastosuj obie, inaczej zalecenie płodozmianu może się zmienić."/>
         <text name="fo_pln_allPlanned" text="Każde pole jest zaplanowane na następne pięć lat."/>
         <text name="fo_pln_apply" text="Zastosuj"/>
         <text name="fo_pln_applyAll" text="Zastosuj wszystko"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="Porada"/>
         <text name="fo_pln_colCatch" text="Międzyplon"/>
         <text name="fo_pln_colCover" text="Pokrycie"/>
+        <text name="fo_pln_colFor" text="Uprawa na"/>
         <text name="fo_pln_colFrom" text="Źródło"/>
         <text name="fo_pln_colGood" text="Towar"/>
         <text name="fo_pln_colHarvest" text="Planowany zbiór"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="Oczekiwany plon"/>
         <text name="fo_pln_fair" text="Średni"/>
         <text name="fo_pln_farmSetting" text="Gospodarstwo"/>
+        <text name="fo_pln_forMargin" text="Najlepsza marża"/>
+        <text name="fo_pln_forNeed" text="Na własne potrzeby: %s"/>
+        <text name="fo_pln_forValue" text="Najlepsza wartość"/>
         <text name="fo_pln_forecastNote" text="Wartość = plon bazowy x współczynnik pola (nawóz, wapno, chwasty ...) x najlepsza cena teraz, minus nasiona dla zaplanowanych upraw. Ceny zmieniają się w ciągu roku."/>
         <text name="fo_pln_from_now" text="Rośnie"/>
         <text name="fo_pln_from_plan" text="Zaplanowane"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="warzywo"/>
         <text name="fo_pln_harvestNow" text="Zbiór obecnej uprawy"/>
         <text name="fo_pln_howTo" text="Wybierz uprawę przyciskami &lt; Uprawa i Uprawa &gt;. Całe gospodarstwo dzieli ten plan; korzystają z niego Prace polowe i kalendarz."/>
+        <text name="fo_pln_kpiAheadSub" text="każdy wolny rok, %d lat naprzód"/>
         <text name="fo_pln_kpiArea" text="Liczona powierzchnia"/>
         <text name="fo_pln_kpiAreaSub" text="rośnie lub zaplanowane"/>
         <text name="fo_pln_kpiBest" text="Najlepsza uprawa"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="przerwy, w które pasuje międzyplon"/>
         <text name="fo_pln_kpiDiffer" text="Możliwa lepsza uprawa"/>
         <text name="fo_pln_kpiDifferSub" text="pola, gdzie sugestia jest inna"/>
+        <text name="fo_pln_kpiForNeedsSub" text="Propozycje najpierw uprawiają to, czego gospodarstwo używa"/>
         <text name="fo_pln_kpiGood" text="Dobre płodozmiany"/>
         <text name="fo_pln_kpiGoodSub" text="pola, gdzie następna uprawa dobrze pasuje"/>
         <text name="fo_pln_kpiGoods" text="Potrzebne towary"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="Wartość / ha"/>
         <text name="fo_pln_kpiIncome" text="Oczekiwany dochód"/>
         <text name="fo_pln_kpiIncomeSub" text="tegoroczny zbiór po najlepszych cenach"/>
+        <text name="fo_pln_kpiNeeds" text="Potrzeby własne"/>
+        <text name="fo_pln_kpiNeedsNone" text="nic, co dają pola"/>
+        <text name="fo_pln_kpiNeedsOff" text="nieplanowane (ustawienie)"/>
+        <text name="fo_pln_kpiNeedsSub" text="pokryte co roku  ·  %d upraw na nie"/>
         <text name="fo_pln_kpiOf" text="z %d pól"/>
         <text name="fo_pln_kpiOpen" text="Niezaplanowane"/>
         <text name="fo_pln_kpiOpenForecast" text="pola bez niczego do policzenia"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="M"/>
         <text name="fo_pln_letterNow" text="T"/>
         <text name="fo_pln_missing" text="Brakuje"/>
+        <text name="fo_pln_needNote" text="Uprawa na własne potrzeby gospodarstwa: %s (%s). To pole: około %s z %s potrzebnych rocznie."/>
         <text name="fo_pln_nextCrop" text="Uprawa &gt;"/>
         <text name="fo_pln_nextSowing" text="Następny siew"/>
         <text name="fo_pln_noDemand" text="Twoje zwierzęta i produkcje nie potrzebują niczego z pól (lub gospodarstwo ich nie ma)."/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="Zysk"/>
         <text name="fo_prod_anaRunning" text="Pracuje"/>
         <text name="fo_prod_anaRunningLine" text="%s dziennie  ·  %s czasu"/>
+        <text name="fo_prod_anaStopped" text="Postój mimo włączenia"/>
+        <text name="fo_prod_anaStoppedLine" text="%s dziennie  ·  %s czasu włączenia"/>
         <text name="fo_prod_anaView" text="Widok: %s"/>
         <text name="fo_prod_cannotChange" text="Tego nie można zmienić stąd."/>
         <text name="fo_prod_capacity" text="Pojemność"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="Rola"/>
         <text name="fo_prod_colRun" text="Pracuje"/>
         <text name="fo_prod_colStatus" text="Status"/>
+        <text name="fo_prod_colStopped" text="Postój"/>
         <text name="fo_prod_colTime" text="Wystarczy / pełne za"/>
         <text name="fo_prod_colTrend" text="Trend"/>
         <text name="fo_prod_comesFrom" text="Pochodzi z"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="Czas pracy"/>
         <text name="fo_prod_kpiAnaRunSub" text="czasu receptur"/>
         <text name="fo_prod_kpiAnaSince" text="od %s"/>
+        <text name="fo_prod_kpiAnaStopped" text="Postój mimo włączenia"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="czasu włączenia  ·  pracuje %s łącznie"/>
         <text name="fo_prod_kpiBest" text="Najlepsza receptura"/>
         <text name="fo_prod_kpiBestOff" text="Najlepsza wyłączona"/>
         <text name="fo_prod_kpiBought" text="Nie produkowane tu"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="Czeka na surowce"/>
         <text name="fo_prod_status_running" text="Pracuje"/>
         <text name="fo_prod_stockShort" text="zapas"/>
+        <text name="fo_prod_stoppedOff" text="nigdy włączona"/>
         <text name="fo_prod_storage" text="Zajęty magazyn"/>
         <text name="fo_prod_summarySub" text="szacowany zysk na godzinę"/>
         <text name="fo_prod_summaryTitle" text="Najbardziej opłacalne receptury"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="Główny przełącznik: gdy wyłączony, żadne ostrzeżenie nie wyskakuje (nadal trafiają do Start &gt; Powiadomienia)."/>
         <text name="fo_set_planCatchCrops" text="Preferuj międzyplony"/>
         <text name="fo_set_planCatchCrops_desc" text="Tam, gdzie pole leży wolne przez dwa miesiące lub dłużej między zbiorem a następnym siewem, FarmOps sugeruje międzyplon (np. rzodkiew oleistą) i liczy go w płodozmianie."/>
+        <text name="fo_set_planForNeeds" text="Planuj potrzeby własne"/>
+        <text name="fo_set_planForNeeds_desc" text="Propozycje najpierw uprawiają to, co zwierzęta i produkcje gospodarstwa zużywają rocznie (Plan upraw &gt; Potrzeby), minus zapasy i to, co już zaplanowane, potem najbardziej opłacalne uprawy na pozostałych polach."/>
         <text name="fo_set_planRotation" text="Surowość płodozmianu"/>
         <text name="fo_set_planRotation_desc" text="Łagodne: ta sama uprawa ponownie jest tylko średnia, a sugestie głównie idą za ceną. Surowe: każdy wątpliwy następca jest słaby i nigdy nie jest sugerowany."/>
         <text name="fo_set_planYears" text="Lata do zaplanowania"/>

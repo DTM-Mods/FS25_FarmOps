@@ -1499,7 +1499,7 @@
         <text name="fo_fld_noRecordsYet" text="Belum ada panen tercatat: mulai sekarang server mencatat setiap panen di ladang Anda."/>
         <text name="fo_fld_none" text="Tidak ada"/>
         <text name="fo_fld_notFarmed" text="Tidak digarap"/>
-        <text name="fo_fld_notFarmedNote" text="Tidak digarap: tidak masuk rencana tanam, pekerjaan ladang, peringatan, dan total peternakan."/>
+        <text name="fo_fld_notFarmedNote" text="Tidak digarap: tidak masuk rencana tanam, pekerjaan ladang, peringatan, dan total pertanian."/>
         <text name="fo_fld_noteLine" text="Catatan: %s"/>
         <text name="fo_fld_nothingToDo" text="Saat ini tidak ada pekerjaan di ladang ini."/>
         <text name="fo_fld_ok" text="OK"/>
@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="Ini Anda. Pertanian dan kendaraan diambil langsung dari game."/>
         <text name="fo_mp_yourFarm" text="Pertanian Anda"/>
         <text name="fo_pf_soil" text="Tanah %d"/>
+        <text name="fo_pln_aheadNote" text="Ini berdasar pada saran untuk tahun sebelumnya: terapkan keduanya, atau saran rotasi bisa berubah."/>
         <text name="fo_pln_allPlanned" text="Setiap ladang sudah direncanakan untuk lima tahun ke depan."/>
         <text name="fo_pln_apply" text="Terapkan"/>
         <text name="fo_pln_applyAll" text="Terapkan semua"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="Saran"/>
         <text name="fo_pln_colCatch" text="Tanaman sela"/>
         <text name="fo_pln_colCover" text="Tercukupi"/>
+        <text name="fo_pln_colFor" text="Ditanam untuk"/>
         <text name="fo_pln_colFrom" text="Dari"/>
         <text name="fo_pln_colGood" text="Barang"/>
         <text name="fo_pln_colHarvest" text="Panen rencana"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="Perkiraan panen"/>
         <text name="fo_pln_fair" text="Cukup"/>
         <text name="fo_pln_farmSetting" text="Pertanian"/>
+        <text name="fo_pln_forMargin" text="Margin terbaik"/>
+        <text name="fo_pln_forNeed" text="Pakai sendiri: %s"/>
+        <text name="fo_pln_forValue" text="Nilai terbaik"/>
         <text name="fo_pln_forecastNote" text="Nilai = hasil dasar x faktor ladang (pupuk, kapur, gulma ...) x harga terbaik sekarang, dikurangi benih untuk tanaman rencana. Harga berubah sepanjang tahun."/>
         <text name="fo_pln_from_now" text="Tumbuh"/>
         <text name="fo_pln_from_plan" text="Terencana"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="sayuran"/>
         <text name="fo_pln_harvestNow" text="Panen tanaman saat ini"/>
         <text name="fo_pln_howTo" text="Pilih tanaman dengan &lt; Tanaman dan Tanaman &gt;. Seluruh pertanian berbagi rencana ini; Kerja ladang dan kalender memakainya."/>
+        <text name="fo_pln_kpiAheadSub" text="setiap tahun kosong, %d tahun ke depan"/>
         <text name="fo_pln_kpiArea" text="Luas dihitung"/>
         <text name="fo_pln_kpiAreaSub" text="tumbuh atau terencana"/>
         <text name="fo_pln_kpiBest" text="Tanaman terbaik"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="celah yang cocok untuk tanaman sela"/>
         <text name="fo_pln_kpiDiffer" text="Ada tanaman lebih baik"/>
         <text name="fo_pln_kpiDifferSub" text="ladang yang sarannya berbeda"/>
+        <text name="fo_pln_kpiForNeedsSub" text="Saran menanam dulu yang dipakai pertanian"/>
         <text name="fo_pln_kpiGood" text="Rotasi baik"/>
         <text name="fo_pln_kpiGoodSub" text="ladang dengan tanaman berikutnya yang cocok"/>
         <text name="fo_pln_kpiGoods" text="Barang dibutuhkan"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="Nilai / ha"/>
         <text name="fo_pln_kpiIncome" text="Perkiraan pemasukan"/>
         <text name="fo_pln_kpiIncomeSub" text="panen tahun ini dengan harga terbaik"/>
+        <text name="fo_pln_kpiNeeds" text="Kebutuhan sendiri"/>
+        <text name="fo_pln_kpiNeedsNone" text="tidak ada yang bisa dihasilkan ladang"/>
+        <text name="fo_pln_kpiNeedsOff" text="tidak direncanakan (pengaturan)"/>
+        <text name="fo_pln_kpiNeedsSub" text="tercukupi tiap tahun  ·  %d tanaman untuknya"/>
         <text name="fo_pln_kpiOf" text="dari %d ladang"/>
         <text name="fo_pln_kpiOpen" text="Belum direncanakan"/>
         <text name="fo_pln_kpiOpenForecast" text="ladang tanpa apa pun untuk dihitung"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="S"/>
         <text name="fo_pln_letterNow" text="K"/>
         <text name="fo_pln_missing" text="Kekurangan"/>
+        <text name="fo_pln_needNote" text="Ditanam untuk kebutuhan sendiri pertanian: %s (%s). Ladang ini: sekitar %s dari %s yang dibutuhkan per tahun."/>
         <text name="fo_pln_nextCrop" text="Tanaman &gt;"/>
         <text name="fo_pln_nextSowing" text="Tanam berikutnya"/>
         <text name="fo_pln_noDemand" text="Hewan dan produksi Anda tidak membutuhkan apa pun dari ladang (atau pertanian tidak memilikinya)."/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="Laba"/>
         <text name="fo_prod_anaRunning" text="Berjalan"/>
         <text name="fo_prod_anaRunningLine" text="%s per hari  ·  %s dari waktu"/>
+        <text name="fo_prod_anaStopped" text="Berhenti saat menyala"/>
+        <text name="fo_prod_anaStoppedLine" text="%s sehari  ·  %s dari waktu menyala"/>
         <text name="fo_prod_anaView" text="Tampilan: %s"/>
         <text name="fo_prod_cannotChange" text="Ini tidak dapat diubah dari sini."/>
         <text name="fo_prod_capacity" text="Kapasitas"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="Peran"/>
         <text name="fo_prod_colRun" text="Berjalan"/>
         <text name="fo_prod_colStatus" text="Status"/>
+        <text name="fo_prod_colStopped" text="Berhenti"/>
         <text name="fo_prod_colTime" text="Cukup / penuh dalam"/>
         <text name="fo_prod_colTrend" text="Tren"/>
         <text name="fo_prod_comesFrom" text="Berasal dari"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="Waktu berjalan"/>
         <text name="fo_prod_kpiAnaRunSub" text="dari waktu resep"/>
         <text name="fo_prod_kpiAnaSince" text="sejak %s"/>
+        <text name="fo_prod_kpiAnaStopped" text="Berhenti saat menyala"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="dari waktu menyala  ·  berjalan %s total"/>
         <text name="fo_prod_kpiBest" text="Resep terbaik"/>
         <text name="fo_prod_kpiBestOff" text="Yang terbaik nonaktif"/>
         <text name="fo_prod_kpiBought" text="Tidak dibuat di sini"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="Menunggu bahan"/>
         <text name="fo_prod_status_running" text="Berjalan"/>
         <text name="fo_prod_stockShort" text="stok"/>
+        <text name="fo_prod_stoppedOff" text="tak pernah nyala"/>
         <text name="fo_prod_storage" text="Penyimpanan terpakai"/>
         <text name="fo_prod_summarySub" text="perkiraan laba per jam"/>
         <text name="fo_prod_summaryTitle" text="Resep paling menguntungkan"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="Sakelar utama: jika nonaktif, tidak ada peringatan yang muncul (tetap masuk ke Beranda &gt; Notifikasi)."/>
         <text name="fo_set_planCatchCrops" text="Utamakan tanaman sela"/>
         <text name="fo_set_planCatchCrops_desc" text="Jika ladang kosong selama dua bulan atau lebih antara panen dan penanaman berikutnya, FarmOps menyarankan tanaman sela (mis. lobak minyak) dan menghitungnya dalam rotasi."/>
+        <text name="fo_set_planForNeeds" text="Rencanakan kebutuhan sendiri"/>
+        <text name="fo_set_planForNeeds_desc" text="Saran menanam dulu yang dipakai hewan dan produksi pertanian per tahun (Rencana tanam &gt; Kebutuhan), dikurangi stok dan yang sudah direncanakan, lalu tanaman paling menguntungkan di ladang lain."/>
         <text name="fo_set_planRotation" text="Tingkat ketat rotasi"/>
         <text name="fo_set_planRotation_desc" text="Longgar: tanaman yang sama lagi hanya bernilai cukup dan saran sebagian besar mengikuti harga. Ketat: setiap penerus yang meragukan dinilai buruk dan tidak pernah disarankan."/>
         <text name="fo_set_planYears" text="Tahun direncanakan"/>

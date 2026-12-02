@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="Це ви. Ферма й транспорт беруться прямо з гри."/>
         <text name="fo_mp_yourFarm" text="Ваша ферма"/>
         <text name="fo_pf_soil" text="Ґрунт %d"/>
+        <text name="fo_pln_aheadNote" text="Це спирається на пропозицію на попередній рік: застосуйте обидві, інакше порада щодо сівозміни може змінитися."/>
         <text name="fo_pln_allPlanned" text="Кожне поле заплановано на наступні п'ять років."/>
         <text name="fo_pln_apply" text="Застосувати"/>
         <text name="fo_pln_applyAll" text="Застосувати все"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="Порада"/>
         <text name="fo_pln_colCatch" text="Проміжна"/>
         <text name="fo_pln_colCover" text="Покрито"/>
+        <text name="fo_pln_colFor" text="Для чого"/>
         <text name="fo_pln_colFrom" text="Звідки"/>
         <text name="fo_pln_colGood" text="Товар"/>
         <text name="fo_pln_colHarvest" text="План. урожай"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="Очікуваний урожай"/>
         <text name="fo_pln_fair" text="Посередньо"/>
         <text name="fo_pln_farmSetting" text="Ферма"/>
+        <text name="fo_pln_forMargin" text="Найкраща маржа"/>
+        <text name="fo_pln_forNeed" text="Власні потреби: %s"/>
+        <text name="fo_pln_forValue" text="Найкраща вартість"/>
         <text name="fo_pln_forecastNote" text="Вартість = базовий урожай x коефіцієнт поля (добрива, вапно, бур'яни ...) x найкраща ціна зараз, мінус насіння для запланованих культур. Ціни змінюються протягом року."/>
         <text name="fo_pln_from_now" text="Росте"/>
         <text name="fo_pln_from_plan" text="Заплановано"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="овочі"/>
         <text name="fo_pln_harvestNow" text="Збирання поточної культури"/>
         <text name="fo_pln_howTo" text="Виберіть культуру кнопками &lt; Культура і Культура &gt;. Цей план спільний для всієї ферми; його використовують «Польові роботи» й календар."/>
+        <text name="fo_pln_kpiAheadSub" text="кожен вільний рік, на %d років уперед"/>
         <text name="fo_pln_kpiArea" text="Врахована площа"/>
         <text name="fo_pln_kpiAreaSub" text="росте або заплановано"/>
         <text name="fo_pln_kpiBest" text="Найкраща культура"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="проміжки для проміжної культури"/>
         <text name="fo_pln_kpiDiffer" text="Можлива краща культура"/>
         <text name="fo_pln_kpiDifferSub" text="поля, де пропозиція інша"/>
+        <text name="fo_pln_kpiForNeedsSub" text="Пропозиції спершу вирощують те, що використовує ферма"/>
         <text name="fo_pln_kpiGood" text="Добрі сівозміни"/>
         <text name="fo_pln_kpiGoodSub" text="поля, де наступна культура добре підходить"/>
         <text name="fo_pln_kpiGoods" text="Потрібні товари"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="Вартість / ha"/>
         <text name="fo_pln_kpiIncome" text="Очікуваний дохід"/>
         <text name="fo_pln_kpiIncomeSub" text="урожай цього року за найкращими цінами"/>
+        <text name="fo_pln_kpiNeeds" text="Власні потреби"/>
+        <text name="fo_pln_kpiNeedsNone" text="нічого, що дають поля"/>
+        <text name="fo_pln_kpiNeedsOff" text="не плануються (налаштування)"/>
+        <text name="fo_pln_kpiNeedsSub" text="покрито щороку  ·  культур для них: %d"/>
         <text name="fo_pln_kpiOf" text="з %d полів"/>
         <text name="fo_pln_kpiOpen" text="Не заплановано"/>
         <text name="fo_pln_kpiOpenForecast" text="поля, де нічого рахувати"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="П"/>
         <text name="fo_pln_letterNow" text="Т"/>
         <text name="fo_pln_missing" text="Бракує"/>
+        <text name="fo_pln_needNote" text="Для власних потреб ферми: %s (%s). Це поле: близько %s з %s, потрібних на рік."/>
         <text name="fo_pln_nextCrop" text="Культура &gt;"/>
         <text name="fo_pln_nextSowing" text="Наступний посів"/>
         <text name="fo_pln_noDemand" text="Вашим тваринам і виробництвам нічого не потрібно з полів (або на фермі їх немає)."/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="Прибуток"/>
         <text name="fo_prod_anaRunning" text="Працює"/>
         <text name="fo_prod_anaRunningLine" text="%s на день  ·  %s часу"/>
+        <text name="fo_prod_anaStopped" text="Простій при увімкненні"/>
+        <text name="fo_prod_anaStoppedLine" text="%s на день  ·  %s часу увімкнення"/>
         <text name="fo_prod_anaView" text="Вигляд: %s"/>
         <text name="fo_prod_cannotChange" text="Це не можна змінити звідси."/>
         <text name="fo_prod_capacity" text="Місткість"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="Роль"/>
         <text name="fo_prod_colRun" text="Працює"/>
         <text name="fo_prod_colStatus" text="Статус"/>
+        <text name="fo_prod_colStopped" text="Простій"/>
         <text name="fo_prod_colTime" text="Вистачить / повне"/>
         <text name="fo_prod_colTrend" text="Тренд"/>
         <text name="fo_prod_comesFrom" text="Звідки"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="Час роботи"/>
         <text name="fo_prod_kpiAnaRunSub" text="від часу рецептів"/>
         <text name="fo_prod_kpiAnaSince" text="з %s"/>
+        <text name="fo_prod_kpiAnaStopped" text="Простій при увімкненні"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="часу увімкнення  ·  працює %s загалом"/>
         <text name="fo_prod_kpiBest" text="Найкращий рецепт"/>
         <text name="fo_prod_kpiBestOff" text="Найкращий вимкнено"/>
         <text name="fo_prod_kpiBought" text="Не виробляється тут"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="Чекає сировину"/>
         <text name="fo_prod_status_running" text="Працює"/>
         <text name="fo_prod_stockShort" text="запас"/>
+        <text name="fo_prod_stoppedOff" text="не вмикалася"/>
         <text name="fo_prod_storage" text="Зайнято сховища"/>
         <text name="fo_prod_summarySub" text="орієнтовний прибуток за годину"/>
         <text name="fo_prod_summaryTitle" text="Найприбутковіші рецепти"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="Головний перемикач: якщо вимкнено, жодне попередження не спливає (вони все одно потрапляють у Головна &gt; Сповіщення)."/>
         <text name="fo_set_planCatchCrops" text="Віддавати перевагу проміжним"/>
         <text name="fo_set_planCatchCrops_desc" text="Де поле стоїть вільним два місяці й більше між збиранням і наступним посівом, FarmOps пропонує проміжну культуру (напр. олійну редьку) і враховує її в сівозміні."/>
+        <text name="fo_set_planForNeeds" text="Враховувати власні потреби"/>
+        <text name="fo_set_planForNeeds_desc" text="Пропозиції спершу вирощують те, що тварини й виробництва ферми витрачають за рік (План посівів &gt; Попит), за вирахуванням запасів і вже запланованого, потім найвигідніші культури на інших полях."/>
         <text name="fo_set_planRotation" text="Суворість сівозміни"/>
         <text name="fo_set_planRotation_desc" text="М'яко: та сама культура знову лише посередня, а пропозиції здебільшого йдуть за ціною. Суворо: будь-який сумнівний наступник поганий і ніколи не пропонується."/>
         <text name="fo_set_planYears" text="Років у плані"/>

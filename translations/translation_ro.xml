@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="Acesta ești tu. Ferma și vehiculul vin direct din joc."/>
         <text name="fo_mp_yourFarm" text="Ferma ta"/>
         <text name="fo_pf_soil" text="Sol %d"/>
+        <text name="fo_pln_aheadNote" text="Se bazează pe sugestia pentru anul dinainte: aplică-le pe amândouă, altfel sfatul de rotație se poate schimba."/>
         <text name="fo_pln_allPlanned" text="Fiecare câmp e planificat pentru următorii cinci ani."/>
         <text name="fo_pln_apply" text="Aplică"/>
         <text name="fo_pln_applyAll" text="Aplică tot"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="Sfat"/>
         <text name="fo_pln_colCatch" text="Cult. intermediară"/>
         <text name="fo_pln_colCover" text="Acoperit"/>
+        <text name="fo_pln_colFor" text="Cultivat pentru"/>
         <text name="fo_pln_colFrom" text="Din"/>
         <text name="fo_pln_colGood" text="Produs"/>
         <text name="fo_pln_colHarvest" text="Recoltă planificată"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="Recoltă așteptată"/>
         <text name="fo_pln_fair" text="Acceptabilă"/>
         <text name="fo_pln_farmSetting" text="Fermă"/>
+        <text name="fo_pln_forMargin" text="Cea mai bună marjă"/>
+        <text name="fo_pln_forNeed" text="Uz propriu: %s"/>
+        <text name="fo_pln_forValue" text="Cea mai bună valoare"/>
         <text name="fo_pln_forecastNote" text="Valoare = randament de bază x factorul câmpului (îngrășământ, var, buruieni ...) x cel mai bun preț acum, minus sămânța pentru culturile planificate. Prețurile se schimbă pe parcursul anului."/>
         <text name="fo_pln_from_now" text="Crește"/>
         <text name="fo_pln_from_plan" text="Planificat"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="legumă"/>
         <text name="fo_pln_harvestNow" text="Recolta culturii actuale"/>
         <text name="fo_pln_howTo" text="Alege o cultură cu &lt; Cultură și Cultură &gt;. Toată ferma folosește acest plan; Lucrări câmp și calendarul îl folosesc."/>
+        <text name="fo_pln_kpiAheadSub" text="fiecare an liber, %d ani înainte"/>
         <text name="fo_pln_kpiArea" text="Suprafață numărată"/>
         <text name="fo_pln_kpiAreaSub" text="în creștere sau planificată"/>
         <text name="fo_pln_kpiBest" text="Cultura de top"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="goluri pentru o cultură intermediară"/>
         <text name="fo_pln_kpiDiffer" text="Cultură mai bună posibilă"/>
         <text name="fo_pln_kpiDifferSub" text="câmpuri unde sugestia diferă"/>
+        <text name="fo_pln_kpiForNeedsSub" text="Sugestiile cultivă întâi ce folosește ferma"/>
         <text name="fo_pln_kpiGood" text="Rotații bune"/>
         <text name="fo_pln_kpiGoodSub" text="câmpuri unde urmează o cultură bună"/>
         <text name="fo_pln_kpiGoods" text="Produse necesare"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="Valoare / ha"/>
         <text name="fo_pln_kpiIncome" text="Venit așteptat"/>
         <text name="fo_pln_kpiIncomeSub" text="recolta anului la prețuri maxime"/>
+        <text name="fo_pln_kpiNeeds" text="Nevoi proprii"/>
+        <text name="fo_pln_kpiNeedsNone" text="nimic din ce dau câmpurile"/>
+        <text name="fo_pln_kpiNeedsOff" text="neplanificate (setare)"/>
+        <text name="fo_pln_kpiNeedsSub" text="acoperite în fiecare an  ·  %d culturi pentru ele"/>
         <text name="fo_pln_kpiOf" text="din %d câmpuri"/>
         <text name="fo_pln_kpiOpen" text="Neplanificate"/>
         <text name="fo_pln_kpiOpenForecast" text="câmpuri fără nimic de numărat"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="I"/>
         <text name="fo_pln_letterNow" text="A"/>
         <text name="fo_pln_missing" text="Lipsește"/>
+        <text name="fo_pln_needNote" text="Cultivat pentru nevoile proprii ale fermei: %s (%s). Acest câmp: circa %s din cei %s necesari pe an."/>
         <text name="fo_pln_nextCrop" text="Cultură &gt;"/>
         <text name="fo_pln_nextSowing" text="Următorul semănat"/>
         <text name="fo_pln_noDemand" text="Animalele și producțiile tale nu au nevoie de nimic de pe câmpuri (sau ferma nu are)."/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="Profit"/>
         <text name="fo_prod_anaRunning" text="Rulează"/>
         <text name="fo_prod_anaRunningLine" text="%s pe zi  ·  %s din timp"/>
+        <text name="fo_prod_anaStopped" text="Oprită deși pornită"/>
+        <text name="fo_prod_anaStoppedLine" text="%s pe zi  ·  %s din timpul pornit"/>
         <text name="fo_prod_anaView" text="Vedere: %s"/>
         <text name="fo_prod_cannotChange" text="Asta nu se poate schimba de aici."/>
         <text name="fo_prod_capacity" text="Capacitate"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="Rol"/>
         <text name="fo_prod_colRun" text="Rulează"/>
         <text name="fo_prod_colStatus" text="Stare"/>
+        <text name="fo_prod_colStopped" text="Oprire"/>
         <text name="fo_prod_colTime" text="Ajunge / plin în"/>
         <text name="fo_prod_colTrend" text="Tendință"/>
         <text name="fo_prod_comesFrom" text="Vine din"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="Timp de funcționare"/>
         <text name="fo_prod_kpiAnaRunSub" text="din timpul rețetelor"/>
         <text name="fo_prod_kpiAnaSince" text="din %s"/>
+        <text name="fo_prod_kpiAnaStopped" text="Oprită deși pornită"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="din timpul pornit  ·  merge %s în total"/>
         <text name="fo_prod_kpiBest" text="Cea mai bună rețetă"/>
         <text name="fo_prod_kpiBestOff" text="Cea mai bună e oprită"/>
         <text name="fo_prod_kpiBought" text="Nefăcute aici"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="Așteaptă materii prime"/>
         <text name="fo_prod_status_running" text="Rulează"/>
         <text name="fo_prod_stockShort" text="stoc"/>
+        <text name="fo_prod_stoppedOff" text="niciodată pornită"/>
         <text name="fo_prod_storage" text="Depozit folosit"/>
         <text name="fo_prod_summarySub" text="profit estimat pe oră"/>
         <text name="fo_prod_summaryTitle" text="Cele mai profitabile rețete"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="Comutatorul principal: când e oprit, nu apare niciun avertisment (ajung totuși în Acasă &gt; Notificări)."/>
         <text name="fo_set_planCatchCrops" text="Preferă culturi intermediare"/>
         <text name="fo_set_planCatchCrops_desc" text="Unde câmpul stă liber două luni sau mai mult între recoltare și următorul semănat, FarmOps sugerează o cultură intermediară (de ex. ridiche furajeră) și o numără în rotație."/>
+        <text name="fo_set_planForNeeds" text="Planifică nevoile proprii"/>
+        <text name="fo_set_planForNeeds_desc" text="Sugestiile cultivă întâi ce folosesc anual animalele și producțiile fermei (Plan culturi &gt; Necesar), minus stocul și ce e deja planificat, apoi culturile cele mai profitabile pe celelalte câmpuri."/>
         <text name="fo_set_planRotation" text="Strictețea rotației"/>
         <text name="fo_set_planRotation_desc" text="Relaxat: aceeași cultură din nou e doar acceptabilă și sugestiile urmează mai ales prețul. Strict: orice succesiune îndoielnică e slabă și nu e sugerată niciodată."/>
         <text name="fo_set_planYears" text="Ani de planificat"/>

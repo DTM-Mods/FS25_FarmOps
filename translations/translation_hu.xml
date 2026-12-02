@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="Ez vagy te. A farm és a jármű közvetlenül a játékból jön."/>
         <text name="fo_mp_yourFarm" text="A farmod"/>
         <text name="fo_pf_soil" text="Talaj %d"/>
+        <text name="fo_pln_aheadNote" text="Ez az előző évi javaslatra épül: alkalmazd mindkettőt, különben a vetésforgó-tanács változhat."/>
         <text name="fo_pln_allPlanned" text="Minden szántóföld be van tervezve a következő öt évre."/>
         <text name="fo_pln_apply" text="Alkalmazás"/>
         <text name="fo_pln_applyAll" text="Összes alkalmazása"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="Tanács"/>
         <text name="fo_pln_colCatch" text="Takarónövény"/>
         <text name="fo_pln_colCover" text="Fedezet"/>
+        <text name="fo_pln_colFor" text="Cél"/>
         <text name="fo_pln_colFrom" text="Forrás"/>
         <text name="fo_pln_colGood" text="Áru"/>
         <text name="fo_pln_colHarvest" text="Tervezett termés"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="Várható termés"/>
         <text name="fo_pln_fair" text="Közepes"/>
         <text name="fo_pln_farmSetting" text="Farm"/>
+        <text name="fo_pln_forMargin" text="Legjobb árrés"/>
+        <text name="fo_pln_forNeed" text="Saját célra: %s"/>
+        <text name="fo_pln_forValue" text="Legjobb érték"/>
         <text name="fo_pln_forecastNote" text="Érték = alaphozam x szántóföld-tényező (műtrágya, mész, gyomok ...) x mostani legjobb ár, mínusz a tervezett termények vetőmagja. Az árak az év során változnak."/>
         <text name="fo_pln_from_now" text="Nő"/>
         <text name="fo_pln_from_plan" text="Tervezett"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="zöldség"/>
         <text name="fo_pln_harvestNow" text="A mostani termény betakarítása"/>
         <text name="fo_pln_howTo" text="Válassz terményt a &lt; Termény és Termény &gt; gombokkal. Az egész farm közösen használja ezt a tervet; a Munkák és a Naptár is ebből dolgozik."/>
+        <text name="fo_pln_kpiAheadSub" text="minden szabad év, %d évre előre"/>
         <text name="fo_pln_kpiArea" text="Számolt terület"/>
         <text name="fo_pln_kpiAreaSub" text="növekvő vagy tervezett"/>
         <text name="fo_pln_kpiBest" text="Legjobb termény"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="hézagok, ahová takarónövény fér"/>
         <text name="fo_pln_kpiDiffer" text="Jobb termény lehetséges"/>
         <text name="fo_pln_kpiDifferSub" text="szántóföldek, ahol a javaslat eltér"/>
+        <text name="fo_pln_kpiForNeedsSub" text="A javaslatok előbb azt termesztik, amit a gazdaság felhasznál"/>
         <text name="fo_pln_kpiGood" text="Jó vetésforgók"/>
         <text name="fo_pln_kpiGoodSub" text="szántóföldek, ahol a következő termény jól illik"/>
         <text name="fo_pln_kpiGoods" text="Szükséges áruk"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="Érték / ha"/>
         <text name="fo_pln_kpiIncome" text="Várható bevétel"/>
         <text name="fo_pln_kpiIncomeSub" text="az idei termés a legjobb árakon"/>
+        <text name="fo_pln_kpiNeeds" text="Saját szükséglet"/>
+        <text name="fo_pln_kpiNeedsNone" text="semmi, amit a földek adnak"/>
+        <text name="fo_pln_kpiNeedsOff" text="nincs betervezve (beállítás)"/>
+        <text name="fo_pln_kpiNeedsSub" text="minden évben fedezve  ·  %d növény rá"/>
         <text name="fo_pln_kpiOf" text="%d szántóföldből"/>
         <text name="fo_pln_kpiOpen" text="Nincs tervezve"/>
         <text name="fo_pln_kpiOpenForecast" text="szántóföldek, ahol nincs mit számolni"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="T"/>
         <text name="fo_pln_letterNow" text="M"/>
         <text name="fo_pln_missing" text="Hiányzik"/>
+        <text name="fo_pln_needNote" text="A gazdaság saját szükségletére termesztve: %s (%s). Ez a föld: kb. %s (évente szükséges: %s)."/>
         <text name="fo_pln_nextCrop" text="Termény &gt;"/>
         <text name="fo_pln_nextSowing" text="Következő vetés"/>
         <text name="fo_pln_noDemand" text="Az állataidnak és termeléseidnek nincs szükségük semmire a szántóföldekről (vagy a farmnak nincs ilyenje)."/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="Nyereség"/>
         <text name="fo_prod_anaRunning" text="Fut"/>
         <text name="fo_prod_anaRunningLine" text="%s naponta  ·  futási arány: %s"/>
+        <text name="fo_prod_anaStopped" text="Állás bekapcsolva"/>
+        <text name="fo_prod_anaStoppedLine" text="%s naponta  ·  bekapcsolt idő: %s"/>
         <text name="fo_prod_anaView" text="Nézet: %s"/>
         <text name="fo_prod_cannotChange" text="Ezt innen nem lehet módosítani."/>
         <text name="fo_prod_capacity" text="Kapacitás"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="Szerep"/>
         <text name="fo_prod_colRun" text="Fut"/>
         <text name="fo_prod_colStatus" text="Állapot"/>
+        <text name="fo_prod_colStopped" text="Állás"/>
         <text name="fo_prod_colTime" text="Kitart / megtelik"/>
         <text name="fo_prod_colTrend" text="Trend"/>
         <text name="fo_prod_comesFrom" text="Honnan jön"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="Futási idő"/>
         <text name="fo_prod_kpiAnaRunSub" text="a receptek idejéből"/>
         <text name="fo_prod_kpiAnaSince" text="%s óta"/>
+        <text name="fo_prod_kpiAnaStopped" text="Állás bekapcsolva"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="a bekapcsolt időből  ·  futás: %s összesen"/>
         <text name="fo_prod_kpiBest" text="Legjobb recept"/>
         <text name="fo_prod_kpiBestOff" text="A legjobb kikapcsolva"/>
         <text name="fo_prod_kpiBought" text="Nem itt készül"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="Alapanyagra vár"/>
         <text name="fo_prod_status_running" text="Fut"/>
         <text name="fo_prod_stockShort" text="készlet"/>
+        <text name="fo_prod_stoppedOff" text="soha nem volt be"/>
         <text name="fo_prod_storage" text="Tároló kihasználtsága"/>
         <text name="fo_prod_summarySub" text="becsült nyereség óránként"/>
         <text name="fo_prod_summaryTitle" text="Legjövedelmezőbb receptek"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="A főkapcsoló: kikapcsolva egy figyelmeztetés sem ugrik fel (de a Főoldal &gt; Értesítések közé bekerülnek)."/>
         <text name="fo_set_planCatchCrops" text="Takarónövények előnyben"/>
         <text name="fo_set_planCatchCrops_desc" text="Ahol a szántóföld két hónapig vagy tovább szabadon áll a betakarítás és a következő vetés között, a FarmOps takarónövényt javasol (pl. olajretket), és beszámítja a vetésforgóba."/>
+        <text name="fo_set_planForNeeds" text="Saját szükséglet betervezése"/>
+        <text name="fo_set_planForNeeds_desc" text="A javaslatok előbb azt termesztik, amit a gazdaság állatai és termelései évente felhasználnak (Vetésterv &gt; Igény), levonva a készletet és a már betervezettet, majd a legjövedelmezőbb növényeket a többi földön."/>
         <text name="fo_set_planRotation" text="Vetésforgó szigorúsága"/>
         <text name="fo_set_planRotation_desc" text="Laza: ugyanaz a termény újra csak közepes, és a javaslatok főleg az árat követik. Szigorú: minden kétes utódnövény gyenge, és sosem javasolja."/>
         <text name="fo_set_planYears" text="Tervezett évek"/>

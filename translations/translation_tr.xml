@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="Bu sizsiniz. Çiftlik ve araç doğrudan oyundan gelir."/>
         <text name="fo_mp_yourFarm" text="Çiftliğiniz"/>
         <text name="fo_pf_soil" text="Toprak %d"/>
+        <text name="fo_pln_aheadNote" text="Bu, önceki yılın önerisine dayanır: ikisini de uygulayın, yoksa münavebe önerisi değişebilir."/>
         <text name="fo_pln_allPlanned" text="Her tarla önümüzdeki beş yıl için planlandı."/>
         <text name="fo_pln_apply" text="Uygula"/>
         <text name="fo_pln_applyAll" text="Tümünü uygula"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="Öneri"/>
         <text name="fo_pln_colCatch" text="Ara ekin"/>
         <text name="fo_pln_colCover" text="Karşılanan"/>
+        <text name="fo_pln_colFor" text="Yetiştirme amacı"/>
         <text name="fo_pln_colFrom" text="Kaynak"/>
         <text name="fo_pln_colGood" text="Ürün"/>
         <text name="fo_pln_colHarvest" text="Planlı hasat"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="Beklenen hasat"/>
         <text name="fo_pln_fair" text="Orta"/>
         <text name="fo_pln_farmSetting" text="Çiftlik"/>
+        <text name="fo_pln_forMargin" text="En iyi marj"/>
+        <text name="fo_pln_forNeed" text="Kendi kullanım: %s"/>
+        <text name="fo_pln_forValue" text="En iyi değer"/>
         <text name="fo_pln_forecastNote" text="Değer = temel verim x tarla çarpanı (gübre, kireç, yabani ot ...) x şu anki en iyi fiyat, eksi planlı ekinler için tohum. Fiyatlar yıl boyunca değişir."/>
         <text name="fo_pln_from_now" text="Büyüyor"/>
         <text name="fo_pln_from_plan" text="Planlı"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="sebze"/>
         <text name="fo_pln_harvestNow" text="Şimdiki ekinin hasadı"/>
         <text name="fo_pln_howTo" text="&lt; Ekin ve Ekin &gt; ile bir ekin seçin. Tüm çiftlik bu planı paylaşır; Tarla işleri ve takvim bunu kullanır."/>
+        <text name="fo_pln_kpiAheadSub" text="her boş yıl, %d yıl ileriye"/>
         <text name="fo_pln_kpiArea" text="Sayılan alan"/>
         <text name="fo_pln_kpiAreaSub" text="büyüyen veya planlı"/>
         <text name="fo_pln_kpiBest" text="En iyi ekin"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="ara ekinin sığdığı boşluklar"/>
         <text name="fo_pln_kpiDiffer" text="Daha iyi ekin mümkün"/>
         <text name="fo_pln_kpiDifferSub" text="önerinin farklı olduğu tarlalar"/>
+        <text name="fo_pln_kpiForNeedsSub" text="Öneriler önce çiftliğin kullandığını yetiştirir"/>
         <text name="fo_pln_kpiGood" text="İyi nöbetler"/>
         <text name="fo_pln_kpiGoodSub" text="sonraki ekinin iyi uyduğu tarlalar"/>
         <text name="fo_pln_kpiGoods" text="Gereken ürünler"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="Değer / ha"/>
         <text name="fo_pln_kpiIncome" text="Beklenen gelir"/>
         <text name="fo_pln_kpiIncomeSub" text="bu yılın hasadı en iyi fiyatlarla"/>
+        <text name="fo_pln_kpiNeeds" text="Çiftliğin kendi ihtiyacı"/>
+        <text name="fo_pln_kpiNeedsNone" text="tarlaların verebileceği bir şey yok"/>
+        <text name="fo_pln_kpiNeedsOff" text="planlanmıyor (ayar)"/>
+        <text name="fo_pln_kpiNeedsSub" text="her yıl karşılanıyor  ·  bunun için %d ürün"/>
         <text name="fo_pln_kpiOf" text="toplam %d tarladan"/>
         <text name="fo_pln_kpiOpen" text="Planlanmamış"/>
         <text name="fo_pln_kpiOpenForecast" text="sayılacak bir şeyi olmayan tarlalar"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="A"/>
         <text name="fo_pln_letterNow" text="Ş"/>
         <text name="fo_pln_missing" text="Eksik"/>
+        <text name="fo_pln_needNote" text="Çiftliğin kendi kullanımı için: %s (%s). Bu tarla: yaklaşık %s (yılda gereken: %s)."/>
         <text name="fo_pln_nextCrop" text="Ekin &gt;"/>
         <text name="fo_pln_nextSowing" text="Sonraki ekim"/>
         <text name="fo_pln_noDemand" text="Hayvanlarınızın ve üretimlerinizin tarlalardan bir ihtiyacı yok (veya çiftlikte hiç yok)."/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="Kâr"/>
         <text name="fo_prod_anaRunning" text="Çalışıyor"/>
         <text name="fo_prod_anaRunningLine" text="günde %s  ·  zamanın %s kadarı"/>
+        <text name="fo_prod_anaStopped" text="Açıkken duruş"/>
+        <text name="fo_prod_anaStoppedLine" text="günde %s  ·  açık sürenin %s"/>
         <text name="fo_prod_anaView" text="Görünüm: %s"/>
         <text name="fo_prod_cannotChange" text="Bu buradan değiştirilemez."/>
         <text name="fo_prod_capacity" text="Kapasite"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="Rol"/>
         <text name="fo_prod_colRun" text="Çalışma"/>
         <text name="fo_prod_colStatus" text="Durum"/>
+        <text name="fo_prod_colStopped" text="Duruş"/>
         <text name="fo_prod_colTime" text="Süre / dolma"/>
         <text name="fo_prod_colTrend" text="Eğilim"/>
         <text name="fo_prod_comesFrom" text="Geldiği yer"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="Çalışma süresi"/>
         <text name="fo_prod_kpiAnaRunSub" text="tariflerin süresinden"/>
         <text name="fo_prod_kpiAnaSince" text="%s itibarıyla"/>
+        <text name="fo_prod_kpiAnaStopped" text="Açıkken duruş"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="açık süreden  ·  toplam çalışma: %s"/>
         <text name="fo_prod_kpiBest" text="En iyi tarif"/>
         <text name="fo_prod_kpiBestOff" text="En iyisi kapalı"/>
         <text name="fo_prod_kpiBought" text="Burada yapılmayan"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="Girdi bekliyor"/>
         <text name="fo_prod_status_running" text="Çalışıyor"/>
         <text name="fo_prod_stockShort" text="stok"/>
+        <text name="fo_prod_stoppedOff" text="hiç açılmadı"/>
         <text name="fo_prod_storage" text="Kullanılan depo"/>
         <text name="fo_prod_summarySub" text="tahmini saatlik kâr"/>
         <text name="fo_prod_summaryTitle" text="En kârlı tarifler"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="Ana anahtar: kapalıyken hiçbir uyarı açılmaz (yine de Ana sayfa &gt; Bildirimler bölümüne giderler)."/>
         <text name="fo_set_planCatchCrops" text="Ara ekinleri tercih et"/>
         <text name="fo_set_planCatchCrops_desc" text="Tarlanın hasat ile sonraki ekim arasında iki ay veya daha uzun süre boş kaldığı yerlerde FarmOps bir ara ekin (ör. yağ turbu) önerir ve bunu ekim nöbetine katar."/>
+        <text name="fo_set_planForNeeds" text="Çiftliğin kendi ihtiyacını planla"/>
+        <text name="fo_set_planForNeeds_desc" text="Öneriler önce çiftliğin hayvanlarının ve üretimlerinin yılda kullandığını (Ekin planı &gt; İhtiyaç), stok ve zaten planlanan düşülerek yetiştirir; sonra diğer tarlalarda en kârlı ürünleri."/>
         <text name="fo_set_planRotation" text="Nöbet katılığı"/>
         <text name="fo_set_planRotation_desc" text="Esnek: aynı ekinin tekrarı yalnızca orta sayılır ve öneriler çoğunlukla fiyatı izler. Katı: şüpheli her ardıl zayıf sayılır ve asla önerilmez."/>
         <text name="fo_set_planYears" text="Planlanacak yıllar"/>

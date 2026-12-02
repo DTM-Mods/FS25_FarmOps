@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="Questo sei tu. Fattoria e veicolo vengono direttamente dal gioco."/>
         <text name="fo_mp_yourFarm" text="La tua fattoria"/>
         <text name="fo_pf_soil" text="Suolo %d"/>
+        <text name="fo_pln_aheadNote" text="Si basa sul suggerimento dell'anno precedente: applicali entrambi, o il consiglio di rotazione può cambiare."/>
         <text name="fo_pln_allPlanned" text="Ogni campo è pianificato per i prossimi cinque anni."/>
         <text name="fo_pln_apply" text="Applica"/>
         <text name="fo_pln_applyAll" text="Applica tutti"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="Consiglio"/>
         <text name="fo_pln_colCatch" text="Intercalare"/>
         <text name="fo_pln_colCover" text="Coperto"/>
+        <text name="fo_pln_colFor" text="Coltivato per"/>
         <text name="fo_pln_colFrom" text="Da"/>
         <text name="fo_pln_colGood" text="Merce"/>
         <text name="fo_pln_colHarvest" text="Raccolto previsto"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="Raccolto previsto"/>
         <text name="fo_pln_fair" text="Discreta"/>
         <text name="fo_pln_farmSetting" text="Fattoria"/>
+        <text name="fo_pln_forMargin" text="Miglior margine"/>
+        <text name="fo_pln_forNeed" text="Uso proprio: %s"/>
+        <text name="fo_pln_forValue" text="Miglior valore"/>
         <text name="fo_pln_forecastNote" text="Valore = resa base x fattore del campo (fertilizzante, calce, erbacce ...) x miglior prezzo attuale, meno il seme per le colture pianificate. I prezzi cambiano durante l'anno."/>
         <text name="fo_pln_from_now" text="In crescita"/>
         <text name="fo_pln_from_plan" text="Pianificato"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="ortaggio"/>
         <text name="fo_pln_harvestNow" text="Raccolta della coltura attuale"/>
         <text name="fo_pln_howTo" text="Scegli una coltura con &lt; Coltura e Coltura &gt;. Tutta la fattoria condivide questo piano; Lavorazioni e il calendario lo usano."/>
+        <text name="fo_pln_kpiAheadSub" text="ogni anno libero, %d anni avanti"/>
         <text name="fo_pln_kpiArea" text="Area contata"/>
         <text name="fo_pln_kpiAreaSub" text="in crescita o pianificata"/>
         <text name="fo_pln_kpiBest" text="Coltura migliore"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="periodi liberi adatti a un'intercalare"/>
         <text name="fo_pln_kpiDiffer" text="Coltura migliore possibile"/>
         <text name="fo_pln_kpiDifferSub" text="campi dove il suggerimento è diverso"/>
+        <text name="fo_pln_kpiForNeedsSub" text="I suggerimenti coltivano prima ciò che usa la fattoria"/>
         <text name="fo_pln_kpiGood" text="Rotazioni buone"/>
         <text name="fo_pln_kpiGoodSub" text="campi dove la prossima coltura va bene"/>
         <text name="fo_pln_kpiGoods" text="Merci necessarie"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="Valore / ha"/>
         <text name="fo_pln_kpiIncome" text="Entrate previste"/>
         <text name="fo_pln_kpiIncomeSub" text="raccolto di quest'anno ai prezzi migliori"/>
+        <text name="fo_pln_kpiNeeds" text="Fabbisogno proprio"/>
+        <text name="fo_pln_kpiNeedsNone" text="niente che i campi producano"/>
+        <text name="fo_pln_kpiNeedsOff" text="non pianificato (impostazione)"/>
+        <text name="fo_pln_kpiNeedsSub" text="coperto ogni anno  ·  %d colture per esso"/>
         <text name="fo_pln_kpiOf" text="su %d campi"/>
         <text name="fo_pln_kpiOpen" text="Non pianificati"/>
         <text name="fo_pln_kpiOpenForecast" text="campi senza niente da contare"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="I"/>
         <text name="fo_pln_letterNow" text="O"/>
         <text name="fo_pln_missing" text="Mancanti"/>
+        <text name="fo_pln_needNote" text="Coltivato per il fabbisogno della fattoria: %s (%s). Questo campo: circa %s dei %s necessari all'anno."/>
         <text name="fo_pln_nextCrop" text="Coltura &gt;"/>
         <text name="fo_pln_nextSowing" text="Prossima semina"/>
         <text name="fo_pln_noDemand" text="I tuoi animali e le tue produzioni non hanno bisogno di nulla dai campi (o la fattoria non ne ha)."/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="Profitto"/>
         <text name="fo_prod_anaRunning" text="In funzione"/>
         <text name="fo_prod_anaRunningLine" text="%s al giorno  ·  %s del tempo"/>
+        <text name="fo_prod_anaStopped" text="Ferma pur attiva"/>
+        <text name="fo_prod_anaStoppedLine" text="%s al giorno  ·  %s del tempo attiva"/>
         <text name="fo_prod_anaView" text="Vista: %s"/>
         <text name="fo_prod_cannotChange" text="Non si può cambiare da qui."/>
         <text name="fo_prod_capacity" text="Capacità"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="Ruolo"/>
         <text name="fo_prod_colRun" text="In funzione"/>
         <text name="fo_prod_colStatus" text="Stato"/>
+        <text name="fo_prod_colStopped" text="Fermo"/>
         <text name="fo_prod_colTime" text="Dura / pieno tra"/>
         <text name="fo_prod_colTrend" text="Tendenza"/>
         <text name="fo_prod_comesFrom" text="Viene da"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="Tempo in funzione"/>
         <text name="fo_prod_kpiAnaRunSub" text="del tempo delle ricette"/>
         <text name="fo_prod_kpiAnaSince" text="da %s"/>
+        <text name="fo_prod_kpiAnaStopped" text="Ferma pur attiva"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="del tempo attiva  ·  lavora %s in totale"/>
         <text name="fo_prod_kpiBest" text="Ricetta migliore"/>
         <text name="fo_prod_kpiBestOff" text="Migliore spenta"/>
         <text name="fo_prod_kpiBought" text="Non prodotti qui"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="In attesa di ingredienti"/>
         <text name="fo_prod_status_running" text="In funzione"/>
         <text name="fo_prod_stockShort" text="scorte"/>
+        <text name="fo_prod_stoppedOff" text="mai attiva"/>
         <text name="fo_prod_storage" text="Deposito usato"/>
         <text name="fo_prod_summarySub" text="profitto stimato all'ora"/>
         <text name="fo_prod_summaryTitle" text="Ricette più redditizie"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="L'interruttore principale: se disattivato, nessun avviso compare (finiscono comunque in Home &gt; Notifiche)."/>
         <text name="fo_set_planCatchCrops" text="Preferisci intercalari"/>
         <text name="fo_set_planCatchCrops_desc" text="Dove il campo resta libero per due mesi o più tra il raccolto e la prossima semina, FarmOps suggerisce una coltura intercalare (ad es. ravanello oleifero) e la conta nella rotazione."/>
+        <text name="fo_set_planForNeeds" text="Pianifica il fabbisogno della fattoria"/>
+        <text name="fo_set_planForNeeds_desc" text="I suggerimenti coltivano prima ciò che animali e produzioni della fattoria consumano ogni anno (Piano colture &gt; Fabbisogno), meno le scorte e quanto già pianificato, poi le colture più redditizie sugli altri campi."/>
         <text name="fo_set_planRotation" text="Severità rotazione"/>
         <text name="fo_set_planRotation_desc" text="Morbida: la stessa coltura di nuovo è solo discreta e i suggerimenti seguono per lo più il prezzo. Severa: ogni seguito dubbio è scarso e non viene mai suggerito."/>
         <text name="fo_set_planYears" text="Anni da pianificare"/>

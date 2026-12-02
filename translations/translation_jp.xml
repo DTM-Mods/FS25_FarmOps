@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="これは自分です。農場と車両はゲームから直接取得しています。"/>
         <text name="fo_mp_yourFarm" text="自分の農場"/>
         <text name="fo_pf_soil" text="土壌 %d"/>
+        <text name="fo_pln_aheadNote" text="前年の提案に基づいています。両方を適用しないと輪作の助言が変わることがあります。"/>
         <text name="fo_pln_allPlanned" text="すべての畑が今後5年間計画済みです。"/>
         <text name="fo_pln_apply" text="適用"/>
         <text name="fo_pln_applyAll" text="すべて適用"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="助言"/>
         <text name="fo_pln_colCatch" text="緑肥作物"/>
         <text name="fo_pln_colCover" text="充足"/>
+        <text name="fo_pln_colFor" text="目的"/>
         <text name="fo_pln_colFrom" text="出典"/>
         <text name="fo_pln_colGood" text="品目"/>
         <text name="fo_pln_colHarvest" text="計画収穫量"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="予想収穫量"/>
         <text name="fo_pln_fair" text="やや悪い"/>
         <text name="fo_pln_farmSetting" text="農場"/>
+        <text name="fo_pln_forMargin" text="最良の利益"/>
+        <text name="fo_pln_forNeed" text="自家用: %s"/>
+        <text name="fo_pln_forValue" text="最良の価値"/>
         <text name="fo_pln_forecastNote" text="価値 = 基準収量 x 畑係数（肥料、石灰、雑草 ...）x 現在の最高価格 − 計画作物の種子代。価格は1年を通して変わります。"/>
         <text name="fo_pln_from_now" text="生育中"/>
         <text name="fo_pln_from_plan" text="計画"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="野菜"/>
         <text name="fo_pln_harvestNow" text="現在の作物の収穫"/>
         <text name="fo_pln_howTo" text="&lt; 作物 と 作物 &gt; で作物を選びます。この計画は農場全体で共有され、畑作業とカレンダーで使われます。"/>
+        <text name="fo_pln_kpiAheadSub" text="空いている年すべて、%d 年先まで"/>
         <text name="fo_pln_kpiArea" text="対象面積"/>
         <text name="fo_pln_kpiAreaSub" text="生育中または計画済み"/>
         <text name="fo_pln_kpiBest" text="最良の作物"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="緑肥作物を入れられる空き期間"/>
         <text name="fo_pln_kpiDiffer" text="より良い作物あり"/>
         <text name="fo_pln_kpiDifferSub" text="提案が異なる畑"/>
+        <text name="fo_pln_kpiForNeedsSub" text="提案はまず農場が使うものを栽培します"/>
         <text name="fo_pln_kpiGood" text="良い輪作"/>
         <text name="fo_pln_kpiGoodSub" text="次の作物が合う畑"/>
         <text name="fo_pln_kpiGoods" text="必要な品目"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="価値 / ha"/>
         <text name="fo_pln_kpiIncome" text="予想収入"/>
         <text name="fo_pln_kpiIncomeSub" text="今年の収穫を最高価格で"/>
+        <text name="fo_pln_kpiNeeds" text="農場の自家需要"/>
+        <text name="fo_pln_kpiNeedsNone" text="畑で作れるものはなし"/>
+        <text name="fo_pln_kpiNeedsOff" text="計画しない（設定）"/>
+        <text name="fo_pln_kpiNeedsSub" text="毎年まかなえる  ·  そのための作物 %d"/>
         <text name="fo_pln_kpiOf" text="全 %d 枚中"/>
         <text name="fo_pln_kpiOpen" text="未計画"/>
         <text name="fo_pln_kpiOpenForecast" text="計算対象のない畑"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="緑"/>
         <text name="fo_pln_letterNow" text="今"/>
         <text name="fo_pln_missing" text="不足分"/>
+        <text name="fo_pln_needNote" text="農場の自家用として栽培: %s（%s）。この畑: 約 %s（年間必要量 %s）。"/>
         <text name="fo_pln_nextCrop" text="作物 &gt;"/>
         <text name="fo_pln_nextSowing" text="次の種まき"/>
         <text name="fo_pln_noDemand" text="動物と生産施設は畑からの品目を必要としていません（または農場にありません）。"/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="利益"/>
         <text name="fo_prod_anaRunning" text="稼働"/>
         <text name="fo_prod_anaRunningLine" text="1日 %s  ·  時間の %s"/>
+        <text name="fo_prod_anaStopped" text="オン中の停止"/>
+        <text name="fo_prod_anaStoppedLine" text="1日 %s  ·  オン時間の %s"/>
         <text name="fo_prod_anaView" text="表示：%s"/>
         <text name="fo_prod_cannotChange" text="ここからは変更できません。"/>
         <text name="fo_prod_capacity" text="容量"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="役割"/>
         <text name="fo_prod_colRun" text="稼働"/>
         <text name="fo_prod_colStatus" text="状態"/>
+        <text name="fo_prod_colStopped" text="停止"/>
         <text name="fo_prod_colTime" text="持ち / 満杯まで"/>
         <text name="fo_prod_colTrend" text="傾向"/>
         <text name="fo_prod_comesFrom" text="入手元"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="稼働時間"/>
         <text name="fo_prod_kpiAnaRunSub" text="レシピの時間のうち"/>
         <text name="fo_prod_kpiAnaSince" text="%s から"/>
+        <text name="fo_prod_kpiAnaStopped" text="オン中の停止"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="オン時間のうち  ·  全体で %s 稼働"/>
         <text name="fo_prod_kpiBest" text="最良のレシピ"/>
         <text name="fo_prod_kpiBestOff" text="最良のものがオフ"/>
         <text name="fo_prod_kpiBought" text="非自給"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="原料待ち"/>
         <text name="fo_prod_status_running" text="稼働中"/>
         <text name="fo_prod_stockShort" text="在庫"/>
+        <text name="fo_prod_stoppedOff" text="未稼働"/>
         <text name="fo_prod_storage" text="保管使用量"/>
         <text name="fo_prod_summarySub" text="1時間あたりの推定利益"/>
         <text name="fo_prod_summaryTitle" text="最も利益の高いレシピ"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="メインスイッチ：オフにすると警告はポップアップしません（ホーム &gt; 通知には入ります）。"/>
         <text name="fo_set_planCatchCrops" text="緑肥作物を優先"/>
         <text name="fo_set_planCatchCrops_desc" text="収穫から次の種まきまで畑が2か月以上空く場合、FarmOps は緑肥作物（例：オイルラディッシュ）を提案し、輪作に含めます。"/>
+        <text name="fo_set_planForNeeds" text="自家需要を計画に入れる"/>
+        <text name="fo_set_planForNeeds_desc" text="提案はまず農場の動物と生産施設が年間に使うもの（作付計画 &gt; 需要）から在庫と計画済みの分を引いて栽培し、その後ほかの畑で最も利益の出る作物を選びます。"/>
         <text name="fo_set_planRotation" text="輪作の厳しさ"/>
         <text name="fo_set_planRotation_desc" text="緩い：同じ作物の連作も「やや悪い」止まりで、提案は主に価格に従います。厳しい：疑わしい後作はすべて「不良」で、提案されません。"/>
         <text name="fo_set_planYears" text="計画する年数"/>

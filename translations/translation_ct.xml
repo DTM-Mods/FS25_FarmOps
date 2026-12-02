@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="這就是你。農場和車輛資料直接來自遊戲。"/>
         <text name="fo_mp_yourFarm" text="你的農場"/>
         <text name="fo_pf_soil" text="土壤 %d"/>
+        <text name="fo_pln_aheadNote" text="這建立在前一年的建議之上：兩者都套用，否則輪作建議可能改變。"/>
         <text name="fo_pln_allPlanned" text="每塊田地未來五年都已規劃。"/>
         <text name="fo_pln_apply" text="套用"/>
         <text name="fo_pln_applyAll" text="全部套用"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="建議"/>
         <text name="fo_pln_colCatch" text="覆蓋作物"/>
         <text name="fo_pln_colCover" text="涵蓋率"/>
+        <text name="fo_pln_colFor" text="用途"/>
         <text name="fo_pln_colFrom" text="來源"/>
         <text name="fo_pln_colGood" text="貨物"/>
         <text name="fo_pln_colHarvest" text="計畫收穫"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="預計收穫"/>
         <text name="fo_pln_fair" text="勉強"/>
         <text name="fo_pln_farmSetting" text="農場"/>
+        <text name="fo_pln_forMargin" text="最佳利潤"/>
+        <text name="fo_pln_forNeed" text="自用：%s"/>
+        <text name="fo_pln_forValue" text="最佳價值"/>
         <text name="fo_pln_forecastNote" text="價值 = 基礎產量 x 田地係數（肥料、石灰、雜草……）x 目前最佳價格，減去計畫作物的種子費用。價格會隨一年中的時間變動。"/>
         <text name="fo_pln_from_now" text="生長中"/>
         <text name="fo_pln_from_plan" text="已規劃"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="蔬菜"/>
         <text name="fo_pln_harvestNow" text="目前作物的收穫"/>
         <text name="fo_pln_howTo" text="用 &lt; 作物 和 作物 &gt; 選擇作物。整個農場共用這份計畫；田間作業和行事曆都會使用它。"/>
+        <text name="fo_pln_kpiAheadSub" text="所有空閒年份，提前 %d 年"/>
         <text name="fo_pln_kpiArea" text="計入面積"/>
         <text name="fo_pln_kpiAreaSub" text="生長中或已規劃"/>
         <text name="fo_pln_kpiBest" text="最佳作物"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="可種覆蓋作物的空檔"/>
         <text name="fo_pln_kpiDiffer" text="有更好的作物"/>
         <text name="fo_pln_kpiDifferSub" text="建議與計畫不同的田地"/>
+        <text name="fo_pln_kpiForNeedsSub" text="建議先種農場自己要用的"/>
         <text name="fo_pln_kpiGood" text="良好輪作"/>
         <text name="fo_pln_kpiGoodSub" text="下一種作物很適合的田地"/>
         <text name="fo_pln_kpiGoods" text="所需貨物"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="價值 / ha"/>
         <text name="fo_pln_kpiIncome" text="預計收入"/>
         <text name="fo_pln_kpiIncomeSub" text="今年收穫以最佳價格計"/>
+        <text name="fo_pln_kpiNeeds" text="農場自用需求"/>
+        <text name="fo_pln_kpiNeedsNone" text="田地種不出所需"/>
+        <text name="fo_pln_kpiNeedsOff" text="不計畫（設定）"/>
+        <text name="fo_pln_kpiNeedsSub" text="每年都能滿足  ·  為此安排 %d 種作物"/>
         <text name="fo_pln_kpiOf" text="共 %d 塊田地"/>
         <text name="fo_pln_kpiOpen" text="未規劃"/>
         <text name="fo_pln_kpiOpenForecast" text="沒有可計算項目的田地"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="覆"/>
         <text name="fo_pln_letterNow" text="今"/>
         <text name="fo_pln_missing" text="缺少"/>
+        <text name="fo_pln_needNote" text="為農場自用而種：%s（%s）。這塊田：約 %s（每年需要 %s）。"/>
         <text name="fo_pln_nextCrop" text="作物 &gt;"/>
         <text name="fo_pln_nextSowing" text="下次播種"/>
         <text name="fo_pln_noDemand" text="你的動物和生產設施不需要田地的產物（或農場沒有）。"/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="利潤"/>
         <text name="fo_prod_anaRunning" text="運作中"/>
         <text name="fo_prod_anaRunningLine" text="每天 %s  ·  佔 %s 時間"/>
+        <text name="fo_prod_anaStopped" text="開啟時停工"/>
+        <text name="fo_prod_anaStoppedLine" text="每天 %s  ·  佔開啟時間 %s"/>
         <text name="fo_prod_anaView" text="檢視：%s"/>
         <text name="fo_prod_cannotChange" text="這裡無法變更此項。"/>
         <text name="fo_prod_capacity" text="容量"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="角色"/>
         <text name="fo_prod_colRun" text="運作中"/>
         <text name="fo_prod_colStatus" text="狀態"/>
+        <text name="fo_prod_colStopped" text="停工"/>
         <text name="fo_prod_colTime" text="可維持 / 裝滿"/>
         <text name="fo_prod_colTrend" text="趨勢"/>
         <text name="fo_prod_comesFrom" text="來源"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="運作時間"/>
         <text name="fo_prod_kpiAnaRunSub" text="占配方時間"/>
         <text name="fo_prod_kpiAnaSince" text="自 %s 起"/>
+        <text name="fo_prod_kpiAnaStopped" text="開啟時停工"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="佔開啟時間  ·  總運轉 %s"/>
         <text name="fo_prod_kpiBest" text="最佳配方"/>
         <text name="fo_prod_kpiBestOff" text="最佳配方未啟用"/>
         <text name="fo_prod_kpiBought" text="非本地生產"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="等待原料"/>
         <text name="fo_prod_status_running" text="運作中"/>
         <text name="fo_prod_stockShort" text="庫存"/>
+        <text name="fo_prod_stoppedOff" text="從未開啟"/>
         <text name="fo_prod_storage" text="倉儲使用量"/>
         <text name="fo_prod_summarySub" text="每小時估計利潤"/>
         <text name="fo_prod_summaryTitle" text="最賺錢的配方"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="總開關：關閉時不會跳出任何警告（仍會進入 首頁 &gt; 通知）。"/>
         <text name="fo_set_planCatchCrops" text="偏好覆蓋作物"/>
         <text name="fo_set_planCatchCrops_desc" text="若田地在收穫與下次播種之間空閒兩個月以上，FarmOps 會建議覆蓋作物（例如油蘿蔔），並將其計入輪作。"/>
+        <text name="fo_set_planForNeeds" text="計畫農場自用需求"/>
+        <text name="fo_set_planForNeeds_desc" text="建議先種農場的動物和生產設施每年要用的（作物計畫 &gt; 需求），扣除庫存和已計畫的部分，然後在其他田地種最賺錢的作物。"/>
         <text name="fo_set_planRotation" text="輪作嚴格度"/>
         <text name="fo_set_planRotation_desc" text="寬鬆：重複同一作物只算「勉強」，建議大多依價格。嚴格：任何可疑的接續都算「不佳」，且永遠不會被建議。"/>
         <text name="fo_set_planYears" text="規劃年數"/>

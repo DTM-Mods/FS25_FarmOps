@@ -25,6 +25,10 @@ HUD: saldo, de dringendste waarschuwing, het veld waarop je staat, wat je machin
 Precision Farming: grondsoort, pH en stikstof verschijnen in de veldlijst, de velddetails, de kaart en de HUD als de DLC actief is.
 Multiplayer: ondersteund. Het bouwplan, takenbord, kaartmarkers, behandelplan, herinneringen, doelen, budgetten, prijsalarmen en veldgebieden horen bij de boerderij en worden door de server opgeslagen; alleen de eigen spelers van de boerderij (of een admin) kunnen ze wijzigen. De server houdt ook de logboeken van geld, oogst, machines en voorraad van de boerderij bij, zodat elke speler van de boerderij dezelfde historie ziet.
 
+Changelog 1.3.2.0:
+- Teeltsuggesties plannen alle open jaren in één keer en telen eerst wat je dieren en producties gebruiken
+- De productie-analyse toont hoe lang elk recept stilstond terwijl het aan stond
+
 Changelog 1.3.1.0:
 - Velden kunnen als "Niet bewerkt" worden gemarkeerd (bv. grond alleen voor gebouwen): niet meer in het teeltplan, veldwerk, meldingen en totalen
 

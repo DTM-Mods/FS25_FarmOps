@@ -47,7 +47,7 @@ TEXTS = {
     "fld_filter_empty": ("Kosong", "Empty"),
     "fld_filter_notFarmed": ("Tidak digarap", "Not farmed"),
     "fld_notFarmed": ("Tidak digarap", "Not farmed"),
-    "fld_notFarmedNote": ("Tidak digarap: tidak masuk rencana tanam, pekerjaan ladang, peringatan, dan total peternakan.", "Not farmed: left out of the crop plan, field work, alerts and the farm's totals."),
+    "fld_notFarmedNote": ("Tidak digarap: tidak masuk rencana tanam, pekerjaan ladang, peringatan, dan total pertanian.", "Not farmed: left out of the crop plan, field work, alerts and the farm's totals."),
     "fld_markNotFarmed": ("Tidak digarap", "Not farmed"),
     "fld_farmAgain": ("Garap lagi", "Farm it again"),
     "fld_toastNotFarmed": ("%s sekarang tidak digarap", "%s is now not farmed"),

@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="Det här är du. Gård och fordon kommer direkt från spelet."/>
         <text name="fo_mp_yourFarm" text="Din gård"/>
         <text name="fo_pf_soil" text="Jord %d"/>
+        <text name="fo_pln_aheadNote" text="Detta bygger på förslaget för året innan: tillämpa båda, annars kan växtföljdsrådet ändras."/>
         <text name="fo_pln_allPlanned" text="Alla fält är planerade för de kommande fem åren."/>
         <text name="fo_pln_apply" text="Använd"/>
         <text name="fo_pln_applyAll" text="Använd alla"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="Råd"/>
         <text name="fo_pln_colCatch" text="Fånggröda"/>
         <text name="fo_pln_colCover" text="Täckt"/>
+        <text name="fo_pln_colFor" text="Odlat för"/>
         <text name="fo_pln_colFrom" text="Från"/>
         <text name="fo_pln_colGood" text="Vara"/>
         <text name="fo_pln_colHarvest" text="Planerad skörd"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="Förväntad skörd"/>
         <text name="fo_pln_fair" text="Godtagbar"/>
         <text name="fo_pln_farmSetting" text="Gård"/>
+        <text name="fo_pln_forMargin" text="Bästa marginal"/>
+        <text name="fo_pln_forNeed" text="Eget bruk: %s"/>
+        <text name="fo_pln_forValue" text="Bästa värde"/>
         <text name="fo_pln_forecastNote" text="Värde = basavkastning x fältfaktor (gödsling, kalk, ogräs ...) x bästa pris nu, minus utsäde för planerade grödor. Priserna ändras under året."/>
         <text name="fo_pln_from_now" text="Växer"/>
         <text name="fo_pln_from_plan" text="Planerad"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="grönsak"/>
         <text name="fo_pln_harvestNow" text="Skörd av nuvarande gröda"/>
         <text name="fo_pln_howTo" text="Välj en gröda med &lt; Gröda och Gröda &gt;. Hela gården delar den här planen; Fältarbete och kalendern använder den."/>
+        <text name="fo_pln_kpiAheadSub" text="varje ledigt år, %d år framåt"/>
         <text name="fo_pln_kpiArea" text="Räknad areal"/>
         <text name="fo_pln_kpiAreaSub" text="växande eller planerad"/>
         <text name="fo_pln_kpiBest" text="Bästa gröda"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="luckor där en fånggröda passar"/>
         <text name="fo_pln_kpiDiffer" text="Bättre gröda möjlig"/>
         <text name="fo_pln_kpiDifferSub" text="fält där förslaget skiljer sig"/>
+        <text name="fo_pln_kpiForNeedsSub" text="Förslagen odlar först det gården använder"/>
         <text name="fo_pln_kpiGood" text="Bra växtföljder"/>
         <text name="fo_pln_kpiGoodSub" text="fält där nästa gröda passar bra"/>
         <text name="fo_pln_kpiGoods" text="Varor som behövs"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="Värde / ha"/>
         <text name="fo_pln_kpiIncome" text="Förväntade intäkter"/>
         <text name="fo_pln_kpiIncomeSub" text="årets skörd till bästa priser"/>
+        <text name="fo_pln_kpiNeeds" text="Gårdens eget behov"/>
+        <text name="fo_pln_kpiNeedsNone" text="inget som fälten kan ge"/>
+        <text name="fo_pln_kpiNeedsOff" text="planeras inte (inställning)"/>
+        <text name="fo_pln_kpiNeedsSub" text="täckt varje år  ·  %d grödor för det"/>
         <text name="fo_pln_kpiOf" text="av %d fält"/>
         <text name="fo_pln_kpiOpen" text="Ej planerade"/>
         <text name="fo_pln_kpiOpenForecast" text="fält utan något att räkna"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="F"/>
         <text name="fo_pln_letterNow" text="N"/>
         <text name="fo_pln_missing" text="Saknas"/>
+        <text name="fo_pln_needNote" text="Odlat för gårdens eget bruk: %s (%s). Detta fält: ungefär %s av de %s som behövs per år."/>
         <text name="fo_pln_nextCrop" text="Gröda &gt;"/>
         <text name="fo_pln_nextSowing" text="Nästa sådd"/>
         <text name="fo_pln_noDemand" text="Dina djur och produktioner behöver inget från fälten (eller så har gården inga)."/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="Vinst"/>
         <text name="fo_prod_anaRunning" text="I drift"/>
         <text name="fo_prod_anaRunningLine" text="%s om dagen  ·  %s av tiden"/>
+        <text name="fo_prod_anaStopped" text="Stopp medan på"/>
+        <text name="fo_prod_anaStoppedLine" text="%s per dag  ·  %s av tiden på"/>
         <text name="fo_prod_anaView" text="Vy: %s"/>
         <text name="fo_prod_cannotChange" text="Det här kan inte ändras härifrån."/>
         <text name="fo_prod_capacity" text="Kapacitet"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="Roll"/>
         <text name="fo_prod_colRun" text="I drift"/>
         <text name="fo_prod_colStatus" text="Status"/>
+        <text name="fo_prod_colStopped" text="Stopp"/>
         <text name="fo_prod_colTime" text="Räcker / fullt om"/>
         <text name="fo_prod_colTrend" text="Trend"/>
         <text name="fo_prod_comesFrom" text="Kommer från"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="Drifttid"/>
         <text name="fo_prod_kpiAnaRunSub" text="av receptens tid"/>
         <text name="fo_prod_kpiAnaSince" text="sedan %s"/>
+        <text name="fo_prod_kpiAnaStopped" text="Stopp medan på"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="av tiden på  ·  går %s totalt"/>
         <text name="fo_prod_kpiBest" text="Bästa recept"/>
         <text name="fo_prod_kpiBestOff" text="Bästa är avslaget"/>
         <text name="fo_prod_kpiBought" text="Görs inte här"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="Väntar på råvaror"/>
         <text name="fo_prod_status_running" text="I drift"/>
         <text name="fo_prod_stockShort" text="lager"/>
+        <text name="fo_prod_stoppedOff" text="aldrig på"/>
         <text name="fo_prod_storage" text="Använt lager"/>
         <text name="fo_prod_summarySub" text="uppskattad vinst per timme"/>
         <text name="fo_prod_summaryTitle" text="Lönsammaste recepten"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="Huvudbrytaren: när den är av dyker ingen varning upp (de hamnar ändå i Hem &gt; Aviseringar)."/>
         <text name="fo_set_planCatchCrops" text="Föredra fånggrödor"/>
         <text name="fo_set_planCatchCrops_desc" text="Där fältet ligger fritt i två månader eller mer mellan skörd och nästa sådd föreslår FarmOps en fånggröda (t.ex. oljerättika) och räknar med den i växtföljden."/>
+        <text name="fo_set_planForNeeds" text="Planera gårdens eget behov"/>
+        <text name="fo_set_planForNeeds_desc" text="Förslagen odlar först det som gårdens djur och produktioner använder per år (Odlingsplan &gt; Behov), minus lager och det som redan är planerat, sedan de mest lönsamma grödorna på de andra fälten."/>
         <text name="fo_set_planRotation" text="Växtföljdens stränghet"/>
         <text name="fo_set_planRotation_desc" text="Avslappnad: samma gröda igen är bara godtagbar och förslagen följer mest priset. Strikt: varje tveksam efterföljare är dålig och föreslås aldrig."/>
         <text name="fo_set_planYears" text="År att planera"/>

@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="This is you. Farm and vehicle come straight from the game."/>
         <text name="fo_mp_yourFarm" text="Your farm"/>
         <text name="fo_pf_soil" text="Soil %d"/>
+        <text name="fo_pln_aheadNote" text="This builds on the suggestion for the year before: apply both, or the rotation advice may change."/>
         <text name="fo_pln_allPlanned" text="Every field is planned for the next five years."/>
         <text name="fo_pln_apply" text="Apply"/>
         <text name="fo_pln_applyAll" text="Apply all"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="Advice"/>
         <text name="fo_pln_colCatch" text="Catch crop"/>
         <text name="fo_pln_colCover" text="Covered"/>
+        <text name="fo_pln_colFor" text="Grown for"/>
         <text name="fo_pln_colFrom" text="From"/>
         <text name="fo_pln_colGood" text="Good"/>
         <text name="fo_pln_colHarvest" text="Planned harvest"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="Expected harvest"/>
         <text name="fo_pln_fair" text="Fair"/>
         <text name="fo_pln_farmSetting" text="Farm"/>
+        <text name="fo_pln_forMargin" text="Best margin"/>
+        <text name="fo_pln_forNeed" text="Own use: %s"/>
+        <text name="fo_pln_forValue" text="Best value"/>
         <text name="fo_pln_forecastNote" text="Value = base yield x field factor (fertilizer, lime, weeds ...) x best price now, minus seed for planned crops. Prices change through the year."/>
         <text name="fo_pln_from_now" text="Growing"/>
         <text name="fo_pln_from_plan" text="Planned"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="vegetable"/>
         <text name="fo_pln_harvestNow" text="Harvest of the crop now"/>
         <text name="fo_pln_howTo" text="Pick a crop with &lt; Crop and Crop &gt;. The whole farm shares this plan; Field work and the calendar use it."/>
+        <text name="fo_pln_kpiAheadSub" text="every open year, %d years ahead"/>
         <text name="fo_pln_kpiArea" text="Area counted"/>
         <text name="fo_pln_kpiAreaSub" text="growing or planned"/>
         <text name="fo_pln_kpiBest" text="Best crop"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="gaps a catch crop fits in"/>
         <text name="fo_pln_kpiDiffer" text="Better crop possible"/>
         <text name="fo_pln_kpiDifferSub" text="fields where the suggestion differs"/>
+        <text name="fo_pln_kpiForNeedsSub" text="Suggestions grow what the farm uses first"/>
         <text name="fo_pln_kpiGood" text="Good rotations"/>
         <text name="fo_pln_kpiGoodSub" text="fields where the next crop fits well"/>
         <text name="fo_pln_kpiGoods" text="Goods needed"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="Value / ha"/>
         <text name="fo_pln_kpiIncome" text="Expected income"/>
         <text name="fo_pln_kpiIncomeSub" text="this year's harvest at best prices"/>
+        <text name="fo_pln_kpiNeeds" text="Farm's own needs"/>
+        <text name="fo_pln_kpiNeedsNone" text="nothing the fields can grow"/>
+        <text name="fo_pln_kpiNeedsOff" text="not planned for (setting)"/>
+        <text name="fo_pln_kpiNeedsSub" text="covered every year  ·  %d crops for them"/>
         <text name="fo_pln_kpiOf" text="of %d fields"/>
         <text name="fo_pln_kpiOpen" text="Not planned"/>
         <text name="fo_pln_kpiOpenForecast" text="fields with nothing to count"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="C"/>
         <text name="fo_pln_letterNow" text="N"/>
         <text name="fo_pln_missing" text="Missing"/>
+        <text name="fo_pln_needNote" text="Grown for the farm's own use: %s (%s). This field: about %s of the %s needed a year."/>
         <text name="fo_pln_nextCrop" text="Crop &gt;"/>
         <text name="fo_pln_nextSowing" text="Next sowing"/>
         <text name="fo_pln_noDemand" text="Your animals and productions need nothing from the fields (or the farm has none)."/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="Profit"/>
         <text name="fo_prod_anaRunning" text="Running"/>
         <text name="fo_prod_anaRunningLine" text="%s a day  ·  %s of the time"/>
+        <text name="fo_prod_anaStopped" text="Stopped while on"/>
+        <text name="fo_prod_anaStoppedLine" text="%s a day  ·  %s of on time"/>
         <text name="fo_prod_anaView" text="View: %s"/>
         <text name="fo_prod_cannotChange" text="This can't be changed from here."/>
         <text name="fo_prod_capacity" text="Capacity"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="Role"/>
         <text name="fo_prod_colRun" text="Running"/>
         <text name="fo_prod_colStatus" text="Status"/>
+        <text name="fo_prod_colStopped" text="Stopped"/>
         <text name="fo_prod_colTime" text="Lasts / full in"/>
         <text name="fo_prod_colTrend" text="Trend"/>
         <text name="fo_prod_comesFrom" text="Comes from"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="Running time"/>
         <text name="fo_prod_kpiAnaRunSub" text="of the recipes' time"/>
         <text name="fo_prod_kpiAnaSince" text="since %s"/>
+        <text name="fo_prod_kpiAnaStopped" text="Stopped while on"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="of on time  ·  runs %s overall"/>
         <text name="fo_prod_kpiBest" text="Best recipe"/>
         <text name="fo_prod_kpiBestOff" text="Best one switched off"/>
         <text name="fo_prod_kpiBought" text="Not made here"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="Waiting for inputs"/>
         <text name="fo_prod_status_running" text="Running"/>
         <text name="fo_prod_stockShort" text="stock"/>
+        <text name="fo_prod_stoppedOff" text="never on"/>
         <text name="fo_prod_storage" text="Storage used"/>
         <text name="fo_prod_summarySub" text="estimated profit per hour"/>
         <text name="fo_prod_summaryTitle" text="Most profitable recipes"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="The main switch: when off, no warning pops up (they still go into Home &gt; Notifications)."/>
         <text name="fo_set_planCatchCrops" text="Prefer catch crops"/>
         <text name="fo_set_planCatchCrops_desc" text="Where the field lies free for two months or more between harvest and the next sowing, FarmOps suggests a catch crop (e.g. oilseed radish) and counts it in the rotation."/>
+        <text name="fo_set_planForNeeds" text="Plan for the farm's own needs"/>
+        <text name="fo_set_planForNeeds_desc" text="Suggestions first grow what the farm's animals and productions use each year (Crop plan &gt; Demand), less the stock and what is already planned, then the most profitable crops on the other fields."/>
         <text name="fo_set_planRotation" text="Rotation strictness"/>
         <text name="fo_set_planRotation_desc" text="Relaxed: the same crop again is only fair and suggestions mostly follow the price. Strict: any doubtful follow-up is poor and is never suggested."/>
         <text name="fo_set_planYears" text="Years to plan"/>

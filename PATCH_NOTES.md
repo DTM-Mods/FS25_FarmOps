@@ -4,6 +4,22 @@
 
 # Patch notes
 
+## 1.3.2.0
+
+- **Crop plan > Suggestions plans ahead**: it now proposes a crop for every open year of every field, up to the years
+  you plan (Settings: 2 to 5), so *Apply all* fills the whole plan in one go. Each year's rotation follows the
+  proposal for the year before.
+- **The farm's own needs first**: what your animals and productions use in a year (Crop plan > Demand), less what is
+  in stock and what is already planned or growing, is planted first, always on the field that suits that crop best.
+  The other fields get the crop with the best margin per hectare. The "Grown for" column says which it is, and the
+  "Farm's own needs" tile shows how many needs are covered every year. Setting: Crop plan > Settings > *Plan for the
+  farm's own needs* (on by default).
+- **Production > Analysis: Stopped while on**: how much of the time a recipe was switched on it stood still (no
+  inputs, or no room for its products). A tile for all recipes, a column per recipe and a line on the recipe's card.
+  Counted from the server's daily production records, so past days count too. Suggested by a player.
+- Fix: a Crop plan setting switched off could read as its default (no effect on the existing settings, whose default
+  is off).
+
 ## 1.3.1.0
 
 - **Not farmed fields**: an own field can be marked "Not farmed" (Fields > Field list, its third button), for land

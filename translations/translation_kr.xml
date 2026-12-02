@@ -2793,6 +2793,7 @@
         <text name="fo_mp_youNote" text="나입니다. 농장과 차량은 게임에서 바로 가져옵니다."/>
         <text name="fo_mp_yourFarm" text="내 농장"/>
         <text name="fo_pf_soil" text="토양 %d"/>
+        <text name="fo_pln_aheadNote" text="전년도 제안을 바탕으로 합니다. 둘 다 적용하지 않으면 윤작 조언이 바뀔 수 있습니다."/>
         <text name="fo_pln_allPlanned" text="모든 밭이 앞으로 5년간 계획되어 있습니다."/>
         <text name="fo_pln_apply" text="적용"/>
         <text name="fo_pln_applyAll" text="모두 적용"/>
@@ -2803,6 +2804,7 @@
         <text name="fo_pln_colAdvice" text="조언"/>
         <text name="fo_pln_colCatch" text="녹비 작물"/>
         <text name="fo_pln_colCover" text="충족률"/>
+        <text name="fo_pln_colFor" text="용도"/>
         <text name="fo_pln_colFrom" text="출처"/>
         <text name="fo_pln_colGood" text="제품"/>
         <text name="fo_pln_colHarvest" text="계획 수확량"/>
@@ -2830,6 +2832,9 @@
         <text name="fo_pln_expectedYield" text="예상 수확량"/>
         <text name="fo_pln_fair" text="보통"/>
         <text name="fo_pln_farmSetting" text="농장"/>
+        <text name="fo_pln_forMargin" text="최고 마진"/>
+        <text name="fo_pln_forNeed" text="자체 사용: %s"/>
+        <text name="fo_pln_forValue" text="최고 가치"/>
         <text name="fo_pln_forecastNote" text="가치 = 기본 수확량 x 밭 계수 (비료, 석회, 잡초...) x 현재 최고가에서 계획 작물의 종자 비용을 뺀 값입니다. 가격은 1년 동안 바뀝니다."/>
         <text name="fo_pln_from_now" text="생장 중"/>
         <text name="fo_pln_from_plan" text="계획됨"/>
@@ -2848,6 +2853,7 @@
         <text name="fo_pln_group_vegetable" text="채소"/>
         <text name="fo_pln_harvestNow" text="현재 작물 수확"/>
         <text name="fo_pln_howTo" text="&lt; 작물 및 작물 &gt;로 작물을 고르세요. 농장 전체가 이 계획을 공유하며, 밭 작업과 달력에서 사용됩니다."/>
+        <text name="fo_pln_kpiAheadSub" text="비어 있는 모든 해, %d년 앞까지"/>
         <text name="fo_pln_kpiArea" text="계산 면적"/>
         <text name="fo_pln_kpiAreaSub" text="생장 중 또는 계획됨"/>
         <text name="fo_pln_kpiBest" text="최고의 작물"/>
@@ -2857,6 +2863,7 @@
         <text name="fo_pln_kpiCatchSub" text="녹비 작물이 들어갈 공백"/>
         <text name="fo_pln_kpiDiffer" text="더 나은 작물 가능"/>
         <text name="fo_pln_kpiDifferSub" text="추천이 다른 밭"/>
+        <text name="fo_pln_kpiForNeedsSub" text="제안은 농장이 쓰는 것을 먼저 재배합니다"/>
         <text name="fo_pln_kpiGood" text="좋은 윤작"/>
         <text name="fo_pln_kpiGoodSub" text="다음 작물이 잘 맞는 밭"/>
         <text name="fo_pln_kpiGoods" text="필요한 제품"/>
@@ -2866,6 +2873,10 @@
         <text name="fo_pln_kpiHowValue" text="가치 / ha"/>
         <text name="fo_pln_kpiIncome" text="예상 수입"/>
         <text name="fo_pln_kpiIncomeSub" text="올해 수확량을 최고가로"/>
+        <text name="fo_pln_kpiNeeds" text="농장 자체 수요"/>
+        <text name="fo_pln_kpiNeedsNone" text="밭에서 기를 수 있는 것 없음"/>
+        <text name="fo_pln_kpiNeedsOff" text="계획하지 않음(설정)"/>
+        <text name="fo_pln_kpiNeedsSub" text="매년 충당  ·  이를 위한 작물 %d개"/>
         <text name="fo_pln_kpiOf" text="밭 %d개 중"/>
         <text name="fo_pln_kpiOpen" text="미계획"/>
         <text name="fo_pln_kpiOpenForecast" text="계산할 것이 없는 밭"/>
@@ -2897,6 +2908,7 @@
         <text name="fo_pln_letterCatch" text="녹"/>
         <text name="fo_pln_letterNow" text="지"/>
         <text name="fo_pln_missing" text="부족분"/>
+        <text name="fo_pln_needNote" text="농장 자체 사용을 위해 재배: %s (%s). 이 밭: 약 %s (연간 필요량 %s)."/>
         <text name="fo_pln_nextCrop" text="작물 &gt;"/>
         <text name="fo_pln_nextSowing" text="다음 파종"/>
         <text name="fo_pln_noDemand" text="내 동물과 생산 시설은 밭에서 필요한 것이 없습니다 (또는 농장에 없습니다)."/>
@@ -2974,6 +2986,8 @@
         <text name="fo_prod_anaProfit" text="수익"/>
         <text name="fo_prod_anaRunning" text="가동"/>
         <text name="fo_prod_anaRunningLine" text="하루 %s  ·  시간의 %s"/>
+        <text name="fo_prod_anaStopped" text="켜진 상태로 정지"/>
+        <text name="fo_prod_anaStoppedLine" text="하루 %s  ·  켜진 시간의 %s"/>
         <text name="fo_prod_anaView" text="보기: %s"/>
         <text name="fo_prod_cannotChange" text="여기서는 변경할 수 없습니다."/>
         <text name="fo_prod_capacity" text="용량"/>
@@ -3010,6 +3024,7 @@
         <text name="fo_prod_colRole" text="역할"/>
         <text name="fo_prod_colRun" text="가동"/>
         <text name="fo_prod_colStatus" text="상태"/>
+        <text name="fo_prod_colStopped" text="정지"/>
         <text name="fo_prod_colTime" text="지속 / 가득 참까지"/>
         <text name="fo_prod_colTrend" text="추세"/>
         <text name="fo_prod_comesFrom" text="공급처"/>
@@ -3050,6 +3065,8 @@
         <text name="fo_prod_kpiAnaRun" text="가동 시간"/>
         <text name="fo_prod_kpiAnaRunSub" text="레시피 시간 대비"/>
         <text name="fo_prod_kpiAnaSince" text="%s 이후"/>
+        <text name="fo_prod_kpiAnaStopped" text="켜진 상태로 정지"/>
+        <text name="fo_prod_kpiAnaStoppedSub" text="켜진 시간 중  ·  전체 %s 가동"/>
         <text name="fo_prod_kpiBest" text="최고 레시피"/>
         <text name="fo_prod_kpiBestOff" text="최고 레시피 꺼짐"/>
         <text name="fo_prod_kpiBought" text="외부 조달"/>
@@ -3151,6 +3168,7 @@
         <text name="fo_prod_status_missing" text="원료 대기"/>
         <text name="fo_prod_status_running" text="가동 중"/>
         <text name="fo_prod_stockShort" text="재고"/>
+        <text name="fo_prod_stoppedOff" text="켜진 적 없음"/>
         <text name="fo_prod_storage" text="저장소 사용량"/>
         <text name="fo_prod_summarySub" text="시간당 예상 수익"/>
         <text name="fo_prod_summaryTitle" text="수익성 높은 레시피"/>
@@ -3817,6 +3835,8 @@
         <text name="fo_set_notify_desc" text="메인 스위치: 끄면 경고가 팝업되지 않습니다 (홈 &gt; 알림에는 계속 기록됩니다)."/>
         <text name="fo_set_planCatchCrops" text="녹비 작물 우선"/>
         <text name="fo_set_planCatchCrops_desc" text="수확과 다음 파종 사이에 밭이 두 달 이상 비어 있으면 FarmOps가 녹비 작물 (예: 기름무)을 추천하고 윤작에 포함합니다."/>
+        <text name="fo_set_planForNeeds" text="농장 자체 수요 계획"/>
+        <text name="fo_set_planForNeeds_desc" text="제안은 먼저 농장의 동물과 생산 시설이 1년에 쓰는 것(작물 계획 &gt; 수요)에서 재고와 이미 계획된 양을 뺀 만큼 재배하고, 그다음 나머지 밭에 가장 수익성 높은 작물을 넣습니다."/>
         <text name="fo_set_planRotation" text="윤작 엄격도"/>
         <text name="fo_set_planRotation_desc" text="느슨함: 같은 작물 반복도 보통일 뿐이며 추천은 대부분 가격을 따릅니다. 엄격: 의심스러운 후작은 모두 나쁨이며 추천되지 않습니다."/>
         <text name="fo_set_planYears" text="계획 연수"/>
