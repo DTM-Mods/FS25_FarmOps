@@ -112,7 +112,7 @@ TEXTS = {
     "prod_summaryTitle": ("Mest rentable opskrifter", "Most profitable recipes"),
     "prod_summarySub": ("anslået fortjeneste pr. time", "estimated profit per hour"),
     "prod_chartTitle": ("Anslået fortjeneste pr. time, bedste opskrift først", "Estimated profit per hour, best recipe first"),
-    "prod_chartLegend": ("Tal = placering i tabellen  ·  grå = slået fra", "Number = rank in the table  ·  grey = switched off"),
+    "prod_chartLegend": ("Tal = placering i tabellen  ·  grå = slået fra", "Number = rank in the table  ·  gray = switched off"),
     "prod_viewChart": ("Vis som diagram", "Show as chart"),
     "prod_viewTable": ("Vis som tabel", "Show as table"),
     "prod_noteOff": ("Ingen opskrift er slået til.", "No recipe is switched on."),

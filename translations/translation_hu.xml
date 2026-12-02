@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="A jelölők a játékállással együtt mentődnek, és a farmod minden játékosa látja őket."/>
         <text name="fo_map_pinSub" text="%s közelében"/>
         <text name="fo_map_pinsEmpty" text="Még nincsenek jelölők. Menj vagy hajts el egy helyre, és nyomd meg a Jelölő hozzáadása gombot: a jelölő oda kerül, ahol vagy."/>
+        <text name="fo_map_pinsFull" text="A gazdaságodnak már mind a %d jelölője megvan. Előbb törölj egyet."/>
         <text name="fo_map_pinsHelp1" text="Jelölő hozzáadása: a pozíciódon"/>
         <text name="fo_map_pinsHelp2" text="A farmon mindenki látja őket"/>
         <text name="fo_map_pinsTitle" text="Térképjelölők"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="A HUD megmutatja a legközelebbi saját szántóföldet, amelyen most munka vár, távolsággal és iránnyal."/>
         <text name="fo_set_intDetected" text="csak észlelve"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s (DTM)"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="egy DTM Mods mod"/>
         <text name="fo_set_intFile" text="Mod neve"/>
         <text name="fo_set_intMap" text="Térkép"/>
         <text name="fo_set_intMapBase" text="alapjáték"/>

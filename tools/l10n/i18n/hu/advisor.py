@@ -11,7 +11,7 @@ TEXTS = {
     "set_advCountWage": ("Segítőbérek számolása", "Count helper wages"),
     "set_advCountWage_desc": ("Hozzáadja a terményköltségekhez a segítő bérét a munkaórákra. Kapcsold be, ha segítők végzik a szántóföldi munkáidat.", "Adds the helper's wage for the work hours to the crop costs. Turn it on when helpers do your field work."),
     "set_advFuelPerHour": ("Üzemanyag munkaóránként", "Fuel per work hour"),
-    "set_advFuelPerHour_desc": ("Liter dízel munkaóránként a terményköltségekben. A gépekből: minden munka azt használja, amit a FarmOps az azt végző gépekről tud (mért vagy becsült érték), különben egy becslést.", "Litres of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
+    "set_advFuelPerHour_desc": ("Liter dízel munkaóránként a terményköltségekben. A gépekből: minden munka azt használja, amit a FarmOps az azt végző gépekről tud (mért vagy becsült érték), különben egy becslést.", "Liters of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
     "set_advLoanSafety": ("Biztonsági tartalék", "Loan safety margin"),
     "set_advLoanSafety_desc": ("Hány havi üzemköltség maradjon a bankban, amikor a Hitel lap visszafizetést javasol.", "How many months of the farm's running costs stay in the bank when the Loan tab suggests a repayment."),
     "set_notifyPriceAlerts": ("Árfigyelők", "Price alerts"),

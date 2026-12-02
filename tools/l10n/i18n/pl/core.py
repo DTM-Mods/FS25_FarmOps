@@ -162,7 +162,7 @@ TEXTS = {
     "rot_afterCatch": ("Po międzyplonie: dobra gleba", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Zboże po zbożu: lepsza byłaby inna uprawa", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Okopowa po okopowej: unikaj", "Root crop after root crop: avoid"),
-    "rot_maizeMaize": ("Kukurydza po kukurydzy: działa, ale wkrótce zmień uprawę", "Maize after maize: works, but rotate soon"),
+    "rot_maizeMaize": ("Kukurydza po kukurydzy: działa, ale wkrótce zmień uprawę", "Corn after corn: works, but rotate soon"),
     "rot_breakCrop": ("Dobry przedplon przed zbożem", "Good break before a cereal"),
     "rot_afterGrass": ("Po trawie: bogaty start", "After grass: a rich start"),
     "rot_neutral": ("Bez zastrzeżeń", "No concerns"),

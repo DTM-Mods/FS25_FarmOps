@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="116" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
     <author>DTM Mods, Fennell</author>
-    <version>1.3.4.0</version>
+    <version>1.3.4.1</version>
     <title>
         <en>FarmOps</en>
     </title>
@@ -27,17 +27,20 @@ Modules:
 - Advisor: the margin per hectare of every crop (feeding the crop suggestions), farmland for sale ranked by payback, loan advice, price alerts at your target price
 - Reports: a morning briefing each in-game day, the year in review against last year, a farm health score with tips, a field map by yield, profit or idle days, a field ranking
 - Multiplayer: players, farms, a shared task board, activity, roles and permissions, a server overview for admins
-- Settings: ten themes and accent colours, HUD, notifications, menu, language, the savegame's game settings, active mods, every module's settings
+- Settings: ten themes and accent colors, HUD, notifications, menu, language, the savegame's game settings, active mods, every module's settings
 
 HUD: balance, the most urgent alert, the field you stand on, what your machine is doing and the nearest field that needs work.
 Precision Farming: soil type, pH and nitrogen show in the field list, field details, the map and the HUD when the DLC is active.
 Multiplayer: supported. The crop plan, task board, map pins, treatment plan, reminders, goals, budgets, price alerts and field areas belong to the farm and are saved by the server; only the farm's own players (or an admin) can change them. The server also keeps the farm's money, harvest, machine and stock logs, so every player of the farm sees the same history.
 
+Changelog 1.3.4.1:
+- Fixes: withered and harvested fields take this year's plan on every screen; you hear when the server refuses a change; Apply all, Clear plan and pins only report what really happened; Repair all shows what it really costs; finished contracts are kept after a restart
+
 Changelog 1.3.4.0:
 - Home > Getting started: short guides to the screens that matter, Enter opens each one. Crop plan > Demand shows per year whether the plan gives enough hectares for what your animals and productions use
 
 Changelog 1.3.3.2:
-- Calendar > My fields explains its letters (S, H, S H); table headings are centered; "catch crop" is now "cover crop"
+- Calendar > My fields explains its letters (S, H, S H); table headings are centered; "cover crop\1" is now "cover crop"
 
 Changelog 1.3.3.1:
 - Crop plan: the current year shows the crop growing now, Apply says what went into the plan, and Clear plan (Crop plan > Settings) starts the plan over
@@ -88,6 +91,9 @@ Module:
 HUD: Kontostand, die dringendste Meldung, das Feld unter dir, was deine Maschine gerade macht und das nächste Feld, das Arbeit braucht.
 Precision Farming: Bodenart, pH-Wert und Stickstoff erscheinen in der Feldliste, den Felddetails, auf der Karte und im HUD, wenn das DLC aktiv ist.
 Mehrspieler: unterstützt. Anbauplan, Aufgabentafel, Kartenmarkierungen, Arbeitsplan, Erinnerungen, Ziele, Budgets, Preisalarme und Feldflächen gehören dem Hof und werden vom Server gespeichert; ändern können sie nur die Spieler des Hofs (oder ein Admin). Der Server führt auch die Protokolle des Hofs zu Geld, Ernten, Maschinen und Beständen, so sieht jeder Spieler des Hofs denselben Verlauf.
+
+Changelog 1.3.4.1:
+- Korrekturen: verdorrte und abgeerntete Felder bekommen auf jedem Bildschirm den Plan dieses Jahres; du erfährst, wenn der Server eine Änderung ablehnt; Alle übernehmen, Plan leeren und Markierungen melden nur, was wirklich geschah; Alle reparieren zeigt die echten Kosten; erledigte Aufträge bleiben nach einem Neustart erhalten
 
 Changelog 1.3.4.0:
 - Start > Erste Schritte: kurze Anleitungen zu den wichtigen Bildschirmen, Enter öffnet sie. Anbauplan > Bedarf zeigt je Jahr, ob der Plan genug Hektar für den Bedarf von Tieren und Produktionen hat
@@ -145,6 +151,9 @@ HUD : solde, l'alerte la plus urgente, le champ sur lequel vous êtes, ce que fa
 Precision Farming : type de sol, pH et azote s'affichent dans la liste des champs, les détails du champ, la carte et le HUD quand le DLC est actif.
 Multijoueur : pris en charge. L'assolement, le tableau des tâches, les repères de carte, le plan de traitement, les rappels, les objectifs, les budgets, les alertes de prix et les surfaces des champs appartiennent à la ferme et sont enregistrés par le serveur ; seuls les joueurs de la ferme (ou un admin) peuvent les modifier. Le serveur conserve aussi les journaux d'argent, de récoltes, de machines et de stock de la ferme, pour que chaque joueur de la ferme voie le même historique.
 
+Changelog 1.3.4.1:
+- Corrections : les champs flétris et récoltés prennent l'assolement de cette année sur tous les écrans ; vous êtes prévenu quand le serveur refuse un changement ; Tout appliquer, Vider le plan et les repères n'annoncent que ce qui a vraiment eu lieu ; Tout réparer affiche le vrai coût ; les contrats terminés sont gardés après un redémarrage
+
 Changelog 1.3.4.0:
 - Accueil > Premiers pas : de courts guides vers les écrans qui comptent, Enter ouvre chacun d'eux. Assolement > Besoins montre pour chaque année si le plan prévoit assez d'hectares pour ce que vos animaux et vos productions consomment
 
@@ -200,6 +209,9 @@ Modules :
 HUD : solde, l'alerte la plus urgente, le champ sur lequel vous êtes, ce que fait votre machine et le champ le plus proche qui a besoin d'un travail.
 Precision Farming : type de sol, pH et azote s'affichent dans la liste des champs, les détails du champ, la carte et le HUD quand le DLC est actif.
 Multijoueur : pris en charge. L'assolement, le tableau des tâches, les repères de carte, le plan de traitement, les rappels, les objectifs, les budgets, les alertes de prix et les surfaces des champs appartiennent à la ferme et sont enregistrés par le serveur ; seuls les joueurs de la ferme (ou un admin) peuvent les modifier. Le serveur conserve aussi les journaux d'argent, de récoltes, de machines et d'inventaire de la ferme, pour que chaque joueur de la ferme voie le même historique.
+
+Changelog 1.3.4.1:
+- Corrections : les champs flétris et récoltés prennent l'assolement de cette année sur tous les écrans ; vous êtes avisé quand le serveur refuse un changement ; Tout appliquer, Vider le plan et les repères n'annoncent que ce qui a vraiment eu lieu ; Tout réparer affiche le vrai coût ; les contrats terminés sont gardés après un redémarrage
 
 Changelog 1.3.4.0:
 - Accueil > Premiers pas : de courts guides vers les écrans qui comptent, Enter ouvre chacun d'eux. Assolement > Besoins montre pour chaque année si le plan prévoit assez d'hectares pour ce que vos animaux et vos productions consomment
@@ -257,6 +269,9 @@ HUD: saldo, el aviso más urgente, el campo en el que estás, lo que está hacie
 Precision Farming: el tipo de suelo, el pH y el nitrógeno aparecen en la lista de campos, los detalles del campo, el mapa y el HUD cuando el DLC está activo.
 Multijugador: compatible. El plan de cultivos, el tablón de tareas, los marcadores del mapa, el plan de tratamientos, los recordatorios, los objetivos, los presupuestos, los avisos de precio y las zonas de campo pertenecen a la granja y los guarda el servidor; solo los jugadores de la granja (o un administrador) pueden cambiarlos. El servidor también guarda los registros de dinero, cosechas, máquinas y existencias de la granja, así que todos los jugadores de la granja ven el mismo historial.
 
+Changelog 1.3.4.1:
+- Correcciones: los campos marchitos y cosechados toman el plan de este año en todas las pantallas; sabrás cuándo el servidor rechaza un cambio; Aplicar todo, Vaciar plan y los marcadores solo informan de lo que pasó de verdad; Reparar todo muestra el coste real; los contratos terminados se conservan tras reiniciar
+
 Changelog 1.3.4.0:
 - Inicio > Primeros pasos: guías breves de las pantallas que importan, Enter abre cada una. Plan de cultivos > Demanda muestra por año si el plan da suficientes hectáreas para lo que usan tus animales y producciones
 
@@ -312,6 +327,9 @@ Módulos:
 HUD: saldo, el aviso más urgente, el campo en el que estás, lo que está haciendo tu máquina y el campo más cercano que necesita trabajo.
 Precision Farming: el tipo de suelo, el pH y el nitrógeno aparecen en la lista de campos, los detalles del campo, el mapa y el HUD cuando el DLC está activo.
 Multijugador: compatible. El plan de cultivos, el tablero de tareas, los marcadores del mapa, el plan de tratamientos, los recordatorios, los objetivos, los presupuestos, los avisos de precio y las zonas de campo pertenecen a la granja y los guarda el servidor; solo los jugadores de la granja (o un administrador) pueden cambiarlos. El servidor también guarda los registros de dinero, cosechas, máquinas y existencias de la granja, así que todos los jugadores de la granja ven el mismo historial.
+
+Changelog 1.3.4.1:
+- Correcciones: los campos marchitos y cosechados toman el plan de este año en todas las pantallas; sabrás cuándo el servidor rechaza un cambio; Aplicar todo, Vaciar plan y los marcadores solo informan lo que pasó de verdad; Reparar todo muestra el costo real; los contratos terminados se conservan al reiniciar
 
 Changelog 1.3.4.0:
 - Inicio > Primeros pasos: guías breves de las pantallas que importan, Enter abre cada una. Plan de cultivos > Demanda muestra por año si el plan da suficientes hectáreas para lo que usan tus animales y producciones
@@ -369,6 +387,9 @@ HUD: saldo, l'avviso più urgente, il campo su cui ti trovi, cosa sta facendo la
 Precision Farming: tipo di suolo, pH e azoto compaiono nell'elenco dei campi, nei dettagli del campo, sulla mappa e nell'HUD quando il DLC è attivo.
 Multigiocatore: supportato. Piano colture, bacheca compiti, segnaposto, piano trattamenti, promemoria, obiettivi, budget, avvisi prezzo e aree dei campi appartengono alla fattoria e vengono salvati dal server; solo i giocatori della fattoria (o un admin) possono modificarli. Il server tiene anche i registri di denaro, raccolti, macchine e scorte della fattoria, così ogni giocatore della fattoria vede lo stesso storico.
 
+Changelog 1.3.4.1:
+- Correzioni: i campi appassiti e raccolti prendono il piano di quest'anno in ogni schermata; saprai quando il server rifiuta una modifica; Applica tutti, Svuota piano e i segnaposto riportano solo ciò che è successo davvero; Ripara tutto mostra il costo reale; i contratti conclusi restano dopo un riavvio
+
 Changelog 1.3.4.0:
 - Home > Per iniziare: brevi guide alle schermate che contano, Enter apre ciascuna. Piano colture > Fabbisogno mostra per ogni anno se il piano dà abbastanza ettari per ciò che usano i tuoi animali e le produzioni
 
@@ -424,6 +445,9 @@ Módulos:
 HUD: saldo, o alerta mais urgente, o campo onde está, o que a sua máquina está a fazer e o campo mais próximo que precisa de trabalho.
 Precision Farming: o tipo de solo, o pH e o azoto aparecem na lista de campos, nos detalhes do campo, no mapa e no HUD quando o DLC está ativo.
 Multijogador: suportado. O plano de culturas, o quadro de tarefas, os marcadores do mapa, o plano de tratamentos, os lembretes, os objetivos, os orçamentos, os alertas de preço e as áreas de campo pertencem à quinta e são guardados pelo servidor; só os jogadores da própria quinta (ou um admin) os podem alterar. O servidor também guarda os registos de dinheiro, colheitas, máquinas e stock da quinta, para que todos os jogadores da quinta vejam o mesmo histórico.
+
+Changelog 1.3.4.1:
+- Correções: campos murchos e colhidos recebem o plano deste ano em todos os ecrãs; é avisado quando o servidor recusa uma alteração; Aplicar todas, Limpar plano e os marcadores só indicam o que aconteceu de facto; Reparar tudo mostra o custo real; os contratos concluídos ficam guardados após reiniciar
 
 Changelog 1.3.4.0:
 - Início > Primeiros passos: guias curtos para os ecrãs que importam, Enter abre cada um. Plano de culturas > Necessidades mostra por ano se o plano dá hectares suficientes para o que os seus animais e produções usam
@@ -481,6 +505,9 @@ HUD: saldo, o alerta mais urgente, o campo em que você está, o que a sua máqu
 Precision Farming: tipo de solo, pH e nitrogênio aparecem na lista de campos, nos detalhes do campo, no mapa e no HUD quando o DLC está ativo.
 Multijogador: suportado. O plano de cultivo, o quadro de tarefas, os marcadores do mapa, o plano de trabalho, os lembretes, as metas, os orçamentos, os alertas de preço e as áreas de campo pertencem à fazenda e são salvos pelo servidor; só os jogadores da própria fazenda (ou um admin) podem mudá-los. O servidor também guarda os registros de dinheiro, colheita, máquinas e estoque da fazenda, então todos os jogadores da fazenda veem o mesmo histórico.
 
+Changelog 1.3.4.1:
+- Correções: campos murchos e colhidos recebem o plano deste ano em todas as telas; você é avisado quando o servidor recusa uma mudança; Aplicar tudo, Limpar plano e os marcadores só informam o que realmente aconteceu; Reparar tudo mostra o custo real; os contratos concluídos ficam salvos após reiniciar
+
 Changelog 1.3.4.0:
 - Início > Primeiros passos: guias curtos para as telas que importam, Enter abre cada uma. Plano de cultivo > Demanda mostra por ano se o plano dá hectares suficientes para o que seus animais e produções usam
 
@@ -536,6 +563,9 @@ Modules:
 HUD: saldo, de dringendste waarschuwing, het veld waarop je staat, wat je machine doet en het dichtstbijzijnde veld dat werk nodig heeft.
 Precision Farming: grondsoort, pH en stikstof verschijnen in de veldlijst, de velddetails, de kaart en de HUD als de DLC actief is.
 Multiplayer: ondersteund. Het bouwplan, takenbord, kaartmarkers, behandelplan, herinneringen, doelen, budgetten, prijsalarmen en veldgebieden horen bij de boerderij en worden door de server opgeslagen; alleen de eigen spelers van de boerderij (of een admin) kunnen ze wijzigen. De server houdt ook de logboeken van geld, oogst, machines en voorraad van de boerderij bij, zodat elke speler van de boerderij dezelfde historie ziet.
+
+Changelog 1.3.4.1:
+- Oplossingen: verdorde en geoogste velden krijgen op elk scherm het plan van dit jaar; je hoort het als de server een wijziging weigert; Alles toepassen, Plan leegmaken en markers melden alleen wat echt gebeurde; Alles repareren toont de echte kosten; afgeronde opdrachten blijven bewaard na een herstart
 
 Changelog 1.3.4.0:
 - Start > Aan de slag: korte gidsen voor de schermen die ertoe doen, Enter opent elk ervan. Bouwplan > Behoefte toont per jaar of het plan genoeg hectares geeft voor wat je dieren en producties gebruiken
@@ -593,6 +623,9 @@ HUD: saldo, najpilniejszy alert, pole, na którym stoisz, co robi Twoja maszyna 
 Precision Farming: rodzaj gleby, pH i azot są widoczne na liście pól, w szczegółach pola, na mapie i w HUD, gdy DLC jest aktywne.
 Multiplayer: obsługiwany. Plan upraw, tablica zadań, pinezki na mapie, plan zabiegów, przypomnienia, cele, budżety, alerty cenowe i obszary pól należą do gospodarstwa i są zapisywane przez serwer; zmieniać je mogą tylko gracze tego gospodarstwa (lub admin). Serwer prowadzi też dzienniki pieniędzy, zbiorów, maszyn i zapasów gospodarstwa, więc każdy gracz gospodarstwa widzi tę samą historię.
 
+Changelog 1.3.4.1:
+- Poprawki: zwiędłe i zebrane pola dostają plan na ten rok na każdym ekranie; dowiesz się, gdy serwer odrzuci zmianę; Zastosuj wszystko, Wyczyść plan i pinezki zgłaszają tylko to, co naprawdę się stało; Napraw wszystko pokazuje prawdziwy koszt; zakończone zlecenia zostają po ponownym uruchomieniu
+
 Changelog 1.3.4.0:
 - Start > Pierwsze kroki: krótkie poradniki do najważniejszych ekranów, Enter otwiera każdy z nich. Plan upraw > Potrzeby pokazuje dla każdego roku, czy plan daje dość hektarów na to, co zużywają Twoje zwierzęta i produkcje
 
@@ -648,6 +681,9 @@ Moduly:
 HUD: zůstatek, nejnaléhavější upozornění, pole, na kterém stojíte, co dělá váš stroj a nejbližší pole, které potřebuje práci.
 Precision Farming: typ půdy, pH a dusík se zobrazují v seznamu polí, v podrobnostech pole, na mapě a v HUD, když je DLC aktivní.
 Multiplayer: podporován. Osevní plán, nástěnka úkolů, značky na mapě, plán ošetření, připomínky, cíle, rozpočty, cenové alarmy a plochy polí patří farmě a ukládá je server; měnit je mohou jen hráči dané farmy (nebo admin). Server také vede deníky peněz, sklizní, strojů a zásob farmy, takže všichni hráči farmy vidí stejnou historii.
+
+Changelog 1.3.4.1:
+- Opravy: uschlá a sklizená pole dostávají na každé obrazovce letošní plán; dozvíte se, když server změnu odmítne; Použít vše, Vymazat plán a značky hlásí jen to, co se opravdu stalo; Opravit vše ukazuje skutečnou cenu; dokončené zakázky zůstanou i po restartu
 
 Changelog 1.3.4.0:
 - Domů > Začínáme: krátcí průvodci důležitými obrazovkami, Enter každou otevře. Osevní plán > Poptávka ukazuje pro každý rok, zda plán dává dost hektarů na to, co spotřebují vaše zvířata a výrobny
@@ -705,6 +741,9 @@ HUD: egyenleg, a legsürgősebb figyelmeztetés, a szántóföld, amelyen állsz
 Precision Farming: a talajtípus, a pH és a nitrogén megjelenik a szántóföldlistában, a szántóföld részleteiben, a térképen és a HUD-on, ha a DLC aktív.
 Többjátékos: támogatott. A vetésterv, a feladattábla, a térképjelölők, a kezelési terv, az emlékeztetők, a célok, a költségvetések, az árfigyelők és a szántóföld-területek a farmhoz tartoznak, és a szerver menti őket; csak a farm saját játékosai (vagy egy admin) módosíthatják őket. A szerver a farm pénz-, betakarítási, gép- és készletnaplóit is vezeti, így a farm minden játékosa ugyanazokat az előzményeket látja.
 
+Changelog 1.3.4.1:
+- Javítások: a kiszáradt és learatott földek minden képernyőn az idei tervet kapják; értesülsz, ha a szerver elutasít egy módosítást; az Összes alkalmazása, a Terv törlése és a jelölők csak azt jelzik, ami tényleg megtörtént; az Összes javítása a valós költséget mutatja; a befejezett megbízások újraindítás után is megmaradnak
+
 Changelog 1.3.4.0:
 - Főoldal > Első lépések: rövid útmutatók a fontos képernyőkhöz, az Enter mindegyiket megnyitja. A Vetésterv > Igény évente megmutatja, hogy a terv elég hektárt ad-e ahhoz, amit az állataid és termeléseid felhasználnak
 
@@ -760,6 +799,9 @@ Module:
 HUD: soldul, cea mai urgentă alertă, câmpul pe care stai, ce face utilajul tău și cel mai apropiat câmp care are nevoie de lucru.
 Precision Farming: tipul de sol, pH-ul și azotul apar în lista de câmpuri, în detaliile câmpului, pe hartă și în HUD când DLC-ul e activ.
 Multiplayer: suportat. Planul de culturi, panoul de sarcini, marcajele de pe hartă, planul de tratamente, mementourile, obiectivele, bugetele, alertele de preț și zonele câmpurilor aparțin fermei și sunt salvate de server; doar jucătorii fermei (sau un admin) le pot schimba. Serverul păstrează și jurnalele de bani, recolte, utilaje și stocuri ale fermei, așa că fiecare jucător al fermei vede același istoric.
+
+Changelog 1.3.4.1:
+- Remedieri: câmpurile ofilite și recoltate primesc planul acestui an pe fiecare ecran; afli când serverul refuză o modificare; Aplică tot, Golește planul și marcajele raportează doar ce s-a întâmplat cu adevărat; Repară tot arată costul real; contractele încheiate se păstrează după o repornire
 
 Changelog 1.3.4.0:
 - Acasă > Primii pași: ghiduri scurte pentru ecranele importante, Enter îl deschide pe fiecare. Plan culturi > Necesar arată pe fiecare an dacă planul dă destui hectari pentru ce folosesc animalele și producțiile tale
@@ -817,6 +859,9 @@ HUD: bakiye, en acil uyarı, üzerinde durduğunuz tarla, makinenizin ne yaptı�
 Precision Farming: DLC etkin olduğunda toprak türü, pH ve azot tarla listesinde, tarla ayrıntılarında, haritada ve HUD'da görünür.
 Çok oyunculu: desteklenir. Ekin planı, görev panosu, harita işaretleri, uygulama planı, hatırlatıcılar, hedefler, bütçeler, fiyat alarmları ve tarla alanları çiftliğe aittir ve sunucu tarafından kaydedilir; bunları yalnızca çiftliğin kendi oyuncuları (veya bir yönetici) değiştirebilir. Sunucu ayrıca çiftliğin para, hasat, makine ve stok günlüklerini tutar, böylece çiftliğin her oyuncusu aynı geçmişi görür.
 
+Changelog 1.3.4.1:
+- Düzeltmeler: kurumuş ve hasat edilmiş tarlalar her ekranda bu yılın planını alır; sunucu bir değişikliği reddettiğinde haberiniz olur; Tümünü uygula, Planı temizle ve işaretler yalnızca gerçekten olanı bildirir; Tümünü onar gerçek maliyeti gösterir; biten sözleşmeler yeniden başlatmadan sonra da kalır
+
 Changelog 1.3.4.0:
 - Ana sayfa > Başlarken: önemli ekranlar için kısa rehberler, Enter her birini açar. Ekin planı > İhtiyaç, planın hayvanlarınızın ve üretimlerinizin kullandıkları için yeterli hektar verip vermediğini yıl yıl gösterir
 
@@ -872,6 +917,9 @@ GitHub: https://github.com/DTM-Mods/FS25_FarmOps
 HUD: баланс, самое срочное оповещение, поле, на котором вы стоите, что делает ваша техника и ближайшее поле, которому нужна работа.
 Precision Farming: тип почвы, pH и азот показываются в списке полей, в подробностях поля, на карте и в HUD, когда DLC активно.
 Мультиплеер: поддерживается. План посевов, доска задач, метки на карте, план обработок, напоминания, цели, бюджеты, ценовые оповещения и площади полей принадлежат ферме и сохраняются сервером; изменять их могут только игроки этой фермы (или админ). Сервер также ведёт журналы денег, урожая, техники и запасов фермы, поэтому все игроки фермы видят одну и ту же историю.
+
+Changelog 1.3.4.1:
+- Исправления: засохшие и убранные поля на всех экранах получают план этого года; вы узнаете, когда сервер отклоняет изменение; «Применить все», «Очистить план» и метки сообщают только то, что действительно произошло; «Починить все» показывает реальную стоимость; завершённые контракты сохраняются после перезапуска
 
 Changelog 1.3.4.0:
 - Главная > Первые шаги: короткие руководства по важным экранам, Enter открывает каждое. План посевов > Потребность показывает по годам, хватает ли в плане гектаров для того, что расходуют ваши животные и производства
@@ -929,6 +977,9 @@ HUD: баланс, найтерміновіше попередження, пол
 Precision Farming: тип ґрунту, pH і азот показуються у списку полів, подробицях поля, на карті й у HUD, коли DLC активний.
 Мультиплеєр: підтримується. План посівів, дошка завдань, мітки на карті, план обробок, нагадування, цілі, бюджети, цінові сигнали й зони полів належать фермі й зберігаються сервером; змінювати їх можуть лише гравці цієї ферми (або адмін). Сервер також веде журнали грошей, збирань, техніки й запасів ферми, тож кожен гравець ферми бачить ту саму історію.
 
+Changelog 1.3.4.1:
+- Виправлення: засохлі та зібрані поля на кожному екрані отримують план цього року; ви дізнаєтеся, коли сервер відхиляє зміну; «Застосувати все», «Очистити план» і мітки повідомляють лише те, що справді сталося; «Полагодити все» показує справжню вартість; завершені контракти зберігаються після перезапуску
+
 Changelog 1.3.4.0:
 - Головна > Перші кроки: короткі посібники до важливих екранів, Enter відкриває кожен. План посівів > Попит показує по роках, чи дає план досить гектарів для того, що витрачають ваші тварини й виробництва
 
@@ -984,6 +1035,9 @@ Moduler:
 HUD: saldo, den mest hastende advarsel, marken du står på, hvad din maskine laver, og den nærmeste mark, der har brug for arbejde.
 Precision Farming: jordtype, pH og kvælstof vises i marklisten, markdetaljerne, på kortet og i HUD'en, når DLC'en er aktiv.
 Multiplayer: understøttet. Afgrødeplanen, opgavetavlen, kortnålene, behandlingsplanen, påmindelser, mål, budgetter, prisalarmer og markarealer tilhører gården og gemmes af serveren; kun gårdens egne spillere (eller en admin) kan ændre dem. Serveren gemmer også gårdens logge over penge, høst, maskiner og lager, så alle gårdens spillere ser den samme historik.
+
+Changelog 1.3.4.1:
+- Rettelser: visne og høstede marker får årets plan på alle skærme; du får besked, når serveren afviser en ændring; Anvend alle, Ryd plan og nåle melder kun det, der faktisk skete; Reparer alle viser den rigtige pris; afsluttede kontrakter bevares efter en genstart
 
 Changelog 1.3.4.0:
 - Hjem > Kom i gang: korte guider til de vigtige skærme, Enter åbner hver af dem. Afgrødeplan > Behov viser for hvert år, om planen giver nok hektar til det, dine dyr og produktioner bruger
@@ -1041,6 +1095,9 @@ HUD: saldo, kiireellisin hälytys, pelto, jolla seisot, mitä koneesi tekee ja l
 Precision Farming: maalaji, pH ja typpi näkyvät peltolistassa, pellon tiedoissa, kartalla ja HUDissa, kun DLC on käytössä.
 Moninpeli: tuettu. Viljelysuunnitelma, tehtävätaulu, karttamerkit, hoitosuunnitelma, muistutukset, tavoitteet, budjetit, hintahälytykset ja peltoalueet kuuluvat tilalle, ja palvelin tallentaa ne; vain tilan omat pelaajat (tai ylläpitäjä) voivat muuttaa niitä. Palvelin pitää myös tilan raha-, sato-, kone- ja varastolokeja, joten jokainen tilan pelaaja näkee saman historian.
 
+Changelog 1.3.4.1:
+- Korjaukset: kuihtuneet ja korjatut pellot saavat tämän vuoden suunnitelman joka näkymässä; saat tietää, kun palvelin hylkää muutoksen; Käytä kaikki, Tyhjennä suunnitelma ja merkit kertovat vain sen, mitä todella tapahtui; Korjaa kaikki näyttää todellisen hinnan; valmiit sopimukset säilyvät uudelleenkäynnistyksen jälkeen
+
 Changelog 1.3.4.0:
 - Koti > Aloitusopas: lyhyet oppaat tärkeimpiin näkymiin, Enter avaa kunkin. Viljelysuunnitelma > Tarve näyttää vuosittain, antaako suunnitelma tarpeeksi hehtaareja siihen, mitä eläimesi ja tuotantolaitoksesi käyttävät
 
@@ -1096,6 +1153,9 @@ Moduler:
 HUD: saldo, det mest presserende varselet, jordet du står på, hva maskinen din gjør og det nærmeste jordet som trenger arbeid.
 Precision Farming: jordtype, pH og nitrogen vises i jordlisten, jordedetaljene, på kartet og i HUD-en når DLC-en er aktiv.
 Flerspiller: støttet. Avlingsplanen, oppgavetavlen, kartmarkørene, behandlingsplanen, påminnelsene, målene, budsjettene, prisvarslene og jordeområdene tilhører gården og lagres av serveren; bare gårdens egne spillere (eller en administrator) kan endre dem. Serveren fører også gårdens logger for penger, høsting, maskiner og lager, så alle spillere på gården ser den samme historikken.
+
+Changelog 1.3.4.1:
+- Rettelser: visne og høstede jorder får årets plan på alle skjermer; du får vite det når serveren avviser en endring; Bruk alle, Tøm plan og markører melder bare det som faktisk skjedde; Reparer alle viser den virkelige prisen; fullførte kontrakter beholdes etter en omstart
 
 Changelog 1.3.4.0:
 - Hjem > Kom i gang: korte guider til skjermene som betyr noe, Enter åpner hver av dem. Avlingsplan > Behov viser for hvert år om planen gir nok hektar til det dyrene og produksjonene dine bruker
@@ -1153,6 +1213,9 @@ HUD: saldo, den mest brådskande varningen, fältet du står på, vad din maskin
 Precision Farming: jordart, pH och kväve visas i fältlistan, fältdetaljerna, kartan och HUD:en när DLC:n är aktiv.
 Flerspelare: stöds. Odlingsplanen, uppgiftstavlan, kartnålarna, åtgärdsplanen, påminnelserna, målen, budgetarna, prislarmen och fältområdena tillhör gården och sparas av servern; bara gårdens egna spelare (eller en admin) kan ändra dem. Servern sparar också gårdens loggar för pengar, skörd, maskiner och lager, så alla spelare på gården ser samma historik.
 
+Changelog 1.3.4.1:
+- Rättelser: vissnade och skördade fält får årets plan på alla skärmar; du får veta när servern avvisar en ändring; Använd alla, Töm plan och nålar rapporterar bara det som verkligen hände; Reparera alla visar det verkliga priset; avslutade kontrakt sparas efter en omstart
+
 Changelog 1.3.4.0:
 - Hem > Kom igång: korta guider till de skärmar som betyder något, Enter öppnar var och en. Odlingsplan > Behov visar per år om planen ger tillräckligt med hektar för det dina djur och produktioner använder
 
@@ -1208,6 +1271,9 @@ GitHub: https://github.com/DTM-Mods/FS25_FarmOps
 HUD：残高、最も緊急の警告、足元の畑、運転中の機械の作業、作業が必要な最寄りの畑。
 Precision Farming：DLC が有効な場合、土壌タイプ、pH、窒素が畑の一覧、畑の詳細、マップ、HUDに表示されます。
 マルチプレイ：対応。作付計画、タスクボード、マップピン、管理計画、リマインダー、目標、予算、価格アラート、畑の区域は農場のもので、サーバーが保存します。変更できるのはその農場のプレイヤー（または管理者）だけです。サーバーは農場のお金、収穫、機械、在庫のログも保存するため、農場の全プレイヤーが同じ履歴を見られます。
+
+Changelog 1.3.4.1:
+- 修正：枯れた畑と収穫済みの畑はどの画面でも今年の計画を使います。サーバーが変更を拒否したときに通知します。すべて適用・計画をクリア・ピンは実際に起きたことだけを表示します。すべて修理は実際の費用を表示します。完了した契約は再起動後も残ります
 
 Changelog 1.3.4.0:
 - ホーム > はじめに：重要な画面への短いガイド、Enter で各画面を開けます。作付計画 > 需要 で、動物と生産施設が使う分に計画の面積が足りているかを年ごとに表示
@@ -1265,6 +1331,9 @@ HUD: 잔액, 가장 긴급한 경고, 서 있는 밭, 내 기계가 하고 있�
 Precision Farming: DLC가 활성화되어 있으면 토양 유형, pH, 질소가 밭 목록, 밭 상세, 지도, HUD에 표시됩니다.
 멀티플레이: 지원됩니다. 작물 계획, 과제 게시판, 지도 핀, 작업 계획, 미리 알림, 목표, 예산, 가격 알림, 밭 구역은 농장에 속하며 서버에 저장됩니다. 그 농장의 플레이어 (또는 관리자)만 변경할 수 있습니다. 서버는 농장의 자금, 수확, 기계, 재고 기록도 보관하므로 농장의 모든 플레이어가 같은 기록을 봅니다.
 
+Changelog 1.3.4.1:
+- 수정: 시든 밭과 수확한 밭은 모든 화면에서 올해 계획을 따릅니다. 서버가 변경을 거부하면 알려 줍니다. 모두 적용, 계획 비우기, 핀은 실제로 일어난 일만 알립니다. 모두 수리는 실제 비용을 보여 줍니다. 완료된 계약은 재시작 후에도 남습니다
+
 Changelog 1.3.4.0:
 - 홈 > 시작하기: 중요한 화면에 대한 짧은 가이드, Enter로 각 화면을 엽니다. 작물 계획 > 수요에서 동물과 생산 시설이 쓰는 양에 계획 면적이 충분한지 연도별로 표시
 
@@ -1320,6 +1389,9 @@ GitHub: https://github.com/DTM-Mods/FS25_FarmOps
 HUD：余额、最紧急的警告、你所站的田地、你的机械正在做什么，以及需要作业的最近田地。
 Precision Farming：DLC 启用时，土壤类型、pH 和氮含量会显示在田地列表、田地详情、地图和 HUD 中。
 多人游戏：支持。种植计划、任务板、地图标记、作业计划、提醒、目标、预算、价格预警和田地区域属于农场，由服务器保存；只有本农场的玩家（或管理员）可以更改。服务器还会保存农场的资金、收获、机械和库存日志，因此农场的每位玩家看到的历史都相同。
+
+Changelog 1.3.4.1:
+- 修复：枯萎和已收获的田地在所有界面都使用今年的计划；服务器拒绝更改时会通知你；全部采用、清空计划和标记只报告真正发生的事；全部修理显示实际费用；已完成的合同在重启后保留
 
 Changelog 1.3.4.0:
 - 首页 > 新手入门：重要界面的简短指南，按 Enter 打开各界面。种植计划 > 需求 按年显示计划的公顷数是否足够满足动物和生产设施的用量
@@ -1377,6 +1449,9 @@ HUD：餘額、最緊急的警示、你所在的田地、你的機具正在做�
 Precision Farming：DLC 啟用時，土壤類型、pH 和氮會顯示在田地清單、田地詳情、地圖和 HUD 中。
 多人遊戲：支援。作物計畫、任務板、地圖標記、處理計畫、提醒、目標、預算、價格警示和田地區域屬於農場，由伺服器保存；只有該農場的玩家（或管理員）可以變更。伺服器也會保存農場的資金、收穫、機具和庫存紀錄，讓農場的每位玩家看到相同的歷史。
 
+Changelog 1.3.4.1:
+- 修正：枯萎和已收穫的田地在所有畫面都使用今年的計畫；伺服器拒絕變更時會通知你；全部套用、清空計畫和標記只回報真正發生的事；全部修理顯示實際費用；已完成的合約在重新啟動後保留
+
 Changelog 1.3.4.0:
 - 首頁 > 新手入門：重要畫面的簡短指南，按 Enter 開啟各畫面。作物計畫 > 需求 按年份顯示計畫的公頃數是否足以供應動物和生產設施的用量
 
@@ -1433,6 +1508,9 @@ HUD: saldo, peringatan paling mendesak, ladang tempat Anda berdiri, apa yang dik
 Precision Farming: jenis tanah, pH, dan nitrogen tampil di daftar ladang, detail ladang, peta, dan HUD saat DLC aktif.
 Multiplayer: didukung. Rencana tanam, papan tugas, penanda peta, rencana perawatan, pengingat, target, anggaran, peringatan harga, dan area ladang adalah milik pertanian dan disimpan oleh server; hanya pemain pertanian itu sendiri (atau admin) yang bisa mengubahnya. Server juga menyimpan log uang, panen, mesin, dan stok pertanian, sehingga setiap pemain pertanian melihat riwayat yang sama.
 
+Changelog 1.3.4.1:
+- Perbaikan: lahan layu dan sudah dipanen memakai rencana tahun ini di setiap layar; Anda diberi tahu saat server menolak perubahan; Terapkan semua, Kosongkan rencana, dan penanda hanya melaporkan yang benar-benar terjadi; Perbaiki semua menunjukkan biaya sebenarnya; kontrak selesai tetap tersimpan setelah restart
+
 Changelog 1.3.4.0:
 - Beranda > Memulai: panduan singkat ke layar-layar penting, Enter membuka masing-masing. Rencana tanam > Kebutuhan menampilkan per tahun apakah rencana memberi cukup hektare untuk yang dipakai hewan dan produksi Anda
 
@@ -1488,6 +1566,9 @@ Mô-đun:
 HUD: số dư, cảnh báo gấp nhất, ruộng bạn đang đứng, máy của bạn đang làm gì và ruộng gần nhất cần làm việc.
 Precision Farming: loại đất, pH và nitơ hiện trong danh sách ruộng, chi tiết ruộng, bản đồ và HUD khi DLC đang hoạt động.
 Nhiều người chơi: được hỗ trợ. Kế hoạch trồng, bảng nhiệm vụ, ghim bản đồ, kế hoạch chăm sóc, lời nhắc, mục tiêu, ngân sách, cảnh báo giá và vùng ruộng thuộc về trang trại và được máy chủ lưu lại; chỉ người chơi của trang trại (hoặc quản trị viên) mới có thể thay đổi chúng. Máy chủ cũng lưu nhật ký tiền, thu hoạch, máy móc và tồn kho của trang trại, nên mọi người chơi của trang trại đều thấy cùng một lịch sử.
+
+Changelog 1.3.4.1:
+- Sửa lỗi: ruộng héo và đã thu hoạch dùng kế hoạch năm nay trên mọi màn hình; bạn được báo khi máy chủ từ chối thay đổi; Áp dụng tất cả, Xóa kế hoạch và ghim chỉ báo những gì thật sự xảy ra; Sửa tất cả hiển thị chi phí thật; hợp đồng đã xong được giữ lại sau khi khởi động lại
 
 Changelog 1.3.4.0:
 - Trang chủ > Bắt đầu: hướng dẫn ngắn cho các màn hình quan trọng, Enter mở từng màn hình. Kế hoạch trồng > Nhu cầu cho biết theo từng năm kế hoạch có đủ héc-ta cho lượng vật nuôi và cơ sở sản xuất dùng hay không

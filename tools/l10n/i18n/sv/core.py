@@ -162,7 +162,7 @@ TEXTS = {
     "rot_afterCatch": ("Efter en fånggröda: bra jord", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Stråsäd efter stråsäd: en avbrottsgröda vore bättre", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Rotfrukt efter rotfrukt: undvik", "Root crop after root crop: avoid"),
-    "rot_maizeMaize": ("Majs efter majs: fungerar, men byt snart", "Maize after maize: works, but rotate soon"),
+    "rot_maizeMaize": ("Majs efter majs: fungerar, men byt snart", "Corn after corn: works, but rotate soon"),
     "rot_breakCrop": ("Bra avbrott före en stråsäd", "Good break before a cereal"),
     "rot_afterGrass": ("Efter gräs: en rik start", "After grass: a rich start"),
     "rot_neutral": ("Inga invändningar", "No concerns"),

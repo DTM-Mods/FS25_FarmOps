@@ -162,7 +162,7 @@ TEXTS = {
     "rot_afterCatch": ("Ara ekinden sonra: iyi toprak", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Tahıldan sonra tahıl: araya bir nöbet ekini daha iyi olur", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Kök bitkisinden sonra kök bitkisi: kaçının", "Root crop after root crop: avoid"),
-    "rot_maizeMaize": ("Mısırdan sonra mısır: olur, ama yakında değiştirin", "Maize after maize: works, but rotate soon"),
+    "rot_maizeMaize": ("Mısırdan sonra mısır: olur, ama yakında değiştirin", "Corn after corn: works, but rotate soon"),
     "rot_breakCrop": ("Tahıldan önce iyi bir nöbet ekini", "Good break before a cereal"),
     "rot_afterGrass": ("Çimenden sonra: zengin bir başlangıç", "After grass: a rich start"),
     "rot_neutral": ("Sorun yok", "No concerns"),

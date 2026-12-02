@@ -20,7 +20,7 @@ It reads the game's finance statistics and FarmOps's money log and never changes
   seasonal factor of the harvest month against this month's) in its next harvest month.
 - **ECO-022** An empty field adds its planned crop, sown in the crop's next sowing month, when it is harvested within
   the 12 months.
-- **ECO-023** Crops that regrow, grass, catch crops and crops nobody buys add no harvest.
+- **ECO-023** Crops that regrow, grass, cover crop\1 and crops nobody buys add no harvest.
 - **ECO-024** Every month adds the money log's average income of animals and productions over the last 3 months.
 - **ECO-025** Every month subtracts machine upkeep and leasing, building upkeep, production running costs, loan
   interest and the money log's other running costs; contracts and buying or selling machines, land or buildings are

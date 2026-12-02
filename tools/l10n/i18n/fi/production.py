@@ -112,7 +112,7 @@ TEXTS = {
     "prod_summaryTitle": ("Kannattavimmat reseptit", "Most profitable recipes"),
     "prod_summarySub": ("arvioitu voitto tunnissa", "estimated profit per hour"),
     "prod_chartTitle": ("Arvioitu voitto tunnissa, paras resepti ensin", "Estimated profit per hour, best recipe first"),
-    "prod_chartLegend": ("Numero = sija taulukossa  ·  harmaa = pois päältä", "Number = rank in the table  ·  grey = switched off"),
+    "prod_chartLegend": ("Numero = sija taulukossa  ·  harmaa = pois päältä", "Number = rank in the table  ·  gray = switched off"),
     "prod_viewChart": ("Näytä kaaviona", "Show as chart"),
     "prod_viewTable": ("Näytä taulukkona", "Show as table"),
     "prod_noteOff": ("Yksikään resepti ei ole päällä.", "No recipe is switched on."),

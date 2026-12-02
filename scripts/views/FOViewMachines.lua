@@ -190,11 +190,13 @@ local function repaint(e, ctx)
     return false
 end
 
-local function repairAll(ctx)
+-- what Repair all repairs: the damaged machines that may be serviced now, their total price, and how many damaged
+-- machines are away from a workshop (the Extra 2 button and the action both use this, so their totals match)
+local function repairAllList()
     local list, total, away = {}, 0, 0
     for _, e in ipairs(FOFleet.getAll()) do
         local price = repairPrice(e)
-        if price >= 1 and e.vehicle.repairVehicle ~= nil then
+        if price >= 1 and e.vehicle ~= nil and e.vehicle.repairVehicle ~= nil then
             if FOFleet.canService(e.vehicle) then
                 table.insert(list, e)
                 total = total + price
@@ -203,6 +205,11 @@ local function repairAll(ctx)
             end
         end
     end
+    return list, total, away
+end
+
+local function repairAll(ctx)
+    local list, total, away = repairAllList()
     if #list == 0 then
         ctx.toast(away > 0 and T("mach_noneAtWorkshop", away) or T("mach_nothingToRepair"), away > 0 and "warn" or "info")
         return false
@@ -580,6 +587,8 @@ local function buildService(ctx)
         end
     end
     local balance = F.getBalance()
+    -- the button offers only what Repair all will repair and charge; none serviceable now: no button
+    local allList, allTotal = repairAllList()
     return {
         kpis = {
             {label = T("mach_kpiRepair"), value = F.formatMoney(repairSum), sub = T("mach_kpiRepairSub", needRepair),
@@ -603,7 +612,7 @@ local function buildService(ctx)
         sort = {key = "total", desc = true},
         empty = T("mach_noMachines"),
         detail = detailFor("service"),
-        tabAction = repairSum >= 1 and {text = T("mach_repairAll", F.formatMoney(repairSum)), run = function(c)
+        tabAction = #allList > 0 and {text = T("mach_repairAll", F.formatMoney(allTotal)), run = function(c)
             return repairAll(c)
         end} or nil,
     }

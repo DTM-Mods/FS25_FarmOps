@@ -135,7 +135,7 @@ TEXTS = {
     "pln_yearsN": ("%d tahun", "%d years"),
     "pln_group": ("Kelompok", "Group"),
     "pln_group_cereal": ("serealia", "cereal"),
-    "pln_group_maize": ("jagung", "maize"),
+    "pln_group_maize": ("jagung", "corn"),
     "pln_group_oilseed": ("tanaman minyak", "oilseed crop"),
     "pln_group_legume": ("legum", "legume"),
     "pln_group_root": ("tanaman umbi", "root crop"),

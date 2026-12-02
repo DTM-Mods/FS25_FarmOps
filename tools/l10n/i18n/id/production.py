@@ -112,7 +112,7 @@ TEXTS = {
     "prod_summaryTitle": ("Resep paling menguntungkan", "Most profitable recipes"),
     "prod_summarySub": ("perkiraan laba per jam", "estimated profit per hour"),
     "prod_chartTitle": ("Perkiraan laba per jam, resep terbaik lebih dulu", "Estimated profit per hour, best recipe first"),
-    "prod_chartLegend": ("Angka = peringkat di tabel  ·  abu-abu = nonaktif", "Number = rank in the table  ·  grey = switched off"),
+    "prod_chartLegend": ("Angka = peringkat di tabel  ·  abu-abu = nonaktif", "Number = rank in the table  ·  gray = switched off"),
     "prod_viewChart": ("Tampilkan sebagai grafik", "Show as chart"),
     "prod_viewTable": ("Tampilkan sebagai tabel", "Show as table"),
     "prod_noteOff": ("Tidak ada resep yang aktif.", "No recipe is switched on."),

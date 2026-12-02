@@ -162,7 +162,7 @@ TEXTS = {
     "rot_afterCatch": ("녹비 작물 후: 좋은 토양", "After a cover crop: good soil"),
     "rot_cerealCereal": ("곡물 후 곡물: 다른 작물을 끼우는 것이 좋음", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("뿌리 작물 후 뿌리 작물: 피하세요", "Root crop after root crop: avoid"),
-    "rot_maizeMaize": ("옥수수 후 옥수수: 가능하지만 곧 윤작하세요", "Maize after maize: works, but rotate soon"),
+    "rot_maizeMaize": ("옥수수 후 옥수수: 가능하지만 곧 윤작하세요", "Corn after corn: works, but rotate soon"),
     "rot_breakCrop": ("곡물 전에 좋은 윤작 작물", "Good break before a cereal"),
     "rot_afterGrass": ("목초 후: 비옥한 시작", "After grass: a rich start"),
     "rot_neutral": ("문제 없음", "No concerns"),

@@ -49,7 +49,7 @@ kind "planSkip"). History: PATCH_NOTES.md 1.3.1.0 to 1.3.3.2.
 - **PLAN-029** With nothing planned in the selected year the card explains how to pick a crop.
 - **PLAN-030** "< Crop" and "Crop >" step the selected year's crop through every plantable crop (cover crops
   included) in title order, with "nothing planned" between the last crop and the first.
-- **PLAN-031** "Clear" takes the selected year's crop out of the plan; it is greyed out when nothing is planned.
+- **PLAN-031** "Clear" takes the selected year's crop out of the plan; it is grayed out when nothing is planned.
 - **PLAN-032** Plantable crops are the crops with at least one sowing month that show on the map, without permanent
   crops (grapes, olives, poplar).
 
@@ -57,7 +57,9 @@ kind "planSkip"). History: PATCH_NOTES.md 1.3.1.0 to 1.3.3.2.
 - **PLAN-040** One row per own field: the crop sequence (last harvest, the crop now, a different crop planned for
   this year, a suggested cover crop in brackets, the next planned crop and the one after), the verdict badge and the
   advice.
-- **PLAN-041** The "next" crop is next year's plan for a field with a crop on it, else this year's plan.
+- ~~**PLAN-041**~~ Retired in 1.3.4.1, replaced by PLAN-046 (a harvested field took next year's plan).
+- **PLAN-046** The "next" crop follows FLD-016: next year's plan while a crop is in the ground, this year's for a
+  harvested, withered or bare field.
 - **PLAN-042** A field without a next crop planned shows "Not planned" and asks to plan the next crop.
 - **PLAN-043** Tiles: Good rotations (verdict above OK), To rethink (below OK), Cover crops (gaps a cover crop fits,
   or "switched off"), and the rotation strictness.
@@ -73,7 +75,7 @@ kind "planSkip"). History: PATCH_NOTES.md 1.3.1.0 to 1.3.3.2.
 - **PLAN-063** The same crop again is Poor, except grass and regrowing crops, which are OK to keep.
 - **PLAN-064** Another crop after a legume is Good (+2); after grass, and a cereal after a root crop or an oilseed,
   are Good (+1).
-- **PLAN-065** Cereal after cereal and maize after maize are Fair; root crop after root crop is Poor.
+- **PLAN-065** Cereal after cereal and corn after corn are Fair; root crop after root crop is Poor.
 - **PLAN-066** Any other pair, or an unknown crop before, is OK.
 - **PLAN-067** With a cover crop between two main crops the rule compares the main crop before it, and the verdict
   rises one step (at most Good +2); with no main crop known before the cover crop the verdict is Good (+1).
@@ -88,8 +90,9 @@ kind "planSkip"). History: PATCH_NOTES.md 1.3.1.0 to 1.3.3.2.
 - **PLAN-080** One row per good the farm's animals and productions use: the need per year (monthly use x 12), the
   stock, the planned harvest, the area planned / needed, a coverage bar and who uses it (Animals, Productions).
 - **PLAN-081** A feed group of several fill types counts the stock, harvest and area of every one of them.
-- **PLAN-082** The planned harvest of the current year is what grows on each field, or the plan on fields that are
-  empty or harvested; in later years it is the plan only.
+- ~~**PLAN-082**~~ Retired in 1.3.4.1, replaced by PLAN-096 (a withered crop still counted as harvest).
+- **PLAN-096** The planned harvest of the current year is the crop in the ground (FLD-016), or the plan on a field
+  that is bare, harvested or withered; in later years it is the plan only.
 - **PLAN-083** Stock counts only in the current year; in later years a good from the fields is covered by the
   planned harvest alone (its stock shows faint on the card).
 - **PLAN-084** A good comes "from the fields" when a plantable crop that is not a cover crop and has a yield gives it;
@@ -138,7 +141,9 @@ kind "planSkip"). History: PATCH_NOTES.md 1.3.1.0 to 1.3.3.2.
 - **PLAN-140** Suggestions propose a crop for every open year of every own field, up to the years to plan.
 - **PLAN-141** A year is open when nothing is planned for it; there is one proposal per field and open year and none
   for a planned year.
-- **PLAN-142** A field with a crop in the ground (not harvested) is open from next year on.
+- ~~**PLAN-142**~~ Retired in 1.3.4.1, replaced by PLAN-146 (a withered field was not open this year).
+- **PLAN-146** A field with a crop in the ground (FLD-016) is open from next year on; a bare, harvested or withered
+  field is open this year.
 - **PLAN-143** The years are proposed in order, and each year's rotation counts the proposals of the year before as
   if they were planned.
 - **PLAN-144** In each year the farm's own needs are served first, then every other open field gets a crop by
@@ -197,7 +202,10 @@ kind "planSkip"). History: PATCH_NOTES.md 1.3.1.0 to 1.3.3.2.
 - **PLAN-209** The card also has Why and Edit plan.
 - **PLAN-210** Apply all (Extra 2, only when there are proposals) asks to confirm with the count, then puts every
   proposal into the plan.
-- **PLAN-211** Apply all says how many suggestions went into the plan.
+- ~~**PLAN-211**~~ Retired in 1.3.4.1, replaced by PLAN-213 (it counted refused suggestions too).
+- **PLAN-213** Apply all says how many suggestions went into the plan, counting only those the farm may plan (a
+  warning color when some were refused, "Not allowed" when none); a client says "Sent to the server" and hears
+  about each refusal from the server (CORE-192).
 - **PLAN-212** With nothing to suggest the tab says every field is planned.
 
 ## Calendar
@@ -212,7 +220,7 @@ kind "planSkip"). History: PATCH_NOTES.md 1.3.1.0 to 1.3.3.2.
   the current year) and Cover crops.
 - **PLAN-225** The card shows the crop now and its growth, its harvest months (current year), the planned crop with
   sowing and harvest months, the next sowing (current year), the rotation and a cover crop; with Edit plan and Why.
-- **PLAN-226** The strip's letters and colours are readable in every theme. [manual]
+- **PLAN-226** The strip's letters and colors are readable in every theme. [manual]
 
 ## Why
 - **PLAN-240** One row per own field for the selected year: the crop before, the planned (or growing) crop, its
@@ -225,8 +233,9 @@ kind "planSkip"). History: PATCH_NOTES.md 1.3.1.0 to 1.3.3.2.
   the crops the rotation rules out, at most 13 lines.
 - **PLAN-244** The card explains in plain words the rotation steps, the verdict, what ranked the crops (margin or
   value per hectare) and a better crop or the suggestion.
-- **PLAN-245** Apply on the card puts the suggestion into the plan; it is greyed out without a suggestion or when the
+- **PLAN-245** Apply on the card puts the suggestion into the plan; it is grayed out without a suggestion or when the
   plan has that crop already.
+- **PLAN-247** Apply on the card says which field, year and crop went into the plan, like Apply in Suggestions.
 - **PLAN-246** Tiles: the selected year, To rethink (planned crops below OK), Better crop possible (the plan differs
   from the suggestion) and the rotation strictness.
 
@@ -253,7 +262,10 @@ kind "planSkip"). History: PATCH_NOTES.md 1.3.1.0 to 1.3.3.2.
 ## Clear plan
 - **PLAN-300** Settings has "Clear plan" on Extra 2 while something is planned from this year on; without that there
   is no button.
-- **PLAN-301** Clear plan asks to confirm with the number of planned crops, then takes every crop planned from this
-  year on out of the plan.
+- ~~**PLAN-301**~~ Retired in 1.3.4.1, replaced by PLAN-304 (it also tried fields the farm no longer owns).
+- **PLAN-304** Clear plan asks to confirm with the number of planned crops on the farm's own fields, then takes
+  every crop planned on them from this year on out of the plan.
 - **PLAN-302** Clear plan keeps earlier years, the settings and the left-out crops.
-- **PLAN-303** Clear plan says the plan is empty again, or "Not allowed" when no change was accepted.
+- ~~**PLAN-303**~~ Retired in 1.3.4.1, replaced by PLAN-305 (it said "empty" when only some changes were accepted).
+- **PLAN-305** Clear plan says the plan is empty again only when every change was accepted, "Not allowed" otherwise;
+  a client says "Sent to the server".

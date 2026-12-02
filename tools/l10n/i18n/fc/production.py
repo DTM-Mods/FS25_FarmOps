@@ -112,7 +112,7 @@ TEXTS = {
     "prod_summaryTitle": ("Recettes les plus rentables", "Most profitable recipes"),
     "prod_summarySub": ("bénéfice estimé par heure", "estimated profit per hour"),
     "prod_chartTitle": ("Bénéfice estimé par heure, meilleure recette d'abord", "Estimated profit per hour, best recipe first"),
-    "prod_chartLegend": ("Nombre = rang dans le tableau  ·  gris = désactivée", "Number = rank in the table  ·  grey = switched off"),
+    "prod_chartLegend": ("Nombre = rang dans le tableau  ·  gris = désactivée", "Number = rank in the table  ·  gray = switched off"),
     "prod_viewChart": ("Afficher en graphique", "Show as chart"),
     "prod_viewTable": ("Afficher en tableau", "Show as table"),
     "prod_noteOff": ("Aucune recette n'est activée.", "No recipe is switched on."),

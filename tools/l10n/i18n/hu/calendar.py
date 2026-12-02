@@ -46,7 +46,7 @@ TEXTS = {
     "cal_colInfo": ("Részletek", "Details"),
     "cal_quietMonth": ("Ebben a hónapban nincs mit vetni vagy betakarítani.", "Nothing to sow or harvest this month."),
     "group_cereal": ("Gabona", "Cereal"),
-    "group_maize": ("Kukorica", "Maize"),
+    "group_maize": ("Kukorica", "Corn"),
     "group_oilseed": ("Olajnövény", "Oilseed"),
     "group_legume": ("Pillangós", "Legume"),
     "group_root": ("Gyökérgumós", "Root crop"),

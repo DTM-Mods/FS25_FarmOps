@@ -792,7 +792,8 @@ local function buildIntegrations(ctx)
             icon = k.active and "link" or "dot",
             iconColor = k.active and (k.uses and "good" or "accent") or "faint",
             dim = not k.active,
-            cells = {name = k.dtm and T("set_intDtm", k.title) or k.title,
+            -- SET-083: the title only, never the modder or the mod group
+            cells = {name = k.title,
                      value = k.active and {text = T("set_active"), color = "good"} or {text = T("set_notActive"), color = "faint"},
                      state = k.active and (k.uses and {text = T("set_intUsed"), color = "good"} or {text = T("set_intDetected"), color = "info"})
                          or {text = "-", color = "faint"}},
@@ -855,16 +856,13 @@ local function buildIntegrations(ctx)
                 if k.version ~= nil then
                     table.insert(lines, {label = T("set_intVersion"), value = tostring(k.version)})
                 end
-                if k.dtm then
-                    table.insert(lines, {label = T("set_intDtmLabel"), value = T("ui_yes"), color = "accent"})
-                end
                 local actions = {}
                 if k.id == "pf" then
                     table.insert(actions, {text = T("set_usePrecisionFarming"), run = function(_, c) c.open("settings", "data", "usePrecisionFarming") end})
                 elseif k.id == "els" then
                     table.insert(actions, {text = T("module_economy"), run = function(_, c) c.open("economy", "loan") end})
                 end
-                return {title = k.title, sub = k.dtm and T("set_intDtmSub") or T("set_intSub"), icon = "link", iconColor = k.active and "good" or "faint",
+                return {title = k.title, sub = T("set_intSub"), icon = "link", iconColor = k.active and "good" or "faint",
                         badge = k.active and {text = T("set_active"), color = "good"} or {text = T("set_notActive"), color = "faint"},
                         lines = lines, notes = T("int_" .. k.id .. "_does"), actions = actions}
             elseif item.kind == "map" then

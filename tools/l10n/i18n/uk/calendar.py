@@ -46,7 +46,7 @@ TEXTS = {
     "cal_colInfo": ("Подробиці", "Details"),
     "cal_quietMonth": ("Цього місяця нічого сіяти чи збирати.", "Nothing to sow or harvest this month."),
     "group_cereal": ("Зернові", "Cereal"),
-    "group_maize": ("Кукурудза", "Maize"),
+    "group_maize": ("Кукурудза", "Corn"),
     "group_oilseed": ("Олійні", "Oilseed"),
     "group_legume": ("Бобові", "Legume"),
     "group_root": ("Коренеплоди", "Root crop"),

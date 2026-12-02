@@ -12,8 +12,8 @@ store runs full.
 - **ANIM-004** Food, water and straw last "days" = what is there / what the building uses per in-game day, where the
   use per day is the building's own liters per hour x the game's time factor x 24 and the use per month is the use per
   day x the days per month.
-- **ANIM-005** Days are coloured red below half a day, orange below 2 days and green above; a stock nothing uses is
-  grey and says "not in use".
+- **ANIM-005** Days are colored red below half a day, orange below 2 days and green above; a stock nothing uses is
+  gray and says "not in use".
 - **ANIM-006** When the farm has no animal building, the tabs show a card that says so instead of an empty table.
 - **ANIM-007** The values on a multiplayer client match what the server shows (pallet goods included). [manual]
 
@@ -21,7 +21,7 @@ store runs full.
 - **ANIM-010** Barns has one row per building: name, type, animals of places (bar), food in days, water, straw,
   health and productivity.
 - **ANIM-011** Water shows "Automatic" for a building with automatic water and a red "Empty" when its tank is empty.
-- **ANIM-012** Straw is grey for a building that does not need straw, and an orange "Empty" when it needs straw and has
+- **ANIM-012** Straw is gray for a building that does not need straw, and an orange "Empty" when it needs straw and has
   none.
 - **ANIM-013** The tiles show the animals against the places (and the number of buildings), the building whose food
   runs out first, the

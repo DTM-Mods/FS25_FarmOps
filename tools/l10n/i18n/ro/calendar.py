@@ -46,7 +46,7 @@ TEXTS = {
     "cal_colInfo": ("Detalii", "Details"),
     "cal_quietMonth": ("Nimic de semănat sau recoltat luna aceasta.", "Nothing to sow or harvest this month."),
     "group_cereal": ("Cereale", "Cereal"),
-    "group_maize": ("Porumb", "Maize"),
+    "group_maize": ("Porumb", "Corn"),
     "group_oilseed": ("Oleaginoase", "Oilseed"),
     "group_legume": ("Leguminoase", "Legume"),
     "group_root": ("Rădăcinoase", "Root crop"),

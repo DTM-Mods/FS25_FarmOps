@@ -11,7 +11,7 @@ TEXTS = {
     "set_advCountWage": ("Conta paghe aiutanti", "Count helper wages"),
     "set_advCountWage_desc": ("Aggiunge ai costi delle colture la paga dell'aiutante per le ore di lavoro. Attivalo quando sono gli aiutanti a fare i tuoi lavori sui campi.", "Adds the helper's wage for the work hours to the crop costs. Turn it on when helpers do your field work."),
     "set_advFuelPerHour": ("Carburante per ora di lavoro", "Fuel per work hour"),
-    "set_advFuelPerHour_desc": ("Litri di gasolio per ora di lavoro nei costi delle colture. Dalle macchine: ogni lavoro usa ciò che FarmOps sa delle macchine che lo farebbero (misurato o stimato), altrimenti una stima.", "Litres of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
+    "set_advFuelPerHour_desc": ("Litri di gasolio per ora di lavoro nei costi delle colture. Dalle macchine: ogni lavoro usa ciò che FarmOps sa delle macchine che lo farebbero (misurato o stimato), altrimenti una stima.", "Liters of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
     "set_advLoanSafety": ("Margine di sicurezza prestito", "Loan safety margin"),
     "set_advLoanSafety_desc": ("Quanti mesi di costi correnti della fattoria restano in banca quando la scheda Prestito suggerisce un rimborso.", "How many months of the farm's running costs stay in the bank when the Loan tab suggests a repayment."),
     "set_notifyPriceAlerts": ("Avvisi prezzo", "Price alerts"),

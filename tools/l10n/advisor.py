@@ -22,7 +22,7 @@ TEXTS = {
                               "Rechnet den Lohn der Helfer für die Arbeitsstunden zu den Kosten. Schalte es ein, wenn Helfer "
                               "deine Feldarbeit machen."),
     "set_advFuelPerHour": ("Fuel per work hour", "Diesel pro Arbeitsstunde"),
-    "set_advFuelPerHour_desc": ("Litres of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps "
+    "set_advFuelPerHour_desc": ("Liters of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps "
                                 "knows about the machines that would do it (measured or estimated), else an estimate.",
                                 "Liter Diesel pro Arbeitsstunde in den Kosten. Von den Maschinen: jede Arbeit nimmt, was FarmOps "
                                 "über die Maschinen weiß, die sie machen würden (gemessen oder geschätzt), sonst eine Schätzung."),

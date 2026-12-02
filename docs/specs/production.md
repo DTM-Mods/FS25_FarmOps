@@ -58,13 +58,13 @@ recipes and output modes only through the game's own events, after the player sa
   loss.
 - **PROD-041** The tiles show the best recipe, the profit now, recipes that are on and lose money, the best recipe that
   is off, and the number of recipes.
-- **PROD-042** Extra 2 switches between the table and a chart of the top 24 (red: loss, green: on, grey: off).
+- **PROD-042** Extra 2 switches between the table and a chart of the top 24 (red: loss, green: on, gray: off).
 
 ## Chains
 - **PROD-050** Chains has one row per input and product of each point: where it comes from (inputs) or where it goes
   (products), up to three names then "+N", and a chain state.
 - **PROD-051** An input comes from own fields whose crop or by-product is the good (straw from cereals, hay, grass and
-  silage from grassland, silage and chaff from maize), animal products, other production points, bunker silos, or stock
+  silage from grassland, silage and chaff from corn), animal products, other production points, bunker silos, or stock
   elsewhere on the farm.
 - **PROD-052** A product goes to other points' recipes, animal buildings that eat it or bed on it, its output mode and
   the best selling point.

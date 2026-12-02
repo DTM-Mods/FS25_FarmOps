@@ -46,7 +46,7 @@ TEXTS = {
     "cal_colInfo": ("详情", "Details"),
     "cal_quietMonth": ("本月无需播种或收获。", "Nothing to sow or harvest this month."),
     "group_cereal": ("谷物", "Cereal"),
-    "group_maize": ("玉米", "Maize"),
+    "group_maize": ("玉米", "Corn"),
     "group_oilseed": ("油料作物", "Oilseed"),
     "group_legume": ("豆科作物", "Legume"),
     "group_root": ("根茎作物", "Root crop"),

@@ -162,7 +162,7 @@ TEXTS = {
     "rot_afterCatch": ("Sau cây che phủ: đất tốt", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Ngũ cốc sau ngũ cốc: nên xen một vụ cây khác", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Cây lấy củ sau cây lấy củ: nên tránh", "Root crop after root crop: avoid"),
-    "rot_maizeMaize": ("Ngô sau ngô: được, nhưng sớm luân canh", "Maize after maize: works, but rotate soon"),
+    "rot_maizeMaize": ("Ngô sau ngô: được, nhưng sớm luân canh", "Corn after corn: works, but rotate soon"),
     "rot_breakCrop": ("Cây xen tốt trước ngũ cốc", "Good break before a cereal"),
     "rot_afterGrass": ("Sau cỏ: khởi đầu màu mỡ", "After grass: a rich start"),
     "rot_neutral": ("Không có vấn đề", "No concerns"),

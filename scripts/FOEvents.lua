@@ -1,6 +1,7 @@
 -- FOEvents: network events of the shared farm data (FOShared).
 --   FOSharedEvent  one change. Client -> server: the server checks who sent it (their farm, admin or not), applies it
 --                   and sends it to every client. Server -> client: the client applies it.
+--                   A change the server refuses goes back to its sender only, marked refused = true.
 --   FOSyncEvent    everything, server -> a player who just joined.
 -- A record is a flat table of strings/numbers/booleans; on the wire it is a list of key/value strings.
 
@@ -55,8 +56,12 @@ end
 
 function FOSharedEvent:run(connection)
     if connection:getIsServer() then
-        -- a client, from the server
-        FOShared.apply(self.record)
+        -- a client, from the server: a change, or one of ours the server refused (CORE-192)
+        if self.record.refused == true or self.record.refused == "true" then
+            FOShared.onRefused(self.record)
+        else
+            FOShared.apply(self.record)
+        end
         return
     end
     -- the server, from a client: who is it?
@@ -72,6 +77,13 @@ function FOSharedEvent:run(connection)
     else
         FarmOps.log("refused a change from user %s (farm %s): %s %s", tostring(userId), tostring(senderFarmId),
             tostring(self.record.kind), tostring(self.record.op))
+        -- back to the sender only, marked as refused, so their player hears about it (CORE-192)
+        local reply = {}
+        for key, value in pairs(self.record) do
+            reply[key] = value
+        end
+        reply.refused = "true"
+        connection:sendEvent(FOSharedEvent.new(reply))
     end
 end
 

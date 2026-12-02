@@ -45,7 +45,7 @@ the coming work takes.
   combine), from the machines' working width and speed.
 - **WORK-031** Seeders without the job's seed and headers for other crops are left out.
 - **WORK-032** Without a fitting machine the time shows "-" and the card says which kind of machine is missing.
-- **WORK-033** The card marks the time in the warning colour when the machine set isn't free now.
+- **WORK-033** The card marks the time in the warning color when the machine set isn't free now.
 - **WORK-034** The working widths and speeds read from the farm's machines are right in the game. [manual]
 
 ## By work
@@ -59,8 +59,8 @@ the coming work takes.
 - **WORK-050** One row per month for the next 12 months, starting with this month.
 - **WORK-051** Harvests: a field with a growing or ready crop shows in the crop's first harvest month from now, with
   the hectares per month.
-- **WORK-052** Sowings: the crop planned next (this year's for an empty field, next year's otherwise) shows in its
-  first sowing month from now.
+- ~~**WORK-052**~~ Retired in 1.3.4.1, replaced by WORK-056 (a harvested field took next year's plan).
+- **WORK-056** Sowings: the crop planned next (FLD-016) shows in its first sowing month from now.
 - **WORK-053** Planned treatments with a month show in that month.
 - **WORK-054** Tiles: the month and day, harvests this month with hectares, sowings this month, planned treatments
   this month, harvests and sowings next month.

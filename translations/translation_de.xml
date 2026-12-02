@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="Markierungen werden mit dem Spielstand gespeichert und mit allen Spielern deines Hofs geteilt."/>
         <text name="fo_map_pinSub" text="Bei %s"/>
         <text name="fo_map_pinsEmpty" text="Noch keine Markierungen. Geh oder fahr an einen Ort und drücke Markierung setzen: sie kommt an deine Position."/>
+        <text name="fo_map_pinsFull" text="Dein Hof hat schon alle %d Markierungen. Lösche zuerst eine."/>
         <text name="fo_map_pinsHelp1" text="Markierung: an deiner Position"/>
         <text name="fo_map_pinsHelp2" text="Alle auf dem Hof sehen sie"/>
         <text name="fo_map_pinsTitle" text="Kartenmarkierungen"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="Das HUD nennt das nächste eigene Feld, das jetzt Arbeit braucht, mit Entfernung und Richtung."/>
         <text name="fo_set_intDetected" text="nur erkannt"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s (DTM)"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="ein Mod von DTM Mods"/>
         <text name="fo_set_intFile" text="Mod-Name"/>
         <text name="fo_set_intMap" text="Karte"/>
         <text name="fo_set_intMapBase" text="Grundspiel"/>

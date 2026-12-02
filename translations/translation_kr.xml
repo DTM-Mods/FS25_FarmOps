@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="핀은 세이브와 함께 저장되며 내 농장의 모든 플레이어와 공유됩니다."/>
         <text name="fo_map_pinSub" text="%s 근처"/>
         <text name="fo_map_pinsEmpty" text="아직 핀이 없습니다. 원하는 곳으로 걸어가거나 운전해 가서 핀 추가를 누르세요. 핀은 내가 있는 곳에 놓입니다."/>
+        <text name="fo_map_pinsFull" text="농장 핀이 이미 최대 %d개입니다. 먼저 하나를 지우세요."/>
         <text name="fo_map_pinsHelp1" text="핀 추가: 내 위치에"/>
         <text name="fo_map_pinsHelp2" text="농장의 모두가 볼 수 있음"/>
         <text name="fo_map_pinsTitle" text="지도 핀"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="HUD에 지금 작업이 필요한 가장 가까운 내 밭이 거리와 방향과 함께 표시됩니다."/>
         <text name="fo_set_intDetected" text="감지만"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s (DTM)"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="DTM Mods의 모드"/>
         <text name="fo_set_intFile" text="모드 이름"/>
         <text name="fo_set_intMap" text="맵"/>
         <text name="fo_set_intMapBase" text="기본 게임"/>

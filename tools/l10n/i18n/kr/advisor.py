@@ -11,7 +11,7 @@ TEXTS = {
     "set_advCountWage": ("일꾼 임금 포함", "Count helper wages"),
     "set_advCountWage_desc": ("작업 시간에 대한 일꾼 임금을 작물 비용에 더합니다. 일꾼이 밭 작업을 한다면 켜세요.", "Adds the helper's wage for the work hours to the crop costs. Turn it on when helpers do your field work."),
     "set_advFuelPerHour": ("작업 시간당 연료", "Fuel per work hour"),
-    "set_advFuelPerHour_desc": ("작물 비용에 들어가는 작업 시간당 디젤 리터 수입니다. 기계 기준: 각 작업에 그 작업을 할 기계에 대해 FarmOps가 아는 값 (측정값 또는 추정값)을 쓰고, 없으면 추정치를 씁니다.", "Litres of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
+    "set_advFuelPerHour_desc": ("작물 비용에 들어가는 작업 시간당 디젤 리터 수입니다. 기계 기준: 각 작업에 그 작업을 할 기계에 대해 FarmOps가 아는 값 (측정값 또는 추정값)을 쓰고, 없으면 추정치를 씁니다.", "Liters of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
     "set_advLoanSafety": ("대출 안전 여유분", "Loan safety margin"),
     "set_advLoanSafety_desc": ("대출 탭이 상환을 제안할 때 농장 운영비 몇 개월분을 은행에 남겨 둘지 정합니다.", "How many months of the farm's running costs stay in the bank when the Loan tab suggests a repayment."),
     "set_notifyPriceAlerts": ("가격 알림", "Price alerts"),

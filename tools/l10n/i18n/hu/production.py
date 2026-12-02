@@ -112,7 +112,7 @@ TEXTS = {
     "prod_summaryTitle": ("Legjövedelmezőbb receptek", "Most profitable recipes"),
     "prod_summarySub": ("becsült nyereség óránként", "estimated profit per hour"),
     "prod_chartTitle": ("Becsült nyereség óránként, a legjobb recept elöl", "Estimated profit per hour, best recipe first"),
-    "prod_chartLegend": ("Szám = helyezés a táblázatban  ·  szürke = kikapcsolva", "Number = rank in the table  ·  grey = switched off"),
+    "prod_chartLegend": ("Szám = helyezés a táblázatban  ·  szürke = kikapcsolva", "Number = rank in the table  ·  gray = switched off"),
     "prod_viewChart": ("Diagramként", "Show as chart"),
     "prod_viewTable": ("Táblázatként", "Show as table"),
     "prod_noteOff": ("Egy recept sincs bekapcsolva.", "No recipe is switched on."),

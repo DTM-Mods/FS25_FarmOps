@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="Markers worden met de savegame opgeslagen en gedeeld met elke speler van je boerderij."/>
         <text name="fo_map_pinSub" text="Bij %s"/>
         <text name="fo_map_pinsEmpty" text="Nog geen markers. Loop of rij naar een plek en druk op Marker toevoegen: de marker komt waar je bent."/>
+        <text name="fo_map_pinsFull" text="Je boerderij heeft al alle %d markers. Verwijder er eerst een."/>
         <text name="fo_map_pinsHelp1" text="Marker toevoegen: op je positie"/>
         <text name="fo_map_pinsHelp2" text="Iedereen van de boerderij ziet ze"/>
         <text name="fo_map_pinsTitle" text="Kaartmarkers"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="De HUD noemt je dichtstbijzijnde eigen veld dat nu werk nodig heeft, met afstand en richting."/>
         <text name="fo_set_intDetected" text="alleen gedetecteerd"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s (DTM)"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="een mod van DTM Mods"/>
         <text name="fo_set_intFile" text="Modnaam"/>
         <text name="fo_set_intMap" text="Kaart"/>
         <text name="fo_set_intMapBase" text="basisspel"/>

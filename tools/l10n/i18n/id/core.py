@@ -162,7 +162,7 @@ TEXTS = {
     "rot_afterCatch": ("Setelah tanaman sela: tanah bagus", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Serealia setelah serealia: lebih baik tanaman pemutus", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Tanaman umbi setelah tanaman umbi: hindari", "Root crop after root crop: avoid"),
-    "rot_maizeMaize": ("Jagung setelah jagung: bisa, tapi segera rotasi", "Maize after maize: works, but rotate soon"),
+    "rot_maizeMaize": ("Jagung setelah jagung: bisa, tapi segera rotasi", "Corn after corn: works, but rotate soon"),
     "rot_breakCrop": ("Pemutus yang baik sebelum serealia", "Good break before a cereal"),
     "rot_afterGrass": ("Setelah rumput: awal yang subur", "After grass: a rich start"),
     "rot_neutral": ("Tidak ada masalah", "No concerns"),

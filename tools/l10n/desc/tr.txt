@@ -25,6 +25,9 @@ HUD: bakiye, en acil uyarı, üzerinde durduğunuz tarla, makinenizin ne yaptı�
 Precision Farming: DLC etkin olduğunda toprak türü, pH ve azot tarla listesinde, tarla ayrıntılarında, haritada ve HUD'da görünür.
 Çok oyunculu: desteklenir. Ekin planı, görev panosu, harita işaretleri, uygulama planı, hatırlatıcılar, hedefler, bütçeler, fiyat alarmları ve tarla alanları çiftliğe aittir ve sunucu tarafından kaydedilir; bunları yalnızca çiftliğin kendi oyuncuları (veya bir yönetici) değiştirebilir. Sunucu ayrıca çiftliğin para, hasat, makine ve stok günlüklerini tutar, böylece çiftliğin her oyuncusu aynı geçmişi görür.
 
+Changelog 1.3.4.1:
+- Düzeltmeler: kurumuş ve hasat edilmiş tarlalar her ekranda bu yılın planını alır; sunucu bir değişikliği reddettiğinde haberiniz olur; Tümünü uygula, Planı temizle ve işaretler yalnızca gerçekten olanı bildirir; Tümünü onar gerçek maliyeti gösterir; biten sözleşmeler yeniden başlatmadan sonra da kalır
+
 Changelog 1.3.4.0:
 - Ana sayfa > Başlarken: önemli ekranlar için kısa rehberler, Enter her birini açar. Ekin planı > İhtiyaç, planın hayvanlarınızın ve üretimlerinizin kullandıkları için yeterli hektar verip vermediğini yıl yıl gösterir
 

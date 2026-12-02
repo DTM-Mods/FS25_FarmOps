@@ -32,7 +32,7 @@ reads; worked-out money and scores are estimates and the tabs say so.
   losses), productions (made, profit), machines (hours, repairs, fleet value) and contracts (paid, earnings).
 - **REP-021** Extra 2 picks the year: every year the logs know, newest first; the current year is always there.
 - **REP-022** Changes are colored good or bad; for costs, losses and repairs a rise is bad.
-- **REP-023** A running year is labelled "so far", and its money card compares it with the year before up to the same
+- **REP-023** A running year is labeled "so far", and its money card compares it with the year before up to the same
   month.
 - **REP-024** "Result by month" charts the monthly result of both years.
 

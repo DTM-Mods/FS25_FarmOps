@@ -53,7 +53,7 @@ crops, animals, productions, storage, machines, contracts, money, prices) and tu
 | Advisor | Overview, Crop margins (seed, fertilizer, lime, herbicide and fuel per ha against yield x price; the crop suggestions rank by it), Land deals (farmland for sale ranked by payback), Loan (repay or borrow, keeping a cash buffer), Price alerts (the farm's target prices, a notification when one is reached) |
 | Reports | Briefing (each in-game morning: yesterday's money, harvests, animals, machines; today's weather, jobs, reminders, contracts), Year review (against last year), Farm health (a score from 0 to 100 with tips), Field map (fields by yield, profit or idle days), Field ranking |
 | Multiplayer | Players, Farms, a shared Task board, Activity, Roles (farm permissions), Admin (server overview for admins) |
-| Settings | Look (10 themes, accent colours, language), HUD, Notifications, Menu (hide modules), Data, Game (the savegame's settings), Integrations (known mods and DLCs), Modules (every module's own settings) |
+| Settings | Look (10 themes, accent colors, language), HUD, Notifications, Menu (hide modules), Data, Game (the savegame's settings), Integrations (known mods and DLCs), Modules (every module's own settings) |
 
 **HUD**: a small panel with your balance, the most urgent alert and, while you stand on a field, its crop, growth,
 what it needs and the Precision Farming soil data; what the machine you drive is doing (spraying at which rate,

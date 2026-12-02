@@ -112,7 +112,7 @@ TEXTS = {
     "prod_summaryTitle": ("最も利益の高いレシピ", "Most profitable recipes"),
     "prod_summarySub": ("1時間あたりの推定利益", "estimated profit per hour"),
     "prod_chartTitle": ("1時間あたりの推定利益（最良のレシピから）", "Estimated profit per hour, best recipe first"),
-    "prod_chartLegend": ("数字 = 表の順位  ·  灰色 = オフ", "Number = rank in the table  ·  grey = switched off"),
+    "prod_chartLegend": ("数字 = 表の順位  ·  灰色 = オフ", "Number = rank in the table  ·  gray = switched off"),
     "prod_viewChart": ("グラフで表示", "Show as chart"),
     "prod_viewTable": ("表で表示", "Show as table"),
     "prod_noteOff": ("オンのレシピはありません。", "No recipe is switched on."),

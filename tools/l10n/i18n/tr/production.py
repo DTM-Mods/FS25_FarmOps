@@ -112,7 +112,7 @@ TEXTS = {
     "prod_summaryTitle": ("En kârlı tarifler", "Most profitable recipes"),
     "prod_summarySub": ("tahmini saatlik kâr", "estimated profit per hour"),
     "prod_chartTitle": ("Tahmini saatlik kâr, en iyi tarif önce", "Estimated profit per hour, best recipe first"),
-    "prod_chartLegend": ("Numara = tablodaki sıra  ·  gri = kapalı", "Number = rank in the table  ·  grey = switched off"),
+    "prod_chartLegend": ("Numara = tablodaki sıra  ·  gri = kapalı", "Number = rank in the table  ·  gray = switched off"),
     "prod_viewChart": ("Grafik olarak göster", "Show as chart"),
     "prod_viewTable": ("Tablo olarak göster", "Show as table"),
     "prod_noteOff": ("Hiçbir tarif açık değil.", "No recipe is switched on."),

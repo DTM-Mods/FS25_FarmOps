@@ -112,7 +112,7 @@ TEXTS = {
     "prod_summaryTitle": ("Meest winstgevende recepten", "Most profitable recipes"),
     "prod_summarySub": ("geschatte winst per uur", "estimated profit per hour"),
     "prod_chartTitle": ("Geschatte winst per uur, beste recept eerst", "Estimated profit per hour, best recipe first"),
-    "prod_chartLegend": ("Nummer = plaats in de tabel  ·  grijs = uitgezet", "Number = rank in the table  ·  grey = switched off"),
+    "prod_chartLegend": ("Nummer = plaats in de tabel  ·  grijs = uitgezet", "Number = rank in the table  ·  gray = switched off"),
     "prod_viewChart": ("Als grafiek tonen", "Show as chart"),
     "prod_viewTable": ("Als tabel tonen", "Show as table"),
     "prod_noteOff": ("Er is geen recept aangezet.", "No recipe is switched on."),

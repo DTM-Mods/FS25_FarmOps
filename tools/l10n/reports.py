@@ -344,7 +344,7 @@ TEXTS = {
     "rep_metric_profit": ("Profit per ha", "Gewinn pro ha"),
     "rep_metric_days": ("Days idle", "Ruhetage"),
     "rep_daysValue": ("%s days", "%s Tage"),
-    "rep_metricButton": ("Colour: %s", "Farbe: %s"),
+    "rep_metricButton": ("Color: %s", "Farbe: %s"),
     "rep_legCount": ("%s  (%d)", "%s  (%d)"),
     "rep_legBelow": ("below %s", "unter %s"),
     "rep_legRange": ("%s to %s", "%s bis %s"),
@@ -358,7 +358,7 @@ TEXTS = {
     "rep_legDaysRange": ("%d to %d days", "%d bis %d Tage"),
     "rep_legDaysOver": ("more than %d days", "mehr als %d Tage"),
     "rep_legNoWork": ("no work recorded", "keine Arbeit aufgezeichnet"),
-    "rep_kpiMetric": ("Colour by", "Farbe nach"),
+    "rep_kpiMetric": ("Color by", "Farbe nach"),
     "rep_kpiMetricSub": ("Extra 2 switches", "Extra 2 wechselt"),
     "rep_kpiAverage": ("Average", "Durchschnitt"),
     "rep_kpiAverageSub": ("of %d fields with data", "von %d Feldern mit Daten"),
@@ -387,7 +387,7 @@ TEXTS = {
                               "of the Advisor module (seed, fertilizer, lime, herbicide, fuel and wages).",
                               "Gewinn pro ha ist geschätzt: die Ernte zum besten Preis von heute minus die Kosten pro ha "
                               "aus dem Berater (Saatgut, Dünger, Kalk, Herbizid, Diesel und Löhne)."),
-    "rep_fieldmapNote": ("Your fields coloured by one number: Extra 2 switches between yield, profit per ha and the days "
+    "rep_fieldmapNote": ("Your fields colored by one number: Extra 2 switches between yield, profit per ha and the days "
                          "since the last field work (days idle). Click a field to see its numbers.",
                          "Deine Felder nach einer Zahl eingefärbt: Extra 2 wechselt zwischen Ertrag, Gewinn pro ha und den "
                          "Tagen seit der letzten Feldarbeit (Ruhetage). Klicke ein Feld an, um seine Zahlen zu sehen."),

@@ -135,7 +135,7 @@ TEXTS = {
     "pln_yearsN": ("%d năm", "%d years"),
     "pln_group": ("Nhóm", "Group"),
     "pln_group_cereal": ("ngũ cốc", "cereal"),
-    "pln_group_maize": ("ngô", "maize"),
+    "pln_group_maize": ("ngô", "corn"),
     "pln_group_oilseed": ("cây lấy dầu", "oilseed crop"),
     "pln_group_legume": ("cây họ đậu", "legume"),
     "pln_group_root": ("cây lấy củ", "root crop"),

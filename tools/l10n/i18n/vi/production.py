@@ -112,7 +112,7 @@ TEXTS = {
     "prod_summaryTitle": ("Công thức có lời nhất", "Most profitable recipes"),
     "prod_summarySub": ("lợi nhuận ước tính mỗi giờ", "estimated profit per hour"),
     "prod_chartTitle": ("Lợi nhuận ước tính mỗi giờ, công thức tốt nhất trước", "Estimated profit per hour, best recipe first"),
-    "prod_chartLegend": ("Số = thứ hạng trong bảng  ·  xám = đang tắt", "Number = rank in the table  ·  grey = switched off"),
+    "prod_chartLegend": ("Số = thứ hạng trong bảng  ·  xám = đang tắt", "Number = rank in the table  ·  gray = switched off"),
     "prod_viewChart": ("Xem dạng biểu đồ", "Show as chart"),
     "prod_viewTable": ("Xem dạng bảng", "Show as table"),
     "prod_noteOff": ("Không có công thức nào đang bật.", "No recipe is switched on."),

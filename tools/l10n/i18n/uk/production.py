@@ -112,7 +112,7 @@ TEXTS = {
     "prod_summaryTitle": ("Найприбутковіші рецепти", "Most profitable recipes"),
     "prod_summarySub": ("орієнтовний прибуток за годину", "estimated profit per hour"),
     "prod_chartTitle": ("Орієнтовний прибуток за годину, найкращий рецепт першим", "Estimated profit per hour, best recipe first"),
-    "prod_chartLegend": ("Число = місце в таблиці  ·  сірий = вимкнено", "Number = rank in the table  ·  grey = switched off"),
+    "prod_chartLegend": ("Число = місце в таблиці  ·  сірий = вимкнено", "Number = rank in the table  ·  gray = switched off"),
     "prod_viewChart": ("Показати графіком", "Show as chart"),
     "prod_viewTable": ("Показати таблицею", "Show as table"),
     "prod_noteOff": ("Жоден рецепт не ввімкнено.", "No recipe is switched on."),

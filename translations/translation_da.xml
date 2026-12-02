@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="Nåle gemmes med spillet og deles med alle spillere på din gård."/>
         <text name="fo_map_pinSub" text="Nær %s"/>
         <text name="fo_map_pinsEmpty" text="Ingen nåle endnu. Gå eller kør hen til et sted, og tryk på Tilføj nål: nålen sættes, hvor du er."/>
+        <text name="fo_map_pinsFull" text="Din gård har allerede alle %d nåle. Slet en først."/>
         <text name="fo_map_pinsHelp1" text="Tilføj nål: ved din position"/>
         <text name="fo_map_pinsHelp2" text="Alle på gården ser dem"/>
         <text name="fo_map_pinsTitle" text="Kortnåle"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="HUD'en viser den nærmeste af dine marker, der har brug for arbejde nu, med afstand og retning."/>
         <text name="fo_set_intDetected" text="kun registreret"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s (DTM)"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="en DTM Mods-mod"/>
         <text name="fo_set_intFile" text="Modnavn"/>
         <text name="fo_set_intMap" text="Kort"/>
         <text name="fo_set_intMapBase" text="grundspil"/>

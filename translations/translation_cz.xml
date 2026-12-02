@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="Značky se ukládají s uloženou hrou a sdílí se se všemi hráči vaší farmy."/>
         <text name="fo_map_pinSub" text="Poblíž: %s"/>
         <text name="fo_map_pinsEmpty" text="Zatím žádné značky. Dojděte nebo dojeďte na místo a stiskněte Přidat značku: značka se umístí tam, kde jste."/>
+        <text name="fo_map_pinsFull" text="Vaše farma už má všech %d značek. Nejdřív jednu smažte."/>
         <text name="fo_map_pinsHelp1" text="Přidat značku: na vaší poloze"/>
         <text name="fo_map_pinsHelp2" text="Vidí je všichni na farmě"/>
         <text name="fo_map_pinsTitle" text="Značky na mapě"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="HUD ukáže nejbližší vlastní pole, které nyní potřebuje práci, se vzdáleností a směrem."/>
         <text name="fo_set_intDetected" text="jen rozpoznáno"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s (DTM)"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="mod od DTM Mods"/>
         <text name="fo_set_intFile" text="Název modu"/>
         <text name="fo_set_intMap" text="Mapa"/>
         <text name="fo_set_intMapBase" text="základní hra"/>

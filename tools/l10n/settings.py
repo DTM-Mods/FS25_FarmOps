@@ -8,7 +8,7 @@ TEXTS = {
     "tab_settings_data": ("Data", "Daten"),
 
     "setgroup_look": ("Look", "Aussehen"),
-    "setgroup_look_desc": ("How the window looks and behaves: colours, the tab it opens with and how often it updates.",
+    "setgroup_look_desc": ("How the window looks and behaves: colors, the tab it opens with and how often it updates.",
                            "Wie das Fenster aussieht und sich verhält: Farben, der Reiter beim Öffnen und wie oft es "
                            "aktualisiert."),
     "setgroup_hud": ("HUD", "HUD"),
@@ -28,9 +28,9 @@ TEXTS = {
 
     # the settings (FOSettings.DEFS)
     "set_theme": ("Theme", "Design"),
-    "set_theme_desc": ("The colours of the window and the HUD.", "Die Farben von Fenster und HUD."),
-    "set_accent": ("Accent colour", "Akzentfarbe"),
-    "set_accent_desc": ("The highlight colour of buttons, bars and badges; From the theme keeps the theme's own.",
+    "set_theme_desc": ("The colors of the window and the HUD.", "Die Farben von Fenster und HUD."),
+    "set_accent": ("Accent color", "Akzentfarbe"),
+    "set_accent_desc": ("The highlight color of buttons, bars and badges; From the theme keeps the theme's own.",
                         "Die Hervorhebungsfarbe von Knöpfen, Balken und Abzeichen; Vom Design behält die des Designs."),
     "set_rememberTab": ("Remember the last tab", "Letzten Reiter merken"),
     "set_rememberTab_desc": ("Opens the window where you left it; when off, it always starts at Home.",
@@ -105,7 +105,7 @@ TEXTS = {
 
     # KPI tiles
     "set_kpiOf": ("%d of %d", "%d von %d"),
-    "set_kpiThemeSub": ("colours of window and HUD", "Farben von Fenster und HUD"),
+    "set_kpiThemeSub": ("colors of window and HUD", "Farben von Fenster und HUD"),
     "set_kpiAccentSub": ("buttons, bars and badges", "Knöpfe, Balken und Abzeichen"),
     "set_kpiRefreshSub": ("an open tab reads the game", "ein offener Reiter liest das Spiel"),
     "set_kpiRememberSub": ("open where you left off", "dort öffnen, wo du warst"),
@@ -124,7 +124,7 @@ TEXTS = {
     "set_kpiUnread": ("Unread", "Ungelesen"),
     "set_kpiUnreadSub": ("in Home > Notifications", "unter Start > Meldungen"),
     "set_kpiNotifications": ("Notifications", "Meldungen"),
-    "set_kpiNotificationsSub": ("in the notification centre", "in der Meldungszentrale"),
+    "set_kpiNotificationsSub": ("in the notification center", "in der Meldungszentrale"),
     "set_kpiModules": ("Modules", "Module"),
     "set_kpiModulesSub": ("%d tabs in all", "%d Reiter insgesamt"),
     "set_kpiShown": ("Shown", "Sichtbar"),
@@ -178,7 +178,7 @@ TEXTS = {
     "set_clearNotifications": ("Clear notifications", "Meldungen leeren"),
     "set_markRead": ("Mark all read", "Alle gelesen"),
     "set_noNotifications": ("There are no notifications.", "Es gibt keine Meldungen."),
-    "set_clearConfirm": ("Delete all %d notifications from the notification centre?",
+    "set_clearConfirm": ("Delete all %d notifications from the notification center?",
                          "Alle %d Meldungen aus der Meldungszentrale löschen?"),
     "set_cleared": ("Notifications cleared", "Meldungen gelöscht"),
     "set_diag_version": ("Version", "Version"),
@@ -204,7 +204,7 @@ TEXTS = {
     "set_diag_crops_desc": ("The crops this map knows and how many of them can be sown.",
                             "Die Früchte, die diese Karte kennt, und wie viele davon gesät werden können."),
     "set_diag_notifications": ("Notifications", "Meldungen"),
-    "set_diag_notifications_desc": ("The entries of the notification centre (Home > Notifications) in this session.",
+    "set_diag_notifications_desc": ("The entries of the notification center (Home > Notifications) in this session.",
                                     "Die Einträge der Meldungszentrale (Start > Meldungen) in dieser Sitzung."),
     "set_diag_shared": ("Shared records", "Geteilte Einträge"),
     "set_diag_shared_desc": ("What the farms share through the server: crop plan entries, tasks and map pins.",
@@ -361,9 +361,6 @@ TEXTS = {
     "set_noMods": ("No mods found.", "Keine Mods gefunden."),
     "set_intUsed": ("FarmOps uses it", "FarmOps nutzt ihn"),
     "set_intDetected": ("detected only", "nur erkannt"),
-    "set_intDtm": ("%s (DTM)", "%s (DTM)"),
-    "set_intDtmLabel": ("DTM Mods", "DTM Mods"),
-    "set_intDtmSub": ("a DTM Mods mod", "ein Mod von DTM Mods"),
     "set_intSub": ("a mod FarmOps knows", "ein Mod, den FarmOps kennt"),
     "set_intFile": ("Mod name", "Mod-Name"),
     "set_intVersion": ("Version", "Version"),

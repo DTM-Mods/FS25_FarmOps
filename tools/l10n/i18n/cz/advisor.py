@@ -11,7 +11,7 @@ TEXTS = {
     "set_advCountWage": ("Počítat mzdy pomocníků", "Count helper wages"),
     "set_advCountWage_desc": ("Přičte k nákladům plodiny mzdu pomocníka za pracovní hodiny. Zapněte to, když vaši polní práci dělají pomocníci.", "Adds the helper's wage for the work hours to the crop costs. Turn it on when helpers do your field work."),
     "set_advFuelPerHour": ("Palivo za pracovní hodinu", "Fuel per work hour"),
-    "set_advFuelPerHour_desc": ("Litry nafty za pracovní hodinu v nákladech plodiny. Ze strojů: každá práce použije, co FarmOps ví o strojích, které by ji dělaly (naměřeno nebo odhadnuto), jinak odhad.", "Litres of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
+    "set_advFuelPerHour_desc": ("Litry nafty za pracovní hodinu v nákladech plodiny. Ze strojů: každá práce použije, co FarmOps ví o strojích, které by ji dělaly (naměřeno nebo odhadnuto), jinak odhad.", "Liters of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
     "set_advLoanSafety": ("Úvěr: bezpečnostní rezerva", "Loan safety margin"),
     "set_advLoanSafety_desc": ("Kolik měsíců provozních nákladů farmy zůstane v bance, když karta Úvěr navrhuje splátku.", "How many months of the farm's running costs stay in the bank when the Loan tab suggests a repayment."),
     "set_notifyPriceAlerts": ("Cenové alarmy", "Price alerts"),

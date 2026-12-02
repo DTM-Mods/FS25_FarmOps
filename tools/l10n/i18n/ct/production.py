@@ -112,7 +112,7 @@ TEXTS = {
     "prod_summaryTitle": ("最賺錢的配方", "Most profitable recipes"),
     "prod_summarySub": ("每小時估計利潤", "estimated profit per hour"),
     "prod_chartTitle": ("每小時估計利潤，最佳配方在前", "Estimated profit per hour, best recipe first"),
-    "prod_chartLegend": ("數字 = 表格中的排名  ·  灰色 = 未啟用", "Number = rank in the table  ·  grey = switched off"),
+    "prod_chartLegend": ("數字 = 表格中的排名  ·  灰色 = 未啟用", "Number = rank in the table  ·  gray = switched off"),
     "prod_viewChart": ("以圖表顯示", "Show as chart"),
     "prod_viewTable": ("以表格顯示", "Show as table"),
     "prod_noteOff": ("沒有啟用任何配方。", "No recipe is switched on."),

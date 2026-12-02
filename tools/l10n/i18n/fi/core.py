@@ -162,7 +162,7 @@ TEXTS = {
     "rot_afterCatch": ("Kerääjäkasvin jälkeen: hyvä maa", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Vilja viljan jälkeen: välissä muu kasvi olisi parempi", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Juurikasvi juurikasvin jälkeen: vältä", "Root crop after root crop: avoid"),
-    "rot_maizeMaize": ("Maissi maissin jälkeen: toimii, mutta vaihda pian", "Maize after maize: works, but rotate soon"),
+    "rot_maizeMaize": ("Maissi maissin jälkeen: toimii, mutta vaihda pian", "Corn after corn: works, but rotate soon"),
     "rot_breakCrop": ("Hyvä väli ennen viljaa", "Good break before a cereal"),
     "rot_afterGrass": ("Nurmen jälkeen: ravinteikas alku", "After grass: a rich start"),
     "rot_neutral": ("Ei huolia", "No concerns"),

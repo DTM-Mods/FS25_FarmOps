@@ -64,7 +64,7 @@ TEXTS = {
     "area_legDrag": ("Drag: move  ·  wheel: zoom", "Ziehen: bewegen  ·  Mausrad: Zoom"),
     "area_legField": ("The field", "Das Feld"),
     "area_legExisting": ("Areas already excluded", "Schon ausgenommene Flächen"),
-    "area_legOwnLand": ("Farmland colours show who owns it", "Die Grundstücksfarben zeigen den Besitzer"),
+    "area_legOwnLand": ("Farmland colors show who owns it", "Die Grundstücksfarben zeigen den Besitzer"),
     "area_legOtherMerges": ("Fields in other merges", "Felder in anderen Zusammenlegungen"),
 
     # kpis
@@ -136,7 +136,7 @@ TEXTS = {
     "area_lineMergedInto": ("Merged into", "Zusammengelegt in"),
     "area_noteText": ("Note: %s", "Notiz: %s"),
     "area_helpField": ("Exclude an area: cut a building, pond or strip out of this field's area. Merge with: farm it "
-                       "together with other own fields as one. Note & label: a note for your farm and a name and colour "
+                       "together with other own fields as one. Note & label: a note for your farm and a name and color "
                        "for the map.",
                        "Fläche ausnehmen: Gebäude, Teich oder Streifen aus der Fläche dieses Felds herausnehmen. "
                        "Zusammenlegen: mit anderen eigenen Feldern als eines bewirtschaften. Notiz & Beschriftung: eine "
@@ -165,7 +165,7 @@ TEXTS = {
     "area_noteAndLabel": ("Note & label", "Notiz & Beschriftung"),
     "area_editNote": ("Edit note", "Notiz bearbeiten"),
     "area_editLabel": ("Edit label", "Beschriftung bearbeiten"),
-    "area_colorButton": ("Colour: %s", "Farbe: %s"),
+    "area_colorButton": ("Color: %s", "Farbe: %s"),
     "area_back": ("Back", "Zurück"),
     "area_rename": ("Rename", "Umbenennen"),
     "area_delete": ("Delete", "Löschen"),

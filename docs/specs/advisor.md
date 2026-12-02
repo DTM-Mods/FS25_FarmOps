@@ -10,7 +10,7 @@ cards say how it is made.
 - **ADV-003** A row's card is the card of its tab with "Open <tab>" as the first action (3 actions at most).
 
 ## Crop margins
-- **ADV-010** Crop margins lists every crop the farm can sow (no catch crops, only crops with a yield): yield, price,
+- **ADV-010** Crop margins lists every crop the farm can sow (no cover crop\1, only crops with a yield): yield, price,
   revenue, costs, margin per ha, margin per hour of work and hours per ha; best margin first.
 - **ADV-011** Revenue per ha = expected yield x price.
 - **ADV-012** The expected yield is the farm's own recorded average (the server's harvest log against the base yield,

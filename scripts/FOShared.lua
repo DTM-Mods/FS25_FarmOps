@@ -110,7 +110,7 @@ function FOShared.put(kind, gid, data, farmId)
         if type(value) ~= "table" and type(value) ~= "function" then
             local text = FOShared.encode(value)
             if type(value) == "string" then
-                text = string.sub(text, 1, 2 + FOShared.MAX_TEXT * 4)
+                text = FarmOps.cutText(text, nil, 2 + FOShared.MAX_TEXT * 4)
             end
             record["d_" .. key] = text
         end
@@ -165,7 +165,7 @@ function FOShared.normalize(record)
         end
     end
     if record.text ~= nil then
-        record.text = string.sub(tostring(record.text), 1, FOShared.MAX_TEXT)
+        record.text = FarmOps.cutText(record.text, FOShared.MAX_TEXT)
     end
     return record
 end
@@ -207,6 +207,15 @@ function FOShared.request(record)
 end
 
 -- server side check: the sender's farm must be the record's farm (or the sender is an admin)
+-- a client: the server refused one of our changes (CORE-192); nothing changes here, the player is told
+function FOShared.onRefused(record)
+    FarmOps.log("the server refused a change: %s %s", tostring(record.kind), tostring(record.op))
+    local screen = FOScreen ~= nil and FOScreen.instance or nil
+    if screen ~= nil and screen.foIsOpen and screen.toast ~= nil then
+        screen:toast(FarmOps.text("ui_notAllowed"), "bad")
+    end
+end
+
 function FOShared.isAllowed(record, senderFarmId, isAdmin)
     if record.farmId == nil or record.farmId <= 0 then
         return false
@@ -218,9 +227,21 @@ function FOShared.isAllowed(record, senderFarmId, isAdmin)
         if record.fieldId == nil or record.year == nil then
             return false
         end
-        -- only fields the farm owns (admins may plan for any farm, still only that farm's fields)
-        local info = FOFields ~= nil and FOFields.byId(record.fieldId) or nil
-        if info ~= nil and info.ownerFarmId ~= record.farmId then
+        -- CORE-193: a field the server knows and the farm owns (admins may plan for any farm, still only that farm's
+        -- fields), a year the plan can hold, a crop the game knows ("" clears)
+        if FOFields ~= nil then
+            local info = FOFields.byId(record.fieldId)
+            if info == nil or info.ownerFarmId ~= record.farmId then
+                return false
+            end
+        end
+        local year = tonumber(record.year)
+        local now = FarmOps.now()
+        if year == nil or year < now.year - 1 or year > now.year + FOShared.PLAN_YEARS then
+            return false
+        end
+        local crop = record.crop
+        if crop ~= nil and crop ~= "" and FOCrops ~= nil and FOCrops.byName(crop) == nil then
             return false
         end
         return true

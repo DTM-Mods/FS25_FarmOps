@@ -25,6 +25,9 @@ HUD: saldo, kiireellisin hälytys, pelto, jolla seisot, mitä koneesi tekee ja l
 Precision Farming: maalaji, pH ja typpi näkyvät peltolistassa, pellon tiedoissa, kartalla ja HUDissa, kun DLC on käytössä.
 Moninpeli: tuettu. Viljelysuunnitelma, tehtävätaulu, karttamerkit, hoitosuunnitelma, muistutukset, tavoitteet, budjetit, hintahälytykset ja peltoalueet kuuluvat tilalle, ja palvelin tallentaa ne; vain tilan omat pelaajat (tai ylläpitäjä) voivat muuttaa niitä. Palvelin pitää myös tilan raha-, sato-, kone- ja varastolokeja, joten jokainen tilan pelaaja näkee saman historian.
 
+Changelog 1.3.4.1:
+- Korjaukset: kuihtuneet ja korjatut pellot saavat tämän vuoden suunnitelman joka näkymässä; saat tietää, kun palvelin hylkää muutoksen; Käytä kaikki, Tyhjennä suunnitelma ja merkit kertovat vain sen, mitä todella tapahtui; Korjaa kaikki näyttää todellisen hinnan; valmiit sopimukset säilyvät uudelleenkäynnistyksen jälkeen
+
 Changelog 1.3.4.0:
 - Koti > Aloitusopas: lyhyet oppaat tärkeimpiin näkymiin, Enter avaa kunkin. Viljelysuunnitelma > Tarve näyttää vuosittain, antaako suunnitelma tarpeeksi hehtaareja siihen, mitä eläimesi ja tuotantolaitoksesi käyttävät
 

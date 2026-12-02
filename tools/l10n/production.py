@@ -126,7 +126,7 @@ TEXTS = {
     "prod_summaryTitle": ("Most profitable recipes", "Die rentabelsten Rezepte"),
     "prod_summarySub": ("estimated profit per hour", "geschätzter Gewinn pro Stunde"),
     "prod_chartTitle": ("Estimated profit per hour, best recipe first", "Geschätzter Gewinn pro Stunde, bestes Rezept zuerst"),
-    "prod_chartLegend": ("Number = rank in the table  ·  grey = switched off",
+    "prod_chartLegend": ("Number = rank in the table  ·  gray = switched off",
                          "Zahl = Rang in der Tabelle  ·  grau = ausgeschaltet"),
     "prod_viewChart": ("Show as chart", "Als Diagramm"),
     "prod_viewTable": ("Show as table", "Als Tabelle"),

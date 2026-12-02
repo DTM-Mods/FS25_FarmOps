@@ -17,6 +17,10 @@ keep it out of planning, work and totals.
 - **FLD-013** Lime, plowing, weeds and stones only count when the savegame has them switched on.
 - **FLD-014** A field goes by the farm's own label when it has one, an own drawn field by its name, any other by
   "Field <name>".
+- **FLD-016** A field has a crop this year while one is in the ground (growing, ready or to be topped). A
+  harvested or withered field, and a bare one, is free this year: its next crop is this year's planned crop, else
+  next year's. Every screen uses this one rule (5-year plan, suggestions, demand, forecast, rotation, calendar,
+  field work, inputs).
 - **FLD-015** The tabs follow changes on the fields within a few seconds.
 
 ## Field card

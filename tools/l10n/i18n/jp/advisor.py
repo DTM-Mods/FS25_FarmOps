@@ -11,7 +11,7 @@ TEXTS = {
     "set_advCountWage": ("ヘルパー賃金を計上", "Count helper wages"),
     "set_advCountWage_desc": ("作業時間分のヘルパー賃金を作物の費用に加えます。畑作業をヘルパーに任せている場合はオンにしてください。", "Adds the helper's wage for the work hours to the crop costs. Turn it on when helpers do your field work."),
     "set_advFuelPerHour": ("作業1時間あたりの燃料", "Fuel per work hour"),
-    "set_advFuelPerHour_desc": ("作物の費用に含める、作業1時間あたりのディーゼルのリットル数。「機械から算出」：各作業で、その作業を行う機械について FarmOps が把握している値（実測または推定）を使い、なければ推定値を使います。", "Litres of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
+    "set_advFuelPerHour_desc": ("作物の費用に含める、作業1時間あたりのディーゼルのリットル数。「機械から算出」：各作業で、その作業を行う機械について FarmOps が把握している値（実測または推定）を使い、なければ推定値を使います。", "Liters of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
     "set_advLoanSafety": ("返済時の予備資金", "Loan safety margin"),
     "set_advLoanSafety_desc": ("借入金タブが返済を提案するときに、農場の運転費の何か月分を口座に残すか。", "How many months of the farm's running costs stay in the bank when the Loan tab suggests a repayment."),
     "set_notifyPriceAlerts": ("価格アラート", "Price alerts"),

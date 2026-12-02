@@ -615,7 +615,7 @@
         <text name="fo_area_colKind" text="Kind"/>
         <text name="fo_area_colName" text="Name"/>
         <text name="fo_area_colNote" text="Note"/>
-        <text name="fo_area_colorButton" text="Colour: %s"/>
+        <text name="fo_area_colorButton" text="Color: %s"/>
         <text name="fo_area_color_accent" text="theme"/>
         <text name="fo_area_color_bad" text="red"/>
         <text name="fo_area_color_good" text="green"/>
@@ -659,7 +659,7 @@
         <text name="fo_area_helpDrawExclude" text="Click the corners of the area to leave out (a building, a pond, a strip) one after the other. The first corner picks the field. Corners outside the field are fine: only the part inside the field counts. Drag to move the map, the wheel zooms."/>
         <text name="fo_area_helpDrawOwn" text="Click the corners of the new field one after the other, all on your own land (e.g. a meadow the game doesn't count as a field). It shows up in the field list, the crop plan and field work."/>
         <text name="fo_area_helpExclusion" text="The part of the field inside this outline does not count: the field's area, yields and amounts are worked out without it."/>
-        <text name="fo_area_helpField" text="Exclude an area: cut a building, pond or strip out of this field's area. Merge with: farm it together with other own fields as one. Note &amp; label: a note for your farm and a name and colour for the map."/>
+        <text name="fo_area_helpField" text="Exclude an area: cut a building, pond or strip out of this field's area. Merge with: farm it together with other own fields as one. Note &amp; label: a note for your farm and a name and color for the map."/>
         <text name="fo_area_helpInactive" text="This entry does not apply at the moment (see State). It comes back by itself when the reason is gone, e.g. when you buy the land again."/>
         <text name="fo_area_helpMerge" text="Click your fields to add them, click one again to take it out. The first one leads: the merged field keeps its number, crop plan and work list. Every member counts with its area."/>
         <text name="fo_area_helpMerged" text="These fields count as one in every module: the lead's crop plan, work list and number are used, the areas add up. Change merge adds or removes fields or unmerges them."/>
@@ -699,7 +699,7 @@
         <text name="fo_area_legMore" text="More (%d/%d)"/>
         <text name="fo_area_legOtherMerges" text="Fields in other merges"/>
         <text name="fo_area_legOwn" text="%s (%s)"/>
-        <text name="fo_area_legOwnLand" text="Farmland colours show who owns it"/>
+        <text name="fo_area_legOwnLand" text="Farmland colors show who owns it"/>
         <text name="fo_area_legendTitle" text="Areas (click to select)"/>
         <text name="fo_area_lineCorners" text="Corners"/>
         <text name="fo_area_lineCrop" text="Crop"/>
@@ -1008,7 +1008,7 @@
         <text name="fo_con_kpiExpected" text="Expected"/>
         <text name="fo_con_kpiExpectedSub" text="when all are done"/>
         <text name="fo_con_kpiFailed" text="Failed"/>
-        <text name="fo_con_kpiFailedSub" text="failed, late or cancelled"/>
+        <text name="fo_con_kpiFailedSub" text="failed, late or canceled"/>
         <text name="fo_con_kpiFinished" text="Finished"/>
         <text name="fo_con_kpiFinishedSub" text="known this session"/>
         <text name="fo_con_kpiLeasable" text="Machines to borrow"/>
@@ -1072,7 +1072,7 @@
         <text name="fo_con_rankWageOn" text="Costs: with helper"/>
         <text name="fo_con_recordedNote" text="The game no longer lists this contract; FarmOps saw it end this session."/>
         <text name="fo_con_result" text="Result"/>
-        <text name="fo_con_result_canceled" text="Cancelled"/>
+        <text name="fo_con_result_canceled" text="Canceled"/>
         <text name="fo_con_result_failed" text="Failed"/>
         <text name="fo_con_result_success" text="Done"/>
         <text name="fo_con_result_timedOut" text="Ran out of time"/>
@@ -1528,7 +1528,7 @@
         <text name="fo_group_cereal" text="Cereal"/>
         <text name="fo_group_grass" text="Grass"/>
         <text name="fo_group_legume" text="Legume"/>
-        <text name="fo_group_maize" text="Maize"/>
+        <text name="fo_group_maize" text="Corn"/>
         <text name="fo_group_oilseed" text="Oilseed"/>
         <text name="fo_group_other" text="Other"/>
         <text name="fo_group_permanent" text="Permanent crop"/>
@@ -2190,7 +2190,7 @@
         <text name="fo_map_colObject" text="Object"/>
         <text name="fo_map_colOwner" text="Owner"/>
         <text name="fo_map_colPin" text="Pin"/>
-        <text name="fo_map_color" text="Colour"/>
+        <text name="fo_map_color" text="Color"/>
         <text name="fo_map_damage" text="Damage"/>
         <text name="fo_map_delete" text="Delete"/>
         <text name="fo_map_deleteConfirm" text='Delete the pin "%s"?'/>
@@ -2252,7 +2252,7 @@
         <text name="fo_map_kpiObjectsSub" text="on the map"/>
         <text name="fo_map_kpiOwnBuildings" text="Your buildings"/>
         <text name="fo_map_kpiOwnBuildingsSub" text="owned by your farm"/>
-        <text name="fo_map_kpiOwnFields" text="at the centre of your fields"/>
+        <text name="fo_map_kpiOwnFields" text="at the center of your fields"/>
         <text name="fo_map_kpiPf" text="Precision Farming"/>
         <text name="fo_map_kpiPhAvg" text="Average pH"/>
         <text name="fo_map_kpiPhLow" text="pH too low"/>
@@ -2319,7 +2319,7 @@
         <text name="fo_map_pfNoDraw" text="This game version can't draw the layer"/>
         <text name="fo_map_pfNotOwn" text="Values of other farms' fields stay hidden."/>
         <text name="fo_map_pfNote_nitrogen" text="The target depends on the crop and the soil; variable-rate spreading tops up to it."/>
-        <text name="fo_map_pfNote_ph" text="Lime raises the pH. Precision Farming shows values only where soil samples were analysed."/>
+        <text name="fo_map_pfNote_ph" text="Lime raises the pH. Precision Farming shows values only where soil samples were analyzed."/>
         <text name="fo_map_pfNote_samples" text="Every harvest makes the samples older. Order the sampling service or take samples with a soil sampler."/>
         <text name="fo_map_pfNote_soilType" text="The soil type sets the best pH, the nitrogen target and the yield potential."/>
         <text name="fo_map_pfNote_yield" text="How much the soil yields compared with an average soil (100 %)."/>
@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="Pins are saved with the savegame and shared with every player of your farm."/>
         <text name="fo_map_pinSub" text="Near %s"/>
         <text name="fo_map_pinsEmpty" text="No pins yet. Walk or drive to a place and press Add pin: the pin goes where you are."/>
+        <text name="fo_map_pinsFull" text="Your farm has all %d pins. Delete one first."/>
         <text name="fo_map_pinsHelp1" text="Add pin: at your position"/>
         <text name="fo_map_pinsHelp2" text="Everyone on the farm sees them"/>
         <text name="fo_map_pinsTitle" text="Map pins"/>
@@ -2380,7 +2381,7 @@
         <text name="fo_map_status_objects" text="Buildings, selling points, productions and animal buildings"/>
         <text name="fo_map_status_pf_nitrogen" text="Precision Farming: nitrogen in the sampled areas (kg/ha)"/>
         <text name="fo_map_status_pf_ph" text="Precision Farming: pH of the sampled areas"/>
-        <text name="fo_map_status_pf_samples" text="Precision Farming: where soil samples were analysed"/>
+        <text name="fo_map_status_pf_samples" text="Precision Farming: where soil samples were analyzed"/>
         <text name="fo_map_status_pf_soilType" text="Precision Farming: soil types of the fields"/>
         <text name="fo_map_status_pf_yield" text="Precision Farming: yield potential of the soil"/>
         <text name="fo_map_status_soil" text="Fertilizer, lime, plowing and rolling"/>
@@ -2906,7 +2907,7 @@
         <text name="fo_pln_group_cereal" text="cereal"/>
         <text name="fo_pln_group_grass" text="grass"/>
         <text name="fo_pln_group_legume" text="legume"/>
-        <text name="fo_pln_group_maize" text="maize"/>
+        <text name="fo_pln_group_maize" text="corn"/>
         <text name="fo_pln_group_oilseed" text="oilseed crop"/>
         <text name="fo_pln_group_other" text="other crop"/>
         <text name="fo_pln_group_permanent" text="permanent crop"/>
@@ -3076,7 +3077,7 @@
         <text name="fo_prod_chainSell" text="For sale"/>
         <text name="fo_prod_chainStock" text="From stock only"/>
         <text name="fo_prod_chainUsed" text="Used on the farm"/>
-        <text name="fo_prod_chartLegend" text="Number = rank in the table  ·  grey = switched off"/>
+        <text name="fo_prod_chartLegend" text="Number = rank in the table  ·  gray = switched off"/>
         <text name="fo_prod_chartTitle" text="Estimated profit per hour, best recipe first"/>
         <text name="fo_prod_colChain" text="Chain"/>
         <text name="fo_prod_colCost" text="Costs/h"/>
@@ -3320,7 +3321,7 @@
         <text name="fo_rep_earnings" text="Earnings"/>
         <text name="fo_rep_expenses" text="Expenses"/>
         <text name="fo_rep_fieldSub" text="%s  ·  %s"/>
-        <text name="fo_rep_fieldmapNote" text="Your fields coloured by one number: Extra 2 switches between yield, profit per ha and the days since the last field work (days idle). Click a field to see its numbers."/>
+        <text name="fo_rep_fieldmapNote" text="Your fields colored by one number: Extra 2 switches between yield, profit per ha and the days since the last field work (days idle). Click a field to see its numbers."/>
         <text name="fo_rep_fieldmapStatus" text="Profit per ha is an estimate  ·  last field work from your history, the plan and the harvest log"/>
         <text name="fo_rep_fleetValue" text="Fleet value"/>
         <text name="fo_rep_goThere" text="Go there"/>
@@ -3381,7 +3382,7 @@
         <text name="fo_rep_kpiJobs" text="Field jobs"/>
         <text name="fo_rep_kpiJobsNone" text="all fields are fine"/>
         <text name="fo_rep_kpiLogsOnly" text="from the server's records"/>
-        <text name="fo_rep_kpiMetric" text="Colour by"/>
+        <text name="fo_rep_kpiMetric" text="Color by"/>
         <text name="fo_rep_kpiMetricSub" text="Extra 2 switches"/>
         <text name="fo_rep_kpiNoAnimals" text="no animals recorded"/>
         <text name="fo_rep_kpiNoHarvest" text="no harvest yesterday"/>
@@ -3429,7 +3430,7 @@
         <text name="fo_rep_lowest" text="Lowest"/>
         <text name="fo_rep_made" text="Amount made"/>
         <text name="fo_rep_madeValue" text="Value made"/>
-        <text name="fo_rep_metricButton" text="Colour: %s"/>
+        <text name="fo_rep_metricButton" text="Color: %s"/>
         <text name="fo_rep_metric_days" text="Days idle"/>
         <text name="fo_rep_metric_profit" text="Profit per ha"/>
         <text name="fo_rep_metric_yield" text="Yield vs base"/>
@@ -3595,7 +3596,7 @@
         <text name="fo_rot_afterLegume" text="After a legume: the soil got nitrogen"/>
         <text name="fo_rot_breakCrop" text="Good break before a cereal"/>
         <text name="fo_rot_cerealCereal" text="Cereal after cereal: a break crop would be better"/>
-        <text name="fo_rot_maizeMaize" text="Maize after maize: works, but rotate soon"/>
+        <text name="fo_rot_maizeMaize" text="Corn after corn: works, but rotate soon"/>
         <text name="fo_rot_neutral" text="No concerns"/>
         <text name="fo_rot_permanent" text="Permanent crop: fine to keep"/>
         <text name="fo_rot_rootRoot" text="Root crop after root crop: avoid"/>
@@ -3605,13 +3606,13 @@
         <text name="fo_season_2" text="Summer"/>
         <text name="fo_season_3" text="Autumn"/>
         <text name="fo_season_4" text="Winter"/>
-        <text name="fo_set_accent" text="Accent colour"/>
-        <text name="fo_set_accent_desc" text="The highlight colour of buttons, bars and badges; From the theme keeps the theme's own."/>
+        <text name="fo_set_accent" text="Accent color"/>
+        <text name="fo_set_accent_desc" text="The highlight color of buttons, bars and badges; From the theme keeps the theme's own."/>
         <text name="fo_set_active" text="Active"/>
         <text name="fo_set_advCountWage" text="Count helper wages"/>
         <text name="fo_set_advCountWage_desc" text="Adds the helper's wage for the work hours to the crop costs. Turn it on when helpers do your field work."/>
         <text name="fo_set_advFuelPerHour" text="Fuel per work hour"/>
-        <text name="fo_set_advFuelPerHour_desc" text="Litres of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."/>
+        <text name="fo_set_advFuelPerHour_desc" text="Liters of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."/>
         <text name="fo_set_advLoanSafety" text="Loan safety margin"/>
         <text name="fo_set_advLoanSafety_desc" text="How many months of the farm's running costs stay in the bank when the Loan tab suggests a repayment."/>
         <text name="fo_set_advPriceBasis" text="Price basis"/>
@@ -3622,7 +3623,7 @@
         <text name="fo_set_calSprayWind_desc" text="Calendar &gt; Weather marks a time as good for spraying only up to this wind speed."/>
         <text name="fo_set_changed" text="Changed"/>
         <text name="fo_set_choices" text="Choices (%d)"/>
-        <text name="fo_set_clearConfirm" text="Delete all %d notifications from the notification centre?"/>
+        <text name="fo_set_clearConfirm" text="Delete all %d notifications from the notification center?"/>
         <text name="fo_set_clearNotifications" text="Clear notifications"/>
         <text name="fo_set_cleared" text="Notifications cleared"/>
         <text name="fo_set_colFarmOps" text="FarmOps"/>
@@ -3660,7 +3661,7 @@
         <text name="fo_set_diag_mode" text="Game"/>
         <text name="fo_set_diag_mode_desc" text="Single player, the host of a multiplayer game, or a player who joined a server."/>
         <text name="fo_set_diag_notifications" text="Notifications"/>
-        <text name="fo_set_diag_notifications_desc" text="The entries of the notification centre (Home &gt; Notifications) in this session."/>
+        <text name="fo_set_diag_notifications_desc" text="The entries of the notification center (Home &gt; Notifications) in this session."/>
         <text name="fo_set_diag_pf" text="Precision Farming"/>
         <text name="fo_set_diag_pf_desc" text="Whether the Precision Farming DLC runs in this savegame; the setting above decides whether FarmOps uses it."/>
         <text name="fo_set_diag_savegame" text="Savegame key"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="The HUD names the nearest own field that needs work now, with distance and direction."/>
         <text name="fo_set_intDetected" text="detected only"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s (DTM)"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="a DTM Mods mod"/>
         <text name="fo_set_intFile" text="Mod name"/>
         <text name="fo_set_intMap" text="Map"/>
         <text name="fo_set_intMapBase" text="base game"/>
@@ -3784,7 +3782,7 @@
         <text name="fo_set_kpiModules" text="Modules"/>
         <text name="fo_set_kpiModulesSub" text="%d tabs in all"/>
         <text name="fo_set_kpiNotifications" text="Notifications"/>
-        <text name="fo_set_kpiNotificationsSub" text="in the notification centre"/>
+        <text name="fo_set_kpiNotificationsSub" text="in the notification center"/>
         <text name="fo_set_kpiOf" text="%d of %d"/>
         <text name="fo_set_kpiParts" text="Shown in the HUD"/>
         <text name="fo_set_kpiPartsSub" text="field, balance, warnings"/>
@@ -3800,7 +3798,7 @@
         <text name="fo_set_kpiSharedSub" text="plans, tasks and pins of all farms"/>
         <text name="fo_set_kpiShown" text="Shown"/>
         <text name="fo_set_kpiShownSub" text="in the side menu"/>
-        <text name="fo_set_kpiThemeSub" text="colours of window and HUD"/>
+        <text name="fo_set_kpiThemeSub" text="colors of window and HUD"/>
         <text name="fo_set_kpiTimeSub" text="%s days a month"/>
         <text name="fo_set_kpiUnread" text="Unread"/>
         <text name="fo_set_kpiUnreadSub" text="in Home &gt; Notifications"/>
@@ -3857,7 +3855,7 @@
         <text name="fo_set_mapShowNumbers" text="Map: field numbers"/>
         <text name="fo_set_mapShowNumbers_desc" text="Writes the field numbers on the map."/>
         <text name="fo_set_mapShowOwnership" text="Map: ownership tint"/>
-        <text name="fo_set_mapShowOwnership_desc" text="Tints the land: yours green, other farms in their colour, land for sale in the accent colour."/>
+        <text name="fo_set_mapShowOwnership_desc" text="Tints the land: yours green, other farms in their color, land for sale in the accent color."/>
         <text name="fo_set_mapShowPins" text="Map: pins"/>
         <text name="fo_set_mapShowPins_desc" text="Shows your farm's map pins on every map tab."/>
         <text name="fo_set_markRead" text="Mark all read"/>
@@ -3944,7 +3942,7 @@
         <text name="fo_set_switchOn" text="Switch on"/>
         <text name="fo_set_tabN" text="Tab %d"/>
         <text name="fo_set_theme" text="Theme"/>
-        <text name="fo_set_theme_desc" text="The colours of the window and the HUD."/>
+        <text name="fo_set_theme_desc" text="The colors of the window and the HUD."/>
         <text name="fo_set_timeScaleValue" text="%sx"/>
         <text name="fo_set_usePrecisionFarming" text="Use Precision Farming"/>
         <text name="fo_set_usePrecisionFarming_desc" text="When the Precision Farming DLC runs, the field views show its soil types, pH and nitrogen."/>
@@ -3977,7 +3975,7 @@
         <text name="fo_setgroup_integrations" text="Integrations"/>
         <text name="fo_setgroup_integrations_desc" text="Which mods, DLCs and which map this savegame runs with, and what FarmOps does with the mods it knows."/>
         <text name="fo_setgroup_look" text="Look"/>
-        <text name="fo_setgroup_look_desc" text="How the window looks and behaves: colours, the tab it opens with and how often it updates."/>
+        <text name="fo_setgroup_look_desc" text="How the window looks and behaves: colors, the tab it opens with and how often it updates."/>
         <text name="fo_setgroup_menu" text="Side menu"/>
         <text name="fo_setgroup_menu_desc" text="Hide the modules you don't use. Home and Settings always stay."/>
         <text name="fo_setgroup_modules" text="Module settings"/>

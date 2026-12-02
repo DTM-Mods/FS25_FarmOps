@@ -46,7 +46,7 @@ TEXTS = {
     "cal_colInfo": ("Podrobnosti", "Details"),
     "cal_quietMonth": ("V tomto měsíci není co sít ani sklízet.", "Nothing to sow or harvest this month."),
     "group_cereal": ("Obilnina", "Cereal"),
-    "group_maize": ("Kukuřice", "Maize"),
+    "group_maize": ("Kukuřice", "Corn"),
     "group_oilseed": ("Olejnina", "Oilseed"),
     "group_legume": ("Luskovina", "Legume"),
     "group_root": ("Okopanina", "Root crop"),

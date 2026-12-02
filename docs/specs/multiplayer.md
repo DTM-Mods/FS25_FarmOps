@@ -12,7 +12,7 @@ works on clients of a dedicated server; only the task board is changed, through 
 ## Players
 - **MP-010** Players lists everybody online: you first, marked as you, then the others by name. The dedicated
   server's own user is not listed.
-- **MP-011** Each player shows their farm (in the farm's colour, Spectator without a farm), their role (Admin or
+- **MP-011** Each player shows their farm (in the farm's color, Spectator without a farm), their role (Admin or
   Farm manager, only in multiplayer), the vehicle they drive or "on foot", and their distance from you.
 - **MP-012** In single player the list shows only you and the online count is 1.
 - **MP-013** The tiles show players online, players on your farm, admins (only in multiplayer), players driving and
@@ -21,7 +21,7 @@ works on clients of a dedicated server; only the task board is changed, through 
   Actions: Show farm, and Show tasks when they have open tasks.
 
 ## Farms
-- **MP-020** Farms lists every farm except the spectator farm, your farm first, with its colour, players online,
+- **MP-020** Farms lists every farm except the spectator farm, your farm first, with its color, players online,
   fields, field area, machines and balance (red when negative).
 - **MP-021** Machines count the farm's vehicles and implements, without pallets, big bags and shop previews; their
   value is what they sell for.

@@ -11,7 +11,7 @@ TEXTS = {
     "set_advCountWage": ("Helperlonen meetellen", "Count helper wages"),
     "set_advCountWage_desc": ("Telt het loon van de helper voor de werkuren bij de gewaskosten op. Zet het aan als helpers je veldwerk doen.", "Adds the helper's wage for the work hours to the crop costs. Turn it on when helpers do your field work."),
     "set_advFuelPerHour": ("Brandstof per werkuur", "Fuel per work hour"),
-    "set_advFuelPerHour_desc": ("Liters diesel per werkuur in de gewaskosten. Van de machines: elke klus gebruikt wat FarmOps weet over de machines die hem zouden doen (gemeten of geschat), anders een schatting.", "Litres of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
+    "set_advFuelPerHour_desc": ("Liters diesel per werkuur in de gewaskosten. Van de machines: elke klus gebruikt wat FarmOps weet over de machines die hem zouden doen (gemeten of geschat), anders een schatting.", "Liters of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
     "set_advLoanSafety": ("Veiligheidsmarge lening", "Loan safety margin"),
     "set_advLoanSafety_desc": ("Hoeveel maanden aan bedrijfskosten van de boerderij op de bank blijven als het tabblad Lening een aflossing voorstelt.", "How many months of the farm's running costs stay in the bank when the Loan tab suggests a repayment."),
     "set_notifyPriceAlerts": ("Prijsalarmen", "Price alerts"),

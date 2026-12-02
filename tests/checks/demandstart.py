@@ -59,7 +59,7 @@ check(" / " in str(d.coversValue), "PLAN-089 Plan covers reads covered / goods t
 check(d.y2.title == lua.eval('FarmOps.text("ui_year", FarmOps.now().year + 1)'), "PLAN-095 Demand switches the year with Extra 2", str(d.y2.title))
 check(d.y2.checked > 0 and d.y2.ok == d.y2.checked, "PLAN-085 Demand: hectares needed = the year's need at the best crop's yield and the fields' average yield factor",
       f"{d.y2.ok}/{d.y2.checked}")
-check(d.y2.stockIgnored == d.y2.checked, "PLAN-082, PLAN-083 Demand: after the first year only the planned harvest counts, not the stock",
+check(d.y2.stockIgnored == d.y2.checked, "PLAN-096, PLAN-083 Demand: after the first year only the planned harvest counts, not the stock",
       f"{d.y2.stockIgnored}/{d.y2.checked}")
 
 st = lua.eval("""(function()

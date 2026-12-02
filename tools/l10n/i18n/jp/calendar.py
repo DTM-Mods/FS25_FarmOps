@@ -46,7 +46,7 @@ TEXTS = {
     "cal_colInfo": ("詳細", "Details"),
     "cal_quietMonth": ("今月は種まきも収穫もありません。", "Nothing to sow or harvest this month."),
     "group_cereal": ("穀物", "Cereal"),
-    "group_maize": ("トウモロコシ", "Maize"),
+    "group_maize": ("トウモロコシ", "Corn"),
     "group_oilseed": ("油糧作物", "Oilseed"),
     "group_legume": ("マメ科", "Legume"),
     "group_root": ("根菜", "Root crop"),

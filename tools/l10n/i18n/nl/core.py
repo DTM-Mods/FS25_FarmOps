@@ -162,7 +162,7 @@ TEXTS = {
     "rot_afterCatch": ("Na een vanggewas: goede bodem", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Graan na graan: een rustgewas zou beter zijn", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Rooigewas na rooigewas: vermijden", "Root crop after root crop: avoid"),
-    "rot_maizeMaize": ("Maïs na maïs: kan, maar wissel snel", "Maize after maize: works, but rotate soon"),
+    "rot_maizeMaize": ("Maïs na maïs: kan, maar wissel snel", "Corn after corn: works, but rotate soon"),
     "rot_breakCrop": ("Goed rustgewas voor een graan", "Good break before a cereal"),
     "rot_afterGrass": ("Na gras: een rijke start", "After grass: a rich start"),
     "rot_neutral": ("Geen bezwaren", "No concerns"),

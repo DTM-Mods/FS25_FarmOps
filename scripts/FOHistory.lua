@@ -3,6 +3,8 @@
 --   fields    - field events of own fields (sown, harvested, crop changed, fertilized, limed, plowed): field history
 --   activity  - what happened on the farm (contracts, machines bought/sold, fields bought, big payments)
 --   money     - the farm balance once per day (economy chart)
+--   contracts - the farm's finished contracts (FOContracts' log, the newest FOContracts.MAX_LOG): Contracts > Finished
+--               and Profit after a restart (FOContracts.resetLog / loadLog / saveLog)
 -- Every player records their own (a client sees the same game, so the records match); nothing goes over the network.
 -- The game itself keeps none of this (its finance page only has the current and last periods).
 
@@ -21,6 +23,9 @@ function FOHistory.reset()
     FOHistory.lastDay = nil
     FOHistory.timer = 0
     FOHistory.loaded = false
+    if FOContracts ~= nil and FOContracts.resetLog ~= nil then
+        FOContracts.resetLog()
+    end
 end
 FOHistory.reset()
 
@@ -266,6 +271,9 @@ function FOHistory.load()
         i = i + 1
     end
     FOHistory.lastDay = xml:getInt("history#lastDay")
+    if FOContracts ~= nil and FOContracts.loadLog ~= nil then
+        FOContracts.loadLog(xml, "history.contracts")
+    end
     xml:delete()
 end
 
@@ -339,6 +347,9 @@ function FOHistory.save()
         xml:setInt(k .. "#y", b.year or 1)
         xml:setInt(k .. "#m", b.period or 1)
         xml:setFloat(k .. "#v", b.balance or 0)
+    end
+    if FOContracts ~= nil and FOContracts.saveLog ~= nil then
+        FOContracts.saveLog(xml, "history.contracts")
     end
     xml:save()
     xml:delete()

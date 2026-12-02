@@ -737,13 +737,29 @@ end
 -- Pins
 ---------------------------------------------------------------------------------------------------------------------
 
+-- a full farm: the server would drop the pin, so say so and send nothing
+local function pinsFull(ctx)
+    if #FOShared.getPins(ctx.farmId) >= FOShared.MAX_PINS then
+        ctx.toast(T("map_pinsFull", FOShared.MAX_PINS), "warn")
+        return true
+    end
+    return false
+end
+
 local function addPin(ctx)
+    if pinsFull(ctx) then
+        return false
+    end
     local x, z = F.getPlayerPosition()
     if x == nil then
         ctx.toast(T("map_noPosition"), "bad")
         return false
     end
-    ctx.askText(T("map_pinName"), T("map_pinDefault", #FOShared.getPins() + 1), function(text)
+    ctx.askText(T("map_pinName"), T("map_pinDefault", #FOShared.getPins(ctx.farmId) + 1), function(text)
+        -- a pin may have come in while the name was asked
+        if pinsFull(ctx) then
+            return true
+        end
         local ok = FOShared.request({kind = "pin", op = "add", x = x, z = z, text = text, color = "info"})
         ctx.toast(ok and T("map_pinAdded") or T("ui_notAllowed"), ok and "good" or "bad")
         return true

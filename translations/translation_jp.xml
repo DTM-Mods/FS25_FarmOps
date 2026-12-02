@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="ピンはセーブデータに保存され、農場のすべてのプレイヤーと共有されます。"/>
         <text name="fo_map_pinSub" text="%s の近く"/>
         <text name="fo_map_pinsEmpty" text="まだピンはありません。歩くか運転して場所に行き、「ピン追加」を押すと、現在地にピンが置かれます。"/>
+        <text name="fo_map_pinsFull" text="農場のピンはすでに上限の %d 個です。先に1つ削除してください。"/>
         <text name="fo_map_pinsHelp1" text="ピン追加：現在地に"/>
         <text name="fo_map_pinsHelp2" text="農場の全員に表示されます"/>
         <text name="fo_map_pinsTitle" text="マップピン"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="今作業が必要な最寄りの自分の畑を、距離と方角付きでHUDに表示します。"/>
         <text name="fo_set_intDetected" text="検出のみ"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s（DTM）"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="DTM Mods のMOD"/>
         <text name="fo_set_intFile" text="MOD名"/>
         <text name="fo_set_intMap" text="マップ"/>
         <text name="fo_set_intMapBase" text="ベースゲーム"/>

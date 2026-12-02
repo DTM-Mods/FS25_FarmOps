@@ -11,7 +11,7 @@ TEXTS = {
     "set_advCountWage": ("Numără salariile ajutoarelor", "Count helper wages"),
     "set_advCountWage_desc": ("Adaugă la costurile culturii salariul ajutorului pentru orele de lucru. Pornește-o când ajutoarele îți fac lucrările pe câmp.", "Adds the helper's wage for the work hours to the crop costs. Turn it on when helpers do your field work."),
     "set_advFuelPerHour": ("Combustibil pe oră de lucru", "Fuel per work hour"),
-    "set_advFuelPerHour_desc": ("Litri de motorină pe oră de lucru în costurile culturii. Din utilaje: fiecare lucrare folosește ce știe FarmOps despre utilajele care ar face-o (măsurat sau estimat), altfel o estimare.", "Litres of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
+    "set_advFuelPerHour_desc": ("Litri de motorină pe oră de lucru în costurile culturii. Din utilaje: fiecare lucrare folosește ce știe FarmOps despre utilajele care ar face-o (măsurat sau estimat), altfel o estimare.", "Liters of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
     "set_advLoanSafety": ("Marjă de siguranță împrumut", "Loan safety margin"),
     "set_advLoanSafety_desc": ("Câte luni din costurile curente ale fermei rămân în bancă atunci când fila Împrumut sugerează o rambursare.", "How many months of the farm's running costs stay in the bank when the Loan tab suggests a repayment."),
     "set_notifyPriceAlerts": ("Alerte de preț", "Price alerts"),

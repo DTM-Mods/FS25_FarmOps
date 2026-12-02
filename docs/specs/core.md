@@ -20,7 +20,7 @@ the history each PC keeps, the console command and the rules every build must pa
   clock, updated every second.
 - **CORE-011** It shows the farm's balance and the temperature now in the game's unit (°C or °F) with a sun, rain or
   snow icon; without weather data the temperature is left out.
-- **CORE-012** The farm card shows the farm's name and colour, the year and season, and in multiplayer the number of
+- **CORE-012** The farm card shows the farm's name and color, the year and season, and in multiplayer the number of
   players online; a player without a farm sees "No farm".
 - **CORE-013** The bell shows the number of unread notifications (9+ above nine) and opens Home > Notifications when
   clicked.
@@ -31,10 +31,10 @@ the history each PC keeps, the console command and the rules every build must pa
 - **CORE-021** Every module and every tab has a title text; the title line above the table reads "<module> · <tab>".
 - **CORE-022** Modules hidden in Settings > Menu are left out of the side menu; Home and Settings are always there.
 - **CORE-023** A link to a hidden module still opens it; it then shows in the side menu until the window closes.
-- **CORE-024** A module's badge in the side menu counts its warning and critical alerts (99+ above 99), coloured by
+- **CORE-024** A module's badge in the side menu counts its warning and critical alerts (99+ above 99), colored by
   the worst one (yellow for warning, red for critical); a module may count its own badge instead (Home: unread
   notifications).
-- **CORE-025** The tab bar shows the module's tabs (at most 8), the open one in the accent colour; clicking a tab opens
+- **CORE-025** The tab bar shows the module's tabs (at most 8), the open one in the accent color; clicking a tab opens
   it.
 - **CORE-026** The game's previous / next page keys go to the previous / next tab of the module, wrapping around at the
   ends. [manual]
@@ -54,7 +54,7 @@ the history each PC keeps, the console command and the rules every build must pa
   sets its own status text.
 
 ## Summary tiles
-- **CORE-050** A tab shows up to 5 summary tiles, each with a label, a value, a sub-line, a coloured bar, and an icon
+- **CORE-050** A tab shows up to 5 summary tiles, each with a label, a value, a sub-line, a colored bar, and an icon
   and a progress bar when the tab gives them.
 - **CORE-051** A tile that points to a tab is clickable and opens that tab (and row).
 
@@ -63,7 +63,7 @@ the history each PC keeps, the console command and the rules every build must pa
   2 bar, 2 badge and 1 month column, further columns of a kind are left out.
 - ~~**CORE-061**~~ Retired in 1.3.4.0, replaced by CORE-065 (the cells are centered too).
 - **CORE-062** A tab without rows shows its own empty text (or a general one) in place of the table.
-- **CORE-063** Rows the tab marks as dimmed draw their text in the faint colour.
+- **CORE-063** Rows the tab marks as dimmed draw their text in the faint color.
 - **CORE-064** When a tab opens, the row a link asked for, else the row selected before, else the first row is
   selected and its card shown.
 - **CORE-065** Headings and the text in the cells are centered in their columns, on every table (user's pick,
@@ -80,13 +80,13 @@ the history each PC keeps, the console command and the rules every build must pa
 
 ## Side card
 - **CORE-080** The side card of the selected row shows a title, a sub-line, the row's picture (shop image, fill type
-  icon) or an icon, and a coloured badge sized to its text.
+  icon) or an icon, and a colored badge sized to its text.
 - **CORE-081** It shows up to 13 label / value lines; a line can have a small bar, and heading lines are drawn in the
-  accent colour.
+  accent color.
 - **CORE-082** Below the lines it shows notes or a small bar chart (up to 12 bars, the newest when there are more).
 - **CORE-083** With no row selected it shows the tab's summary card, or "Select a row to see its details." when the
   tab has none.
-- **CORE-084** The card has up to 3 action buttons; the first is highlighted, a disabled one is greyed out and does
+- **CORE-084** The card has up to 3 action buttons; the first is highlighted, a disabled one is grayed out and does
   nothing when clicked.
 
 ## Bottom bar and actions
@@ -100,7 +100,7 @@ the history each PC keeps, the console command and the rules every build must pa
   every text the window file names exists.
 
 ## Messages and dialogs
-- **CORE-100** A short message appears at the bottom of the window with a coloured bar and goes away after 3.5 seconds.
+- **CORE-100** A short message appears at the bottom of the window with a colored bar and goes away after 3.5 seconds.
 - **CORE-101** An action that changes the game or the farm's shared data asks first in a Yes / No dialog titled
   FarmOps; only Yes does it, and the tab is built again afterwards.
 - **CORE-102** Where the player types a name or note, a text dialog asks for it (up to 120 characters); Cancel changes
@@ -114,14 +114,14 @@ the history each PC keeps, the console command and the rules every build must pa
 - **CORE-112** Every caught error writes "[FarmOps] ERROR in <where>: <message>" to log.txt, where is the module/tab,
   action, card or badge.
 
-## Themes and colours
+## Themes and colors
 - **CORE-120** There are 10 themes: Violet (black and purple, the default), Field, Night, Crimson, Ocean, Sunset,
   Harvest, Slate, Meadow (light) and Classic.
-- **CORE-121** An accent colour can replace the theme's: Gold, Straw, Sage, Sky, Coral, Lime or Violet; text on the
+- **CORE-121** An accent color can replace the theme's: Gold, Straw, Sage, Sky, Coral, Lime or Violet; text on the
   accent is dark on a light accent and light on a dark one.
-- **CORE-122** The status colours (good green, warning yellow, bad red, info blue) are the same in every theme.
+- **CORE-122** The status colors (good green, warning yellow, bad red, info blue) are the same in every theme.
 - **CORE-123** A new theme or accent recolours the open window, its lists and the HUD at once.
-- **CORE-124** The window and HUD show the theme's colours as designed (the game's GUI takes linear colours). [manual]
+- **CORE-124** The window and HUD show the theme's colors as designed (the game's GUI takes linear colors). [manual]
 
 ## Languages and formats
 - **CORE-130** FarmOps has its texts in all 27 languages of the game (en, de, fr, fc, es, ea, it, pt, br, nl, pl, cz,
@@ -143,7 +143,7 @@ the history each PC keeps, the console command and the rules every build must pa
 - **CORE-141** It sits top right (default), top left, center right or center left, at 80 to 140 % size.
 - **CORE-142** It is hidden while a game menu or the FarmOps window is open (unless HUD in menus is on) and while the
   game's own HUD is hidden. [manual]
-- **CORE-143** It shows the farm's balance, and the most urgent warning or critical alert in its colour with "+ n more",
+- **CORE-143** It shows the farm's balance, and the most urgent warning or critical alert in its color with "+ n more",
   or "Nothing urgent".
 - **CORE-144** It shows the field the player or their vehicle is on: name, size, the owner when it isn't the farm's,
   the crop and growth state, and a growth bar while the crop grows.
@@ -160,14 +160,14 @@ the history each PC keeps, the console command and the rules every build must pa
 
 ## Notifications
 - **CORE-160** Every 10 seconds the farm's warning and critical alerts are compared with the ones seen before; each new
-  one goes into the notification centre (Home > Notifications, the bell, the HUD).
+  one goes into the notification center (Home > Notifications, the bell, the HUD).
 - **CORE-161** A new alert also pops up as the game's own notification "FarmOps: <title>" (the critical style for
   critical alerts) when the main switch and its category's switch in Settings > Notifications are on.
-- **CORE-162** Alerts that exist when the savegame loads go into the centre quietly, without pop-ups.
+- **CORE-162** Alerts that exist when the savegame loads go into the center quietly, without pop-ups.
 - **CORE-163** The same alert pops up at most once per in-game day, and again only after it went away.
-- **CORE-164** The centre keeps the 100 newest notifications with their time, read or unread, and a link to the tab
+- **CORE-164** The center keeps the 100 newest notifications with their time, read or unread, and a link to the tab
   and row of the problem.
-- **CORE-165** The centre is kept per savegame on this PC (modSettings/FS25_FarmOps/notifications/<savegame>.xml) and
+- **CORE-165** The center is kept per savegame on this PC (modSettings/FS25_FarmOps/notifications/<savegame>.xml) and
   is there again after quitting and loading.
 - **CORE-166** A player without a farm gets no notifications; a dedicated server makes none.
 
@@ -179,11 +179,17 @@ the history each PC keeps, the console command and the rules every build must pa
 - **CORE-182** A farmOps.xml in the first format (FarmOps 1.0.0.0) still loads.
 - **CORE-183** In single player and on the server a change applies at once; a client's change goes to the server and
   shows once the server sends it back.
-- **CORE-184** The server takes a change only from a player of that farm or an admin; it logs a refused change
-  ("refused a change from user ...") and sends it to nobody.
-- **CORE-185** A crop can only be planned on a field the farm owns (an admin may plan for any farm, but only that
-  farm's fields).
+- ~~**CORE-184**~~ Retired in 1.3.4.1, replaced by CORE-192 (the player now hears about a refusal).
+- **CORE-192** The server takes a change only from a player of that farm or an admin. A refused change is logged
+  ("refused a change from user ..."), goes to no other player, and comes back to the player who sent it marked as
+  refused: their game changes nothing and, with the window open, shows the not-allowed message.
+- ~~**CORE-185**~~ Retired in 1.3.4.1, replaced by CORE-193 (unknown fields, years and crops were let through).
+- **CORE-193** A crop can only be planned on a field the server knows and the farm owns (an admin may plan for any
+  farm, but only that farm's fields), for a year from last year up to the years a plan can hold
+  (FOShared.PLAN_YEARS), and only a crop the game knows (or nothing, to clear it).
 - **CORE-186** The server sends every change it accepts to every connected player.
+- **CORE-194** Shared texts are cut by characters, never in the middle of a character (task and pin texts at 120
+  characters; other kinds' texts at 480 bytes, at a character boundary).
 - **CORE-187** A player who joins gets all shared data from the server.
 - **CORE-188** A farm's players can add, change and remove entries; removing a module's entry can be refused by that
   module (e.g. entries that aren't the player's to remove).
@@ -213,6 +219,8 @@ the history each PC keeps, the console command and the rules every build must pa
   history.
 - **CORE-214** The history is written when the game saves, every 10 minutes and when leaving the savegame, and read
   again when it loads.
+- **CORE-215** The history also keeps the farm's finished contracts (Contracts' log, CON-065: the newest 200), written
+  and read with the rest of it.
 
 ## Console and log
 - **CORE-220** When a savegame loads, log.txt gets "[FarmOps] v<version> loaded: <n> modules, server ..., multiplayer

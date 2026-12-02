@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="Метки сохраняются вместе с сохранением и видны всем игрокам вашей фермы."/>
         <text name="fo_map_pinSub" text="Рядом: %s"/>
         <text name="fo_map_pinsEmpty" text="Меток пока нет. Дойдите или доедьте до места и нажмите «Добавить метку»: метка ставится там, где вы находитесь."/>
+        <text name="fo_map_pinsFull" text="У вашей фермы уже все %d меток. Сначала удалите одну."/>
         <text name="fo_map_pinsHelp1" text="«Добавить метку»: на вашем месте"/>
         <text name="fo_map_pinsHelp2" text="Их видят все на ферме"/>
         <text name="fo_map_pinsTitle" text="Метки на карте"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="HUD называет ближайшее своё поле, которому сейчас нужна работа, с расстоянием и направлением."/>
         <text name="fo_set_intDetected" text="только обнаружен"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s (DTM)"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="мод DTM Mods"/>
         <text name="fo_set_intFile" text="Имя мода"/>
         <text name="fo_set_intMap" text="Карта"/>
         <text name="fo_set_intMapBase" text="базовая игра"/>

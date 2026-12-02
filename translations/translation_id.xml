@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="Penanda disimpan bersama savegame dan dibagikan ke setiap pemain pertanian Anda."/>
         <text name="fo_map_pinSub" text="Dekat %s"/>
         <text name="fo_map_pinsEmpty" text="Belum ada penanda. Berjalan atau berkendara ke suatu tempat lalu tekan Tambah penanda: penanda diletakkan di posisi Anda."/>
+        <text name="fo_map_pinsFull" text="Pertanian Anda sudah memiliki semua %d penanda. Hapus satu dulu."/>
         <text name="fo_map_pinsHelp1" text="Tambah penanda: di posisi Anda"/>
         <text name="fo_map_pinsHelp2" text="Semua orang di pertanian melihatnya"/>
         <text name="fo_map_pinsTitle" text="Penanda peta"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="HUD menyebutkan ladang sendiri terdekat yang perlu dikerjakan sekarang, beserta jarak dan arahnya."/>
         <text name="fo_set_intDetected" text="hanya terdeteksi"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s (DTM)"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="mod dari DTM Mods"/>
         <text name="fo_set_intFile" text="Nama mod"/>
         <text name="fo_set_intMap" text="Peta"/>
         <text name="fo_set_intMapBase" text="game dasar"/>

@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="Les repères sont enregistrés avec la partie et partagés avec chaque joueur de votre ferme."/>
         <text name="fo_map_pinSub" text="Près de %s"/>
         <text name="fo_map_pinsEmpty" text="Aucun repère pour l'instant. Allez à pied ou en véhicule à un endroit et appuyez sur Ajouter un repère : le repère est placé là où vous êtes."/>
+        <text name="fo_map_pinsFull" text="Votre ferme a déjà ses %d repères. Supprimez-en un d'abord."/>
         <text name="fo_map_pinsHelp1" text="Ajouter : à votre position"/>
         <text name="fo_map_pinsHelp2" text="Visibles par toute la ferme"/>
         <text name="fo_map_pinsTitle" text="Repères de carte"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="Le HUD indique votre champ le plus proche qui a besoin d'un travail maintenant, avec la distance et la direction."/>
         <text name="fo_set_intDetected" text="détecté seulement"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s (DTM)"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="un mod DTM Mods"/>
         <text name="fo_set_intFile" text="Nom du mod"/>
         <text name="fo_set_intMap" text="Carte"/>
         <text name="fo_set_intMapBase" text="jeu de base"/>

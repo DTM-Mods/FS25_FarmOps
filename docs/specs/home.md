@@ -1,6 +1,6 @@
 # Home (HOME)
 The first module of the FarmOps window: the farm at a glance, one to-do list over every module, the notification
-centre, the activity log, the farm's numbers over time, the farm's own goals and one search over everything.
+center, the activity log, the farm's numbers over time, the farm's own goals and one search over everything.
 
 ## Module
 - **HOME-001** Home has the tabs Overview, Getting started, To do, Notifications, Activity, Statistics, Goals and Search.
@@ -32,7 +32,7 @@ centre, the activity log, the farm's numbers over time, the farm's own goals and
   urgent first.
 - **HOME-023** Extra 2 cycles the filter: all, fields, animals, production, storage, machines, contracts, market.
 - **HOME-024** The tiles count all items and the items of Fields, Animals, Machines and Production, whatever the
-  filter; a count above 0 shows in the warning colour.
+  filter; a count above 0 shows in the warning color.
 - **HOME-025** A row's card has Go there, which opens the item's module and tab at its row (field jobs: Field work).
 
 ## Notifications

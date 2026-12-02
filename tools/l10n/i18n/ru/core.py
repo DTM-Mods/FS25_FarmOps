@@ -162,7 +162,7 @@ TEXTS = {
     "rot_afterCatch": ("После промежуточной культуры: хорошая почва", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Зерновые после зерновых: лучше сменить культуру", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Корнеплоды после корнеплодов: избегайте", "Root crop after root crop: avoid"),
-    "rot_maizeMaize": ("Кукуруза после кукурузы: можно, но скоро смените культуру", "Maize after maize: works, but rotate soon"),
+    "rot_maizeMaize": ("Кукуруза после кукурузы: можно, но скоро смените культуру", "Corn after corn: works, but rotate soon"),
     "rot_breakCrop": ("Хороший предшественник для зерновых", "Good break before a cereal"),
     "rot_afterGrass": ("После травы: богатая почва", "After grass: a rich start"),
     "rot_neutral": ("Замечаний нет", "No concerns"),

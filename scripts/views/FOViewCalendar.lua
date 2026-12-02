@@ -168,7 +168,7 @@ local function buildFields(ctx)
     for _, info in ipairs(FOFields.getOwn()) do
         local crop = info.crop
         local harvest = crop ~= nil and FOCrops.getHarvest(crop) or nil
-        local year = crop == nil and now.year or now.year + 1
+        local year = FOFields.nextCropYear(info)
         local planned = FOShared.getPlannedCrop(info.id, year)
         local plannedCrop = planned ~= nil and FOCrops.byName(planned) or nil
         table.insert(rows, {
@@ -178,7 +178,7 @@ local function buildFields(ctx)
                 field = FOFields.displayName(info),
                 now = crop ~= nil and crop.title or {text = "-", color = "faint"},
                 months = strip(plannedCrop ~= nil and plannedCrop.sow or nil,
-                    (crop ~= nil and info.growthKind ~= "harvested") and harvest or nil, now),
+                    FOFields.growsNow(info) and harvest or nil, now),
                 next = plannedCrop ~= nil and {text = plannedCrop.title, color = "good"} or {text = T("cal_unplanned"), color = "faint"},
             },
             sort = {field = info.number},
@@ -392,7 +392,7 @@ local function collectYear(now)
     for _, info in ipairs(FOFields.getOwn()) do
         local fieldText = FOFields.displayName(info)
         local crop = info.crop
-        local growing = crop ~= nil and info.growthKind ~= "harvested" and info.growthKind ~= "withered"
+        local growing = FOFields.growsNow(info)
         if growing then
             local harvest = FOCrops.getHarvest(crop)
             local ahead = nil
@@ -413,7 +413,7 @@ local function collectYear(now)
                 addToGroup(months[p], "sow", plannedCrop.title, fieldText, info.areaHa)
             end
         end
-        local nextYearPlan = FOShared.getPlannedCrop(info.id, crop == nil and now.year or now.year + 1)
+        local nextYearPlan = FOShared.getPlannedCrop(info.id, FOFields.nextCropYear(info))
         local planCrop = not growing and nextYearPlan ~= nil and FOCrops.byName(nextYearPlan) or nil
         local sowAhead = planCrop ~= nil and FOCrops.monthsUntil(planCrop.sow, now.period) or nil
         local planHarvest = planCrop ~= nil and FOCrops.getHarvest(planCrop) or nil

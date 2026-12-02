@@ -162,7 +162,7 @@ TEXTS = {
     "rot_afterCatch": ("Takarónövény után: jó talaj", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Gabona gabona után: jobb lenne egy váltónövény", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Gyökérgumós gyökérgumós után: kerülendő", "Root crop after root crop: avoid"),
-    "rot_maizeMaize": ("Kukorica kukorica után: működik, de hamarosan válts", "Maize after maize: works, but rotate soon"),
+    "rot_maizeMaize": ("Kukorica kukorica után: működik, de hamarosan válts", "Corn after corn: works, but rotate soon"),
     "rot_breakCrop": ("Jó elővetemény gabona előtt", "Good break before a cereal"),
     "rot_afterGrass": ("Fű után: gazdag kezdés", "After grass: a rich start"),
     "rot_neutral": ("Nincs gond", "No concerns"),

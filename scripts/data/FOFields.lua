@@ -403,6 +403,18 @@ function FOFields.getAll()
 end
 
 -- the farm's own fields it farms; includeNotFarmed = also those marked "not farmed" (Fields list, map, areas)
+-- FLD-016: a crop is in the ground this year (growing, ready, to top); harvested, withered and bare fields are free
+function FOFields.growsNow(info)
+    return info ~= nil and info.crop ~= nil and info.growthKind ~= "harvested" and info.growthKind ~= "withered"
+        and info.growthKind ~= "empty"
+end
+
+-- the plan year of a field's next crop: next year while a crop is in the ground, else this year
+function FOFields.nextCropYear(info)
+    local now = FarmOps.now()
+    return FOFields.growsNow(info) and now.year + 1 or now.year
+end
+
 function FOFields.getOwn(includeNotFarmed)
     local list = {}
     for _, info in ipairs(FOFields.getAll()) do

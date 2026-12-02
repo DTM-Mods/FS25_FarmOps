@@ -11,7 +11,7 @@ TEXTS = {
     "set_advCountWage": ("Medregn medhjælperløn", "Count helper wages"),
     "set_advCountWage_desc": ("Lægger medhjælperens løn for arbejdstimerne til afgrødens omkostninger. Slå det til, når medhjælpere udfører dit markarbejde.", "Adds the helper's wage for the work hours to the crop costs. Turn it on when helpers do your field work."),
     "set_advFuelPerHour": ("Brændstof pr. arbejdstime", "Fuel per work hour"),
-    "set_advFuelPerHour_desc": ("Liter diesel pr. arbejdstime i afgrødens omkostninger. Fra maskinerne: hver opgave bruger det, FarmOps ved om de maskiner, der ville udføre den (målt eller anslået), ellers et estimat.", "Litres of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
+    "set_advFuelPerHour_desc": ("Liter diesel pr. arbejdstime i afgrødens omkostninger. Fra maskinerne: hver opgave bruger det, FarmOps ved om de maskiner, der ville udføre den (målt eller anslået), ellers et estimat.", "Liters of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
     "set_advLoanSafety": ("Sikkerhedsmargin for lån", "Loan safety margin"),
     "set_advLoanSafety_desc": ("Hvor mange måneders driftsomkostninger for gården der skal blive stående i banken, når fanen Lån foreslår en tilbagebetaling.", "How many months of the farm's running costs stay in the bank when the Loan tab suggests a repayment."),
     "set_notifyPriceAlerts": ("Prisalarmer", "Price alerts"),

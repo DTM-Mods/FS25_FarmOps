@@ -135,7 +135,7 @@ TEXTS = {
     "pln_yearsN": ("%d 年", "%d years"),
     "pln_group": ("グループ", "Group"),
     "pln_group_cereal": ("穀物", "cereal"),
-    "pln_group_maize": ("トウモロコシ", "maize"),
+    "pln_group_maize": ("トウモロコシ", "corn"),
     "pln_group_oilseed": ("油糧作物", "oilseed crop"),
     "pln_group_legume": ("マメ科", "legume"),
     "pln_group_root": ("根菜", "root crop"),

@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="Merkit tallennetaan tallennuksen mukana ja jaetaan kaikille tilasi pelaajille."/>
         <text name="fo_map_pinSub" text="Lähellä: %s"/>
         <text name="fo_map_pinsEmpty" text="Ei vielä merkkejä. Kävele tai aja johonkin paikkaan ja paina Lisää merkki: merkki tulee sinne, missä olet."/>
+        <text name="fo_map_pinsFull" text="Tilallasi on jo kaikki %d merkkiä. Poista ensin yksi."/>
         <text name="fo_map_pinsHelp1" text="Lisää merkki: sijaintiisi"/>
         <text name="fo_map_pinsHelp2" text="Kaikki tilan pelaajat näkevät ne"/>
         <text name="fo_map_pinsTitle" text="Karttamerkit"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="HUD näyttää lähimmän oman pellon, joka tarvitsee työtä nyt, sekä etäisyyden ja suunnan."/>
         <text name="fo_set_intDetected" text="vain tunnistettu"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s (DTM)"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="DTM Modsin modi"/>
         <text name="fo_set_intFile" text="Modin nimi"/>
         <text name="fo_set_intMap" text="Kartta"/>
         <text name="fo_set_intMapBase" text="peruspeli"/>

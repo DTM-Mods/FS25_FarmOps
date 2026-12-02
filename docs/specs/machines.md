@@ -70,8 +70,11 @@ stopping a helper go through the game's own events and only after the player sai
   for anyway says to bring the machine there.
 - **MACH-074** Repair and Repaint refuse when there is nothing to do or the farm cannot pay; else they ask Yes / No with
   the machine and the price, then send the game's own event.
-- **MACH-075** Extra 2 "Repair all" repairs the damaged machines that may be serviced, after one Yes / No with their
-  number and total price; when none may, it says how many are away from a workshop.
+- ~~**MACH-075**~~ Retired in 1.3.4.1, replaced by MACH-078 (the button's total counted machines away from a workshop).
+- **MACH-078** Extra 2 "Repair all (total)" repairs the damaged machines that may be serviced now (MACH-071), after
+  one Yes / No with their number and total price; the button's total is exactly that price (machines away from a
+  workshop are left out), and without such a machine there is no button. Should none be serviceable any more when
+  it is pressed, it says how many are away from a workshop.
 - **MACH-076** A repair or repaint sent from the window is done and charged by the server, as at the workshop. [manual]
 - **MACH-077** The tiles show the repair total (and machines over 10 % damage), the repaint total, both together and the
   farm's balance (red when it is below the repair total).

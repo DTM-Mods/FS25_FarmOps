@@ -112,7 +112,7 @@ TEXTS = {
     "prod_summaryTitle": ("Cele mai profitabile rețete", "Most profitable recipes"),
     "prod_summarySub": ("profit estimat pe oră", "estimated profit per hour"),
     "prod_chartTitle": ("Profit estimat pe oră, cea mai bună rețetă întâi", "Estimated profit per hour, best recipe first"),
-    "prod_chartLegend": ("Număr = locul în tabel  ·  gri = oprită", "Number = rank in the table  ·  grey = switched off"),
+    "prod_chartLegend": ("Număr = locul în tabel  ·  gri = oprită", "Number = rank in the table  ·  gray = switched off"),
     "prod_viewChart": ("Arată ca grafic", "Show as chart"),
     "prod_viewTable": ("Arată ca tabel", "Show as table"),
     "prod_noteOff": ("Nicio rețetă nu e pornită.", "No recipe is switched on."),

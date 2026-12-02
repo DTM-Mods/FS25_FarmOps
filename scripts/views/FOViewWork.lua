@@ -329,8 +329,8 @@ local function buildSchedule(ctx)
                 months[first + 1].ha = months[first + 1].ha + info.areaHa
             end
         end
-        -- the next planned crop: this year's if the field is empty, else next year's
-        local year = crop == nil and now.year or now.year + 1
+        -- the next planned crop (FLD-016): this year's for a bare, harvested or withered field, else next year's
+        local year = FOFields.nextCropYear(info)
         local planned = FOShared.getPlannedCrop(info.id, year)
         local plannedCrop = planned ~= nil and FOCrops.byName(planned) or nil
         if plannedCrop ~= nil then

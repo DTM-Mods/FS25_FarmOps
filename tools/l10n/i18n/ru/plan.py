@@ -135,7 +135,7 @@ TEXTS = {
     "pln_yearsN": ("Лет: %d", "%d years"),
     "pln_group": ("Группа", "Group"),
     "pln_group_cereal": ("зерновые", "cereal"),
-    "pln_group_maize": ("кукуруза", "maize"),
+    "pln_group_maize": ("кукуруза", "corn"),
     "pln_group_oilseed": ("масличная культура", "oilseed crop"),
     "pln_group_legume": ("бобовые", "legume"),
     "pln_group_root": ("корнеплод", "root crop"),

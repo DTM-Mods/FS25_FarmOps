@@ -88,7 +88,7 @@ check(out.title == lua.eval('FarmOps.text("pln_apply")'), "PLAN-207 the first ca
 check(out.applied, "PLAN-207 Apply puts the selected suggestion into the plan")
 check(out.field in out.toast and out.crop in out.toast, "PLAN-208 Apply says which field and crop went into the plan", out.toast)
 check("Apply all" in out.toast, "PLAN-208 Apply points to Apply all for the rest", out.toast)
-check(out.allToast != "" and "plan" in out.allToast, "PLAN-211 Apply all says how many went into the plan", out.allToast)
+check(out.allToast != "" and "plan" in out.allToast, "PLAN-213 Apply all says how many went into the plan", out.allToast)
 
 # Crop plan > Settings: Clear plan (Extra 2) empties the plan from this year on; nothing planned: no button
 clear = lua.eval("""(function()
@@ -133,6 +133,6 @@ clear = lua.eval("""(function()
 end)()""")
 check(clear.before > 0, "Apply all planned something to clear", str(clear.before))
 check(clear.text == lua.eval('FarmOps.text("pln_clearAll")'), "PLAN-300 Settings has Clear plan on Extra 2", clear.text)
-check(clear.after == 0, "PLAN-301 Clear plan empties the plan from this year on", str(clear.after))
-check(clear.toast == lua.eval('FarmOps.text("pln_clearedAll")'), "PLAN-303 Clear plan says the plan is empty", clear.toast)
+check(clear.after == 0, "PLAN-304 Clear plan empties the plan from this year on", str(clear.after))
+check(clear.toast == lua.eval('FarmOps.text("pln_clearedAll")'), "PLAN-305 Clear plan says the plan is empty", clear.toast)
 check(clear.none, "PLAN-300 no Clear plan button while nothing is planned")

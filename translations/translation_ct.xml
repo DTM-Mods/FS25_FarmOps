@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="標記會隨存檔保存，並與你農場的所有玩家共享。"/>
         <text name="fo_map_pinSub" text="靠近 %s"/>
         <text name="fo_map_pinsEmpty" text="尚無標記。走路或開車到某處，再按「新增標記」：標記會放在你所在的位置。"/>
+        <text name="fo_map_pinsFull" text="農場的標記已達上限 %d 個。請先刪除一個。"/>
         <text name="fo_map_pinsHelp1" text="新增標記：在你的位置"/>
         <text name="fo_map_pinsHelp2" text="農場上的每個人都看得到"/>
         <text name="fo_map_pinsTitle" text="地圖標記"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="HUD 會顯示目前需要作業、離你最近的自有田地，以及距離和方向。"/>
         <text name="fo_set_intDetected" text="僅偵測到"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s（DTM）"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="DTM Mods 的模組"/>
         <text name="fo_set_intFile" text="模組名稱"/>
         <text name="fo_set_intMap" text="地圖"/>
         <text name="fo_set_intMapBase" text="基礎遊戲"/>

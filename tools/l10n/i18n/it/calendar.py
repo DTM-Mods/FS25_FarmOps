@@ -46,7 +46,7 @@ TEXTS = {
     "cal_colInfo": ("Dettagli", "Details"),
     "cal_quietMonth": ("Niente da seminare o raccogliere questo mese.", "Nothing to sow or harvest this month."),
     "group_cereal": ("Cereale", "Cereal"),
-    "group_maize": ("Mais", "Maize"),
+    "group_maize": ("Mais", "Corn"),
     "group_oilseed": ("Oleaginosa", "Oilseed"),
     "group_legume": ("Leguminosa", "Legume"),
     "group_root": ("Coltura a radice", "Root crop"),

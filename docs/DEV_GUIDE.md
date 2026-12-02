@@ -21,7 +21,7 @@ screen knows about the game's data.
 
 | Path | What |
 |------|------|
-| `scripts/FarmOps.lua` | core: `FarmOps.text`, formatters, colours, `registerModule`, helpers (read it) |
+| `scripts/FarmOps.lua` | core: `FarmOps.text`, formatters, colors, `registerModule`, helpers (read it) |
 | `scripts/data/FOData.lua` | cache `FOData.cached(name, ttlMs, fn)`, alert registry, placeable/vehicle helpers |
 | `scripts/data/FAS<Domain>.lua` | readers of one domain (fields, animals, ...) and that domain's alert source |
 | `scripts/views/FOView<Module>.lua` | one module: its tabs' build functions, `FarmOps.registerModule{...}` |
@@ -117,7 +117,7 @@ navigation to other modules). Copy its style.
 `ctx.open(moduleId, tabId, rowKey)` (navigate), `ctx.toast(text, color)`, `ctx.confirm(text, fn)` (Yes/No dialog,
 fn runs on Yes; return true from fn to rebuild), `ctx.askText(prompt, default, fn(text))`, `ctx.refresh()`.
 
-### Colours (roles) and icons
+### Colors (roles) and icons
 
 Roles: `text dim faint accent onAccent good warn bad info panel panel2 line bg` (+ `violet rose lime`), or
 `FarmOps.levelColor(0..1, invert)` (bad → warn → good). Sheet cells (`FOLayout.CELLS`):

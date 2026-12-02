@@ -46,7 +46,7 @@ TEXTS = {
     "cal_colInfo": ("Detail", "Details"),
     "cal_quietMonth": ("Tidak ada yang ditanam atau dipanen bulan ini.", "Nothing to sow or harvest this month."),
     "group_cereal": ("Serealia", "Cereal"),
-    "group_maize": ("Jagung", "Maize"),
+    "group_maize": ("Jagung", "Corn"),
     "group_oilseed": ("Tanaman minyak", "Oilseed"),
     "group_legume": ("Legum", "Legume"),
     "group_root": ("Tanaman umbi", "Root crop"),

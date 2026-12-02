@@ -135,7 +135,7 @@ TEXTS = {
     "pln_yearsN": ("%d év", "%d years"),
     "pln_group": ("Csoport", "Group"),
     "pln_group_cereal": ("gabona", "cereal"),
-    "pln_group_maize": ("kukorica", "maize"),
+    "pln_group_maize": ("kukorica", "corn"),
     "pln_group_oilseed": ("olajnövény", "oilseed crop"),
     "pln_group_legume": ("pillangós", "legume"),
     "pln_group_root": ("gyökérgumós", "root crop"),

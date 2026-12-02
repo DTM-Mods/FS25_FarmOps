@@ -46,7 +46,7 @@ TEXTS = {
     "cal_colInfo": ("Ayrıntılar", "Details"),
     "cal_quietMonth": ("Bu ay ekilecek veya hasat edilecek bir şey yok.", "Nothing to sow or harvest this month."),
     "group_cereal": ("Tahıl", "Cereal"),
-    "group_maize": ("Mısır", "Maize"),
+    "group_maize": ("Mısır", "Corn"),
     "group_oilseed": ("Yağlı tohum", "Oilseed"),
     "group_legume": ("Baklagil", "Legume"),
     "group_root": ("Kök bitkisi", "Root crop"),

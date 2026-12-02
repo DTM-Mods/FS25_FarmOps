@@ -46,7 +46,7 @@ TEXTS = {
     "cal_colInfo": ("Detaljer", "Details"),
     "cal_quietMonth": ("Inget att så eller skörda denna månad.", "Nothing to sow or harvest this month."),
     "group_cereal": ("Stråsäd", "Cereal"),
-    "group_maize": ("Majs", "Maize"),
+    "group_maize": ("Majs", "Corn"),
     "group_oilseed": ("Oljeväxt", "Oilseed"),
     "group_legume": ("Baljväxt", "Legume"),
     "group_root": ("Rotfrukt", "Root crop"),

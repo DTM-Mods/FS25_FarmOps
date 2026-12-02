@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="Marcajele se salvează cu jocul și sunt comune pentru toți jucătorii fermei tale."/>
         <text name="fo_map_pinSub" text="Lângă %s"/>
         <text name="fo_map_pinsEmpty" text="Încă niciun marcaj. Mergi pe jos sau cu vehiculul într-un loc și apasă Adaugă marcaj: marcajul apare unde ești."/>
+        <text name="fo_map_pinsFull" text="Ferma ta are deja toate cele %d marcaje. Șterge mai întâi unul."/>
         <text name="fo_map_pinsHelp1" text="Adaugă marcaj: la poziția ta"/>
         <text name="fo_map_pinsHelp2" text="Toți din fermă le văd"/>
         <text name="fo_map_pinsTitle" text="Marcaje pe hartă"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="HUD-ul arată cel mai apropiat câmp propriu care are nevoie de lucru acum, cu distanța și direcția."/>
         <text name="fo_set_intDetected" text="doar detectat"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s (DTM)"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="un mod DTM Mods"/>
         <text name="fo_set_intFile" text="Numele modului"/>
         <text name="fo_set_intMap" text="Hartă"/>
         <text name="fo_set_intMapBase" text="joc de bază"/>

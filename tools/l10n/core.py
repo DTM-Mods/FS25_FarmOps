@@ -204,7 +204,7 @@ TEXTS = {
     "rot_cerealCereal": ("Cereal after cereal: a break crop would be better",
                          "Getreide nach Getreide: eine Blattfrucht wäre besser"),
     "rot_rootRoot": ("Root crop after root crop: avoid", "Hackfrucht nach Hackfrucht: vermeiden"),
-    "rot_maizeMaize": ("Maize after maize: works, but rotate soon", "Mais nach Mais: geht, aber bald wechseln"),
+    "rot_maizeMaize": ("Corn after corn: works, but rotate soon", "Mais nach Mais: geht, aber bald wechseln"),
     "rot_breakCrop": ("Good break before a cereal", "Gute Vorfrucht für Getreide"),
     "rot_afterGrass": ("After grass: a rich start", "Nach Gras: guter Start"),
     "rot_neutral": ("No concerns", "Keine Bedenken"),

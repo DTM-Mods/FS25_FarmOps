@@ -135,7 +135,7 @@ TEXTS = {
     "pln_yearsN": ("%d ani", "%d years"),
     "pln_group": ("Grupă", "Group"),
     "pln_group_cereal": ("cereală", "cereal"),
-    "pln_group_maize": ("porumb", "maize"),
+    "pln_group_maize": ("porumb", "corn"),
     "pln_group_oilseed": ("oleaginoasă", "oilseed crop"),
     "pln_group_legume": ("leguminoasă", "legume"),
     "pln_group_root": ("rădăcinoasă", "root crop"),

@@ -11,7 +11,7 @@ TEXTS = {
     "set_advCountWage": ("计入雇工工资", "Count helper wages"),
     "set_advCountWage_desc": ("将雇工在作业时间内的工资计入作物成本。由雇工替你完成田间作业时请开启。", "Adds the helper's wage for the work hours to the crop costs. Turn it on when helpers do your field work."),
     "set_advFuelPerHour": ("每作业小时油耗", "Fuel per work hour"),
-    "set_advFuelPerHour_desc": ("作物成本中每作业小时消耗的柴油升数。“来自机械”：每项作业使用 FarmOps 对执行该作业的机械所掌握的数据（实测或估算），否则使用估算值。", "Litres of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
+    "set_advFuelPerHour_desc": ("作物成本中每作业小时消耗的柴油升数。“来自机械”：每项作业使用 FarmOps 对执行该作业的机械所掌握的数据（实测或估算），否则使用估算值。", "Liters of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
     "set_advLoanSafety": ("贷款安全余额", "Loan safety margin"),
     "set_advLoanSafety_desc": ("“贷款”标签页建议还款时，银行中需保留相当于农场几个月运行成本的资金。", "How many months of the farm's running costs stay in the bank when the Loan tab suggests a repayment."),
     "set_notifyPriceAlerts": ("价格预警", "Price alerts"),

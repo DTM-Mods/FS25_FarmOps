@@ -28,10 +28,12 @@ forecast. Months run from March to February, as the game counts them.
 ## My fields
 - **CAL-020** One row per own farmed field, sorted by number: the crop now, a month strip and the crop planned next;
   "Not farmed" fields are left out.
-- **CAL-021** The strip shows H in the harvest months of the crop growing now (none once it is harvested) and S in
-  the sowing months of the crop planned next.
-- **CAL-022** Planned next is this year's planned crop for an empty field, next year's for a field with a crop, and
-  "not planned" when the plan has none.
+- ~~**CAL-021**~~ Retired in 1.3.4.1, replaced by CAL-026 (a withered crop still showed its harvest months).
+- **CAL-026** The strip shows H in the harvest months of the crop in the ground (none once it is harvested or
+  withered, FLD-016) and S in the sowing months of the crop planned next.
+- ~~**CAL-022**~~ Retired in 1.3.4.1, replaced by CAL-027 (a harvested field showed next year's plan).
+- **CAL-027** Planned next follows FLD-016 (this year's plan for a bare, harvested or withered field, next year's
+  while a crop is in the ground), and "not planned" when the plan has none.
 - **CAL-023** My fields: the summary (no field selected) explains the strip: S, H, the blue S H cells and the bright
   cell for this month, with this language's letters.
 - **CAL-024** My fields: a field's card is the field card of the Fields module and ends with the same legend.

@@ -162,7 +162,7 @@ TEXTS = {
     "rot_afterCatch": ("Po meziplodině: dobrá půda", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Obilnina po obilnině: lepší by byla zlepšující plodina", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Okopanina po okopanině: nevhodné", "Root crop after root crop: avoid"),
-    "rot_maizeMaize": ("Kukuřice po kukuřici: jde to, ale brzy střídejte", "Maize after maize: works, but rotate soon"),
+    "rot_maizeMaize": ("Kukuřice po kukuřici: jde to, ale brzy střídejte", "Corn after corn: works, but rotate soon"),
     "rot_breakCrop": ("Dobrá zlepšující plodina před obilninou", "Good break before a cereal"),
     "rot_afterGrass": ("Po trávě: bohatý start", "After grass: a rich start"),
     "rot_neutral": ("Bez výhrad", "No concerns"),

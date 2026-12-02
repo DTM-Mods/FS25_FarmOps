@@ -21,7 +21,25 @@
 FarmOps = {}
 FarmOps.MOD_NAME = g_currentModName
 FarmOps.MOD_DIR = g_currentModDirectory
-FarmOps.VERSION = "1.3.4.0"
+-- a text cut to at most maxChars characters and maxBytes bytes (UTF-8), never inside a character (CORE-194)
+function FarmOps.cutText(text, maxChars, maxBytes)
+    text = tostring(text or "")
+    local chars, cut = 0, #text
+    local i = 1
+    while i <= #text do
+        local b = string.byte(text, i)
+        local len = b < 0x80 and 1 or (b >= 0xF0 and 4 or (b >= 0xE0 and 3 or (b >= 0xC0 and 2 or 1)))
+        if (maxChars ~= nil and chars >= maxChars) or (maxBytes ~= nil and i + len - 1 > maxBytes) then
+            cut = i - 1
+            break
+        end
+        chars = chars + 1
+        i = i + len
+    end
+    return string.sub(text, 1, cut)
+end
+
+FarmOps.VERSION = "1.3.4.1"
 FarmOps.TEXT_PREFIX = "fo_"
 FarmOps.modules = {}
 FarmOps.moduleById = {}

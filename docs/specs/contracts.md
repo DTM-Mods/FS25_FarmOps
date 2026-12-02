@@ -25,7 +25,7 @@ Accepting a contract uses the game's own start event; admins can change the cont
 ## Best per hour
 - **CON-020** Best per hour lists the contracts on offer with the way to do them (own machines, own machines busy or
   too weak, borrowed, no estimate), hours, profit and profit per hour; best per hour first, no estimate last.
-- **CON-021** A contract has an estimate only when it is field work the module recognises (by its work area or type)
+- **CON-021** A contract has an estimate only when it is field work the module recognizes (by its work area or type)
   and its field area is known.
 - **CON-022** With own machines: profit = reward - fuel cost - helper wage x hours; the hours come from the farm's
   matching machine set.
@@ -50,19 +50,25 @@ Accepting a contract uses the game's own start event; admins can change the cont
 - **CON-044** The card opens the contract's field on the map or in Fields > Farmlands.
 
 ## Finished
-- **CON-060** Finished lists the farm's finished contracts the game still knows plus the ones this PC saw end in this
-  session, last ended first, with result, money earned, end time and source (game or log).
+- ~~**CON-060**~~ Retired in 1.3.4.1, replaced by CON-066.
+- **CON-066** Finished lists the farm's finished contracts the game still knows plus the ones in this PC's contract log
+  (CON-065), last ended first, with result, money earned, end time and source (game or log); a contract is listed
+  once.
 - **CON-061** Earned is the game's total reward when it knows it, else the reward minus borrowing for a success,
   else 0.
 - **CON-062** A contract that disappears while it was running counts as finished with an unknown result.
-- **CON-063** The tiles count finished, successful and failed contracts (failed, timed out or cancelled) and the money
+- **CON-063** The tiles count finished, successful and failed contracts (failed, timed out or canceled) and the money
   earned.
-- **CON-064** The log of contracts the game dropped is kept for the session only, not in the savegame.
+- ~~**CON-064**~~ Retired in 1.3.4.1, replaced by CON-065.
+- **CON-065** The log of the farm's finished contracts is kept on this PC with its history (CORE-215), so Finished and
+  Profit still list the contracts the game dropped after a restart: the newest 200 finished contracts; when there
+  are more, the oldest the game no longer knows are dropped. A logged contract the game still knows, or that comes
+  back under another key (same type, field, farm, result and reward), stays one entry.
 
 ## Profit
 - **CON-080** Profit groups the finished contracts per contract type: count, successes, total earned, average per
   success and share of the total; highest total first.
-- **CON-081** Extra 2 switches to a chart of the money of the last 24 finished contracts, oldest left, coloured by
+- **CON-081** Extra 2 switches to a chart of the money of the last 24 finished contracts, oldest left, colored by
   result.
 - **CON-082** The type card lists its last contracts with their money and shows them as a chart.
 

@@ -1,9 +1,11 @@
--- FOContracts: the game's contracts (missions) as the farm sees them, a small log of the farm's own contracts this
--- session (so finished ones stay listed after the game dropped them), and the "contracts" alert source.
+-- FOContracts: the game's contracts (missions) as the farm sees them, a log of the farm's own contracts (so finished
+-- ones stay listed after the game dropped them; the finished ones are kept on this PC by FOHistory, the newest
+-- MAX_LOG), and the "contracts" alert source.
 --   FOContracts.getAll()        every contract the game knows (any farm), read once per TTL
 --   FOContracts.getAvailable()  contracts any farm can still take
 --   FOContracts.getActive()     the farm's running contracts {key, title, fieldId, reward, progress, ...} (shared interface)
---   FOContracts.getFinished()   the farm's finished contracts: the game's own + the ones recorded this session
+--   FOContracts.getFinished()   the farm's finished contracts: the game's own + the ones in the log (also from earlier
+--                               sessions: FOHistory calls resetLog / loadLog / saveLog with its own file)
 --   FOContracts.getStats()      finished contracts per contract type {{typeName, title, count, success, total, average}}
 --   FOContracts.byKey(key), FOContracts.formatLeft(minutes), FOContracts.resultText(kind) / resultColor(kind)
 --   FOContracts.jobKind(c)      the kind of field work (FOFleet.KINDS) a contract asks for, or nil (transport, wood ...)
@@ -17,7 +19,8 @@
 -- Contract fields: key, mission, typeName, title, fieldId, fieldName, areaHa, location, reward, vehicleCosts, net,
 -- canLease, vehicles ({name, image}), leased, progress (0..1), minutesLeft, state ("available" | "preparing" | "active" |
 -- "finished"), dismissed, farmId, result ("success" | "failed" | "timedOut" | "canceled" | "unknown"), totalReward, x, z.
--- Records of the log have the same fields (no mission) plus started, ended (game time stamps), gone, recorded.
+-- Records of the log have the same fields (no mission) plus started, ended (game time stamps), endedSeq, gone, recorded,
+-- stored (read from this PC's history file).
 --
 -- Game functions and fields used (line numbers of the stripped FS25 game source, gs/dataS/scripts/missions/...):
 --   g_missionManager:getMissions()                                 MissionManager.lua:519                    verified
@@ -65,7 +68,8 @@ FOContracts.TTL = 2000
 FOContracts.ALERT_MINUTES = 6 * 60      -- alert: less than 6 game hours left ...
 FOContracts.ALERT_CRITICAL = 60         -- ... critical under 1 hour
 FOContracts.ALERT_DONE = 0.95           -- ... unless the contract is almost done
-FOContracts.log = {}                    -- key -> record of the farm's own contracts seen this session
+FOContracts.MAX_LOG = 200               -- finished contracts kept in the log (the newest; FOHistory writes them)
+FOContracts.log = {}                    -- key -> record of the farm's own contracts this PC saw
 FOContracts.logOrder = {}
 FOContracts.endedCount = 0              -- order in which this PC saw the farm's contracts end
 
@@ -187,9 +191,44 @@ local function markEnded(r, stamp)
     r.ended = r.ended or stamp
 end
 
+local function sameContract(r, c)
+    return r.typeName == c.typeName and r.fieldId == c.fieldId and r.farmId == c.farmId
+end
+
+-- moves a log record to another key (keeps its place in the log)
+local function rekey(r, key)
+    FOContracts.log[r.key] = nil
+    for i, k in ipairs(FOContracts.logOrder) do
+        if k == r.key then
+            FOContracts.logOrder[i] = key
+            break
+        end
+    end
+    r.key = key
+    FOContracts.log[key] = r
+end
+
 -- the farm's own contracts are kept in a log, so they stay listed after the game removed them
 local function record(c, stamp)
     local r = FOContracts.log[c.key]
+    if r ~= nil and r.stored and (c.state ~= "finished" or not sameContract(r, c)) then
+        -- a contract from an earlier session whose key now belongs to another contract (keys can come back after a
+        -- restart, e.g. a client's network ids): the old one keeps its own key
+        rekey(r, r.key .. "~" .. tostring(r.endedSeq or 0))
+        r = nil
+    end
+    if r == nil and c.state == "finished" then
+        -- the same finished contract as one from an earlier session, but under another key: one entry, not two
+        for _, key in ipairs(FOContracts.logOrder) do
+            local s = FOContracts.log[key]
+            if s ~= nil and s.stored and s.gone and sameContract(s, c) and (s.result == c.result or s.result == "unknown")
+                and math.abs((s.reward or 0) - (c.reward or 0)) < 1 then
+                rekey(s, c.key)
+                r = s
+                break
+            end
+        end
+    end
     if r == nil then
         r = {key = c.key, started = stamp}
         FOContracts.log[c.key] = r
@@ -295,7 +334,7 @@ function FOContracts.getFinished()
         local r = FOContracts.log[key]
         if r ~= nil and r.farmId == farmId and r.state == "finished" then
             local c = index[key]
-            if c ~= nil and c.state == "finished" then
+            if c ~= nil and c.state == "finished" and sameContract(r, c) then
                 c.started, c.ended, c.endedSeq = r.started, r.ended, r.endedSeq
                 table.insert(list, c)
             else
@@ -306,6 +345,140 @@ function FOContracts.getFinished()
     end
     F.sortBy(list, function(c) return c.endedSeq or 0 end)
     return list
+end
+
+---------------------------------------------------------------------------------------------------------------------
+-- The log on this PC: FOHistory keeps the finished contracts in its file (history/<savegame>.xml, section "contracts")
+---------------------------------------------------------------------------------------------------------------------
+
+function FOContracts.resetLog()
+    FOContracts.log = {}
+    FOContracts.logOrder = {}
+    FOContracts.endedCount = 0
+    FOContracts.index = nil
+    if FOData ~= nil and FOData.invalidate ~= nil then
+        FOData.invalidate("contracts.all")
+    end
+end
+
+-- keeps at most MAX_LOG finished contracts: the oldest ones the game no longer knows go first; returns the finished
+-- records to keep on this PC, oldest first (at most MAX_LOG)
+function FOContracts.trimLog()
+    local finished = {}
+    for _, key in ipairs(FOContracts.logOrder) do
+        local r = FOContracts.log[key]
+        if r ~= nil and r.state == "finished" then
+            table.insert(finished, r)
+        end
+    end
+    F.sortBy(finished, function(r) return r.endedSeq or 0 end)
+    local excess = #finished - FOContracts.MAX_LOG
+    if excess > 0 then
+        local drop = {}
+        for _, r in ipairs(finished) do
+            if excess <= 0 then
+                break
+            end
+            if r.gone then
+                drop[r.key] = true
+                FOContracts.log[r.key] = nil
+                excess = excess - 1
+            end
+        end
+        local order, kept = {}, {}
+        for _, key in ipairs(FOContracts.logOrder) do
+            if not drop[key] then
+                table.insert(order, key)
+            end
+        end
+        FOContracts.logOrder = order
+        for _, r in ipairs(finished) do
+            if not drop[r.key] then
+                table.insert(kept, r)
+            end
+        end
+        finished = kept
+    end
+    while #finished > FOContracts.MAX_LOG do
+        table.remove(finished, 1)
+    end
+    return finished
+end
+
+-- reads the log of an earlier session (FOHistory.load, after resetLog); a key seen twice counts once
+function FOContracts.loadLog(xml, base)
+    local i = 0
+    local maxSeq = xml:getInt(base .. "#seq") or 0
+    while true do
+        local k = string.format("%s.c(%d)", base, i)
+        local key = xml:getString(k .. "#key")
+        if key == nil then
+            break
+        end
+        if FOContracts.log[key] == nil then
+            local r = {key = key, state = "finished", stored = true, gone = true, recorded = true,
+                typeName = xml:getString(k .. "#type") or "?", title = xml:getString(k .. "#title"),
+                fieldId = xml:getInt(k .. "#field"), fieldName = xml:getString(k .. "#fieldName"),
+                areaHa = xml:getFloat(k .. "#area"), location = xml:getString(k .. "#location") or "",
+                reward = xml:getFloat(k .. "#reward") or 0, vehicleCosts = xml:getFloat(k .. "#costs") or 0,
+                leased = xml:getBool(k .. "#leased") == true, progress = xml:getFloat(k .. "#progress") or 0,
+                result = xml:getString(k .. "#result") or "unknown", totalReward = xml:getFloat(k .. "#total"),
+                farmId = xml:getInt(k .. "#farm"), started = xml:getString(k .. "#started"),
+                ended = xml:getString(k .. "#ended"), endedSeq = xml:getInt(k .. "#seq")}
+            if r.title == nil or r.title == "" then
+                r.title = r.typeName
+            end
+            if r.endedSeq == nil then
+                maxSeq = maxSeq + 1
+                r.endedSeq = maxSeq
+            end
+            maxSeq = math.max(maxSeq, r.endedSeq)
+            FOContracts.log[key] = r
+            table.insert(FOContracts.logOrder, key)
+        end
+        i = i + 1
+    end
+    FOContracts.endedCount = math.max(FOContracts.endedCount, maxSeq)
+    FOContracts.trimLog()
+end
+
+-- writes the finished contracts of the log (FOHistory.save): only what Finished and Profit show
+function FOContracts.saveLog(xml, base)
+    xml:setInt(base .. "#seq", FOContracts.endedCount)
+    for i, r in ipairs(FOContracts.trimLog()) do
+        local k = string.format("%s.c(%d)", base, i - 1)
+        xml:setString(k .. "#key", r.key)
+        xml:setString(k .. "#type", tostring(r.typeName or "?"))
+        xml:setString(k .. "#title", tostring(r.title or r.typeName or "?"))
+        if r.fieldId ~= nil then
+            xml:setInt(k .. "#field", r.fieldId)
+        end
+        if r.fieldName ~= nil then
+            xml:setString(k .. "#fieldName", tostring(r.fieldName))
+        end
+        if r.areaHa ~= nil then
+            xml:setFloat(k .. "#area", r.areaHa)
+        end
+        xml:setString(k .. "#location", tostring(r.location or ""))
+        xml:setFloat(k .. "#reward", r.reward or 0)
+        xml:setFloat(k .. "#costs", r.vehicleCosts or 0)
+        xml:setBool(k .. "#leased", r.leased == true)
+        xml:setFloat(k .. "#progress", r.progress or 0)
+        xml:setString(k .. "#result", r.result or "unknown")
+        if r.totalReward ~= nil then
+            xml:setFloat(k .. "#total", r.totalReward)
+        end
+        if r.farmId ~= nil then
+            xml:setInt(k .. "#farm", r.farmId)
+        end
+        if r.started ~= nil then
+            xml:setString(k .. "#started", tostring(r.started))
+        end
+        if r.ended ~= nil then
+            xml:setString(k .. "#ended", tostring(r.ended))
+        end
+        xml:setInt(k .. "#seq", r.endedSeq or 0)
+    end
 end
 
 -- what a finished contract earned (the game's total when it knows it, else the reward of a success)

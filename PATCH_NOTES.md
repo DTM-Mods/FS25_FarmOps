@@ -4,7 +4,28 @@
 
 # Patch notes
 
-## 1.3.4.0
+## 1.3.4.1
+
+Bug fixes (1.3.4.0 was never released on its own: its new features are below).
+
+- **Withered and harvested fields** are free this year on every screen: the 5-year plan, suggestions, Demand,
+  Forecast, Rotation, Calendar and Field work all take this year's planned crop for them. Before, some screens
+  showed next year's crop for a harvested field, a withered field could read "Not planned" but get no suggestion, and
+  Demand counted a withered crop as harvest.
+- **You hear when the server refuses a change** (multiplayer): the change comes back to you marked refused and the
+  window shows "not allowed"; before, nothing happened. The server also refuses plans for fields it doesn't know,
+  years outside the plan and crops the game doesn't know.
+- **Messages only report what really happened**: *Apply all* counts only the suggestions that went in, *Clear plan*
+  says "empty" only when everything was cleared (and only touches your own fields), *Apply* on the *Why* card says
+  what went in, and adding a pin to a full farm (40 pins) says so instead of "Pin added".
+- **Machines > Service: Repair all** shows what it will really repair and charge (machines away from a workshop
+  aren't counted); no button when nothing can be repaired right now.
+- **Contracts > Finished and Profit** keep their history after a restart (on this PC, the newest 200).
+- Task and pin texts are cut by characters, never in the middle of one (non-Latin languages).
+- Settings > Integrations no longer labels mods with the name of their mod group.
+- English texts are American English everywhere (color, center, corn, ...).
+
+### 1.3.4.0 (never released on its own)
 
 - **Home > Getting started** (new tab): short guides in the order a new farm needs them, from finding your way around
   the window to setting up and checking the crop plan, field work, money and playing together. Each guide says what a
@@ -29,7 +50,7 @@
   S, H and the blue S H cells mean, and which cell is this month. The *Legend* tile shows the letters of your language
   (it showed S · H in every language before). Asked by a player.
 - **Table headings are centered** over their columns on every tab.
-- English: **"catch crop" is now "cover crop"** (the US term), e.g. *Prefer cover crops* in Crop plan > Settings.
+- English: **"cover crop\1" is now "cover crop"** (the US term), e.g. *Prefer cover crops* in Crop plan > Settings.
 
 ## 1.3.3.2
 
@@ -37,7 +58,7 @@
   S, H and the blue S H cells mean, and which cell is this month. The *Legend* tile shows the letters of your language
   (it showed S · H in every language before). Asked by a player.
 - **Table headings are centered** over their columns on every tab.
-- English: **"catch crop" is now "cover crop"** (the US term), e.g. *Prefer cover crops* in Crop plan > Settings.
+- English: **"cover crop\1" is now "cover crop"** (the US term), e.g. *Prefer cover crops* in Crop plan > Settings.
 
 ## 1.3.3.1
 
@@ -65,7 +86,7 @@
 - **Needs reserve** (Crop plan > Settings, default 10 %, 0 to 30 %): the farm's own needs are planned at their yearly
   use plus this reserve, as a buffer for a weak harvest or a bigger herd.
 - Suggested by a player comparing FarmOps's plan with another farm manager mod. Both settings are your own (this PC);
-  set the share limit to Off for the old behaviour.
+  set the share limit to Off for the old behavior.
 
 ## 1.3.2.0
 
@@ -113,7 +134,7 @@ Two new modules, 115 tabs in all.
   production, machines; today's weather windows, reminders, field jobs, contracts, stock running out, price alerts),
   Year review (money, harvests, animals, productions, machines and contracts against the year before, with a chart),
   Farm health (a 0 to 100 score from fields, animals, machines, storage and finances, with tips worth points and a
-  daily trend recorded by the server), Field map (own fields coloured by yield against the base yield, profit per ha
+  daily trend recorded by the server), Field map (own fields colored by yield against the base yield, profit per ha
   or days since the last work), Field ranking (fields by average profit per ha).
 - Crop plan > Suggestions ranks crops by margin per hectare.
 - Home > Overview shows the farm health; summary tiles that point somewhere open their tab when clicked.
@@ -146,7 +167,7 @@ The big feature round: 39 new tabs, 105 in all.
   thresholds for which jobs show), Inputs (seed, fertilizer, lime and herbicide needed against stock, cost of the rest);
   the work time of each job with the farm's own machines.
 - Crop plan: Calendar, Why (the rotation verdict and the suggestion step by step), Settings (years to plan, rotation
-  strictness, catch crops, crops the farm leaves out).
+  strictness, cover crop\1, crops the farm leaves out).
 - Animals: Productivity (what holds it back, what 100 % would add), History (daily snapshots), Feed planner (how long
   each food group lasts, mixed rations from the stock).
 - Production: Chains (where every input comes from on the farm, inputs nothing makes), Analysis (made, used, profit
@@ -180,6 +201,6 @@ First version.
   forecast and suggestions; crop calendar from each crop's growth.
 - HUD with balance, the most urgent alert and the field you stand on (with Precision Farming soil data).
 - Notifications for what needs you, collected in Home > Notifications.
-- 10 themes (default: Violet, black and purple) and 7 accent colours.
+- 10 themes (default: Violet, black and purple) and 7 accent colors.
 - Multiplayer: crop plan, task board and pins saved by the server, changed only by the farm's own players.
 - English and German.

@@ -12,14 +12,14 @@ expected = lua.eval("""(function()
     local now, n = FarmOps.now(), 0
     local years = math.min(FOShared.PLAN_YEARS, tonumber(FarmOps.settings.planYears) or 5)
     for _, info in ipairs(FOFields.getOwn()) do
-        local first = (info.crop ~= nil and info.growthKind ~= "harvested") and now.year + 1 or now.year
+        local first = FOFields.growsNow(info) and now.year + 1 or now.year
         for y = first, now.year + years - 1 do
             if FOShared.getPlannedCrop(info.id, y) == nil then n = n + 1 end
         end
     end
     return n
 end)()""")
-check(len(props) == expected, "PLAN-140, PLAN-142 a proposal for every open year of every field", f"{len(props)} vs {expected}")
+check(len(props) == expected, "PLAN-140, PLAN-146 a proposal for every open year of every field", f"{len(props)} vs {expected}")
 keys = [p.key for p in props]
 check(len(keys) == len(set(keys)), "PLAN-141 one proposal per field and year")
 clash = lua.eval("""(function(list)

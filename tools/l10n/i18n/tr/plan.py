@@ -135,7 +135,7 @@ TEXTS = {
     "pln_yearsN": ("%d yıl", "%d years"),
     "pln_group": ("Grup", "Group"),
     "pln_group_cereal": ("tahıl", "cereal"),
-    "pln_group_maize": ("mısır", "maize"),
+    "pln_group_maize": ("mısır", "corn"),
     "pln_group_oilseed": ("yağlı tohum bitkisi", "oilseed crop"),
     "pln_group_legume": ("baklagil", "legume"),
     "pln_group_root": ("kök bitkisi", "root crop"),

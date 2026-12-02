@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="Ghim được lưu cùng bản lưu và chia sẻ với mọi người chơi trong trang trại của bạn."/>
         <text name="fo_map_pinSub" text="Gần %s"/>
         <text name="fo_map_pinsEmpty" text="Chưa có ghim nào. Đi bộ hoặc lái xe đến một nơi rồi nhấn Thêm ghim: ghim sẽ đặt tại chỗ bạn đứng."/>
+        <text name="fo_map_pinsFull" text="Trang trại của bạn đã có đủ %d ghim. Hãy xóa một cái trước."/>
         <text name="fo_map_pinsHelp1" text="Thêm ghim: tại vị trí của bạn"/>
         <text name="fo_map_pinsHelp2" text="Mọi người trong trang trại đều thấy"/>
         <text name="fo_map_pinsTitle" text="Ghim bản đồ"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="HUD nêu ruộng của mình gần nhất đang cần làm việc, kèm khoảng cách và hướng."/>
         <text name="fo_set_intDetected" text="chỉ phát hiện"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s (DTM)"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="một mod của DTM Mods"/>
         <text name="fo_set_intFile" text="Tên mod"/>
         <text name="fo_set_intMap" text="Bản đồ"/>
         <text name="fo_set_intMapBase" text="game gốc"/>

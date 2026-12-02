@@ -135,7 +135,7 @@ TEXTS = {
     "pln_yearsN": ("%d vuotta", "%d years"),
     "pln_group": ("Ryhmä", "Group"),
     "pln_group_cereal": ("vilja", "cereal"),
-    "pln_group_maize": ("maissi", "maize"),
+    "pln_group_maize": ("maissi", "corn"),
     "pln_group_oilseed": ("öljykasvi", "oilseed crop"),
     "pln_group_legume": ("palkokasvi", "legume"),
     "pln_group_root": ("juurikasvi", "root crop"),

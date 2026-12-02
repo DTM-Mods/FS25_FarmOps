@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="Os marcadores são guardados com o jogo guardado e partilhados com todos os jogadores da sua quinta."/>
         <text name="fo_map_pinSub" text="Perto de %s"/>
         <text name="fo_map_pinsEmpty" text="Ainda sem marcadores. Vá a pé ou de veículo até um sítio e prima Novo marcador aqui: o marcador fica onde está."/>
+        <text name="fo_map_pinsFull" text="A sua quinta já tem os %d marcadores. Apague um primeiro."/>
         <text name="fo_map_pinsHelp1" text="Novo marcador: na sua posição"/>
         <text name="fo_map_pinsHelp2" text="Todos na quinta os veem"/>
         <text name="fo_map_pinsTitle" text="Marcadores do mapa"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="O HUD indica o campo próprio mais próximo que precisa de trabalho agora, com a distância e a direção."/>
         <text name="fo_set_intDetected" text="só detetado"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s (DTM)"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="um mod da DTM Mods"/>
         <text name="fo_set_intFile" text="Nome do mod"/>
         <text name="fo_set_intMap" text="Mapa"/>
         <text name="fo_set_intMapBase" text="jogo base"/>

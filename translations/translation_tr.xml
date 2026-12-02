@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="İşaretler kayıtlı oyunla birlikte kaydedilir ve çiftliğinizin tüm oyuncularıyla paylaşılır."/>
         <text name="fo_map_pinSub" text="%s yakınında"/>
         <text name="fo_map_pinsEmpty" text="Henüz işaret yok. Bir yere yürüyün veya sürün ve İşaret ekle düğmesine basın: işaret bulunduğunuz yere konur."/>
+        <text name="fo_map_pinsFull" text="Çiftliğinizde zaten %d işaretin hepsi var. Önce birini silin."/>
         <text name="fo_map_pinsHelp1" text="İşaret ekle: konumunuzda"/>
         <text name="fo_map_pinsHelp2" text="Çiftlikteki herkes görür"/>
         <text name="fo_map_pinsTitle" text="Harita işaretleri"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="HUD şu an iş gerektiren en yakın kendi tarlanızı mesafe ve yönle birlikte gösterir."/>
         <text name="fo_set_intDetected" text="yalnızca algılandı"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s (DTM)"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="bir DTM Mods modu"/>
         <text name="fo_set_intFile" text="Mod adı"/>
         <text name="fo_set_intMap" text="Harita"/>
         <text name="fo_set_intMapBase" text="temel oyun"/>

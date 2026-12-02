@@ -309,7 +309,7 @@ end
 -- the next crop each field gets sown with (crop plan): this year's when nothing grows, else next year's
 function FOTreatments.nextSowing(info)
     local now = FarmOps.now()
-    local free = info.crop == nil or info.growthKind == "harvested" or info.growthKind == "withered"
+    local free = not FOFields.growsNow(info)
     local years = free and {now.year, now.year + 1} or {now.year + 1}
     for _, year in ipairs(years) do
         local name = FOShared ~= nil and FOShared.getPlannedCrop(info.id, year) or nil

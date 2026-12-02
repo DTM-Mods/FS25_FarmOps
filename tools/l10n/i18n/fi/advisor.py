@@ -11,7 +11,7 @@ TEXTS = {
     "set_advCountWage": ("Laske apulaisten palkat", "Count helper wages"),
     "set_advCountWage_desc": ("Lisää apulaisen palkan työtunneilta kasvin kuluihin. Kytke päälle, kun apulaiset tekevät peltotyösi.", "Adds the helper's wage for the work hours to the crop costs. Turn it on when helpers do your field work."),
     "set_advFuelPerHour": ("Polttoaine työtunnissa", "Fuel per work hour"),
-    "set_advFuelPerHour_desc": ("Dieselin litrat työtuntia kohden kasvin kuluissa. Koneista: jokainen työ käyttää sitä, mitä FarmOps tietää sen tekevistä koneista (mitattu tai arvioitu), muuten arviota.", "Litres of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
+    "set_advFuelPerHour_desc": ("Dieselin litrat työtuntia kohden kasvin kuluissa. Koneista: jokainen työ käyttää sitä, mitä FarmOps tietää sen tekevistä koneista (mitattu tai arvioitu), muuten arviota.", "Liters of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
     "set_advLoanSafety": ("Lainan turvamarginaali", "Loan safety margin"),
     "set_advLoanSafety_desc": ("Kuinka monen kuukauden edestä tilan käyttökuluja jää pankkiin, kun Laina-välilehti ehdottaa takaisinmaksua.", "How many months of the farm's running costs stay in the bank when the Loan tab suggests a repayment."),
     "set_notifyPriceAlerts": ("Hintahälytykset", "Price alerts"),

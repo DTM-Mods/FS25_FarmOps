@@ -162,7 +162,7 @@ TEXTS = {
     "rot_afterCatch": ("緑肥作物の後：良い土壌", "After a cover crop: good soil"),
     "rot_cerealCereal": ("穀物の後に穀物：間に別の作物を挟む方が良いです", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("根菜の後に根菜：避けましょう", "Root crop after root crop: avoid"),
-    "rot_maizeMaize": ("トウモロコシの連作：可能ですが、早めに輪作を", "Maize after maize: works, but rotate soon"),
+    "rot_maizeMaize": ("トウモロコシの連作：可能ですが、早めに輪作を", "Corn after corn: works, but rotate soon"),
     "rot_breakCrop": ("穀物の前作に最適", "Good break before a cereal"),
     "rot_afterGrass": ("牧草の後：肥沃なスタート", "After grass: a rich start"),
     "rot_neutral": ("問題なし", "No concerns"),

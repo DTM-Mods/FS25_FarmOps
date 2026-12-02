@@ -162,7 +162,7 @@ TEXTS = {
     "rot_afterCatch": ("填闲作物之后：土壤良好", "After a cover crop: good soil"),
     "rot_cerealCereal": ("谷物接谷物：最好换种其他作物", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("根茎作物接根茎作物：应避免", "Root crop after root crop: avoid"),
-    "rot_maizeMaize": ("玉米接玉米：可行，但要尽快轮作", "Maize after maize: works, but rotate soon"),
+    "rot_maizeMaize": ("玉米接玉米：可行，但要尽快轮作", "Corn after corn: works, but rotate soon"),
     "rot_breakCrop": ("种谷物之前的良好换茬", "Good break before a cereal"),
     "rot_afterGrass": ("草地之后：肥沃的开端", "After grass: a rich start"),
     "rot_neutral": ("没有问题", "No concerns"),

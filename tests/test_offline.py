@@ -334,7 +334,7 @@ lua.execute("""
     FOShared.save(); FOShared.load()
 """)
 check(lua.eval('FOShared.getPlannedCrop(3, 2)') == "BARLEY", "PLAN-005, CORE-181 plan saved and loaded")
-check(lua.eval('FOShared.getPlannedCrop(7, 2)') is None, "PLAN-003, CORE-185 a farm can't plan a field it doesn't own")
+check(lua.eval('FOShared.getPlannedCrop(7, 2)') is None, "PLAN-003, CORE-193 a farm can't plan a field it doesn't own")
 check(len(lua.eval("FOShared.getTasks(1)")) == 1, "CORE-181 task board saved and loaded")
 
 # generic kinds: put / list / delete, typed values, limits, save and load
@@ -377,9 +377,27 @@ lua.execute("""
     e:writeStream(1, {})
     local r = FOSharedEvent.emptyNew()
     broadcasted = {}
-    r:readStream(1, {getIsServer = function() return false end, userId = 2})
+    refusedBack = {}
+    r:readStream(1, {getIsServer = function() return false end, userId = 2,
+                     sendEvent = function(_, ev) refusedBack[#refusedBack + 1] = ev end})
+    -- the sender's game gets it back marked refused: it changes nothing and tells the player
+    tasksBefore = #FOShared.getTasks(1)
+    refusedTold = 0
+    local told = FOShared.onRefused
+    FOShared.onRefused = function(rec) refusedTold = refusedTold + 1 end
+    if refusedBack[1] ~= nil then
+        streamReset()
+        refusedBack[1]:writeStream(1, {})
+        local back = FOSharedEvent.emptyNew()
+        back:readStream(1, {getIsServer = function() return true end})
+    end
+    FOShared.onRefused = told
 """)
-check(len(lua.eval("broadcasted")) == 0, "CORE-184 the server refuses changes to another farm")
+check(len(lua.eval("broadcasted")) == 0, "CORE-192 the server refuses changes to another farm and tells no other player")
+check(len(lua.eval("refusedBack")) == 1 and str(lua.eval("refusedBack[1].record.refused")) == "true",
+      "CORE-192 a refused change goes back to its sender, marked refused")
+check(lua.eval("refusedTold") == 1 and lua.eval("#FOShared.getTasks(1)") == lua.eval("tasksBefore"),
+      "CORE-192 the sender's game changes nothing and tells the player")
 lua.execute("g_currentMission.missionDynamicInfo.isMultiplayer = false")
 
 # server logs: append, daily sampler, save / load, a client fetching its farm's entries (and not another farm's)

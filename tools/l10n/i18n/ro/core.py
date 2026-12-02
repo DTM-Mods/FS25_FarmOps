@@ -162,7 +162,7 @@ TEXTS = {
     "rot_afterCatch": ("După o cultură intermediară: sol bun", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Cereală după cereală: mai bună ar fi o cultură de rotație", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Rădăcinoase după rădăcinoase: de evitat", "Root crop after root crop: avoid"),
-    "rot_maizeMaize": ("Porumb după porumb: merge, dar schimbă curând", "Maize after maize: works, but rotate soon"),
+    "rot_maizeMaize": ("Porumb după porumb: merge, dar schimbă curând", "Corn after corn: works, but rotate soon"),
     "rot_breakCrop": ("Premergătoare bună pentru o cereală", "Good break before a cereal"),
     "rot_afterGrass": ("După iarbă: un început bogat", "After grass: a rich start"),
     "rot_neutral": ("Nicio problemă", "No concerns"),

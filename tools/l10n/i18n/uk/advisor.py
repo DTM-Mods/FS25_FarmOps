@@ -11,7 +11,7 @@ TEXTS = {
     "set_advCountWage": ("Враховувати платню помічників", "Count helper wages"),
     "set_advCountWage_desc": ("Додає до витрат на культуру платню помічника за робочі години. Увімкніть, якщо польові роботи виконують помічники.", "Adds the helper's wage for the work hours to the crop costs. Turn it on when helpers do your field work."),
     "set_advFuelPerHour": ("Пальне за робочу годину", "Fuel per work hour"),
-    "set_advFuelPerHour_desc": ("Літри дизеля за робочу годину у витратах на культуру. «З техніки»: для кожної роботи береться те, що FarmOps знає про техніку, яка б її виконувала (виміряне або оцінене), інакше оцінка.", "Litres of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
+    "set_advFuelPerHour_desc": ("Літри дизеля за робочу годину у витратах на культуру. «З техніки»: для кожної роботи береться те, що FarmOps знає про техніку, яка б її виконувала (виміряне або оцінене), інакше оцінка.", "Liters of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
     "set_advLoanSafety": ("Резерв безпеки для кредиту", "Loan safety margin"),
     "set_advLoanSafety_desc": ("Скільки місяців поточних витрат ферми залишається в банку, коли вкладка «Кредит» пропонує погашення.", "How many months of the farm's running costs stay in the bank when the Loan tab suggests a repayment."),
     "set_notifyPriceAlerts": ("Цінові сигнали", "Price alerts"),

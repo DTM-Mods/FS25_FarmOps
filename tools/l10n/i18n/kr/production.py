@@ -112,7 +112,7 @@ TEXTS = {
     "prod_summaryTitle": ("수익성 높은 레시피", "Most profitable recipes"),
     "prod_summarySub": ("시간당 예상 수익", "estimated profit per hour"),
     "prod_chartTitle": ("시간당 예상 수익, 최고 레시피부터", "Estimated profit per hour, best recipe first"),
-    "prod_chartLegend": ("숫자 = 표의 순위  ·  회색 = 꺼짐", "Number = rank in the table  ·  grey = switched off"),
+    "prod_chartLegend": ("숫자 = 표의 순위  ·  회색 = 꺼짐", "Number = rank in the table  ·  gray = switched off"),
     "prod_viewChart": ("차트로 보기", "Show as chart"),
     "prod_viewTable": ("표로 보기", "Show as table"),
     "prod_noteOff": ("켜진 레시피가 없습니다.", "No recipe is switched on."),

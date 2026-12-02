@@ -46,7 +46,7 @@ TEXTS = {
     "cal_colInfo": ("Chi tiết", "Details"),
     "cal_quietMonth": ("Tháng này không có gì để gieo hay thu hoạch.", "Nothing to sow or harvest this month."),
     "group_cereal": ("Ngũ cốc", "Cereal"),
-    "group_maize": ("Ngô", "Maize"),
+    "group_maize": ("Ngô", "Corn"),
     "group_oilseed": ("Cây lấy dầu", "Oilseed"),
     "group_legume": ("Cây họ đậu", "Legume"),
     "group_root": ("Cây lấy củ", "Root crop"),

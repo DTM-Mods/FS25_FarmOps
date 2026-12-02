@@ -11,7 +11,7 @@ TEXTS = {
     "set_advCountWage": ("Hitung upah pekerja", "Count helper wages"),
     "set_advCountWage_desc": ("Menambahkan upah pekerja untuk jam kerja ke biaya tanaman. Aktifkan jika pekerja mengerjakan kerja ladang Anda.", "Adds the helper's wage for the work hours to the crop costs. Turn it on when helpers do your field work."),
     "set_advFuelPerHour": ("BBM per jam kerja", "Fuel per work hour"),
-    "set_advFuelPerHour_desc": ("Liter diesel per jam kerja dalam biaya tanaman. Dari mesin: tiap pekerjaan memakai apa yang diketahui FarmOps tentang mesin yang akan mengerjakannya (terukur atau diperkirakan); jika tidak ada, dipakai perkiraan.", "Litres of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
+    "set_advFuelPerHour_desc": ("Liter diesel per jam kerja dalam biaya tanaman. Dari mesin: tiap pekerjaan memakai apa yang diketahui FarmOps tentang mesin yang akan mengerjakannya (terukur atau diperkirakan); jika tidak ada, dipakai perkiraan.", "Liters of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
     "set_advLoanSafety": ("Cadangan aman pinjaman", "Loan safety margin"),
     "set_advLoanSafety_desc": ("Berapa bulan biaya operasional pertanian tetap tersimpan di bank saat tab Pinjaman menyarankan pelunasan.", "How many months of the farm's running costs stay in the bank when the Loan tab suggests a repayment."),
     "set_notifyPriceAlerts": ("Peringatan harga", "Price alerts"),

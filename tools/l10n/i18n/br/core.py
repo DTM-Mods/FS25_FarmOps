@@ -162,7 +162,7 @@ TEXTS = {
     "rot_afterCatch": ("Depois de uma cultura de cobertura: solo bom", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Cereal após cereal: uma cultura de rotação seria melhor", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Raiz após raiz: evite", "Root crop after root crop: avoid"),
-    "rot_maizeMaize": ("Milho após milho: funciona, mas faça a rotação logo", "Maize after maize: works, but rotate soon"),
+    "rot_maizeMaize": ("Milho após milho: funciona, mas faça a rotação logo", "Corn after corn: works, but rotate soon"),
     "rot_breakCrop": ("Boa rotação antes de um cereal", "Good break before a cereal"),
     "rot_afterGrass": ("Depois de grama: um começo rico", "After grass: a rich start"),
     "rot_neutral": ("Sem problemas", "No concerns"),

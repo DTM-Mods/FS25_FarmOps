@@ -107,7 +107,7 @@ end
 
 -- a crop is in the ground this year (growing or ready, not harvested or withered)
 local function growsNow(info)
-    return info.crop ~= nil and info.growthKind ~= "harvested" and info.growthKind ~= "withered" and info.growthKind ~= "empty"
+    return FOFields.growsNow(info)
 end
 
 -- the crop before `year` on a field (the plan of the year before, else what grows now) and where it comes from
@@ -366,7 +366,7 @@ local function buildRotation(ctx)
     for _, info in ipairs(FOFields.getOwn()) do
         local before = lastHarvested(info)
         local current = info.crop or before
-        local nextYear = info.crop ~= nil and now.year + 1 or now.year
+        local nextYear = FOFields.nextCropYear(info)
         local nextCrop = plannedCrop(info.id, nextYear)
         local v = FOViewPlan.verdict(info, nextYear, nextCrop)
         if nextCrop ~= nil then
@@ -379,7 +379,7 @@ local function buildRotation(ctx)
         local seq = {}
         if before ~= nil and before ~= current then table.insert(seq, before.title) end
         if current ~= nil then table.insert(seq, current.title) end
-        local thisYear = info.crop ~= nil and plannedCrop(info.id, now.year) or nil
+        local thisYear = growsNow(info) and plannedCrop(info.id, now.year) or nil
         if thisYear ~= nil and thisYear.index ~= info.crop.index then table.insert(seq, thisYear.title) end
         if v.catchSuggested ~= nil then table.insert(seq, "(" .. v.catchSuggested.title .. ")") end
         if nextCrop ~= nil then table.insert(seq, nextCrop.title) end
@@ -480,10 +480,8 @@ local function collectDemand(year)
     for _, info in ipairs(FOFields.getOwn()) do
         local crop
         if year == now.year then
-            crop = info.crop
-            if crop == nil or info.growthKind == "harvested" then
-                crop = plannedCrop(info.id, now.year)
-            end
+            -- the crop in the ground, else this year's plan (FLD-016: a withered crop gives no harvest)
+            crop = growsNow(info) and info.crop or plannedCrop(info.id, now.year)
         else
             crop = plannedCrop(info.id, year)
         end
@@ -840,7 +838,7 @@ end
 -- the first year a field can take a new crop (a crop in the ground this year: next year)
 local function firstOpenYear(info)
     local now = F.now()
-    return (info.crop ~= nil and info.growthKind ~= "harvested") and now.year + 1 or now.year
+    return FOFields.nextCropYear(info)
 end
 
 -- Plan ahead: a proposal for every open year of every own field, up to the years planned. Each year: the farm's own
@@ -1063,6 +1061,7 @@ local function buildSuggest(ctx)
     end
     local function apply(ctx2, s, quiet)
         local _, ok = setPlan(ctx2, s.info, s.year, s.crop, true)
+        s.accepted = ok
         if ok and not quiet then
             local text = T("pln_applied", FOFields.displayName(s.info), T("ui_year", s.year), s.crop.title)
             if #rows > 1 then
@@ -1148,10 +1147,21 @@ local function buildSuggest(ctx)
         end,
         tabAction = #rows > 0 and {text = T("pln_applyAll"), run = function(c)
             c.confirm(T("pln_applyAllConfirm", #rows), function()
+                -- PLAN-213: only what was taken counts; a client only knows what it sent (refusals come back)
+                local accepted = 0
                 for _, s in ipairs(plan.proposals) do
                     apply(c, s, true)
+                    if s.accepted then
+                        accepted = accepted + 1
+                    end
                 end
-                c.toast(T("pln_appliedAll", #plan.proposals), "good")
+                if F.isMultiplayer() and not F.isServer() then
+                    c.toast(T("ui_sent"), "good")
+                elseif accepted == 0 then
+                    c.toast(T("ui_notAllowed"), "bad")
+                else
+                    c.toast(T("pln_appliedAll", accepted), accepted == #plan.proposals and "good" or "warn")
+                end
                 return true
             end)
             return false
@@ -1168,8 +1178,7 @@ local function planStrip(info, year, crop, catch)
     local now = F.now()
     local months = {}
     local harvest = crop ~= nil and FOCrops.getHarvest(crop) or nil
-    local growing = (year == now.year and info.crop ~= nil and info.growthKind ~= "harvested" and info.growthKind ~= "withered")
-        and FOCrops.getHarvest(info.crop) or nil
+    local growing = (year == now.year and growsNow(info)) and FOCrops.getHarvest(info.crop) or nil
     for p = 1, 12 do
         local cell
         local s = crop ~= nil and crop.sow[p]
@@ -1409,7 +1418,12 @@ local function whyDetail(info, year)
         notes = table.concat(words, " "),
         actions = {
             {text = T("pln_apply"), enabled = best ~= nil and (crop == nil or crop.index ~= best.index), run = function(_, c)
-                return setPlan(c, info, year, best)
+                -- PLAN-247: says what went in, like Apply in Suggestions
+                local _, ok = setPlan(c, info, year, best, true)
+                if ok then
+                    c.toast(T("pln_applied", FOFields.displayName(info), T("ui_year", year), best.title), "good")
+                end
+                return true
             end},
             {text = T("pln_editPlan"), run = function(_, c) c.open("plan", "plan", info.id) end},
             {text = T("tab_plan_settings"), run = function(_, c) c.open("plan", "settings") end},
@@ -1487,9 +1501,14 @@ end
 -- start before Apply all); settings and left-out crops stay. nil when nothing is planned.
 local function plannedEntries()
     local list, thisYear = {}, F.now().year
+    -- only the farm's own fields (PLAN-304): the server refuses plans for fields the farm doesn't own (CORE-193)
+    local own = {}
+    for _, info in ipairs(FOFields.getOwn(true)) do
+        own[info.id] = true
+    end
     for fieldId, years in pairs(FOShared.getPlan()) do
         for year, crop in pairs(years) do
-            if crop ~= nil and year >= thisYear then
+            if crop ~= nil and year >= thisYear and own[fieldId] then
                 table.insert(list, {fieldId = fieldId, year = year})
             end
         end
@@ -1504,13 +1523,18 @@ local function clearPlanAction()
     end
     return {text = T("pln_clearAll"), run = function(c)
         c.confirm(T("pln_clearAllConfirm", #list), function()
-            local sent = 0
-            for _, e in ipairs(plannedEntries()) do
+            local sent, entries = 0, plannedEntries()
+            for _, e in ipairs(entries) do
                 if FOShared.request({kind = "plan", fieldId = e.fieldId, year = e.year, crop = ""}) then
                     sent = sent + 1
                 end
             end
-            c.toast(sent > 0 and T("pln_clearedAll") or T("ui_notAllowed"), sent > 0 and "good" or "bad")
+            -- PLAN-305: "empty" only when every change was taken
+            if F.isMultiplayer() and not F.isServer() then
+                c.toast(T("ui_sent"), "good")
+            else
+                c.toast(sent == #entries and T("pln_clearedAll") or T("ui_notAllowed"), sent == #entries and "good" or "bad")
+            end
             return true
         end)
         return false

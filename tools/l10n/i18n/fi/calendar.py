@@ -46,7 +46,7 @@ TEXTS = {
     "cal_colInfo": ("Tiedot", "Details"),
     "cal_quietMonth": ("Ei kylvettävää eikä korjattavaa tässä kuussa.", "Nothing to sow or harvest this month."),
     "group_cereal": ("Vilja", "Cereal"),
-    "group_maize": ("Maissi", "Maize"),
+    "group_maize": ("Maissi", "Corn"),
     "group_oilseed": ("Öljykasvi", "Oilseed"),
     "group_legume": ("Palkokasvi", "Legume"),
     "group_root": ("Juurikasvi", "Root crop"),

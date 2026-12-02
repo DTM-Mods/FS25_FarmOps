@@ -49,7 +49,7 @@ TEXTS = {
     "cal_quietMonth": ("Nothing to sow or harvest this month.", "Diesen Monat gibt es nichts zu säen oder zu ernten."),
     # crop groups (rotation advice)
     "group_cereal": ("Cereal", "Getreide"),
-    "group_maize": ("Maize", "Mais"),
+    "group_maize": ("Corn", "Mais"),
     "group_oilseed": ("Oilseed", "Ölsaat"),
     "group_legume": ("Legume", "Leguminose"),
     "group_root": ("Root crop", "Hackfrucht"),

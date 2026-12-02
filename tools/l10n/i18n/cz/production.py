@@ -112,7 +112,7 @@ TEXTS = {
     "prod_summaryTitle": ("Nejziskovější recepty", "Most profitable recipes"),
     "prod_summarySub": ("odhadovaný zisk za hodinu", "estimated profit per hour"),
     "prod_chartTitle": ("Odhadovaný zisk za hodinu, nejlepší recept první", "Estimated profit per hour, best recipe first"),
-    "prod_chartLegend": ("Číslo = pořadí v tabulce  ·  šedá = vypnuto", "Number = rank in the table  ·  grey = switched off"),
+    "prod_chartLegend": ("Číslo = pořadí v tabulce  ·  šedá = vypnuto", "Number = rank in the table  ·  gray = switched off"),
     "prod_viewChart": ("Zobrazit jako graf", "Show as chart"),
     "prod_viewTable": ("Zobrazit jako tabulku", "Show as table"),
     "prod_noteOff": ("Žádný recept není zapnutý.", "No recipe is switched on."),

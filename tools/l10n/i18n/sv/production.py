@@ -112,7 +112,7 @@ TEXTS = {
     "prod_summaryTitle": ("Lönsammaste recepten", "Most profitable recipes"),
     "prod_summarySub": ("uppskattad vinst per timme", "estimated profit per hour"),
     "prod_chartTitle": ("Uppskattad vinst per timme, bästa recept först", "Estimated profit per hour, best recipe first"),
-    "prod_chartLegend": ("Nummer = plats i tabellen  ·  grått = avslaget", "Number = rank in the table  ·  grey = switched off"),
+    "prod_chartLegend": ("Nummer = plats i tabellen  ·  grått = avslaget", "Number = rank in the table  ·  gray = switched off"),
     "prod_viewChart": ("Visa som diagram", "Show as chart"),
     "prod_viewTable": ("Visa som tabell", "Show as table"),
     "prod_noteOff": ("Inget recept är påslaget.", "No recipe is switched on."),

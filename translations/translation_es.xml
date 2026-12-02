@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="Los marcadores se guardan con la partida y se comparten con todos los jugadores de tu granja."/>
         <text name="fo_map_pinSub" text="Cerca de %s"/>
         <text name="fo_map_pinsEmpty" text="Aún no hay marcadores. Ve a pie o en vehículo a un lugar y pulsa Añadir marcador: el marcador se pone donde estás."/>
+        <text name="fo_map_pinsFull" text="Tu granja ya tiene sus %d marcadores. Borra uno primero."/>
         <text name="fo_map_pinsHelp1" text="Añadir marcador: en tu posición"/>
         <text name="fo_map_pinsHelp2" text="Todos los de la granja los ven"/>
         <text name="fo_map_pinsTitle" text="Marcadores del mapa"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="El HUD indica el campo propio más cercano que necesita trabajo ahora, con distancia y dirección."/>
         <text name="fo_set_intDetected" text="solo detectado"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s (DTM)"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="un mod de DTM Mods"/>
         <text name="fo_set_intFile" text="Nombre del mod"/>
         <text name="fo_set_intMap" text="Mapa"/>
         <text name="fo_set_intMapBase" text="juego base"/>

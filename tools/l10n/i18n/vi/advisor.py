@@ -11,7 +11,7 @@ TEXTS = {
     "set_advCountWage": ("Tính lương trợ lý", "Count helper wages"),
     "set_advCountWage_desc": ("Cộng lương trợ lý cho số giờ làm việc vào chi phí cây trồng. Hãy bật khi trợ lý làm việc đồng áng cho bạn.", "Adds the helper's wage for the work hours to the crop costs. Turn it on when helpers do your field work."),
     "set_advFuelPerHour": ("Nhiên liệu mỗi giờ làm", "Fuel per work hour"),
-    "set_advFuelPerHour_desc": ("Số lít dầu diesel mỗi giờ làm trong chi phí cây trồng. Theo máy móc: mỗi việc dùng những gì FarmOps biết về các máy sẽ làm việc đó (đo được hoặc ước tính), nếu không thì dùng một ước tính.", "Litres of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
+    "set_advFuelPerHour_desc": ("Số lít dầu diesel mỗi giờ làm trong chi phí cây trồng. Theo máy móc: mỗi việc dùng những gì FarmOps biết về các máy sẽ làm việc đó (đo được hoặc ước tính), nếu không thì dùng một ước tính.", "Liters of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
     "set_advLoanSafety": ("Dự phòng khoản vay", "Loan safety margin"),
     "set_advLoanSafety_desc": ("Số tháng chi phí vận hành của trang trại được giữ lại trong ngân hàng khi tab Khoản vay gợi ý trả nợ.", "How many months of the farm's running costs stay in the bank when the Loan tab suggests a repayment."),
     "set_notifyPriceAlerts": ("Cảnh báo giá", "Price alerts"),

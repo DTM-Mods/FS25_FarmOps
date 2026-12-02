@@ -11,7 +11,7 @@ TEXTS = {
     "set_advCountWage": ("Yardımcı ücretlerini say", "Count helper wages"),
     "set_advCountWage_desc": ("Yardımcının iş saatleri için ücretini ekin maliyetlerine ekler. Tarla işlerinizi yardımcılar yapıyorsa açın.", "Adds the helper's wage for the work hours to the crop costs. Turn it on when helpers do your field work."),
     "set_advFuelPerHour": ("İş saati başına yakıt", "Fuel per work hour"),
-    "set_advFuelPerHour_desc": ("Ekin maliyetlerinde iş saati başına dizel litresi. Makinelerden: her iş, onu yapacak makineler hakkında FarmOps'un bildiğini (ölçülen veya tahmin edilen) kullanır, yoksa bir tahmin.", "Litres of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
+    "set_advFuelPerHour_desc": ("Ekin maliyetlerinde iş saati başına dizel litresi. Makinelerden: her iş, onu yapacak makineler hakkında FarmOps'un bildiğini (ölçülen veya tahmin edilen) kullanır, yoksa bir tahmin.", "Liters of diesel per work hour in the crop costs. From the machines: each job uses what FarmOps knows about the machines that would do it (measured or estimated), else an estimate."),
     "set_advLoanSafety": ("Kredi güvenlik payı", "Loan safety margin"),
     "set_advLoanSafety_desc": ("Kredi sekmesi bir geri ödeme önerdiğinde çiftliğin kaç aylık işletme maliyetinin bankada kalacağı.", "How many months of the farm's running costs stay in the bank when the Loan tab suggests a repayment."),
     "set_notifyPriceAlerts": ("Fiyat alarmları", "Price alerts"),

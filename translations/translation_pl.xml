@@ -2343,6 +2343,7 @@
         <text name="fo_map_pinNote" text="Pinezki są zapisywane razem z zapisem gry i widoczne dla każdego gracza Twojego gospodarstwa."/>
         <text name="fo_map_pinSub" text="W pobliżu: %s"/>
         <text name="fo_map_pinsEmpty" text="Brak pinezek. Podejdź lub podjedź w jakieś miejsce i naciśnij Dodaj pinezkę: pinezka pojawi się tam, gdzie jesteś."/>
+        <text name="fo_map_pinsFull" text="Twoje gospodarstwo ma już wszystkie %d pinezek. Najpierw usuń jedną."/>
         <text name="fo_map_pinsHelp1" text="Dodaj pinezkę: w Twojej pozycji"/>
         <text name="fo_map_pinsHelp2" text="Widzi je całe gospodarstwo"/>
         <text name="fo_map_pinsTitle" text="Pinezki na mapie"/>
@@ -3742,9 +3743,6 @@
         <text name="fo_set_hudxNearestJob_desc" text="HUD podaje najbliższe własne pole, które teraz wymaga pracy, z odległością i kierunkiem."/>
         <text name="fo_set_intDetected" text="tylko wykryty"/>
         <text name="fo_set_intDlc" text="DLC"/>
-        <text name="fo_set_intDtm" text="%s (DTM)"/>
-        <text name="fo_set_intDtmLabel" text="DTM Mods"/>
-        <text name="fo_set_intDtmSub" text="mod DTM Mods"/>
         <text name="fo_set_intFile" text="Nazwa moda"/>
         <text name="fo_set_intMap" text="Mapa"/>
         <text name="fo_set_intMapBase" text="gra podstawowa"/>
