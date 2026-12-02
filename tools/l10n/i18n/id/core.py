@@ -159,7 +159,7 @@ TEXTS = {
     "rot_permanent": ("Tanaman permanen: aman dipertahankan", "Permanent crop: fine to keep"),
     "rot_same": ("Tanaman yang sama lagi: lebih banyak penyakit dan gulma", "Same crop again: more disease and weeds"),
     "rot_afterLegume": ("Setelah legum: tanah mendapat nitrogen", "After a legume: the soil got nitrogen"),
-    "rot_afterCatch": ("Setelah tanaman sela: tanah bagus", "After a catch crop: good soil"),
+    "rot_afterCatch": ("Setelah tanaman sela: tanah bagus", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Serealia setelah serealia: lebih baik tanaman pemutus", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Tanaman umbi setelah tanaman umbi: hindari", "Root crop after root crop: avoid"),
     "rot_maizeMaize": ("Jagung setelah jagung: bisa, tapi segera rotasi", "Maize after maize: works, but rotate soon"),

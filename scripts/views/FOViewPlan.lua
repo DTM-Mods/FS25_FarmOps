@@ -449,9 +449,11 @@ local function demandIndices(entry)
     return indices
 end
 
--- liters per year each fill type is needed, and from where
-local function collectDemand()
+-- liters per year each fill type is needed, and from where; against the stock (first year only) and the harvest
+-- planned for `year` (default this year: what grows now, else the plan), with the land planned for it
+local function collectDemand(year)
     local now = F.now()
+    year = year or now.year
     local months = 12
     local needs = {}
     local function add(list, source)
@@ -473,15 +475,21 @@ local function collectDemand()
     if FOProduction ~= nil and FOProduction.getDemand ~= nil then
         add(FOProduction.getDemand(), "production")
     end
-    -- the planned harvest of the next 12 months, per fill type
-    local harvest = {}
+    -- the planned harvest of the year, per fill type, and the land it grows on
+    local harvest, area = {}, {}
     for _, info in ipairs(FOFields.getOwn()) do
-        local crop = info.crop
-        if crop == nil or info.growthKind == "harvested" then
-            crop = plannedCrop(info.id, now.year)
+        local crop
+        if year == now.year then
+            crop = info.crop
+            if crop == nil or info.growthKind == "harvested" then
+                crop = plannedCrop(info.id, now.year)
+            end
+        else
+            crop = plannedCrop(info.id, year)
         end
         if crop ~= nil and crop.fillTypeIndex ~= nil then
             harvest[crop.fillTypeIndex] = (harvest[crop.fillTypeIndex] or 0) + FOCrops.expectedLiters(crop, info.areaHa, info.yieldFactor or 1)
+            area[crop.fillTypeIndex] = (area[crop.fillTypeIndex] or 0) + (info.areaHa or 0)
         end
     end
     local stock = FOStorage ~= nil and FOStorage.getTotals ~= nil and FOStorage.getTotals() or {}
@@ -489,85 +497,198 @@ local function collectDemand()
     for _, entry in pairs(needs) do
         -- a mixed feed group (several fill types, no single index) counts every one of them
         local indices = demandIndices(entry)
-        entry.stock, entry.harvest = 0, 0
+        entry.stock, entry.harvest, entry.area = 0, 0, 0
         for _, index in ipairs(indices) do
             if type(index) == "number" then
                 entry.stock = entry.stock + (stock[index] or 0)
                 entry.harvest = entry.harvest + (harvest[index] or 0)
+                entry.area = entry.area + (area[index] or 0)
             end
         end
-        entry.coverage = entry.perYear > 0 and (entry.stock + entry.harvest) / entry.perYear or 1
+        -- the stock only helps the first year (plan ahead counts it the same way)
+        entry.stockCounts = year == now.year
+        local have = entry.harvest + (entry.stockCounts and entry.stock or 0)
+        entry.coverage = entry.perYear > 0 and have / entry.perYear or 1
         table.insert(list, entry)
     end
-    return list
+    return list, area
 end
 
+-- fill types the fields can grow (plantable, no cover crop, with a yield; left-out crops only with withSkipped) and the
+-- crop with the most per ha (a crop that is not left out first; skipped = only left-out crops give it)
+local function growableTypes(withSkipped)
+    local growable = {}
+    for _, crop in ipairs(FOCrops.getPlantable()) do
+        local skipped = FOCrops.isSkipped(crop)
+        if crop.fillTypeIndex ~= nil and not crop.isCatchCrop and (crop.literPerSqm or 0) > 0 and (withSkipped or not skipped) then
+            local perHa = FOCrops.expectedLiters(crop, 1, 1)
+            local known = growable[crop.fillTypeIndex]
+            if known == nil or (known.skipped and not skipped) or (known.skipped == skipped and perHa > known.perHa) then
+                growable[crop.fillTypeIndex] = {crop = crop, perHa = perHa, skipped = skipped}
+            end
+        end
+    end
+    return growable
+end
+
+-- the own fields' yield factor, weighted by area (1 when unknown)
+local function averageYieldFactor()
+    local sum, ha = 0, 0
+    for _, info in ipairs(FOFields.getOwn()) do
+        if (info.areaHa or 0) > 0 then
+            sum = sum + (info.yieldFactor or 1) * info.areaHa
+            ha = ha + info.areaHa
+        end
+    end
+    return ha > 0 and sum / ha or 1
+end
+
+-- Demand: what the farm's animals and productions use in a year against the stock (first year) and the harvest planned
+-- for the selected year (Extra 2). For goods a field crop gives: the land planned for them against the land needed
+-- (the crop with the most per ha, at the fields' average yield factor). Other goods (water, diesel, ...) only show how
+-- long the stock lasts.
 local function buildDemand(ctx)
-    local list = collectDemand()
+    local state = ctx.state
+    local year = selectedYear(state)
+    local list, areaByType = collectDemand(year)
+    -- (a crop left out of the suggestions is still a field crop: the player may plan it by hand)
+    local growable = growableTypes(true)
+    local factor = math.max(averageYieldFactor(), 0.1)
     local rows = {}
-    local short = 0
+    local fromFields, covered, notFields, neededHa = 0, 0, 0, 0
+    local plannedTypes = {}
     for _, entry in ipairs(list) do
-        if entry.coverage < 1 then
-            short = short + 1
+        -- the crop that gives the most of this good per ha (nil: no field crop gives it)
+        local best
+        for _, index in ipairs(demandIndices(entry)) do
+            local g = growable[index]
+            if g ~= nil and (best == nil or (best.skipped and not g.skipped) or (best.skipped == g.skipped and g.perHa > best.perHa)) then
+                best = g
+            end
+        end
+        entry.best = best
+        if best ~= nil then
+            fromFields = fromFields + 1
+            if entry.coverage >= 1 then
+                covered = covered + 1
+            end
+            local still = math.max(0, entry.perYear - (entry.stockCounts and entry.stock or 0))
+            entry.neededHa = best.perHa > 0 and still / (best.perHa * factor) or 0
+            neededHa = neededHa + entry.neededHa
+            for _, index in ipairs(demandIndices(entry)) do
+                plannedTypes[index] = true
+            end
+        else
+            notFields = notFields + 1
         end
         local sources = {}
         for source in pairs(entry.sources) do
             table.insert(sources, T("pln_src_" .. source))
         end
         table.sort(sources)
+        -- a good no field gives: how long the stock lasts is all there is to show
+        local coverage = best ~= nil and entry.coverage or (entry.perYear > 0 and entry.stock / entry.perYear or 1)
+        entry.shownCoverage = coverage
         table.insert(rows, {
             key = tostring(entry.key),
             icon = entry.fillTypeIndex ~= nil and F.getFillTypeIcon(entry.fillTypeIndex) ~= nil
                 and {file = F.getFillTypeIcon(entry.fillTypeIndex), cell = "box"} or "box",
+            dim = best == nil,
             cells = {
                 good = entry.title,
                 need = F.formatVolumeShort(entry.perYear),
                 stock = F.formatVolumeShort(entry.stock),
-                harvest = F.formatVolumeShort(entry.harvest),
-                cover = {value = F.clamp(entry.coverage, 0, 1), text = F.formatPercent(math.min(entry.coverage, 9.99)),
-                         color = F.levelColor(F.clamp(entry.coverage, 0, 1))},
+                harvest = best ~= nil and F.formatVolumeShort(entry.harvest) or {text = "-", color = "faint"},
+                area = best ~= nil and {text = F.formatNumber(entry.area, 1) .. " / " .. F.formatArea(entry.neededHa, 1),
+                                        color = entry.area + 1e-6 >= entry.neededHa and "good" or "warn"}
+                    or {text = T("pln_notFromFields"), color = "faint"},
+                cover = {value = F.clamp(coverage, 0, 1), text = F.formatPercent(math.min(coverage, 9.99)),
+                         color = F.levelColor(F.clamp(coverage, 0, 1))},
                 source = {text = table.concat(sources, ", "), color = "dim"},
             },
-            sort = {need = entry.perYear, stock = entry.stock, harvest = entry.harvest, cover = entry.coverage},
+            -- default order: goods from the fields first, the least planned on top
+            sort = {need = entry.perYear, stock = entry.stock, harvest = entry.harvest, cover = coverage,
+                    area = best ~= nil and (entry.neededHa > 0 and entry.area / entry.neededHa or 99) or 1000 + coverage},
             entry = entry,
         })
     end
+    local plannedHa = 0
+    for index in pairs(plannedTypes) do
+        plannedHa = plannedHa + (areaByType[index] or 0)
+    end
     return {
+        live = false,
         kpis = {
+            {label = T("pln_kpiYear"), value = T("ui_year", year), sub = T("pln_kpiYearSub"), icon = "calendar"},
             {label = T("pln_kpiGoods"), value = tostring(#list), sub = T("pln_kpiGoodsSub"), icon = "box"},
-            {label = T("pln_kpiShort"), value = tostring(short), sub = T("pln_kpiShortSub"), color = short > 0 and "warn" or "good", icon = "warn"},
+            {label = T("pln_kpiPlanCovers"), value = fromFields > 0 and (tostring(covered) .. " / " .. tostring(fromFields)) or "-",
+             sub = fromFields > 0 and T("pln_kpiPlanCoversSub") or T("pln_kpiNeedsNone"),
+             color = fromFields == 0 and "faint" or (covered == fromFields and "good" or "warn"), icon = "check"},
+            {label = T("pln_kpiHectares"), value = F.formatNumber(plannedHa, 1) .. " / " .. F.formatArea(neededHa, 1),
+             sub = T("pln_kpiHectaresSub"), color = fromFields == 0 and "faint" or (plannedHa + 1e-6 >= neededHa and "good" or "warn"),
+             icon = "field"},
+            {label = T("pln_kpiNotFields"), value = tostring(notFields), sub = T("pln_kpiNotFieldsSub"), color = "faint", icon = "cross"},
         },
         columns = {
-            {key = "good", title = T("pln_colGood"), w = 170},
-            {key = "need", title = T("pln_colNeed"), w = 110, align = "right"},
-            {key = "stock", title = T("pln_colStock"), w = 110, align = "right"},
+            {key = "good", title = T("pln_colGood"), w = 150},
+            {key = "need", title = T("pln_colNeed"), w = 100, align = "right"},
+            {key = "stock", title = T("pln_colStock"), w = 95, align = "right"},
             {key = "harvest", title = T("pln_colHarvest"), w = 120, align = "right"},
-            {key = "cover", title = T("pln_colCover"), w = 180, kind = "bar"},
+            {key = "area", title = T("pln_colAreaPlanNeed"), w = 150, align = "right"},
+            {key = "cover", title = T("pln_colCover"), w = 160, kind = "bar"},
             {key = "source", title = T("pln_colSource")},
         },
         rows = rows,
-        sort = {key = "cover"},
+        sort = {key = "area"},
         empty = T("pln_noDemand"),
+        summary = {title = T("tab_plan_demand"), icon = "box",
+                   notes = T("pln_demandNote") .. "\n" .. T("pln_demandYearNote", F.formatPercent(factor))},
         detail = function(row)
             local e = row.entry
             if e == nil then
                 return nil
             end
-            local missing = math.max(0, e.perYear - e.stock - e.harvest)
-            return {title = e.title, sub = T("pln_demandSub"), icon = "box",
+            local have = e.harvest + (e.stockCounts and e.stock or 0)
+            local missing = math.max(0, e.perYear - (e.best ~= nil and have or e.stock))
+            local lines = {
+                {label = T("pln_colNeed"), value = F.formatVolume(e.perYear)},
+                {label = T("pln_perMonth"), value = F.formatVolume(e.perYear / 12)},
+                {label = T("pln_colStock"), value = F.formatVolume(e.stock), color = (e.best ~= nil and not e.stockCounts) and "faint" or nil},
+            }
+            if e.best ~= nil then
+                table.insert(lines, {label = T("pln_fromFields"),
+                                     value = T("pln_fromFieldsYes", e.best.crop.title, F.formatVolumeShort(e.best.perHa * factor)), color = "good"})
+                if e.best.skipped then
+                    table.insert(lines, {label = T("pln_colSuggestion"), value = T("pln_leftOut"), color = "warn"})
+                end
+                table.insert(lines, {label = T("pln_colHarvest"), value = F.formatVolume(e.harvest)})
+                table.insert(lines, {label = T("pln_areaPlanned"), value = F.formatArea(e.area, 1),
+                                     color = e.area + 1e-6 >= e.neededHa and "good" or "warn"})
+                table.insert(lines, {label = T("pln_areaNeeded"), value = F.formatArea(e.neededHa, 1)})
+                if reserve() > 0 then
+                    table.insert(lines, {label = T("pln_target"), value = F.formatVolume(e.perYear * (1 + reserve()))})
+                end
+            else
+                table.insert(lines, {label = T("pln_fromFields"), value = T("pln_fromFieldsNo"), color = "faint"})
+            end
+            table.insert(lines, {label = T("pln_missing"), value = F.formatVolume(missing), color = missing > 0 and "warn" or "good"})
+            table.insert(lines, {label = T("pln_colCover"), value = F.formatPercent(math.min(e.shownCoverage, 9.99)),
+                                 bar = F.clamp(e.shownCoverage, 0, 1), color = F.levelColor(F.clamp(e.shownCoverage, 0, 1))})
+            local actions
+            if e.best ~= nil then
+                actions = {
+                    {text = T("tab_plan_suggest"), run = function(_, c) c.open("plan", "suggest") end},
+                    {text = T("tab_plan_plan"), run = function(_, c) c.open("plan", "plan") end},
+                }
+            end
+            return {title = e.title, sub = T("pln_demandSub") .. "  ·  " .. T("ui_year", year), icon = "box",
                     image = e.fillTypeIndex ~= nil and F.getFillTypeIcon(e.fillTypeIndex) or nil,
-                    badge = e.coverage >= 1 and {text = T("pln_covered"), color = "good"} or {text = T("pln_short"), color = "warn"},
-                    lines = {
-                        {label = T("pln_colNeed"), value = F.formatVolume(e.perYear)},
-                        {label = T("pln_perMonth"), value = F.formatVolume(e.perYear / 12)},
-                        {label = T("pln_colStock"), value = F.formatVolume(e.stock)},
-                        {label = T("pln_colHarvest"), value = F.formatVolume(e.harvest)},
-                        {label = T("pln_missing"), value = F.formatVolume(missing), color = missing > 0 and "warn" or "good"},
-                        {label = T("pln_colCover"), value = F.formatPercent(math.min(e.coverage, 9.99)), bar = F.clamp(e.coverage, 0, 1),
-                         color = F.levelColor(F.clamp(e.coverage, 0, 1))},
-                    },
-                    notes = T("pln_demandNote")}
+                    badge = e.shownCoverage >= 1 and {text = T("pln_covered"), color = "good"}
+                        or {text = T("pln_short"), color = "warn"},
+                    lines = lines, actions = actions,
+                    notes = T("pln_demandYearNote", F.formatPercent(factor))}
         end,
+        tabAction = yearAction(state, year),
     }
 end
 
@@ -740,18 +861,13 @@ function FOViewPlan.planAhead()
     local needs = {}
     if setting("planForNeeds") ~= false then
         -- only needs a field can grow (water, straw, mineral feed are not crops)
-        local growable = {}
-        for _, crop in ipairs(FOCrops.getPlantable()) do
-            if crop.fillTypeIndex ~= nil and not crop.isCatchCrop and (crop.literPerSqm or 0) > 0 and not FOCrops.isSkipped(crop) then
-                growable[crop.fillTypeIndex] = true
-            end
-        end
+        local growable = growableTypes()
         for _, entry in ipairs(collectDemand()) do
             if entry.perYear > 0 then
                 local set, any = {}, false
                 for _, index in ipairs(demandIndices(entry)) do
                     set[index] = true
-                    any = any or growable[index] == true
+                    any = any or growable[index] ~= nil
                 end
                 if any then
                     table.insert(needs, {entry = entry, set = set, coveredAll = true})

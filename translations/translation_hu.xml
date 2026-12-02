@@ -823,6 +823,7 @@
         <text name="fo_cal_kpiSprayDaysSub" text="száraz, kevés szél"/>
         <text name="fo_cal_lastMonth" text="a vetés utolsó hónapja"/>
         <text name="fo_cal_legend" text="V = vetési hónap, B = betakarítási hónap, a világos cella az aktuális hónap. A betakarítási hónapok a termény növekedését követik, ha a vetési hónapjaiban vetik el."/>
+        <text name="fo_cal_legendFields" text="%s = a következő tervezett növény vetési hónapjai, %s = a most növő növény betakarítási hónapjai, %s %s (kék) = mindkettő abban a hónapban. A világos cella az aktuális hónap."/>
         <text name="fo_cal_letterHarvest" text="B"/>
         <text name="fo_cal_letterSow" text="V"/>
         <text name="fo_cal_noCrops" text="Ezen a térképen nincs vethető termény."/>
@@ -1568,8 +1569,10 @@
         <text name="fo_home_colPriority" text="Prioritás"/>
         <text name="fo_home_colSource" text="Forrás"/>
         <text name="fo_home_colStat" text="Statisztika"/>
-        <text name="fo_home_colWhat" text="Mi"/>
+        <text name="fo_home_colTopic" text="Téma"/>
+        <text name="fo_home_colWhat" text="Mire való"/>
         <text name="fo_home_colWhen" text="Mikor"/>
+        <text name="fo_home_colWhere" text="Hol"/>
         <text name="fo_home_critical" text="Kritikus"/>
         <text name="fo_home_date" text="Dátum"/>
         <text name="fo_home_expensesToday" text="Mai kiadás"/>
@@ -1695,6 +1698,51 @@
         <text name="fo_home_searchNothing" text="Nincs találat erre: „%s”."/>
         <text name="fo_home_searchQuery" text="Keresés"/>
         <text name="fo_home_searchQuerySub" text="Extra 2 a kereséshez"/>
+        <text name="fo_home_startIntro" text="Új vagy a FarmOps-ban? Haladj végig rajtuk felülről: minden útmutató elmondja, mire való egy képernyő, és az Enter (Megnyitás) oda is visz."/>
+        <text name="fo_home_startKpiKey" text="Képernyő megnyitása"/>
+        <text name="fo_home_startKpiKeySub" text="megnyitja a kiválasztott útmutató képernyőjét"/>
+        <text name="fo_home_startKpiKeyValue" text="Enter"/>
+        <text name="fo_home_startKpiTopics" text="Útmutatók"/>
+        <text name="fo_home_startKpiTopicsSub" text="abban a sorrendben, ahogy egy új farmnak kellenek"/>
+        <text name="fo_home_start_alerts" text="Figyelmeztetések és a HUD"/>
+        <text name="fo_home_start_alerts_note" text="A FarmOps figyelmeztet a betakarításra kész szántóföldekre, a takarmányhiányos állatokra, a megtelt tárolókra és még sok másra; a felső csengő és ez a lista megőrzi őket. A Beállításokban döntöd el, milyen figyelmeztetéseket kapsz és mit mutat a HUD."/>
+        <text name="fo_home_start_alerts_what" text="Mit üzen neked a FarmOps játék közben"/>
+        <text name="fo_home_start_calendar" text="Az év egy pillantásra"/>
+        <text name="fo_home_start_calendar_note" text="A Szántóföldjeim minden szántóföld évét hónapsávként mutatja: a következőnek tervezett termény vetési hónapjait és a most növő termény betakarítási hónapjait (a kártya elmagyarázza a betűket). Az Ez a hónap felsorol mindent, ami most esedékes."/>
+        <text name="fo_home_start_calendar_what" text="Minden szántóföld vetési és betakarítási hónapjai"/>
+        <text name="fo_home_start_demand" text="Elég hektárt ad a terv?"/>
+        <text name="fo_home_start_demand_note" text="Az Igény szembeállítja, amit az állataid és termeléseid egy év alatt felhasználnak, a készleteddel és a tervezett terméssel. A „Tervvel fedezve” megszámolja azokat az árukat, amelyeket a szántóföldjeid meg tudnak termelni, a terület oszlop pedig a tervezett hektárt mutatja a szükséges hektárhoz képest. Az évet az Extra 2 váltja. A víz, a dízel és hasonlók nem szántóföldi termények: vedd meg vagy állítsd elő őket."/>
+        <text name="fo_home_start_demand_what" text="Az állataid és termeléseid igénye a tervhez képest"/>
+        <text name="fo_home_start_fields" text="Ismerd meg a szántóföldjeidet"/>
+        <text name="fo_home_start_fields_note" text="Minden szántóföld kártyáján látszik a termény, a növekedés, a műtrágya, a mész, a szántás, a gyomok, a várható termés és a terv. Egy szántóföldet, amelyet nem művelsz (például csak épületek állnak rajta), a kártyáján a Nem művelt gombbal megjelölhetsz: ekkor kimarad a tervből, a munkalistából és a figyelmeztetésekből."/>
+        <text name="fo_home_start_fields_what" text="Minden szántóföld állapota és teendői"/>
+        <text name="fo_home_start_money" text="Hol a pénz"/>
+        <text name="fo_home_start_money_note" text="A Tanácsadó megbecsüli a terményenkénti és hektáronkénti árrést, a föld értékét és hogy megéri-e egy hitel. A Pénzügyek a bevételeket és költségeket mutatja, a Piac az eladás legjobb helyét és hónapját."/>
+        <text name="fo_home_start_money_what" text="Árrés, föld és hitel; bevétel és eladás"/>
+        <text name="fo_home_start_multiplayer" text="Közös játék"/>
+        <text name="fo_home_start_multiplayer_note" text="A vetésterv, a feladatok és a térképjelölők a farmhoz tartoznak, és a farm minden tagja látja őket; csak a farm saját játékosai módosíthatják őket. A beállításaid a gépeden maradnak."/>
+        <text name="fo_home_start_multiplayer_what" text="Mit oszt meg a farm, és ki módosíthatja"/>
+        <text name="fo_home_start_plan" text="A terv ellenőrzése és módosítása"/>
+        <text name="fo_home_start_planSettings" text="A vetésterv beállítása"/>
+        <text name="fo_home_start_planSettings_note" text="Tervezés előtt: hány évre tervezz, mennyire szigorú legyen a vetésforgó, egy termény max. aránya és a saját szükséglet tartaléka. Hagyd ki azokat a terményeket, amelyeket nem akarsz javaslatként látni, pl. amelyekhez nincs géped. A kihagyott termények az egész farmra érvényesek; a többi beállítás a tiéd."/>
+        <text name="fo_home_start_planSettings_what" text="Évek, vetésforgó, aránykorlát, kihagyott termények"/>
+        <text name="fo_home_start_plan_note" text="Az 5 éves terv minden szántóföld terményét mutatja minden évre; az idei év a most növő terményt mutatja. A &lt; Termény és a Termény &gt; a kiválasztott év terményét módosítja (az Extra 2 évet vált), a Törlés kiüríti. Újrakezdés: Vetésterv &gt; Beállítások &gt; Terv törlése. Ezen a terven az egész farm osztozik."/>
+        <text name="fo_home_start_plan_what" text="Szántóföldenként egy sor, évenként egy oszlop"/>
+        <text name="fo_home_start_settings" text="Szabd magadra"/>
+        <text name="fo_home_start_settings_note" text="A Beállítások &gt; Megjelenés lapon van a téma, a kiemelőszín és a FarmOps nyelve. A HUD lap dönti el, mi látszik a képernyőn játék közben, az Értesítések pedig azt, milyen figyelmeztetéseket kapsz. Ezek a beállítások a tieid (ezen a gépen)."/>
+        <text name="fo_home_start_settings_what" text="Téma, nyelv, HUD és figyelmeztetések"/>
+        <text name="fo_home_start_suggest" text="Hadd töltse ki a FarmOps a tervet"/>
+        <text name="fo_home_start_suggest_note" text="A Javaslatok minden szántóföld minden szabad évére javasolnak egy terményt: előbb azt, amire az állataidnak és termeléseidnek szüksége van, aztán a legjobb árrést. Az Alkalmazás csak a kiválasztott sort viszi be a tervbe; az Összes alkalmazása (Extra 2) mindet. Ahol most termény nő, ott a következő évtől indul a javaslat."/>
+        <text name="fo_home_start_suggest_what" text="Termény minden szántóföld minden szabad évére"/>
+        <text name="fo_home_start_why" text="Jó a vetésforgó?"/>
+        <text name="fo_home_start_why_note" text="A Miért lépésről lépésre elmagyaráz minden tervezett terményt: mi nőtt előtte, az ökölszabályt és hogy mennyire szigorú a vetésforgó beállítása. Az évet az Extra 2 váltja. Az Átgondolandó azt jelenti: ugyanaz a termény újra vagy gyenge utódnövény."/>
+        <text name="fo_home_start_why_what" text="Minden tervezett termény értékelése"/>
+        <text name="fo_home_start_window" text="Igazodj el"/>
+        <text name="fo_home_start_window_note" text="Az Alt+C megnyitja és bezárja a FarmOps-ot (a billentyűt a játék irányítási beállításaiban módosíthatod). Válassz egy modult bal oldalt és egy lapot felül. Az alsó gombok a kiválasztott sorra hatnak: Enter, Szóköz, X és Extra 2, vagy kattints rájuk. Sok felső csempe megnyitja azt a képernyőt, amelyről szól. Az Esc bezárja."/>
+        <text name="fo_home_start_window_what" text="Az Alt+C megnyitja a FarmOps-ot; bal oldalt a modulok, felül a lapok"/>
+        <text name="fo_home_start_work" text="Mit csinálj melyik szántóföldön"/>
+        <text name="fo_home_start_work_note" text="A Munkalista a szántóföldjeid munkáit mutatja, a legsürgősebb elöl: betakarítás, szántás, meszezés, műtrágyázás, gyomirtás, és a tervezett termény vetése, miután egy szántóföldet betakarítottak. Az Ütemterv hónapról hónapra mutatja őket."/>
+        <text name="fo_home_start_work_what" text="A szántóföldjeid munkái, a legsürgősebb elöl"/>
         <text name="fo_home_statDaysAgo" text="%d napja"/>
         <text name="fo_home_statDaysLogged" text="Rögzített napok"/>
         <text name="fo_home_statFarm" text="Farm"/>
@@ -2801,6 +2849,8 @@
         <text name="fo_pln_apply" text="Alkalmazás"/>
         <text name="fo_pln_applyAll" text="Összes alkalmazása"/>
         <text name="fo_pln_applyAllConfirm" text="Beírod a vetéstervbe az összes javaslatot (%d)?"/>
+        <text name="fo_pln_areaNeeded" text="Szükséges terület"/>
+        <text name="fo_pln_areaPlanned" text="Tervezett terület"/>
         <text name="fo_pln_calendarNote" text="V = a tervezett termény vetése, B = a betakarítási hónapjai, M = a most növő termény betakarítása, T = takarónövény vetési ablaka (beállítás). Az Extra 2 évet vált."/>
         <text name="fo_pln_catchTip" text="Takarónövény: a betakarítás után vess ilyet: %s (kezdés: %s), hogy a talaj fedett legyen a következő terményig."/>
         <text name="fo_pln_clear" text="Törlés"/>
@@ -2808,6 +2858,7 @@
         <text name="fo_pln_clearAllConfirm" text="Mind a %d tervezett növényt (az idei évtől) törlöd a vetéstervből? A beállítások és a kihagyott növények maradnak."/>
         <text name="fo_pln_clearedAll" text="A vetésterv újra üres"/>
         <text name="fo_pln_colAdvice" text="Tanács"/>
+        <text name="fo_pln_colAreaPlanNeed" text="Terület terv / igény"/>
         <text name="fo_pln_colCatch" text="Takarónövény"/>
         <text name="fo_pln_colCover" text="Fedezet"/>
         <text name="fo_pln_colFor" text="Cél"/>
@@ -2831,8 +2882,9 @@
         <text name="fo_pln_colYield" text="Termés"/>
         <text name="fo_pln_covered" text="Fedezve"/>
         <text name="fo_pln_cropSettingSub" text="A farm javaslatai"/>
-        <text name="fo_pln_demandNote" text="Tervezett termés = ami most nő, plusz az idei terv az üres szántóföldeken, a termény alaphozamával. A takarmánykeverékek (TMR) és az átalakítások (fűből széna vagy szilázs) nincsenek beszámítva."/>
+        <text name="fo_pln_demandNote" text="Tervezett termés = az első évben ami most nő, plusz a terv az üres szántóföldeken, a későbbi években a terv, minden szántóföld saját hozamával. A takarmánykeverékek (TMR) és az átalakítások (fűből széna vagy szilázs) nincsenek beszámítva."/>
         <text name="fo_pln_demandSub" text="Egy évi igény"/>
+        <text name="fo_pln_demandYearNote" text="Az első év a készletedet és a most növő terményeket számolja, a későbbi évek csak a tervezett termést. Szükséges terület = ami még hiányzik, annak a terménynek a termesztésével, amely hektáronként a legtöbbet adja, a szántóföldjeid átlagos hozamával (%s). Az Extra 2 évet vált."/>
         <text name="fo_pln_editPlan" text="Terv szerkesztése"/>
         <text name="fo_pln_expectedValue" text="Várható érték"/>
         <text name="fo_pln_expectedYield" text="Várható termés"/>
@@ -2843,6 +2895,9 @@
         <text name="fo_pln_forShare" text="Elosztva (max. arány)"/>
         <text name="fo_pln_forValue" text="Legjobb érték"/>
         <text name="fo_pln_forecastNote" text="Érték = alaphozam x szántóföld-tényező (műtrágya, mész, gyomok ...) x mostani legjobb ár, mínusz a tervezett termények vetőmagja. Az árak az év során változnak."/>
+        <text name="fo_pln_fromFields" text="A szántóföldjeidről"/>
+        <text name="fo_pln_fromFieldsNo" text="Nem: vedd meg vagy állítsd elő"/>
+        <text name="fo_pln_fromFieldsYes" text="%s  ·  %s hektáronként"/>
         <text name="fo_pln_from_now" text="Nő"/>
         <text name="fo_pln_from_plan" text="Tervezett"/>
         <text name="fo_pln_good" text="Jó"/>
@@ -2876,6 +2931,8 @@
         <text name="fo_pln_kpiGoodSub" text="szántóföldek, ahol a következő termény jól illik"/>
         <text name="fo_pln_kpiGoods" text="Szükséges áruk"/>
         <text name="fo_pln_kpiGoodsSub" text="állatoknak és termeléseknek"/>
+        <text name="fo_pln_kpiHectares" text="Tervezett hektár"/>
+        <text name="fo_pln_kpiHectaresSub" text="az ezekhez az árukhoz szükséges hektárból"/>
         <text name="fo_pln_kpiHow" text="Hogyan"/>
         <text name="fo_pln_kpiHowSub" text="legjobb ár, döntetlennél a vetésforgó"/>
         <text name="fo_pln_kpiHowValue" text="Érték / ha"/>
@@ -2885,12 +2942,16 @@
         <text name="fo_pln_kpiNeedsNone" text="semmi, amit a földek adnak"/>
         <text name="fo_pln_kpiNeedsOff" text="nincs betervezve (beállítás)"/>
         <text name="fo_pln_kpiNeedsSub" text="minden évben fedezve  ·  %d növény rá"/>
+        <text name="fo_pln_kpiNotFields" text="Nem szántóföldről"/>
+        <text name="fo_pln_kpiNotFieldsSub" text="vedd meg vagy állítsd elő (víz, dízel, ...)"/>
         <text name="fo_pln_kpiOf" text="%d szántóföldből"/>
         <text name="fo_pln_kpiOpen" text="Nincs tervezve"/>
         <text name="fo_pln_kpiOpenForecast" text="szántóföldek, ahol nincs mit számolni"/>
         <text name="fo_pln_kpiOpenSub" text="idei termény nélküli szántóföldek"/>
         <text name="fo_pln_kpiPerHa" text="Hektáronként"/>
         <text name="fo_pln_kpiPerHaSub" text="átlag"/>
+        <text name="fo_pln_kpiPlanCovers" text="Tervvel fedezve"/>
+        <text name="fo_pln_kpiPlanCoversSub" text="a szántóföldjeid által termelhető árukból"/>
         <text name="fo_pln_kpiPlanned" text="Tervezett szántóföldek"/>
         <text name="fo_pln_kpiPoor" text="Átgondolandó"/>
         <text name="fo_pln_kpiPoorSub" text="ugyanaz a termény újra vagy gyenge utódnövény"/>
@@ -2926,6 +2987,7 @@
         <text name="fo_pln_noDemand" text="Az állataidnak és termeléseidnek nincs szükségük semmire a szántóföldekről (vagy a farmnak nincs ilyenje)."/>
         <text name="fo_pln_noForecast" text="Még semmi sem nő, és nincs is tervezve."/>
         <text name="fo_pln_noSettings" text="Nincsenek beállítások."/>
+        <text name="fo_pln_notFromFields" text="nem szántóföldi termény"/>
         <text name="fo_pln_ok" text="OK"/>
         <text name="fo_pln_perMonth" text="Havonta"/>
         <text name="fo_pln_planToRate" text="Tervezd be a következő terményt, hogy lásd a tanácsot."/>
@@ -2964,6 +3026,7 @@
         <text name="fo_pln_suggestNote" text="Az Alkalmazás beírja a vetéstervbe; ott bármikor módosíthatod."/>
         <text name="fo_pln_suggestSub" text="Javasolt: %s"/>
         <text name="fo_pln_suggested" text="Javasolt"/>
+        <text name="fo_pln_target" text="Cél tartalékkal"/>
         <text name="fo_pln_unplanned" text="Nincs tervezve"/>
         <text name="fo_pln_whyBefore" text="Előtte"/>
         <text name="fo_pln_whyLeftOut" text="Kihagyva"/>
@@ -4193,6 +4256,7 @@
         <text name="fo_tab_home_notifications" text="Értesítések"/>
         <text name="fo_tab_home_overview" text="Áttekintés"/>
         <text name="fo_tab_home_search" text="Keresés"/>
+        <text name="fo_tab_home_start" text="Első lépések"/>
         <text name="fo_tab_home_statistics" text="Statisztika"/>
         <text name="fo_tab_home_todo" text="Teendők"/>
         <text name="fo_tab_machines_attention" text="Figyelmet igényel"/>

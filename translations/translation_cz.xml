@@ -823,6 +823,7 @@
         <text name="fo_cal_kpiSprayDaysSub" text="sucho, slabý vítr"/>
         <text name="fo_cal_lastMonth" text="poslední měsíc pro setí"/>
         <text name="fo_cal_legend" text="V = měsíc výsevu, S = měsíc sklizně, světlá buňka je tento měsíc. Měsíce sklizně vycházejí z růstu plodiny po zasetí v jejích měsících setí."/>
+        <text name="fo_cal_legendFields" text="%s = měsíce setí další plánované plodiny, %s = měsíce sklizně plodiny, která teď roste, %s %s (modrá) = obojí v tom měsíci. Světlá buňka je tento měsíc."/>
         <text name="fo_cal_letterHarvest" text="S"/>
         <text name="fo_cal_letterSow" text="V"/>
         <text name="fo_cal_noCrops" text="Na této mapě nejsou žádné plodiny k setí."/>
@@ -1568,8 +1569,10 @@
         <text name="fo_home_colPriority" text="Priorita"/>
         <text name="fo_home_colSource" text="Zdroj"/>
         <text name="fo_home_colStat" text="Statistika"/>
-        <text name="fo_home_colWhat" text="Co"/>
+        <text name="fo_home_colTopic" text="Téma"/>
+        <text name="fo_home_colWhat" text="K čemu"/>
         <text name="fo_home_colWhen" text="Kdy"/>
+        <text name="fo_home_colWhere" text="Kde"/>
         <text name="fo_home_critical" text="Kritické"/>
         <text name="fo_home_date" text="Datum"/>
         <text name="fo_home_expensesToday" text="Výdaje dnes"/>
@@ -1695,6 +1698,51 @@
         <text name="fo_home_searchNothing" text="Hledání „%s“ nic nenašlo."/>
         <text name="fo_home_searchQuery" text="Hledat"/>
         <text name="fo_home_searchQuerySub" text="Extra 2 pro hledání"/>
+        <text name="fo_home_startIntro" text="Jste ve FarmOps noví? Projděte je odshora: každý průvodce řekne, k čemu obrazovka slouží, a Enter (Otevřít) vás tam přenese."/>
+        <text name="fo_home_startKpiKey" text="Otevřít obrazovku"/>
+        <text name="fo_home_startKpiKeySub" text="otevře obrazovku vybraného průvodce"/>
+        <text name="fo_home_startKpiKeyValue" text="Enter"/>
+        <text name="fo_home_startKpiTopics" text="Průvodci"/>
+        <text name="fo_home_startKpiTopicsSub" text="v pořadí, v jakém je nová farma potřebuje"/>
+        <text name="fo_home_start_alerts" text="Upozornění a HUD"/>
+        <text name="fo_home_start_alerts_note" text="FarmOps vás upozorní na pole připravená ke sklizni, zvířata s nedostatkem krmiva, plné sklady a další; zvonek nahoře a tento seznam je uchovávají. V Nastavení určíte, jaká upozornění dostáváte a co ukazuje HUD."/>
+        <text name="fo_home_start_alerts_what" text="Co vám FarmOps říká během hry"/>
+        <text name="fo_home_start_calendar" text="Rok v kostce"/>
+        <text name="fo_home_start_calendar_note" text="Moje pole ukazuje rok každého pole jako pruh měsíců: měsíce setí příští plánované plodiny a měsíce sklizně plodiny, která právě roste (karta vysvětluje písmena). Tento měsíc vypisuje vše, co je na řadě teď."/>
+        <text name="fo_home_start_calendar_what" text="Měsíce setí a sklizně každého pole"/>
+        <text name="fo_home_start_demand" text="Dá plán dost hektarů?"/>
+        <text name="fo_home_start_demand_note" text="Poptávka staví to, co vaše zvířata a výrobny spotřebují za rok, proti vašim zásobám a plánované sklizni. Plán pokrývá počítá zboží, které vaše pole mohou dát, a sloupec plochy ukazuje plánované hektary oproti potřebným. Rok přepnete pomocí Extra 2. Voda, nafta a podobně nejsou polní plodiny: kupte je nebo vyrobte."/>
+        <text name="fo_home_start_demand_what" text="Potřeba zvířat a výroben oproti plánu"/>
+        <text name="fo_home_start_fields" text="Poznejte svá pole"/>
+        <text name="fo_home_start_fields_note" text="Karta každého pole ukazuje plodinu, růst, hnojivo, vápno, orbu, plevel, očekávanou sklizeň a plán. Pole, které neobděláváte (stojí na něm třeba jen budovy), můžete na jeho kartě označit tlačítkem Neobdělávat: pak zůstane mimo plán, seznam prací i upozornění."/>
+        <text name="fo_home_start_fields_what" text="Stav každého pole a co potřebuje"/>
+        <text name="fo_home_start_money" text="Kde jsou peníze"/>
+        <text name="fo_home_start_money_note" text="Poradce odhaduje marži na plodinu a hektar, kolik pozemky stojí a zda se úvěr vyplatí. Ekonomika ukazuje příjmy a náklady, Trh nejlepší místo a měsíc k prodeji."/>
+        <text name="fo_home_start_money_what" text="Marže, pozemky a úvěry; příjmy a prodej"/>
+        <text name="fo_home_start_multiplayer" text="Společná hra"/>
+        <text name="fo_home_start_multiplayer_note" text="Osevní plán, úkoly a značky na mapě patří farmě a sdílí je všichni její hráči; měnit je mohou jen hráči dané farmy. Vaše nastavení zůstávají ve vašem počítači."/>
+        <text name="fo_home_start_multiplayer_what" text="Co farma sdílí a kdo to smí měnit"/>
+        <text name="fo_home_start_plan" text="Zkontrolujte a upravte plán"/>
+        <text name="fo_home_start_planSettings" text="Nastavte osevní plán"/>
+        <text name="fo_home_start_planSettings_note" text="Před plánováním: kolik let plánovat, jak přísné je střídání, max. podíl jedné plodiny a rezerva vlastní potřeby. Vynechte plodiny, které nechcete v návrzích, např. ty, na které nemáte stroje. Vynechané plodiny platí pro celou farmu; ostatní nastavení jsou vaše."/>
+        <text name="fo_home_start_planSettings_what" text="Roky, střídání, limit podílu, vynechané plodiny"/>
+        <text name="fo_home_start_plan_note" text="5letý plán ukazuje plodinu každého pole pro každý rok; letošní rok ukazuje plodinu, která právě roste. &lt; Plodina a Plodina &gt; mění vybraný rok (Extra 2 přepíná rok), Vymazat ho vyprázdní. Pro začátek od nuly: Osevní plán &gt; Nastavení &gt; Vymazat plán. Tento plán sdílí celá farma."/>
+        <text name="fo_home_start_plan_what" text="Řádek na pole, sloupec na rok"/>
+        <text name="fo_home_start_settings" text="Přizpůsobte si ho"/>
+        <text name="fo_home_start_settings_note" text="Nastavení &gt; Vzhled obsahuje motiv, barvu zvýraznění a jazyk FarmOps. HUD určuje, co se při hraní zobrazuje na obrazovce, Oznámení, jaká upozornění dostáváte. Tato nastavení jsou vaše (tento počítač)."/>
+        <text name="fo_home_start_settings_what" text="Motiv, jazyk, HUD a upozornění"/>
+        <text name="fo_home_start_suggest" text="Nechte FarmOps vyplnit plán"/>
+        <text name="fo_home_start_suggest_note" text="Návrhy navrhnou plodinu pro každý volný rok každého pole: nejdřív to, co potřebují vaše zvířata a výrobny, pak nejlepší marži. Použít vloží jen vybraný řádek; Použít vše (Extra 2) vloží všechny. Pole, na kterém roste plodina, začíná až příštím rokem."/>
+        <text name="fo_home_start_suggest_what" text="Plodina pro každý volný rok každého pole"/>
+        <text name="fo_home_start_why" text="Je střídání dobré?"/>
+        <text name="fo_home_start_why_note" text="Proč vysvětluje každou plánovanou plodinu krok za krokem: co rostlo předtím, základní pravidlo a jak přísně je střídání nastaveno. Rok přepnete pomocí Extra 2. K přehodnocení znamená znovu stejnou plodinu nebo špatného následníka."/>
+        <text name="fo_home_start_why_what" text="Hodnocení každé plánované plodiny"/>
+        <text name="fo_home_start_window" text="Jak se vyznat"/>
+        <text name="fo_home_start_window_note" text="Alt+C otevírá a zavírá FarmOps (klávesu můžete změnit v ovládání hry). Vlevo vyberte modul a nahoře kartu. Tlačítka dole působí na vybraný řádek: Enter, Mezerník, X a Extra 2, nebo na ně klikněte. Mnoho dlaždic nahoře otevře obrazovku, které se týkají. Esc zavírá."/>
+        <text name="fo_home_start_window_what" text="Alt+C otevře FarmOps; moduly vlevo, karty nahoře"/>
+        <text name="fo_home_start_work" text="Co dělat na kterém poli"/>
+        <text name="fo_home_start_work_note" text="Seznam prací ukazuje práce na vašich polích, nejnaléhavější první: sklizeň, orbu, vápnění, hnojení, odplevelení a setí plánované plodiny, jakmile je pole sklizeno. Rozvrh je ukazuje měsíc po měsíci."/>
+        <text name="fo_home_start_work_what" text="Práce na vašich polích, nejnaléhavější první"/>
         <text name="fo_home_statDaysAgo" text="před %d d"/>
         <text name="fo_home_statDaysLogged" text="Zaznamenané dny"/>
         <text name="fo_home_statFarm" text="Farma"/>
@@ -2801,6 +2849,8 @@
         <text name="fo_pln_apply" text="Použít"/>
         <text name="fo_pln_applyAll" text="Použít vše"/>
         <text name="fo_pln_applyAllConfirm" text="Vložit všechny návrhy (%d) do osevního plánu?"/>
+        <text name="fo_pln_areaNeeded" text="Potřebná plocha"/>
+        <text name="fo_pln_areaPlanned" text="Plánovaná plocha"/>
         <text name="fo_pln_calendarNote" text="V = výsev plánované plodiny, S = její měsíce sklizně, N = sklizeň toho, co roste nyní, M = okno pro setí meziplodiny (nastavení). Extra 2 přepíná rok."/>
         <text name="fo_pln_catchTip" text="Meziplodina: zasejte %s po sklizni (od %s), aby pokryla půdu až do další plodiny."/>
         <text name="fo_pln_clear" text="Vymazat"/>
@@ -2808,6 +2858,7 @@
         <text name="fo_pln_clearAllConfirm" text="Odebrat všech %d plánovaných plodin (od letoška) z osevního plánu? Nastavení a vynechané plodiny zůstanou."/>
         <text name="fo_pln_clearedAll" text="Osevní plán je opět prázdný"/>
         <text name="fo_pln_colAdvice" text="Rada"/>
+        <text name="fo_pln_colAreaPlanNeed" text="Plocha plán / potřeba"/>
         <text name="fo_pln_colCatch" text="Meziplodina"/>
         <text name="fo_pln_colCover" text="Pokryto"/>
         <text name="fo_pln_colFor" text="Pěstováno pro"/>
@@ -2831,8 +2882,9 @@
         <text name="fo_pln_colYield" text="Sklizeň"/>
         <text name="fo_pln_covered" text="Pokryto"/>
         <text name="fo_pln_cropSettingSub" text="Návrhy farmy"/>
-        <text name="fo_pln_demandNote" text="Plánovaná sklizeň = co roste nyní plus letošní plán na prázdných polích, při základním výnosu plodiny. Krmné směsi (TMR) a přeměny (tráva na seno nebo siláž) se nepočítají."/>
+        <text name="fo_pln_demandNote" text="Plánovaná sklizeň = v prvním roce to, co roste nyní, plus plán na prázdných polích, v dalších letech plán, při výnosu každého pole. Krmné směsi (TMR) a přeměny (tráva na seno nebo siláž) se nepočítají."/>
         <text name="fo_pln_demandSub" text="Potřeba na jeden rok"/>
+        <text name="fo_pln_demandYearNote" text="První rok počítá vaše zásoby a plodiny, které právě rostou, další roky jen plánovanou sklizeň. Potřebná plocha = co ještě chybí, pěstováno jako plodina, která dá nejvíc na ha, při průměrném výnosu vašich polí (%s). Extra 2 přepíná rok."/>
         <text name="fo_pln_editPlan" text="Upravit plán"/>
         <text name="fo_pln_expectedValue" text="Očekávaná hodnota"/>
         <text name="fo_pln_expectedYield" text="Očekávaná sklizeň"/>
@@ -2843,6 +2895,9 @@
         <text name="fo_pln_forShare" text="Rozloženo (max. podíl)"/>
         <text name="fo_pln_forValue" text="Nejlepší hodnota"/>
         <text name="fo_pln_forecastNote" text="Hodnota = základní výnos x faktor pole (hnojivo, vápno, plevel ...) x nejlepší cena nyní, minus osivo u plánovaných plodin. Ceny se během roku mění."/>
+        <text name="fo_pln_fromFields" text="Z vašich polí"/>
+        <text name="fo_pln_fromFieldsNo" text="Ne: kupte nebo vyrobte"/>
+        <text name="fo_pln_fromFieldsYes" text="%s  ·  %s na ha"/>
         <text name="fo_pln_from_now" text="Roste"/>
         <text name="fo_pln_from_plan" text="Plánováno"/>
         <text name="fo_pln_good" text="Dobré"/>
@@ -2876,6 +2931,8 @@
         <text name="fo_pln_kpiGoodSub" text="pole, kam další plodina dobře sedí"/>
         <text name="fo_pln_kpiGoods" text="Potřebné zboží"/>
         <text name="fo_pln_kpiGoodsSub" text="pro zvířata a výrobny"/>
+        <text name="fo_pln_kpiHectares" text="Plánované hektary"/>
+        <text name="fo_pln_kpiHectaresSub" text="z hektarů potřebných pro toto zboží"/>
         <text name="fo_pln_kpiHow" text="Jak"/>
         <text name="fo_pln_kpiHowSub" text="nejlepší cena, při shodě rozhodne střídání"/>
         <text name="fo_pln_kpiHowValue" text="Hodnota / ha"/>
@@ -2885,12 +2942,16 @@
         <text name="fo_pln_kpiNeedsNone" text="nic, co pole dají"/>
         <text name="fo_pln_kpiNeedsOff" text="neplánuje se (nastavení)"/>
         <text name="fo_pln_kpiNeedsSub" text="pokryto každý rok  ·  %d plodin pro ni"/>
+        <text name="fo_pln_kpiNotFields" text="Ne z polí"/>
+        <text name="fo_pln_kpiNotFieldsSub" text="kupte je nebo vyrobte (voda, nafta, ...)"/>
         <text name="fo_pln_kpiOf" text="z %d polí"/>
         <text name="fo_pln_kpiOpen" text="Nenaplánováno"/>
         <text name="fo_pln_kpiOpenForecast" text="pole, kde není co počítat"/>
         <text name="fo_pln_kpiOpenSub" text="pole bez plodiny na letošek"/>
         <text name="fo_pln_kpiPerHa" text="Na hektar"/>
         <text name="fo_pln_kpiPerHaSub" text="průměr"/>
+        <text name="fo_pln_kpiPlanCovers" text="Plán pokrývá"/>
+        <text name="fo_pln_kpiPlanCoversSub" text="zboží, které vaše pole mohou dát"/>
         <text name="fo_pln_kpiPlanned" text="Naplánovaná pole"/>
         <text name="fo_pln_kpiPoor" text="K přehodnocení"/>
         <text name="fo_pln_kpiPoorSub" text="znovu stejná plodina nebo špatný následník"/>
@@ -2926,6 +2987,7 @@
         <text name="fo_pln_noDemand" text="Vaše zvířata a výrobny nepotřebují nic z polí (nebo je farma nemá)."/>
         <text name="fo_pln_noForecast" text="Zatím nic neroste ani není naplánováno."/>
         <text name="fo_pln_noSettings" text="Žádná nastavení."/>
+        <text name="fo_pln_notFromFields" text="není polní plodina"/>
         <text name="fo_pln_ok" text="OK"/>
         <text name="fo_pln_perMonth" text="Za měsíc"/>
         <text name="fo_pln_planToRate" text="Naplánujte další plodinu a uvidíte doporučení."/>
@@ -2964,6 +3026,7 @@
         <text name="fo_pln_suggestNote" text="Použít ji vloží do osevního plánu; tam ji můžete kdykoli změnit."/>
         <text name="fo_pln_suggestSub" text="Návrh: %s"/>
         <text name="fo_pln_suggested" text="Navrhováno"/>
+        <text name="fo_pln_target" text="Cíl s rezervou"/>
         <text name="fo_pln_unplanned" text="Nenaplánováno"/>
         <text name="fo_pln_whyBefore" text="Předtím"/>
         <text name="fo_pln_whyLeftOut" text="Vynecháno"/>
@@ -4193,6 +4256,7 @@
         <text name="fo_tab_home_notifications" text="Oznámení"/>
         <text name="fo_tab_home_overview" text="Přehled"/>
         <text name="fo_tab_home_search" text="Hledat"/>
+        <text name="fo_tab_home_start" text="Začínáme"/>
         <text name="fo_tab_home_statistics" text="Statistiky"/>
         <text name="fo_tab_home_todo" text="Úkoly"/>
         <text name="fo_tab_machines_attention" text="Vyžaduje pozornost"/>

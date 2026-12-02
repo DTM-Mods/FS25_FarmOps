@@ -159,7 +159,7 @@ TEXTS = {
     "rot_permanent": ("Trvalá plodina: lze ponechat", "Permanent crop: fine to keep"),
     "rot_same": ("Znovu stejná plodina: více chorob a plevele", "Same crop again: more disease and weeds"),
     "rot_afterLegume": ("Po luskovině: půda získala dusík", "After a legume: the soil got nitrogen"),
-    "rot_afterCatch": ("Po meziplodině: dobrá půda", "After a catch crop: good soil"),
+    "rot_afterCatch": ("Po meziplodině: dobrá půda", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Obilnina po obilnině: lepší by byla zlepšující plodina", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Okopanina po okopanině: nevhodné", "Root crop after root crop: avoid"),
     "rot_maizeMaize": ("Kukuřice po kukuřici: jde to, ale brzy střídejte", "Maize after maize: works, but rotate soon"),

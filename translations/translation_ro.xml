@@ -823,6 +823,7 @@
         <text name="fo_cal_kpiSprayDaysSub" text="uscat, vânt slab"/>
         <text name="fo_cal_lastMonth" text="ultima lună de semănat"/>
         <text name="fo_cal_legend" text="S = luna de semănat, R = luna de recoltare, celula luminoasă e luna aceasta. Lunile de recoltare urmează creșterea culturii după semănatul în lunile ei de semănat."/>
+        <text name="fo_cal_legendFields" text="%s = lunile de semănat ale următoarei culturi planificate, %s = lunile de recoltare ale culturii care crește acum, %s %s (albastru) = ambele în acea lună. Celula deschisă este luna curentă."/>
         <text name="fo_cal_letterHarvest" text="R"/>
         <text name="fo_cal_letterSow" text="S"/>
         <text name="fo_cal_noCrops" text="Această hartă nu are culturi de semănat."/>
@@ -1568,8 +1569,10 @@
         <text name="fo_home_colPriority" text="Prioritate"/>
         <text name="fo_home_colSource" text="Sursă"/>
         <text name="fo_home_colStat" text="Statistică"/>
-        <text name="fo_home_colWhat" text="Ce"/>
+        <text name="fo_home_colTopic" text="Subiect"/>
+        <text name="fo_home_colWhat" text="Pentru ce"/>
         <text name="fo_home_colWhen" text="Când"/>
+        <text name="fo_home_colWhere" text="Unde"/>
         <text name="fo_home_critical" text="Critic"/>
         <text name="fo_home_date" text="Dată"/>
         <text name="fo_home_expensesToday" text="Cheltuieli azi"/>
@@ -1695,6 +1698,51 @@
         <text name="fo_home_searchNothing" text="Nimic nu se potrivește cu „%s”."/>
         <text name="fo_home_searchQuery" text="Căutare"/>
         <text name="fo_home_searchQuerySub" text="Extra 2 pentru căutare"/>
+        <text name="fo_home_startIntro" text="Nou în FarmOps? Parcurge-le de sus în jos: fiecare ghid spune la ce folosește un ecran, iar Enter (Deschide) te duce acolo."/>
+        <text name="fo_home_startKpiKey" text="Deschide un ecran"/>
+        <text name="fo_home_startKpiKeySub" text="deschide ecranul ghidului selectat"/>
+        <text name="fo_home_startKpiKeyValue" text="Enter"/>
+        <text name="fo_home_startKpiTopics" text="Ghiduri"/>
+        <text name="fo_home_startKpiTopicsSub" text="în ordinea în care îi trebuie unei ferme noi"/>
+        <text name="fo_home_start_alerts" text="Alertele și HUD-ul"/>
+        <text name="fo_home_start_alerts_note" text="FarmOps te avertizează despre câmpuri gata de recoltat, animale fără destul furaj, depozite pline și altele; clopoțelul de sus și această listă le păstrează. Setări decide ce alerte primești și ce arată HUD-ul."/>
+        <text name="fo_home_start_alerts_what" text="Ce îți spune FarmOps în timp ce joci"/>
+        <text name="fo_home_start_calendar" text="Anul dintr-o privire"/>
+        <text name="fo_home_start_calendar_note" text="Câmpurile mele arată anul fiecărui câmp ca o bandă de luni: lunile de semănat ale culturii planificate următoare și lunile de recoltare ale culturii care crește acum (fișa explică literele). Luna aceasta listează tot ce e de făcut acum."/>
+        <text name="fo_home_start_calendar_what" text="Lunile de semănat și recoltare ale fiecărui câmp"/>
+        <text name="fo_home_start_demand" text="Dă planul destui hectari?"/>
+        <text name="fo_home_start_demand_note" text="Necesar pune ce folosesc animalele și producțiile tale într-un an față de stocul tău și recolta planificată. Acoperit de plan numără produsele pe care le pot da câmpurile tale, iar coloana de suprafață arată hectarele planificate față de cele necesare. Schimbă anul cu Extra 2. Apa, motorina și altele asemenea nu sunt culturi de câmp: cumpără-le sau produ-le."/>
+        <text name="fo_home_start_demand_what" text="Nevoile animalelor și producțiilor tale față de plan"/>
+        <text name="fo_home_start_fields" text="Cunoaște-ți câmpurile"/>
+        <text name="fo_home_start_fields_note" text="Fișa fiecărui câmp arată cultura, creșterea, îngrășământul, varul, aratul, buruienile, recolta așteptată și planul. Un câmp pe care nu-l lucrezi (de exemplu, doar cu clădiri pe el) poate fi marcat Nelucrat pe fișa lui: atunci rămâne în afara planului, a listei de lucrări și a alertelor."/>
+        <text name="fo_home_start_fields_what" text="Starea fiecărui câmp și de ce are nevoie"/>
+        <text name="fo_home_start_money" text="Unde sunt banii"/>
+        <text name="fo_home_start_money_note" text="Consilier estimează marja pe cultură și hectar, cât valorează terenul și dacă un credit merită. Economie arată veniturile și costurile, Piață cel mai bun loc și cea mai bună lună de vânzare."/>
+        <text name="fo_home_start_money_what" text="Marje, teren și credite; venituri și vânzări"/>
+        <text name="fo_home_start_multiplayer" text="Jocul împreună"/>
+        <text name="fo_home_start_multiplayer_note" text="Planul de culturi, sarcinile și marcajele de pe hartă aparțin fermei și sunt comune pentru toți jucătorii ei; doar jucătorii fermei le pot schimba. Setările tale rămân pe PC-ul tău."/>
+        <text name="fo_home_start_multiplayer_what" text="Ce împarte ferma și cine poate schimba"/>
+        <text name="fo_home_start_plan" text="Verifică și modifică planul"/>
+        <text name="fo_home_start_planSettings" text="Configurează planul de culturi"/>
+        <text name="fo_home_start_planSettings_note" text="Înainte să planifici: câți ani să planifici, cât de strictă e rotația, cota max. pe cultură și rezerva la nevoile proprii. Lasă deoparte culturile pe care nu vrei să ți le sugereze, de ex. cele pentru care n-ai utilaje. Culturile lăsate deoparte contează pentru toată ferma; celelalte setări sunt ale tale."/>
+        <text name="fo_home_start_planSettings_what" text="Ani, rotație, cotă max., culturi lăsate deoparte"/>
+        <text name="fo_home_start_plan_note" text="Plan pe 5 ani arată cultura fiecărui câmp pentru fiecare an; anul curent arată cultura care crește acum. &lt; Cultură și Cultură &gt; schimbă cultura anului selectat (Extra 2 schimbă anul), Golește îl golește. Ca s-o iei de la capăt: Plan culturi &gt; Setări &gt; Golește planul. Toată ferma folosește același plan."/>
+        <text name="fo_home_start_plan_what" text="Un rând pe câmp, o coloană pe an"/>
+        <text name="fo_home_start_settings" text="Fă-l al tău"/>
+        <text name="fo_home_start_settings_note" text="Setări &gt; Aspect are tema, culoarea de accent și limba FarmOps. HUD decide ce apare pe ecran în timp ce joci, Notificări ce alerte primești. Aceste setări sunt ale tale (acest PC)."/>
+        <text name="fo_home_start_settings_what" text="Temă, limbă, HUD și alerte"/>
+        <text name="fo_home_start_suggest" text="Lasă FarmOps să completeze planul"/>
+        <text name="fo_home_start_suggest_note" text="Sugestii propune o cultură pentru fiecare an liber al fiecărui câmp: întâi ce le trebuie animalelor și producțiilor tale, apoi cea mai bună marjă. Aplică pune doar rândul selectat; Aplică tot (Extra 2) le pune pe toate. Un câmp pe care crește o cultură începe cu anul următor."/>
+        <text name="fo_home_start_suggest_what" text="O cultură pentru fiecare an liber al fiecărui câmp"/>
+        <text name="fo_home_start_why" text="E bună rotația?"/>
+        <text name="fo_home_start_why_note" text="De ce explică pas cu pas fiecare cultură planificată: ce a crescut înainte, regula practică și cât de strictă e setată rotația. Schimbă anul cu Extra 2. De regândit înseamnă aceeași cultură din nou sau o succesiune slabă."/>
+        <text name="fo_home_start_why_what" text="Verdictul pentru fiecare cultură planificată"/>
+        <text name="fo_home_start_window" text="Orientează-te"/>
+        <text name="fo_home_start_window_note" text="Alt+C deschide și închide FarmOps (poți schimba tasta în controalele jocului). Alege un modul în stânga și o filă sus. Butoanele de jos acționează asupra rândului selectat: Enter, Spațiu, X și Extra 2, sau dă clic pe ele. Multe dale de sus deschid ecranul despre care sunt. Esc închide."/>
+        <text name="fo_home_start_window_what" text="Alt+C deschide FarmOps; modulele în stânga, filele sus"/>
+        <text name="fo_home_start_work" text="Ce să faci pe care câmp"/>
+        <text name="fo_home_start_work_note" text="Listă lucrări arată lucrările de pe câmpurile tale, cele mai urgente întâi: recoltare, arat, aplicare var, fertilizare, plivit și semănatul culturii planificate după ce un câmp e recoltat. Program le arată lună de lună."/>
+        <text name="fo_home_start_work_what" text="Lucrările de pe câmpurile tale, cele urgente întâi"/>
         <text name="fo_home_statDaysAgo" text="acum %d z"/>
         <text name="fo_home_statDaysLogged" text="Zile înregistrate"/>
         <text name="fo_home_statFarm" text="Fermă"/>
@@ -2801,6 +2849,8 @@
         <text name="fo_pln_apply" text="Aplică"/>
         <text name="fo_pln_applyAll" text="Aplică tot"/>
         <text name="fo_pln_applyAllConfirm" text="Pui toate cele %d sugestii în planul de culturi?"/>
+        <text name="fo_pln_areaNeeded" text="Suprafață necesară"/>
+        <text name="fo_pln_areaPlanned" text="Suprafață planificată"/>
         <text name="fo_pln_calendarNote" text="S = semănatul culturii planificate, R = lunile ei de recoltare, A = recolta a ce crește acum, I = fereastra de semănat a unei culturi intermediare (setare). Extra 2 schimbă anul."/>
         <text name="fo_pln_catchTip" text="Cultură intermediară: seamănă %s după recoltare (din %s) ca să acoperi solul până la următoarea cultură."/>
         <text name="fo_pln_clear" text="Golește"/>
@@ -2808,6 +2858,7 @@
         <text name="fo_pln_clearAllConfirm" text="Elimini toate cele %d culturi planificate (de anul acesta) din planul de culturi? Setările și culturile excluse rămân."/>
         <text name="fo_pln_clearedAll" text="Planul de culturi este din nou gol"/>
         <text name="fo_pln_colAdvice" text="Sfat"/>
+        <text name="fo_pln_colAreaPlanNeed" text="Suprafață plan / necesar"/>
         <text name="fo_pln_colCatch" text="Cult. intermediară"/>
         <text name="fo_pln_colCover" text="Acoperit"/>
         <text name="fo_pln_colFor" text="Cultivat pentru"/>
@@ -2831,8 +2882,9 @@
         <text name="fo_pln_colYield" text="Recoltă"/>
         <text name="fo_pln_covered" text="Acoperit"/>
         <text name="fo_pln_cropSettingSub" text="Sugestiile fermei"/>
-        <text name="fo_pln_demandNote" text="Recoltă planificată = ce crește acum plus planul de anul acesta pe câmpurile goale, la randamentul de bază al culturii. Amestecurile furajere (TMR) și conversiile (iarbă în fân sau siloz) nu se numără."/>
+        <text name="fo_pln_demandNote" text="Recoltă planificată = în primul an ce crește acum plus planul pe câmpurile goale, în anii următori planul, la randamentul fiecărui câmp. Amestecurile furajere (TMR) și conversiile (iarbă în fân sau siloz) nu se numără."/>
         <text name="fo_pln_demandSub" text="Necesar pentru un an"/>
+        <text name="fo_pln_demandYearNote" text="Primul an numără stocul tău și culturile care cresc acum, anii următori doar recolta planificată. Suprafață necesară = ce mai lipsește, cultivat ca acea cultură care dă cel mai mult pe ha, la randamentul mediu al câmpurilor tale (%s). Extra 2 schimbă anul."/>
         <text name="fo_pln_editPlan" text="Editează planul"/>
         <text name="fo_pln_expectedValue" text="Valoare așteptată"/>
         <text name="fo_pln_expectedYield" text="Recoltă așteptată"/>
@@ -2843,6 +2895,9 @@
         <text name="fo_pln_forShare" text="Împărțit (cotă max.)"/>
         <text name="fo_pln_forValue" text="Cea mai bună valoare"/>
         <text name="fo_pln_forecastNote" text="Valoare = randament de bază x factorul câmpului (îngrășământ, var, buruieni ...) x cel mai bun preț acum, minus sămânța pentru culturile planificate. Prețurile se schimbă pe parcursul anului."/>
+        <text name="fo_pln_fromFields" text="De pe câmpurile tale"/>
+        <text name="fo_pln_fromFieldsNo" text="Nu: cumpără-l sau produ-l"/>
+        <text name="fo_pln_fromFieldsYes" text="%s  ·  %s pe ha"/>
         <text name="fo_pln_from_now" text="Crește"/>
         <text name="fo_pln_from_plan" text="Planificat"/>
         <text name="fo_pln_good" text="Bună"/>
@@ -2876,6 +2931,8 @@
         <text name="fo_pln_kpiGoodSub" text="câmpuri unde urmează o cultură bună"/>
         <text name="fo_pln_kpiGoods" text="Produse necesare"/>
         <text name="fo_pln_kpiGoodsSub" text="pentru animale și producții"/>
+        <text name="fo_pln_kpiHectares" text="Hectare planificate"/>
+        <text name="fo_pln_kpiHectaresSub" text="din hectarele de care au nevoie produsele"/>
         <text name="fo_pln_kpiHow" text="Cum"/>
         <text name="fo_pln_kpiHowSub" text="cel mai bun preț, rotația la egalitate"/>
         <text name="fo_pln_kpiHowValue" text="Valoare / ha"/>
@@ -2885,12 +2942,16 @@
         <text name="fo_pln_kpiNeedsNone" text="nimic din ce dau câmpurile"/>
         <text name="fo_pln_kpiNeedsOff" text="neplanificate (setare)"/>
         <text name="fo_pln_kpiNeedsSub" text="acoperite în fiecare an  ·  %d culturi pentru ele"/>
+        <text name="fo_pln_kpiNotFields" text="Nu de pe câmp"/>
+        <text name="fo_pln_kpiNotFieldsSub" text="cumpără-le sau produ-le (apă, motorină, ...)"/>
         <text name="fo_pln_kpiOf" text="din %d câmpuri"/>
         <text name="fo_pln_kpiOpen" text="Neplanificate"/>
         <text name="fo_pln_kpiOpenForecast" text="câmpuri fără nimic de numărat"/>
         <text name="fo_pln_kpiOpenSub" text="câmpuri fără cultură anul acesta"/>
         <text name="fo_pln_kpiPerHa" text="Pe hectar"/>
         <text name="fo_pln_kpiPerHaSub" text="medie"/>
+        <text name="fo_pln_kpiPlanCovers" text="Acoperit de plan"/>
+        <text name="fo_pln_kpiPlanCoversSub" text="din produsele pe care le pot da câmpurile"/>
         <text name="fo_pln_kpiPlanned" text="Câmpuri planificate"/>
         <text name="fo_pln_kpiPoor" text="De regândit"/>
         <text name="fo_pln_kpiPoorSub" text="aceeași cultură sau succesiune slabă"/>
@@ -2926,6 +2987,7 @@
         <text name="fo_pln_noDemand" text="Animalele și producțiile tale nu au nevoie de nimic de pe câmpuri (sau ferma nu are)."/>
         <text name="fo_pln_noForecast" text="Încă nimic în creștere sau planificat."/>
         <text name="fo_pln_noSettings" text="Nicio setare."/>
+        <text name="fo_pln_notFromFields" text="nu e cultură de câmp"/>
         <text name="fo_pln_ok" text="OK"/>
         <text name="fo_pln_perMonth" text="Pe lună"/>
         <text name="fo_pln_planToRate" text="Planifică următoarea cultură ca să vezi sfatul."/>
@@ -2964,6 +3026,7 @@
         <text name="fo_pln_suggestNote" text="Aplică o pune în planul de culturi; o poți schimba acolo oricând."/>
         <text name="fo_pln_suggestSub" text="Sugerat: %s"/>
         <text name="fo_pln_suggested" text="Sugerată"/>
+        <text name="fo_pln_target" text="Țintă cu rezervă"/>
         <text name="fo_pln_unplanned" text="Neplanificat"/>
         <text name="fo_pln_whyBefore" text="Înainte"/>
         <text name="fo_pln_whyLeftOut" text="Lăsate deoparte"/>
@@ -4193,6 +4256,7 @@
         <text name="fo_tab_home_notifications" text="Notificări"/>
         <text name="fo_tab_home_overview" text="Rezumat"/>
         <text name="fo_tab_home_search" text="Căutare"/>
+        <text name="fo_tab_home_start" text="Primii pași"/>
         <text name="fo_tab_home_statistics" text="Statistici"/>
         <text name="fo_tab_home_todo" text="De făcut"/>
         <text name="fo_tab_machines_attention" text="Necesită atenție"/>

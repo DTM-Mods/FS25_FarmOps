@@ -823,6 +823,7 @@
         <text name="fo_cal_kpiSprayDaysSub" text="khô ráo, ít gió"/>
         <text name="fo_cal_lastMonth" text="tháng cuối để gieo"/>
         <text name="fo_cal_legend" text="G = tháng gieo, T = tháng thu hoạch, ô sáng là tháng này. Tháng thu hoạch dựa theo sự sinh trưởng của cây khi gieo trong các tháng gieo của nó."/>
+        <text name="fo_cal_legendFields" text="%s = các tháng gieo của cây đã lên kế hoạch tiếp theo, %s = các tháng thu hoạch của cây đang lớn, %s %s (xanh dương) = cả hai trong tháng đó. Ô sáng là tháng này."/>
         <text name="fo_cal_letterHarvest" text="T"/>
         <text name="fo_cal_letterSow" text="G"/>
         <text name="fo_cal_noCrops" text="Bản đồ này không có cây trồng để gieo."/>
@@ -1568,8 +1569,10 @@
         <text name="fo_home_colPriority" text="Ưu tiên"/>
         <text name="fo_home_colSource" text="Nguồn"/>
         <text name="fo_home_colStat" text="Thống kê"/>
-        <text name="fo_home_colWhat" text="Việc gì"/>
+        <text name="fo_home_colTopic" text="Chủ đề"/>
+        <text name="fo_home_colWhat" text="Để làm gì"/>
         <text name="fo_home_colWhen" text="Khi nào"/>
+        <text name="fo_home_colWhere" text="Ở đâu"/>
         <text name="fo_home_critical" text="Nghiêm trọng"/>
         <text name="fo_home_date" text="Ngày"/>
         <text name="fo_home_expensesToday" text="Chi phí hôm nay"/>
@@ -1695,6 +1698,51 @@
         <text name="fo_home_searchNothing" text='Không có kết quả cho "%s".'/>
         <text name="fo_home_searchQuery" text="Tìm kiếm"/>
         <text name="fo_home_searchQuerySub" text="Extra 2 để tìm"/>
+        <text name="fo_home_startIntro" text="Mới dùng FarmOps? Hãy xem lần lượt từ trên xuống: mỗi hướng dẫn cho biết một màn hình dùng để làm gì, và Enter (Mở) đưa bạn tới đó."/>
+        <text name="fo_home_startKpiKey" text="Mở màn hình"/>
+        <text name="fo_home_startKpiKeySub" text="mở màn hình của hướng dẫn đã chọn"/>
+        <text name="fo_home_startKpiKeyValue" text="Enter"/>
+        <text name="fo_home_startKpiTopics" text="Hướng dẫn"/>
+        <text name="fo_home_startKpiTopicsSub" text="theo thứ tự trang trại mới cần"/>
+        <text name="fo_home_start_alerts" text="Cảnh báo và HUD"/>
+        <text name="fo_home_start_alerts_note" text="FarmOps cảnh báo bạn về ruộng sẵn sàng thu hoạch, vật nuôi thiếu thức ăn, kho đầy và hơn thế nữa; chiếc chuông ở trên cùng và danh sách này lưu giữ chúng. Cài đặt quyết định bạn nhận cảnh báo nào và HUD hiển thị gì."/>
+        <text name="fo_home_start_alerts_what" text="Những gì FarmOps báo cho bạn khi chơi"/>
+        <text name="fo_home_start_calendar" text="Cả năm trong nháy mắt"/>
+        <text name="fo_home_start_calendar_note" text="Ruộng của tôi hiển thị năm của mỗi ruộng thành một dải tháng: tháng gieo của cây kế hoạch tiếp theo và tháng thu hoạch của cây đang lớn (thẻ giải thích các chữ cái). Tháng này liệt kê mọi việc đến hạn bây giờ."/>
+        <text name="fo_home_start_calendar_what" text="Tháng gieo và tháng thu hoạch của mọi ruộng"/>
+        <text name="fo_home_start_demand" text="Kế hoạch có đủ héc-ta không?"/>
+        <text name="fo_home_start_demand_note" text="Nhu cầu đặt lượng vật nuôi và cơ sở sản xuất dùng trong một năm cạnh kho và thu hoạch theo kế hoạch. Kế hoạch đáp ứng đếm các loại hàng mà ruộng của bạn trồng được, và cột diện tích hiển thị số héc-ta đã lên kế hoạch so với số héc-ta cần. Đổi năm bằng Extra 2. Nước, dầu diesel và những thứ tương tự không phải cây trồng: hãy mua hoặc sản xuất chúng."/>
+        <text name="fo_home_start_demand_what" text="Nhu cầu của vật nuôi và sản xuất so với kế hoạch"/>
+        <text name="fo_home_start_fields" text="Nắm rõ ruộng của bạn"/>
+        <text name="fo_home_start_fields_note" text="Thẻ của mỗi ruộng hiển thị cây trồng, sinh trưởng, phân bón, vôi, cày, cỏ dại, sản lượng dự kiến và kế hoạch. Ruộng bạn không canh tác (ví dụ chỉ có công trình trên đó) có thể được đánh dấu Không canh tác trên thẻ của nó: khi đó nó không được tính vào kế hoạch, danh sách việc và cảnh báo."/>
+        <text name="fo_home_start_fields_what" text="Trạng thái của mọi ruộng và những gì nó cần"/>
+        <text name="fo_home_start_money" text="Tiền nằm ở đâu"/>
+        <text name="fo_home_start_money_note" text="Tư vấn ước tính biên lợi nhuận theo cây trồng và héc-ta, giá trị của đất và khoản vay có đáng không. Kinh tế hiển thị thu nhập và chi phí, Thị trường cho biết nơi và tháng bán tốt nhất."/>
+        <text name="fo_home_start_money_what" text="Biên lợi nhuận, đất, khoản vay; thu nhập và bán"/>
+        <text name="fo_home_start_multiplayer" text="Chơi cùng nhau"/>
+        <text name="fo_home_start_multiplayer_note" text="Kế hoạch trồng, nhiệm vụ và ghim bản đồ thuộc về trang trại và được chia sẻ với mọi người trong đó; chỉ người chơi của trang trại mới thay đổi được. Cài đặt của bạn nằm trên máy của bạn."/>
+        <text name="fo_home_start_multiplayer_what" text="Trang trại chia sẻ gì và ai được thay đổi"/>
+        <text name="fo_home_start_plan" text="Kiểm tra và sửa kế hoạch"/>
+        <text name="fo_home_start_planSettings" text="Thiết lập kế hoạch trồng"/>
+        <text name="fo_home_start_planSettings_note" text="Trước khi lập kế hoạch: lập kế hoạch bao nhiêu năm, luân canh nghiêm đến đâu, tỷ lệ tối đa mỗi cây và dự phòng nhu cầu riêng. Bỏ ra những cây bạn không muốn được gợi ý, ví dụ cây bạn không có máy móc để làm. Cây bị bỏ ra áp dụng cho cả trang trại; các cài đặt khác là của riêng bạn."/>
+        <text name="fo_home_start_planSettings_what" text="Số năm, luân canh, tỷ lệ tối đa, cây bỏ ra"/>
+        <text name="fo_home_start_plan_note" text="Kế hoạch 5 năm hiển thị cây trồng của mọi ruộng cho từng năm; năm hiện tại hiển thị cây đang lớn. &lt; Cây và Cây &gt; đổi cây của năm đã chọn (Extra 2 đổi năm), Xóa làm trống năm đó. Để làm lại từ đầu: Kế hoạch trồng &gt; Cài đặt &gt; Xóa kế hoạch. Cả trang trại dùng chung kế hoạch này."/>
+        <text name="fo_home_start_plan_what" text="Mỗi ruộng một dòng, mỗi năm một cột"/>
+        <text name="fo_home_start_settings" text="Tùy chỉnh theo ý bạn"/>
+        <text name="fo_home_start_settings_note" text="Cài đặt &gt; Giao diện có chủ đề, màu nhấn và ngôn ngữ của FarmOps. HUD quyết định những gì hiện trên màn hình khi chơi, Thông báo quyết định bạn nhận cảnh báo nào. Các cài đặt này là của riêng bạn (máy này)."/>
+        <text name="fo_home_start_settings_what" text="Chủ đề, ngôn ngữ, HUD và cảnh báo"/>
+        <text name="fo_home_start_suggest" text="Để FarmOps điền kế hoạch"/>
+        <text name="fo_home_start_suggest_note" text="Gợi ý đề xuất một cây cho mỗi năm còn trống của mỗi ruộng: trước tiên là những gì vật nuôi và cơ sở sản xuất cần, sau đó là biên lợi nhuận tốt nhất. Áp dụng chỉ đưa vào dòng đã chọn; Áp dụng tất cả (Extra 2) đưa vào tất cả. Ruộng đang có cây lớn sẽ bắt đầu từ năm sau."/>
+        <text name="fo_home_start_suggest_what" text="Một cây cho mỗi năm trống của mỗi ruộng"/>
+        <text name="fo_home_start_why" text="Luân canh có tốt không?"/>
+        <text name="fo_home_start_why_note" text="Lý do giải thích từng bước mỗi cây đã lên kế hoạch: trước đó trồng gì, kinh nghiệm chung và mức nghiêm luân canh đã đặt. Đổi năm bằng Extra 2. Cần xem lại nghĩa là lặp lại cùng cây hoặc cây sau kém."/>
+        <text name="fo_home_start_why_what" text="Kết luận cho mỗi cây đã lên kế hoạch"/>
+        <text name="fo_home_start_window" text="Làm quen giao diện"/>
+        <text name="fo_home_start_window_note" text="Alt+C mở và đóng FarmOps (bạn có thể đổi phím trong phần điều khiển của game). Chọn mô-đun bên trái và tab ở phía trên. Các nút ở dưới cùng tác động lên dòng đã chọn: Enter, Space, X và Extra 2, hoặc nhấp vào chúng. Nhiều ô ở phía trên mở màn hình mà chúng nói tới. Esc để đóng."/>
+        <text name="fo_home_start_window_what" text="Alt+C mở FarmOps; mô-đun bên trái, tab ở trên"/>
+        <text name="fo_home_start_work" text="Làm gì trên ruộng nào"/>
+        <text name="fo_home_start_work_note" text="Danh sách việc hiển thị các việc trên ruộng, gấp nhất trước: thu hoạch, cày, bón vôi, bón phân, diệt cỏ, và gieo cây theo kế hoạch khi ruộng đã thu hoạch. Lịch trình hiển thị chúng theo từng tháng."/>
+        <text name="fo_home_start_work_what" text="Các việc trên ruộng, gấp nhất trước"/>
         <text name="fo_home_statDaysAgo" text="%d ngày trước"/>
         <text name="fo_home_statDaysLogged" text="Ngày đã ghi"/>
         <text name="fo_home_statFarm" text="Trang trại"/>
@@ -2801,6 +2849,8 @@
         <text name="fo_pln_apply" text="Áp dụng"/>
         <text name="fo_pln_applyAll" text="Áp dụng tất cả"/>
         <text name="fo_pln_applyAllConfirm" text="Đưa cả %d gợi ý vào kế hoạch trồng?"/>
+        <text name="fo_pln_areaNeeded" text="Diện tích cần"/>
+        <text name="fo_pln_areaPlanned" text="Diện tích theo KH"/>
         <text name="fo_pln_calendarNote" text="G = gieo cây theo kế hoạch, T = tháng thu hoạch của nó, H = thu hoạch cây hiện đang lớn, C = khung gieo cây che phủ (cài đặt). Extra 2 đổi năm."/>
         <text name="fo_pln_catchTip" text="Cây che phủ: gieo %s sau thu hoạch (từ %s) để phủ đất cho đến cây tiếp theo."/>
         <text name="fo_pln_clear" text="Xóa"/>
@@ -2808,6 +2858,7 @@
         <text name="fo_pln_clearAllConfirm" text="Xóa tất cả %d cây trồng đã lên kế hoạch (từ năm nay) khỏi kế hoạch trồng? Cài đặt và cây bị loại vẫn giữ nguyên."/>
         <text name="fo_pln_clearedAll" text="Kế hoạch trồng đã trống lại"/>
         <text name="fo_pln_colAdvice" text="Lời khuyên"/>
+        <text name="fo_pln_colAreaPlanNeed" text="Diện tích KH / cần"/>
         <text name="fo_pln_colCatch" text="Cây che phủ"/>
         <text name="fo_pln_colCover" text="Đáp ứng"/>
         <text name="fo_pln_colFor" text="Trồng cho"/>
@@ -2831,8 +2882,9 @@
         <text name="fo_pln_colYield" text="Thu hoạch"/>
         <text name="fo_pln_covered" text="Đủ"/>
         <text name="fo_pln_cropSettingSub" text="Gợi ý của trang trại"/>
-        <text name="fo_pln_demandNote" text="Thu hoạch theo kế hoạch = cây đang lớn cộng kế hoạch năm nay trên ruộng trống, theo năng suất cơ bản của cây. Hỗn hợp thức ăn (TMR) và chuyển đổi (cỏ thành cỏ khô hoặc thức ăn ủ chua) không được tính."/>
+        <text name="fo_pln_demandNote" text="Thu hoạch theo kế hoạch = năm đầu là cây đang lớn cộng kế hoạch trên ruộng trống, các năm sau là kế hoạch, theo năng suất của từng ruộng. Hỗn hợp thức ăn (TMR) và chuyển đổi (cỏ thành cỏ khô hoặc thức ăn ủ chua) không được tính."/>
         <text name="fo_pln_demandSub" text="Nhu cầu cho một năm"/>
+        <text name="fo_pln_demandYearNote" text="Năm đầu tính kho và cây đang lớn, các năm sau chỉ tính thu hoạch theo kế hoạch. Diện tích cần = phần còn thiếu, trồng bằng cây cho nhiều nhất mỗi ha, theo năng suất trung bình của ruộng bạn (%s). Extra 2 đổi năm."/>
         <text name="fo_pln_editPlan" text="Sửa kế hoạch"/>
         <text name="fo_pln_expectedValue" text="Giá trị dự kiến"/>
         <text name="fo_pln_expectedYield" text="Dự kiến thu hoạch"/>
@@ -2843,6 +2895,9 @@
         <text name="fo_pln_forShare" text="Phân tán (tỷ lệ tối đa)"/>
         <text name="fo_pln_forValue" text="Giá trị tốt nhất"/>
         <text name="fo_pln_forecastNote" text="Giá trị = năng suất cơ bản x hệ số ruộng (phân bón, vôi, cỏ dại ...) x giá tốt nhất hiện tại, trừ hạt giống cho cây theo kế hoạch. Giá thay đổi trong năm."/>
+        <text name="fo_pln_fromFields" text="Từ ruộng của bạn"/>
+        <text name="fo_pln_fromFieldsNo" text="Không: mua hoặc sản xuất"/>
+        <text name="fo_pln_fromFieldsYes" text="%s  ·  %s mỗi ha"/>
         <text name="fo_pln_from_now" text="Đang lớn"/>
         <text name="fo_pln_from_plan" text="Kế hoạch"/>
         <text name="fo_pln_good" text="Tốt"/>
@@ -2876,6 +2931,8 @@
         <text name="fo_pln_kpiGoodSub" text="ruộng mà cây tiếp theo rất hợp"/>
         <text name="fo_pln_kpiGoods" text="Hàng cần dùng"/>
         <text name="fo_pln_kpiGoodsSub" text="cho vật nuôi và sản xuất"/>
+        <text name="fo_pln_kpiHectares" text="Héc-ta đã lên KH"/>
+        <text name="fo_pln_kpiHectaresSub" text="trên số héc-ta các hàng này cần"/>
         <text name="fo_pln_kpiHow" text="Cách tính"/>
         <text name="fo_pln_kpiHowSub" text="giá tốt nhất, luân canh khi ngang nhau"/>
         <text name="fo_pln_kpiHowValue" text="Giá trị / ha"/>
@@ -2885,12 +2942,16 @@
         <text name="fo_pln_kpiNeedsNone" text="không có gì ruộng trồng được"/>
         <text name="fo_pln_kpiNeedsOff" text="không lên kế hoạch (cài đặt)"/>
         <text name="fo_pln_kpiNeedsSub" text="đủ mỗi năm  ·  %d cây trồng cho nó"/>
+        <text name="fo_pln_kpiNotFields" text="Không từ ruộng"/>
+        <text name="fo_pln_kpiNotFieldsSub" text="mua hoặc sản xuất (nước, diesel, ...)"/>
         <text name="fo_pln_kpiOf" text="trên %d ruộng"/>
         <text name="fo_pln_kpiOpen" text="Chưa lên KH"/>
         <text name="fo_pln_kpiOpenForecast" text="ruộng không có gì để tính"/>
         <text name="fo_pln_kpiOpenSub" text="ruộng chưa có cây năm nay"/>
         <text name="fo_pln_kpiPerHa" text="Mỗi héc-ta"/>
         <text name="fo_pln_kpiPerHaSub" text="trung bình"/>
+        <text name="fo_pln_kpiPlanCovers" text="Kế hoạch đáp ứng"/>
+        <text name="fo_pln_kpiPlanCoversSub" text="số hàng ruộng của bạn trồng được"/>
         <text name="fo_pln_kpiPlanned" text="Ruộng đã lên KH"/>
         <text name="fo_pln_kpiPoor" text="Cần xem lại"/>
         <text name="fo_pln_kpiPoorSub" text="lặp lại cùng cây hoặc cây sau kém"/>
@@ -2926,6 +2987,7 @@
         <text name="fo_pln_noDemand" text="Vật nuôi và cơ sở sản xuất của bạn không cần gì từ ruộng (hoặc trang trại không có)."/>
         <text name="fo_pln_noForecast" text="Chưa có gì đang lớn hoặc đã lên kế hoạch."/>
         <text name="fo_pln_noSettings" text="Không có cài đặt."/>
+        <text name="fo_pln_notFromFields" text="không phải cây trồng"/>
         <text name="fo_pln_ok" text="OK"/>
         <text name="fo_pln_perMonth" text="Mỗi tháng"/>
         <text name="fo_pln_planToRate" text="Lên kế hoạch cây tiếp theo để xem lời khuyên."/>
@@ -2964,6 +3026,7 @@
         <text name="fo_pln_suggestNote" text="Áp dụng sẽ đưa nó vào kế hoạch trồng; bạn có thể thay đổi ở đó bất cứ lúc nào."/>
         <text name="fo_pln_suggestSub" text="Gợi ý: %s"/>
         <text name="fo_pln_suggested" text="Được gợi ý"/>
+        <text name="fo_pln_target" text="Mục tiêu kèm dự phòng"/>
         <text name="fo_pln_unplanned" text="Chưa lên KH"/>
         <text name="fo_pln_whyBefore" text="Trước"/>
         <text name="fo_pln_whyLeftOut" text="Bỏ ra"/>
@@ -4193,6 +4256,7 @@
         <text name="fo_tab_home_notifications" text="Thông báo"/>
         <text name="fo_tab_home_overview" text="Tổng quan"/>
         <text name="fo_tab_home_search" text="Tìm kiếm"/>
+        <text name="fo_tab_home_start" text="Bắt đầu"/>
         <text name="fo_tab_home_statistics" text="Thống kê"/>
         <text name="fo_tab_home_todo" text="Việc cần làm"/>
         <text name="fo_tab_machines_attention" text="Cần chú ý"/>

@@ -4,6 +4,41 @@
 
 # Patch notes
 
+## 1.3.4.0
+
+- **Home > Getting started** (new tab): short guides in the order a new farm needs them, from finding your way around
+  the window to setting up and checking the crop plan, field work, money and playing together. Each guide says what a
+  screen is for, and *Open* (Enter) takes you there. Asked by a player.
+- **Crop plan > Demand answers "did the plan give enough hectares?"**
+  - *Extra 2* switches the year, like the 5-year plan: the first year counts your stock and the crops growing now,
+    later years only the planned harvest.
+  - A new *Area plan / need* column: the hectares planned for a good against the hectares it needs, worked out with
+    the crop that gives the most per hectare and your fields' average yield.
+  - Tiles: *Plan covers* (goods covered / goods your fields can grow), *Hectares planned* and *Not from fields*.
+  - Water, diesel, flour and the like are marked *not a field crop* and listed last; they no longer count as "not
+    covered", since no plan can grow them. A crop you left out of the suggestions still counts as a field crop.
+- **Tables are centered**: the text in every table's cells is now centered under its heading, like the headings
+  (1.3.3.2 centered only the headings).
+- The version in the window's corner showed 1.3.3.0 in 1.3.3.1 and 1.3.3.2; it shows the real version again.
+- For modders: FarmOps now has written specs (`docs/specs/`, about 1,100 numbered requirements) and its tests name
+  the requirements they check.
+
+### Also in this build (the 1.3.3.2 test build)
+
+- **Calendar > My fields explains its letters**: the side card (and the panel when no field is selected) now says what
+  S, H and the blue S H cells mean, and which cell is this month. The *Legend* tile shows the letters of your language
+  (it showed S · H in every language before). Asked by a player.
+- **Table headings are centered** over their columns on every tab.
+- English: **"catch crop" is now "cover crop"** (the US term), e.g. *Prefer cover crops* in Crop plan > Settings.
+
+## 1.3.3.2
+
+- **Calendar > My fields explains its letters**: the side card (and the panel when no field is selected) now says what
+  S, H and the blue S H cells mean, and which cell is this month. The *Legend* tile shows the letters of your language
+  (it showed S · H in every language before). Asked by a player.
+- **Table headings are centered** over their columns on every tab.
+- English: **"catch crop" is now "cover crop"** (the US term), e.g. *Prefer cover crops* in Crop plan > Settings.
+
 ## 1.3.3.1
 
 - **The plan's first year shows what grows**: a field with a crop in the ground and nothing planned for this year

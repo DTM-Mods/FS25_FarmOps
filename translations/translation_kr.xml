@@ -823,6 +823,7 @@
         <text name="fo_cal_kpiSprayDaysSub" text="건조, 약한 바람"/>
         <text name="fo_cal_lastMonth" text="파종 마지막 달"/>
         <text name="fo_cal_legend" text="파 = 파종 달, 수 = 수확 달, 밝은 칸은 이번 달입니다. 수확 달은 파종 달에 파종한 뒤의 작물 생장에 따라 정해집니다."/>
+        <text name="fo_cal_legendFields" text="%s = 다음 계획 작물의 파종 달, %s = 지금 자라는 작물의 수확 달, %s %s (파랑) = 그 달에 둘 다. 밝은 칸이 이번 달입니다."/>
         <text name="fo_cal_letterHarvest" text="수"/>
         <text name="fo_cal_letterSow" text="파"/>
         <text name="fo_cal_noCrops" text="이 맵에는 파종할 작물이 없습니다."/>
@@ -1568,8 +1569,10 @@
         <text name="fo_home_colPriority" text="우선순위"/>
         <text name="fo_home_colSource" text="출처"/>
         <text name="fo_home_colStat" text="통계"/>
-        <text name="fo_home_colWhat" text="내용"/>
+        <text name="fo_home_colTopic" text="주제"/>
+        <text name="fo_home_colWhat" text="용도"/>
         <text name="fo_home_colWhen" text="시기"/>
+        <text name="fo_home_colWhere" text="위치"/>
         <text name="fo_home_critical" text="긴급"/>
         <text name="fo_home_date" text="날짜"/>
         <text name="fo_home_expensesToday" text="오늘 지출"/>
@@ -1695,6 +1698,51 @@
         <text name="fo_home_searchNothing" text='"%s"와(과) 일치하는 항목이 없습니다.'/>
         <text name="fo_home_searchQuery" text="검색어"/>
         <text name="fo_home_searchQuerySub" text="Extra 2로 검색"/>
+        <text name="fo_home_startIntro" text="FarmOps가 처음인가요? 위에서부터 차례로 살펴보세요. 각 가이드는 화면의 용도를 알려 주고, Enter(열기)를 누르면 그 화면으로 이동합니다."/>
+        <text name="fo_home_startKpiKey" text="화면 열기"/>
+        <text name="fo_home_startKpiKeySub" text="선택한 가이드의 화면을 엽니다"/>
+        <text name="fo_home_startKpiKeyValue" text="Enter"/>
+        <text name="fo_home_startKpiTopics" text="가이드"/>
+        <text name="fo_home_startKpiTopicsSub" text="새 농장에 필요한 순서대로"/>
+        <text name="fo_home_start_alerts" text="알림과 HUD"/>
+        <text name="fo_home_start_alerts_note" text="FarmOps는 수확할 수 있는 밭, 사료가 부족한 동물, 가득 찬 저장고 등을 알려 줍니다. 위쪽의 종 아이콘과 이 목록에 기록됩니다. 설정에서 받을 알림과 HUD 표시 내용을 정합니다."/>
+        <text name="fo_home_start_alerts_what" text="플레이 중 FarmOps가 알려 주는 것"/>
+        <text name="fo_home_start_calendar" text="한눈에 보는 1년"/>
+        <text name="fo_home_start_calendar_note" text="내 밭은 각 밭의 1년을 월 띠로 보여 줍니다: 다음에 계획한 작물의 파종 달과 지금 자라는 작물의 수확 달 (글자 설명은 카드에 있음). 이번 달에는 지금 할 일이 모두 표시됩니다."/>
+        <text name="fo_home_start_calendar_what" text="모든 밭의 파종 달과 수확 달"/>
+        <text name="fo_home_start_demand" text="계획 면적이 충분한가?"/>
+        <text name="fo_home_start_demand_note" text="수요에서는 동물과 생산 시설이 1년에 쓰는 양을 재고 및 계획 수확량과 비교합니다. 계획 충족률은 밭에서 기를 수 있는 제품을 세고, 면적 열은 계획한 ha와 필요한 ha를 보여 줍니다. Extra 2로 연도를 전환합니다. 물, 디젤 등은 밭 작물이 아니므로 구매하거나 생산하세요."/>
+        <text name="fo_home_start_demand_what" text="동물과 생산 시설의 수요와 계획 비교"/>
+        <text name="fo_home_start_fields" text="밭 파악하기"/>
+        <text name="fo_home_start_fields_note" text="각 밭의 카드에는 작물, 생장, 비료, 석회, 쟁기질, 잡초, 예상 수확량, 계획이 표시됩니다. 경작하지 않는 밭(예: 건물만 있는 밭)은 카드에서 경작 안 함으로 표시할 수 있습니다. 그러면 계획, 작업 목록, 알림에서 제외됩니다."/>
+        <text name="fo_home_start_fields_what" text="모든 밭의 상태와 필요한 작업"/>
+        <text name="fo_home_start_money" text="돈이 되는 곳"/>
+        <text name="fo_home_start_money_note" text="어드바이저는 작물과 ha당 마진, 토지 가치, 대출이 이득인지를 추정합니다. 경제에서는 수입과 비용을, 시장에서는 가장 좋은 판매처와 판매 달을 보여 줍니다."/>
+        <text name="fo_home_start_money_what" text="마진, 토지, 대출, 수입과 판매"/>
+        <text name="fo_home_start_multiplayer" text="함께 플레이"/>
+        <text name="fo_home_start_multiplayer_note" text="작물 계획, 과제, 지도 핀은 농장의 것이며 농장의 모든 사람과 공유됩니다. 농장의 플레이어만 바꿀 수 있습니다. 내 설정은 내 PC에 남습니다."/>
+        <text name="fo_home_start_multiplayer_what" text="농장이 공유하는 것과 바꿀 수 있는 사람"/>
+        <text name="fo_home_start_plan" text="계획 확인 및 변경"/>
+        <text name="fo_home_start_planSettings" text="작물 계획 설정"/>
+        <text name="fo_home_start_planSettings_note" text="계획 전에: 몇 년을 계획할지, 윤작을 얼마나 엄격하게 할지, 작물별 최대 비율, 자체 수요 예비분을 정합니다. 추천받고 싶지 않은 작물(예: 작업할 기계가 없는 작물)은 제외하세요. 제외한 작물은 농장 전체에 적용되고, 나머지 설정은 내 설정입니다."/>
+        <text name="fo_home_start_planSettings_what" text="연수, 윤작, 최대 비율, 제외할 작물"/>
+        <text name="fo_home_start_plan_note" text="5년 계획은 각 밭의 연도별 작물을 보여 주며, 올해 칸에는 지금 자라는 작물이 표시됩니다. &lt; 작물 및 작물 &gt;로 선택한 연도를 바꾸고 (Extra 2로 연도 전환), 지우기로 비웁니다. 처음부터 다시 하려면: 작물 계획 &gt; 설정 &gt; 계획 비우기. 농장 전체가 이 계획을 공유합니다."/>
+        <text name="fo_home_start_plan_what" text="밭마다 한 행, 연도마다 한 열"/>
+        <text name="fo_home_start_settings" text="나만의 설정"/>
+        <text name="fo_home_start_settings_note" text="설정 &gt; 화면에서 테마, 강조 색상, FarmOps 언어를 정합니다. HUD에서는 플레이 중 화면에 표시할 내용을, 알림에서는 받을 알림을 정합니다. 이 설정은 내 설정입니다 (이 PC)."/>
+        <text name="fo_home_start_settings_what" text="테마, 언어, HUD, 알림"/>
+        <text name="fo_home_start_suggest" text="FarmOps로 계획 채우기"/>
+        <text name="fo_home_start_suggest_note" text="추천은 모든 밭의 빈 해마다 작물을 제안합니다: 먼저 동물과 생산 시설에 필요한 것, 그다음 최고 마진. 적용은 선택한 행만, 모두 적용(Extra 2)은 전부 계획에 넣습니다. 작물이 자라는 밭은 그다음 해부터 시작합니다."/>
+        <text name="fo_home_start_suggest_what" text="모든 밭의 빈 해마다 작물 하나"/>
+        <text name="fo_home_start_why" text="윤작은 괜찮을까?"/>
+        <text name="fo_home_start_why_note" text="이유에서는 계획한 각 작물을 단계별로 설명합니다: 이전 작물, 경험 법칙, 윤작 엄격도 설정. Extra 2로 연도를 전환합니다. 재검토는 같은 작물 반복이나 나쁜 후작을 뜻합니다."/>
+        <text name="fo_home_start_why_what" text="계획한 각 작물의 판정"/>
+        <text name="fo_home_start_window" text="둘러보기"/>
+        <text name="fo_home_start_window_note" text="Alt+C로 FarmOps를 열고 닫습니다 (키는 게임의 조작 설정에서 바꿀 수 있습니다). 왼쪽에서 모듈을, 위쪽에서 탭을 고르세요. 아래쪽 버튼은 선택한 행에 적용됩니다: Enter, Space, X, Extra 2 또는 버튼 클릭. 위쪽의 많은 타일은 해당 화면을 엽니다. Esc로 닫습니다."/>
+        <text name="fo_home_start_window_what" text="Alt+C로 FarmOps 열기; 왼쪽은 모듈, 위쪽은 탭"/>
+        <text name="fo_home_start_work" text="어느 밭에서 무엇을 할까"/>
+        <text name="fo_home_start_work_note" text="작업 목록에는 밭 작업이 급한 순서대로 표시됩니다: 수확, 쟁기질, 석회 살포, 비료 살포, 제초, 그리고 수확이 끝난 밭에 계획 작물 파종. 일정에서는 월별로 보여 줍니다."/>
+        <text name="fo_home_start_work_what" text="밭 작업을 급한 순서대로"/>
         <text name="fo_home_statDaysAgo" text="%d일 전"/>
         <text name="fo_home_statDaysLogged" text="기록된 일수"/>
         <text name="fo_home_statFarm" text="농장"/>
@@ -2801,6 +2849,8 @@
         <text name="fo_pln_apply" text="적용"/>
         <text name="fo_pln_applyAll" text="모두 적용"/>
         <text name="fo_pln_applyAllConfirm" text="추천 %d개를 모두 작물 계획에 넣을까요?"/>
+        <text name="fo_pln_areaNeeded" text="필요 면적"/>
+        <text name="fo_pln_areaPlanned" text="계획 면적"/>
         <text name="fo_pln_calendarNote" text="파 = 계획 작물 파종, 수 = 그 수확 달, 지 = 지금 자라는 작물의 수확, 녹 = 녹비 작물 파종 시기 (설정). Extra 2로 연도를 전환합니다."/>
         <text name="fo_pln_catchTip" text="녹비 작물: 수확 후 %s 파종 (%s부터), 다음 작물까지 토양을 덮어 줍니다."/>
         <text name="fo_pln_clear" text="지우기"/>
@@ -2808,6 +2858,7 @@
         <text name="fo_pln_clearAllConfirm" text="작물 계획에서 계획된 작물 %d개(올해부터)를 모두 지울까요? 설정과 제외한 작물은 유지됩니다."/>
         <text name="fo_pln_clearedAll" text="작물 계획이 다시 비었습니다"/>
         <text name="fo_pln_colAdvice" text="조언"/>
+        <text name="fo_pln_colAreaPlanNeed" text="면적 계획 / 필요"/>
         <text name="fo_pln_colCatch" text="녹비 작물"/>
         <text name="fo_pln_colCover" text="충족률"/>
         <text name="fo_pln_colFor" text="용도"/>
@@ -2831,8 +2882,9 @@
         <text name="fo_pln_colYield" text="수확량"/>
         <text name="fo_pln_covered" text="충족"/>
         <text name="fo_pln_cropSettingSub" text="농장의 추천"/>
-        <text name="fo_pln_demandNote" text="계획 수확량 = 지금 자라는 작물과 빈 밭에 대한 올해 계획을 작물의 기본 수확량으로 계산한 것입니다. 혼합 사료(TMR)와 전환 (목초를 건초나 사일리지로)은 계산하지 않습니다."/>
+        <text name="fo_pln_demandNote" text="계획 수확량 = 첫해는 지금 자라는 작물과 빈 밭의 계획, 이후 연도는 계획을 각 밭의 수확량으로 계산한 것입니다. 혼합 사료(TMR)와 전환 (목초를 건초나 사일리지로)은 계산하지 않습니다."/>
         <text name="fo_pln_demandSub" text="1년 필요량"/>
+        <text name="fo_pln_demandYearNote" text="첫해는 재고와 지금 자라는 작물을, 이후 연도는 계획 수확량만 계산합니다. 필요 면적 = 아직 부족한 양을 ha당 가장 많이 나오는 작물로, 내 밭의 평균 수확량(%s)으로 재배할 때의 면적입니다. Extra 2로 연도를 전환합니다."/>
         <text name="fo_pln_editPlan" text="계획 편집"/>
         <text name="fo_pln_expectedValue" text="예상 가치"/>
         <text name="fo_pln_expectedYield" text="예상 수확량"/>
@@ -2843,6 +2895,9 @@
         <text name="fo_pln_forShare" text="분산 (최대 비율)"/>
         <text name="fo_pln_forValue" text="최고 가치"/>
         <text name="fo_pln_forecastNote" text="가치 = 기본 수확량 x 밭 계수 (비료, 석회, 잡초...) x 현재 최고가에서 계획 작물의 종자 비용을 뺀 값입니다. 가격은 1년 동안 바뀝니다."/>
+        <text name="fo_pln_fromFields" text="내 밭에서"/>
+        <text name="fo_pln_fromFieldsNo" text="아니요: 구매 또는 생산"/>
+        <text name="fo_pln_fromFieldsYes" text="%s  ·  ha당 %s"/>
         <text name="fo_pln_from_now" text="생장 중"/>
         <text name="fo_pln_from_plan" text="계획됨"/>
         <text name="fo_pln_good" text="좋음"/>
@@ -2876,6 +2931,8 @@
         <text name="fo_pln_kpiGoodSub" text="다음 작물이 잘 맞는 밭"/>
         <text name="fo_pln_kpiGoods" text="필요한 제품"/>
         <text name="fo_pln_kpiGoodsSub" text="동물과 생산 시설용"/>
+        <text name="fo_pln_kpiHectares" text="계획 면적"/>
+        <text name="fo_pln_kpiHectaresSub" text="이 제품들에 필요한 면적 중"/>
         <text name="fo_pln_kpiHow" text="방법"/>
         <text name="fo_pln_kpiHowSub" text="최고가, 동점 시 윤작"/>
         <text name="fo_pln_kpiHowValue" text="가치 / ha"/>
@@ -2885,12 +2942,16 @@
         <text name="fo_pln_kpiNeedsNone" text="밭에서 기를 수 있는 것 없음"/>
         <text name="fo_pln_kpiNeedsOff" text="계획하지 않음(설정)"/>
         <text name="fo_pln_kpiNeedsSub" text="매년 충당  ·  이를 위한 작물 %d개"/>
+        <text name="fo_pln_kpiNotFields" text="밭 외 조달"/>
+        <text name="fo_pln_kpiNotFieldsSub" text="구매 또는 생산 (물, 디젤 등)"/>
         <text name="fo_pln_kpiOf" text="밭 %d개 중"/>
         <text name="fo_pln_kpiOpen" text="미계획"/>
         <text name="fo_pln_kpiOpenForecast" text="계산할 것이 없는 밭"/>
         <text name="fo_pln_kpiOpenSub" text="올해 작물이 없는 밭"/>
         <text name="fo_pln_kpiPerHa" text="ha당"/>
         <text name="fo_pln_kpiPerHaSub" text="평균"/>
+        <text name="fo_pln_kpiPlanCovers" text="계획 충족률"/>
+        <text name="fo_pln_kpiPlanCoversSub" text="밭에서 기를 수 있는 제품 중"/>
         <text name="fo_pln_kpiPlanned" text="계획된 밭"/>
         <text name="fo_pln_kpiPoor" text="재검토"/>
         <text name="fo_pln_kpiPoorSub" text="같은 작물 반복 또는 나쁜 후작"/>
@@ -2926,6 +2987,7 @@
         <text name="fo_pln_noDemand" text="내 동물과 생산 시설은 밭에서 필요한 것이 없습니다 (또는 농장에 없습니다)."/>
         <text name="fo_pln_noForecast" text="아직 자라는 것이나 계획된 것이 없습니다."/>
         <text name="fo_pln_noSettings" text="설정이 없습니다."/>
+        <text name="fo_pln_notFromFields" text="밭 작물 아님"/>
         <text name="fo_pln_ok" text="양호"/>
         <text name="fo_pln_perMonth" text="월별"/>
         <text name="fo_pln_planToRate" text="다음 작물을 계획하면 조언이 표시됩니다."/>
@@ -2964,6 +3026,7 @@
         <text name="fo_pln_suggestNote" text="적용하면 작물 계획에 들어갑니다. 언제든지 거기서 바꿀 수 있습니다."/>
         <text name="fo_pln_suggestSub" text="추천: %s"/>
         <text name="fo_pln_suggested" text="추천됨"/>
+        <text name="fo_pln_target" text="예비분 포함 목표"/>
         <text name="fo_pln_unplanned" text="미계획"/>
         <text name="fo_pln_whyBefore" text="이전"/>
         <text name="fo_pln_whyLeftOut" text="제외됨"/>
@@ -4193,6 +4256,7 @@
         <text name="fo_tab_home_notifications" text="알림"/>
         <text name="fo_tab_home_overview" text="개요"/>
         <text name="fo_tab_home_search" text="검색"/>
+        <text name="fo_tab_home_start" text="시작하기"/>
         <text name="fo_tab_home_statistics" text="통계"/>
         <text name="fo_tab_home_todo" text="할 일"/>
         <text name="fo_tab_machines_attention" text="주의 필요"/>

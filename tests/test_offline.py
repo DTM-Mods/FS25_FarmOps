@@ -50,23 +50,23 @@ scripts = [e.get("filename") for e in moddesc.iter("sourceFile")]
 for rel in scripts:
     path = ROOT / rel
     if not path.exists():
-        check(False, f"script exists {rel}", "missing")
+        check(False, f"CORE-231 script exists {rel}", "missing")
         continue
     src = path.read_text(encoding="utf-8")
-    check(re.search(r"\b(pcall|xpcall)\s*\(", src) is None, f"no pcall in {rel}")
-    check(re.search(r"\bgoto\b", src) is None, f"no goto in {rel}")
+    check(re.search(r"\b(pcall|xpcall)\s*\(", src) is None, f"CORE-235 no pcall in {rel}")
+    check(re.search(r"\bgoto\b", src) is None, f"CORE-236 no goto in {rel}")
     long = [i + 1 for i, line in enumerate(src.splitlines()) if len(line) > 200]
-    check(not long, f"lines under 200 chars in {rel}", str(long[:5]))
+    check(not long, f"CORE-236 lines under 200 chars in {rel}", str(long[:5]))
 
 texts, _ = make_l10n.load_tables()
 make_l10n.write(texts)
 missing_static = make_l10n.check(texts)
-check(not missing_static, "every literal text key exists", ", ".join(missing_static))
+check(not missing_static, "CORE-131 every literal text key exists", ", ".join(missing_static))
 lua_texts = {}
 for key, values in texts.items():
     name = key if key.startswith(make_l10n.RAW_PREFIXES) else make_l10n.PREFIX + key
     lua_texts[name] = values[0]
-    check(all(len(v) > 0 for v in values), f"text {key} not empty")
+    check(all(len(v) > 0 for v in values), f"CORE-131 text {key} not empty")
 
 # every language file: the same keys as English, placeholders string.format takes the same way
 import l10n_sheets  # noqa: E402
@@ -74,15 +74,15 @@ import l10n_sheets  # noqa: E402
 LANGUAGE_FILES = {}
 for lang in make_l10n.LANGS:
     path = ROOT / "translations" / f"translation_{lang}.xml"
-    check(path.exists(), f"language file {lang}")
+    check(path.exists(), f"CORE-130 language file {lang}")
     if not path.exists():
         continue
     values = {e.get("name"): e.get("text") for e in ET.parse(path).getroot().iter("text")}
     LANGUAGE_FILES[lang] = values
-    check(set(values) == set(lua_texts), f"language {lang} has every key", str(len(set(lua_texts) ^ set(values))))
+    check(set(values) == set(lua_texts), f"CORE-130 language {lang} has every key", str(len(set(lua_texts) ^ set(values))))
     bad = [f"{k}: {l10n_sheets.placeholder_problem(lua_texts[k], v)}" for k, v in values.items()
            if k in lua_texts and l10n_sheets.placeholder_problem(lua_texts[k], v)]
-    check(not bad, f"language {lang} placeholders", " | ".join(bad[:5]))
+    check(not bad, f"CORE-132 language {lang} placeholders", " | ".join(bad[:5]))
 
 # the window's game profiles: only ones the game is known to have (its log of 2026-11-29 warned only about
 # "buttonExtra2", which FS25 doesn't have); a new one must be seen working in game before it goes on this list
@@ -93,14 +93,21 @@ gui_text = (ROOT / "gui" / "FarmOpsScreen.xml").read_text(encoding="utf-8")
 own_profiles = set(re.findall(r'<Profile name="([^"]+)"', gui_text))
 used_profiles = set(re.findall(r'profile="([^"]+)"', gui_text)) | set(re.findall(r'extends="([^"]+)"', gui_text))
 unknown_profiles = sorted(used_profiles - own_profiles - KNOWN_GAME_PROFILES)
-check(not unknown_profiles, "the window uses only game profiles known to exist", ", ".join(unknown_profiles))
+check(not unknown_profiles, "CORE-094 the window uses only game profiles known to exist", ", ".join(unknown_profiles))
 missing_refs = sorted(set(k for k in re.findall(r"\$l10n_([A-Za-z0-9_]+)", gui_text) if k not in lua_texts))
-check(not missing_refs, "every $l10n_ text of the window exists", ", ".join(missing_refs))
+check(not missing_refs, "CORE-094 every $l10n_ text of the window exists", ", ".join(missing_refs))
 
 # the mod description: every language has this version's changelog (ModHub)
 version = moddesc.findtext("version")
 for desc in moddesc.find("description"):
-    check(f"Changelog {version}:" in (desc.text or ""), f"description {desc.tag} has the changelog of {version}")
+    check(f"Changelog {version}:" in (desc.text or ""), f"CORE-237 description {desc.tag} has the changelog of {version}")
+# the version FarmOps shows (window foot, farmOpsInfo, Settings > Data) is modDesc's (it stayed behind in 1.3.3.1)
+shown = re.search(r'FarmOps\.VERSION\s*=\s*"([^"]+)"', (ROOT / "scripts" / "FarmOps.lua").read_text(encoding="utf-8"))
+check(shown is not None and shown.group(1) == version, "CORE-223 FarmOps.VERSION is the modDesc version",
+      f"{shown.group(1) if shown else '?'} vs {version}")
+gui_version = re.search(r'id="versionText" text="FarmOps ([^"]+)"', (ROOT / "gui" / "FarmOpsScreen.xml").read_text(encoding="utf-8"))
+check(gui_version is not None and gui_version.group(1) == version, "CORE-223 the window's version text is the modDesc version",
+      f"{gui_version.group(1) if gui_version else '?'} vs {version}")
 
 # ---------------------------------------------------------------------------------------------------------------------
 # the GUI tree for the fake GUI
@@ -109,7 +116,7 @@ for desc in moddesc.find("description"):
 gui = ET.parse(ROOT / "gui" / "FarmOpsScreen.xml").getroot()
 root_el = next(e for e in gui if e.get("id") == "dialogElement")
 ids = [e.get("id") for e in gui.iter() if e.get("id")]
-check(len(ids) == len(set(ids)), "GUI ids are unique", str([i for i in ids if ids.count(i) > 1][:5]))
+check(len(ids) == len(set(ids)), "CORE-238 GUI ids are unique", str([i for i in ids if ids.count(i) > 1][:5]))
 
 
 def px_box(e):
@@ -168,7 +175,7 @@ for rel in scripts:
         try:
             run(ROOT / rel)
         except Exception as e:  # a script that doesn't load
-            check(False, f"script loads {rel}", str(e).splitlines()[0])
+            check(False, f"CORE-236 script loads {rel}", str(e).splitlines()[0])
 
 lua.execute("""
     for _, l in ipairs(modListeners) do l:loadMap("test") end
@@ -185,13 +192,13 @@ EXPECTED = ["home", "map", "calendar", "fields", "work", "plan", "animals", "pro
 mods = lua.eval("FarmOps.modules")
 have = [mods[i + 1].id for i in range(len(mods))]
 for m in EXPECTED:
-    check(m in have, f"module {m} registered")
+    check(m in have, f"CORE-020 module {m} registered")
 
-check(lua.eval("FOScreen.instance ~= nil"), "screen registered")
-check(len(lua.eval("g_inputBinding.events")) > 0, "hotkey registered")
+check(lua.eval("FOScreen.instance ~= nil"), "CORE-001 screen registered")
+check(len(lua.eval("g_inputBinding.events")) > 0, "CORE-001 hotkey registered")
 
 lua.execute("FOScreen.open()")
-check(lua.eval("FOScreen.getIsOpen()"), "screen opens")
+check(lua.eval("FOScreen.getIsOpen()"), "CORE-001 screen opens")
 
 inspect = lua.eval("""
 function(moduleId, tabId)
@@ -241,16 +248,18 @@ dump = {}
 total_tabs = 0
 for i in range(len(mods)):
     module = mods[i + 1]
-    check(lua.eval(f'FarmOps.hasText("module_{module.id}")'), f"title text of module {module.id}")
+    check(lua.eval(f'FarmOps.hasText("module_{module.id}")'), f"CORE-021 title text of module {module.id}")
     for j in range(len(module.tabs)):
         tab = module.tabs[j + 1]
         total_tabs += 1
-        check(lua.eval(f'FarmOps.hasText("tab_{module.id}_{tab.id}")'), f"title text of tab {module.id}/{tab.id}")
+        check(lua.eval(f'FarmOps.hasText("tab_{module.id}_{tab.id}")'), f"CORE-021 title text of tab {module.id}/{tab.id}")
         result = inspect(module.id, tab.id)
         errs = list(result.errors.values())
         probs = list(result.problems.values())
-        check(not errs, f"tab {module.id}/{tab.id} builds without errors", " | ".join(errs)[:400])
-        check(not probs, f"tab {module.id}/{tab.id} view model", " | ".join(probs)[:400])
+        # covers ANIM-001, CAL-002, FLD-002, MACH-001, PROD-001, STOR-001, WORK-002 (every tab of a module builds; the
+        # language loop below builds them in every language)
+        check(not errs, f"CORE-027 tab {module.id}/{tab.id} builds without errors", " | ".join(errs)[:400])
+        check(not probs, f"CORE-028 tab {module.id}/{tab.id} view model", " | ".join(probs)[:400])
         if SHOTS:
             import preview_screen
             lua.execute("""
@@ -280,7 +289,7 @@ for lang, values in LANGUAGE_FILES.items():
             if errs:
                 broken.append(f"{module.id}/{tab.id}: {errs[0][:160]}")
     lua.execute("FarmOps.languageTexts = nil")
-    check(not broken, f"every tab builds in {lang}", " | ".join(broken[:4]))
+    check(not broken, f"CORE-132 every tab builds in {lang}", " | ".join(broken[:4]))
 print(f"tabs built in {translated} more languages")
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -291,13 +300,13 @@ before = len(lua.eval("errors"))
 lua.execute("FOScreen.instance:close()")
 lua.execute("g_time = g_time + 5000; FOHud.update(2000); rendered = {}; FOHud.draw()")
 rendered = list(lua.eval("rendered").values())
-check(len(rendered) > 3, "HUD draws", str(rendered[:6]))
-check(any("Field 2" in str(t) for t in rendered), "HUD shows the field under the player", str(rendered[:12]))
+check(len(rendered) > 3, "CORE-140 HUD draws", str(rendered[:6]))
+check(any("Field 2" in str(t) for t in rendered), "CORE-144 HUD shows the field under the player", str(rendered[:12]))
 
 alerts = lua.eval("FOData.getAlerts()")
 check(len(alerts) > 0, "alerts exist")
 lua.execute("FONotify.timer = 0; FONotify.update(1); g_time = g_time + 20000; FOData.invalidate()")
-check(len(lua.eval("FONotify.list")) > 0, "notifications collected")
+check(len(lua.eval("FONotify.list")) > 0, "CORE-160 notifications collected")
 
 lua.execute("""
     FOHistory.sampleFields()
@@ -307,15 +316,15 @@ lua.execute("""
     FOHistory.save()
     FOHistory.load()
 """)
-check(len(lua.eval("FOHistory.getFieldEvents(3)")) > 0, "field history records a sowing and survives save/load")
-check(len(lua.eval("FOHistory.activity")) > 0, "activity log")
+check(len(lua.eval("FOHistory.getFieldEvents(3)")) > 0, "FLD-071, CORE-212 field history records a sowing and survives save/load")
+check(len(lua.eval("FOHistory.activity")) > 0, "CORE-213 activity log")
 
 lua.execute("""
     FOSettings.set("theme", "night"); FOSettings.set("hudScale", 1.25); FOSettings.save()
     FarmOps.settings = nil; FOSettings.load()
 """)
-check(lua.eval('FarmOps.settings.theme') == "night", "settings survive save/load")
-check(abs(lua.eval('FarmOps.settings.hudScale') - 1.25) < 0.001, "number settings survive save/load")
+check(lua.eval('FarmOps.settings.theme') == "night", "SET-004 settings survive save/load")
+check(abs(lua.eval('FarmOps.settings.hudScale') - 1.25) < 0.001, "SET-004 number settings survive save/load")
 lua.execute('FOSettings.set("theme", "violet")')
 
 lua.execute("""
@@ -324,9 +333,9 @@ lua.execute("""
     FOShared.request({kind = "task", op = "add", text = "Fix the fence", author = "Player One"})
     FOShared.save(); FOShared.load()
 """)
-check(lua.eval('FOShared.getPlannedCrop(3, 2)') == "BARLEY", "plan saved and loaded")
-check(lua.eval('FOShared.getPlannedCrop(7, 2)') is None, "a farm can't plan a field it doesn't own")
-check(len(lua.eval("FOShared.getTasks(1)")) == 1, "task board saved and loaded")
+check(lua.eval('FOShared.getPlannedCrop(3, 2)') == "BARLEY", "PLAN-005, CORE-181 plan saved and loaded")
+check(lua.eval('FOShared.getPlannedCrop(7, 2)') is None, "PLAN-003, CORE-185 a farm can't plan a field it doesn't own")
+check(len(lua.eval("FOShared.getTasks(1)")) == 1, "CORE-181 task board saved and loaded")
 
 # generic kinds: put / list / delete, typed values, limits, save and load
 lua.execute("""
@@ -338,12 +347,12 @@ lua.execute("""
     FOShared.save(); FOShared.load()
 """)
 notes = lua.eval("FOShared.list('testNote')")
-check(len(notes) == 2, "generic kind: limit and validation", str(len(notes)))
+check(len(notes) == 2, "CORE-189 generic kind: limit and validation", str(len(notes)))
 first = notes[1]
-check(first.text == "007" and first.amount == 12.5 and first.done is False, "generic kind: typed values survive save/load",
+check(first.text == "007" and first.amount == 12.5 and first.done is False, "CORE-190 generic kind: typed values survive save/load",
       f"{first.text!r} {first.amount!r} {first.done!r}")
 lua.execute("FOShared.remove('testNote', 'x')")
-check(len(lua.eval("FOShared.list('testNote')")) == 1, "generic kind: delete")
+check(len(lua.eval("FOShared.list('testNote')")) == 1, "CORE-188 generic kind: delete")
 
 # network: a client sends a change, the server checks and broadcasts; a joining player gets everything
 lua.execute("""
@@ -360,8 +369,8 @@ lua.execute("""
     local c = FOSyncEvent.emptyNew()
     c:readStream(1, {getIsServer = function() return true end})
 """)
-check(len(lua.eval("broadcasted")) == 1, "the server broadcasts an allowed change")
-check(len(lua.eval("FOShared.getTasks(1)")) == 2, "a joining player gets the full farm data")
+check(len(lua.eval("broadcasted")) == 1, "CORE-186 the server broadcasts an allowed change")
+check(len(lua.eval("FOShared.getTasks(1)")) == 2, "CORE-187 a joining player gets the full farm data")
 lua.execute("""
     streamReset()
     local e = FOSharedEvent.new({kind = "task", op = "add", farmId = 1, text = "Sneaky"})
@@ -370,7 +379,7 @@ lua.execute("""
     broadcasted = {}
     r:readStream(1, {getIsServer = function() return false end, userId = 2})
 """)
-check(len(lua.eval("broadcasted")) == 0, "the server refuses changes to another farm")
+check(len(lua.eval("broadcasted")) == 0, "CORE-184 the server refuses changes to another farm")
 lua.execute("g_currentMission.missionDynamicInfo.isMultiplayer = false")
 
 # server logs: append, daily sampler, save / load, a client fetching its farm's entries (and not another farm's)
@@ -383,10 +392,10 @@ lua.execute("""
     FOServerLog.save(); FOServerLog.load()
 """)
 entries = lua.eval("FOServerLog.get('testLog', 1)")
-check(len(entries) == 3 and entries[1].amount == 30 and entries[3].note == "a;b=c%d", "server log keeps the newest entries, escapes text",
+check(len(entries) == 3 and entries[1].amount == 30 and entries[3].note == "a;b=c%d", "CORE-201 server log keeps the newest entries, escapes text",
       f"{len(entries)}")
 check(len(lua.eval("FOServerLog.get('testDaily', 1)")) == 1 and len(lua.eval("FOServerLog.get('testDaily', 2)")) == 1,
-      "daily sampler runs once for every farm")
+      "CORE-202 daily sampler runs once for every farm")
 lua.execute("""
     streamReset()
     local q = FOLogRequestEvent.new("testLog", 1, 3)
@@ -405,8 +414,8 @@ lua.execute("""
     d:readStream(1, {getIsServer = function() return true end})
     gotEntries = #d.entries
 """)
-check(lua.eval("deniedCount") == 0, "server log: another farm's player gets nothing")
-check(lua.eval("gotEntries") == 2, "server log: own farm's newer entries come over the network", str(lua.eval("gotEntries")))
+check(lua.eval("deniedCount") == 0, "CORE-203 server log: another farm's player gets nothing")
+check(lua.eval("gotEntries") == 2, "CORE-203 server log: own farm's newer entries come over the network", str(lua.eval("gotEntries")))
 
 # a tab added from another file, a module's own setting, notifications saved
 lua.execute("""
@@ -422,8 +431,8 @@ lua.execute("""
 fields_tabs = lua.eval("FarmOps.getModule('fields').tabs")
 check(fields_tabs[2].id == "testTab", "addTab puts a tab behind the named one")
 check(lua.eval("laterTabs") == 2, "addTab before the module registers")
-check(lua.eval("FOSettings.get('testSetting')") is True, "a registered setting has its default")
-check(len(lua.eval("FONotify.list")) == 1 and lua.eval("FONotify.list[1].title") == "Saved note", "notifications survive save/load")
+check(lua.eval("FOSettings.get('testSetting')") is True, "SET-092 a registered setting has its default")
+check(len(lua.eval("FONotify.list")) == 1 and lua.eval("FONotify.list[1].title") == "Saved note", "CORE-165 notifications survive save/load")
 lua.execute("table.remove(FarmOps.getModule('fields').tabs, 2)")
 
 # repair / repaint only at a workshop unless the setting allows anywhere
@@ -442,7 +451,7 @@ at_ws = lua.eval("""(function()
     FarmOps.settings.serviceAnywhere = false
     return tostring(a) .. "," .. tostring(b) .. "," .. tostring(c)
 end)()""")
-check(at_ws == "true,false,true", "repair only at a workshop unless allowed anywhere", at_ws)
+check(at_ws == "true,false,true", "MACH-071, SET-061 repair only at a workshop unless allowed anywhere", at_ws)
 
 # more checks of single modules: tests/checks/<module>.py, run here with this file's globals (lua, check, inspect,
 # lua_table, g, ROOT, ...); one file per module so module authors don't edit this file at the same time
@@ -455,7 +464,7 @@ after = list(lua.eval("errors").values())[before:]
 check(not after, "no errors in HUD / alerts / history / shared / console", " | ".join(after)[:400])
 
 missing = sorted(lua.eval("missingTexts").keys())
-check(not missing, "every text key asked for at run time exists", ", ".join(missing[:40]))
+check(not missing, "CORE-131 every text key asked for at run time exists", ", ".join(missing[:40]))
 
 
 print()

@@ -5,7 +5,7 @@
 lua.execute("FarmOps.settings.planForNeeds = true; FOData.invalidate()")
 plan = lua.eval("FOViewPlan.planAhead()")
 props = [plan.proposals[i + 1] for i in range(len(plan.proposals))]
-check(len(props) > 0, "plan ahead proposes crops", str(len(props)))
+check(len(props) > 0, "PLAN-140 plan ahead proposes crops", str(len(props)))
 
 # every open year of every field, nothing for a year that is planned or growing already
 expected = lua.eval("""(function()
@@ -19,15 +19,15 @@ expected = lua.eval("""(function()
     end
     return n
 end)()""")
-check(len(props) == expected, "a proposal for every open year of every field", f"{len(props)} vs {expected}")
+check(len(props) == expected, "PLAN-140, PLAN-142 a proposal for every open year of every field", f"{len(props)} vs {expected}")
 keys = [p.key for p in props]
-check(len(keys) == len(set(keys)), "one proposal per field and year")
+check(len(keys) == len(set(keys)), "PLAN-141 one proposal per field and year")
 clash = lua.eval("""(function(list)
     local n = 0
     for _, p in ipairs(list) do if FOShared.getPlannedCrop(p.info.id, p.year) ~= nil then n = n + 1 end end
     return n
 end)""")(plan.proposals)
-check(clash == 0, "no proposal for a year that is planned already", str(clash))
+check(clash == 0, "PLAN-141 no proposal for a year that is planned already", str(clash))
 
 # the rotation follows the year before: a proposal's verdict sees the proposal of the previous year as its previous crop
 chain = lua.eval("""(function(list)
@@ -47,13 +47,13 @@ chain = lua.eval("""(function(list)
     end
     return {ok = ok, checked = checked}
 end)""")(plan.proposals)
-check(chain.checked > 0 and chain.ok == chain.checked, "each year's rotation follows the proposal of the year before",
+check(chain.checked > 0 and chain.ok == chain.checked, "PLAN-143 each year's rotation follows the proposal of the year before",
       f"{chain.ok}/{chain.checked}")
 
 # the farm's needs: proposals for them grow a crop of that need
 need_props = [p for p in props if p.reason == "need"]
 check(plan.needs > 0, "the fakes have needs the fields can grow", str(plan.needs))
-check(len(need_props) > 0, "some proposals grow the farm's own needs", str(len(need_props)))
+check(len(need_props) > 0, "PLAN-160 some proposals grow the farm's own needs", str(len(need_props)))
 bad = lua.eval("""(function(list)
     local n = 0
     for _, p in ipairs(list) do
@@ -69,21 +69,21 @@ bad = lua.eval("""(function(list)
     end
     return n
 end)""")(plan.proposals)
-check(bad == 0, "a crop grown for a need yields that need's fill type", str(bad))
+check(bad == 0, "PLAN-165 a crop grown for a need yields that need's fill type", str(bad))
 skipped = lua.eval("""(function(list) local n = 0 for _, p in ipairs(list) do if FOCrops.isSkipped(p.crop) then n = n + 1 end end return n end)""")(plan.proposals)
-check(skipped == 0, "no proposal of a crop the farm left out")
+check(skipped == 0, "PLAN-145 no proposal of a crop the farm left out")
 
 # the setting off: only margins
 lua.execute("FarmOps.settings.planForNeeds = false; FOData.invalidate()")
 off = lua.eval("FOViewPlan.planAhead()")
 off_needs = sum(1 for i in range(len(off.proposals)) if off.proposals[i + 1].reason == "need")
-check(off_needs == 0 and len(off.proposals) == len(props), "with the setting off every proposal is by margin, still one per open year",
+check(off_needs == 0 and len(off.proposals) == len(props), "PLAN-167 with the setting off every proposal is by margin, still one per open year",
       f"{off_needs} {len(off.proposals)}")
 lua.execute("FarmOps.settings.planForNeeds = true; FOData.invalidate()")
 
 # the tab: one row per proposal; Apply all fills the plan, then nothing is left to suggest
 result = inspect("plan", "suggest")
-check(result.rows == len(props), "Suggestions shows every proposal", f"{result.rows} vs {len(props)}")
+check(result.rows == len(props), "PLAN-200 Suggestions shows every proposal", f"{result.rows} vs {len(props)}")
 left = lua.eval("""(function()
     local saved = {}
     for farmId, fields in pairs(FOShared.plans) do
@@ -105,7 +105,7 @@ left = lua.eval("""(function()
     FOData.invalidate()
     return n
 end)()""")
-check(left == 0, "Apply all puts every proposal into the plan", str(left))
+check(left == 0, "PLAN-210 Apply all puts every proposal into the plan", str(left))
 
 # Production > Analysis: the share of the switched-on time a recipe stood still
 stopped = lua.eval("""(function()
@@ -120,9 +120,9 @@ stopped = lua.eval("""(function()
     end
     return out
 end)()""")
-check(stopped.rows > 0 and stopped.bad == 0 and stopped.withShare > 0, "Analysis shows Stopped while on per recipe",
+check(stopped.rows > 0 and stopped.bad == 0 and stopped.withShare > 0, "PROD-064 Analysis shows Stopped while on per recipe",
       f"{stopped.rows} {stopped.withShare} {stopped.bad}")
-check(stopped.kpi == lua.eval('FarmOps.text("prod_kpiAnaStopped")'), "the Analysis tile shows Stopped while on", stopped.kpi)
+check(stopped.kpi == lua.eval('FarmOps.text("prod_kpiAnaStopped")'), "PROD-065 the Analysis tile shows Stopped while on", stopped.kpi)
 share = lua.eval("""(function()
     -- a recipe on for 10 h that ran 6 h stood still 40 % of its on time
     local snaps = {{perDay = 1, recipes = {{key = "x", name = "X", plant = "P", runMinutes = 360, onMinutes = 600, value = 0,
@@ -134,4 +134,4 @@ share = lua.eval("""(function()
     FOSnapshots.getProduction = orig
     return row and row.sort.stopped or -1
 end)()""")
-check(abs(share - 0.4) < 1e-9, "stopped while on = (on - running) / on", str(share))
+check(abs(share - 0.4) < 1e-9, "PROD-062 stopped while on = (on - running) / on", str(share))

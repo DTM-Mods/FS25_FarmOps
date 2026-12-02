@@ -159,7 +159,7 @@ TEXTS = {
     "rot_permanent": ("Багаторічна культура: можна залишити", "Permanent crop: fine to keep"),
     "rot_same": ("Та сама культура знову: більше хвороб і бур'янів", "Same crop again: more disease and weeds"),
     "rot_afterLegume": ("Після бобових: ґрунт отримав азот", "After a legume: the soil got nitrogen"),
-    "rot_afterCatch": ("Після проміжної культури: добрий ґрунт", "After a catch crop: good soil"),
+    "rot_afterCatch": ("Після проміжної культури: добрий ґрунт", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Зернові після зернових: краще чергувати з іншою культурою", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Коренеплід після коренеплоду: уникайте", "Root crop after root crop: avoid"),
     "rot_maizeMaize": ("Кукурудза після кукурудзи: можна, але скоро змініть культуру", "Maize after maize: works, but rotate soon"),

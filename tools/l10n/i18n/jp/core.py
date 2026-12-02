@@ -159,7 +159,7 @@ TEXTS = {
     "rot_permanent": ("永年作物：そのままでOK", "Permanent crop: fine to keep"),
     "rot_same": ("同じ作物の連作：病気と雑草が増えます", "Same crop again: more disease and weeds"),
     "rot_afterLegume": ("マメ科の後：土壌に窒素が増えています", "After a legume: the soil got nitrogen"),
-    "rot_afterCatch": ("緑肥作物の後：良い土壌", "After a catch crop: good soil"),
+    "rot_afterCatch": ("緑肥作物の後：良い土壌", "After a cover crop: good soil"),
     "rot_cerealCereal": ("穀物の後に穀物：間に別の作物を挟む方が良いです", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("根菜の後に根菜：避けましょう", "Root crop after root crop: avoid"),
     "rot_maizeMaize": ("トウモロコシの連作：可能ですが、早めに輪作を", "Maize after maize: works, but rotate soon"),

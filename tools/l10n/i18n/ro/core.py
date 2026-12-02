@@ -159,7 +159,7 @@ TEXTS = {
     "rot_permanent": ("Cultură permanentă: poate rămâne", "Permanent crop: fine to keep"),
     "rot_same": ("Aceeași cultură din nou: mai multe boli și buruieni", "Same crop again: more disease and weeds"),
     "rot_afterLegume": ("După o leguminoasă: solul a primit azot", "After a legume: the soil got nitrogen"),
-    "rot_afterCatch": ("După o cultură intermediară: sol bun", "After a catch crop: good soil"),
+    "rot_afterCatch": ("După o cultură intermediară: sol bun", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Cereală după cereală: mai bună ar fi o cultură de rotație", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Rădăcinoase după rădăcinoase: de evitat", "Root crop after root crop: avoid"),
     "rot_maizeMaize": ("Porumb după porumb: merge, dar schimbă curând", "Maize after maize: works, but rotate soon"),

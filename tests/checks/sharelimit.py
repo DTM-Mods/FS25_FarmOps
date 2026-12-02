@@ -52,7 +52,7 @@ end)"""
 
 off = plan_with(0, 0)
 off_share = sum(1 for i in range(len(off.proposals)) if off.proposals[i + 1].reason == "share")
-check(off.maxShare is None and off_share == 0, "share limit off: no proposal is moved", str(off_share))
+check(off.maxShare is None and off_share == 0, "PLAN-187 share limit off: no proposal is moved", str(off_share))
 
 # (the check below bites: without the limit the fakes' plan puts one crop on more than 20 % of the land)
 check(lua.eval(OVER)(off, 0.2).over > 0, "without a share limit some crop goes over 20 % (the check can fail)")
@@ -60,24 +60,24 @@ check(lua.eval(OVER)(off, 0.2).over > 0, "without a share limit some crop goes o
 for cap in (35, 20):
     plan = plan_with(cap, 10)
     props = [plan.proposals[i + 1] for i in range(len(plan.proposals))]
-    check(len(props) == len(off.proposals), f"share limit {cap} %: still one proposal per open year",
+    check(len(props) == len(off.proposals), f"PLAN-188 share limit {cap} %: still one proposal per open year",
           f"{len(props)} vs {len(off.proposals)}")
     moved = [p for p in props if p.reason == "share"]
     if cap == 20:
-        check(len(moved) > 0, "share limit 20 %: some proposals move to another crop", str(len(moved)))
+        check(len(moved) > 0, "PLAN-183 share limit 20 %: some proposals move to another crop", str(len(moved)))
     bad = [p for p in moved if p.limited is None or p.limited.crop == p.crop or p.limited.share <= cap / 100]
-    check(not bad, f"share limit {cap} %: a moved proposal names the better crop and its share over the limit",
+    check(not bad, f"PLAN-189 share limit {cap} %: a moved proposal names the better crop and its share over the limit",
           str(len(bad)))
     res = lua.eval(OVER)(plan, cap / 100)
     # (when no crop fits a field the best one stays: the fakes always have one that fits)
-    check(res.over == 0, f"share limit {cap} %: no crop picked by margin goes over the limit", str(res.over))
+    check(res.over == 0, f"PLAN-180 share limit {cap} %: no crop picked by margin goes over the limit", str(res.over))
 
 # the needs reserve: a bigger reserve never plans fewer fields for the farm's needs
 small = plan_with(0, 0)
 big = plan_with(0, 30)
 n_small = sum(1 for i in range(len(small.proposals)) if small.proposals[i + 1].reason == "need")
 n_big = sum(1 for i in range(len(big.proposals)) if big.proposals[i + 1].reason == "need")
-check(n_big >= n_small and abs(big.reserve - 0.3) < 1e-9, "a bigger needs reserve plans at least as many need fields",
+check(n_big >= n_small and abs(big.reserve - 0.3) < 1e-9, "PLAN-168 a bigger needs reserve plans at least as many need fields",
       f"{n_small} -> {n_big}")
 
 # the settings: two new rows, Off shows as Off, the tiles
@@ -89,18 +89,18 @@ rows = lua.eval("""(function()
     for _, row in ipairs(FOScreen.instance.view.rows or {}) do keys[row.key] = true end
     return (keys.s_planMaxShare and 1 or 0) + (keys.s_planReserve and 1 or 0)
 end)()""")
-check(rows == 2, "Crop plan > Settings lists the share limit and the reserve", str(rows))
+check(rows == 2, "PLAN-260 Crop plan > Settings lists the share limit and the reserve", str(rows))
 shown = lua.eval("""(function()
     FarmOps.settings.planMaxShare = 0
     local a = FOSettings.showValue("planMaxShare")
     FarmOps.settings.planMaxShare = 35
     return a .. "|" .. FOSettings.showValue("planMaxShare") .. "|" .. FOSettings.showValue("planReserve")
 end)()""")
-check(shown == lua.eval('FarmOps.text("ui_off")') + "|35 %|10 %", "share limit Off / 35 %, reserve 10 %", shown)
+check(shown == lua.eval('FarmOps.text("ui_off")') + "|35 %|10 %", "PLAN-264 share limit Off / 35 %, reserve 10 %", shown)
 tile = lua.eval("""(function()
     FOScreen.open("plan", "suggest")
     local kpis = FOScreen.instance.view.kpis or {}
     return kpis[5] and kpis[5].label or ""
 end)()""")
-check(tile == lua.eval('FarmOps.text("set_planMaxShare")'), "Suggestions shows the share limit tile", tile)
+check(tile == lua.eval('FarmOps.text("set_planMaxShare")'), "PLAN-203 Suggestions shows the share limit tile", tile)
 lua.execute("FOData.invalidate()")

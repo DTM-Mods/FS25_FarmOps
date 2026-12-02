@@ -159,7 +159,7 @@ TEXTS = {
     "rot_permanent": ("Meerjarig gewas: mag blijven staan", "Permanent crop: fine to keep"),
     "rot_same": ("Weer hetzelfde gewas: meer ziekte en onkruid", "Same crop again: more disease and weeds"),
     "rot_afterLegume": ("Na een peulvrucht: de bodem kreeg stikstof", "After a legume: the soil got nitrogen"),
-    "rot_afterCatch": ("Na een vanggewas: goede bodem", "After a catch crop: good soil"),
+    "rot_afterCatch": ("Na een vanggewas: goede bodem", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Graan na graan: een rustgewas zou beter zijn", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Rooigewas na rooigewas: vermijden", "Root crop after root crop: avoid"),
     "rot_maizeMaize": ("Maïs na maïs: kan, maar wissel snel", "Maize after maize: works, but rotate soon"),

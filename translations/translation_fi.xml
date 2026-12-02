@@ -823,6 +823,7 @@
         <text name="fo_cal_kpiSprayDaysSub" text="kuivaa, vähän tuulta"/>
         <text name="fo_cal_lastMonth" text="viimeinen kylvökuukausi"/>
         <text name="fo_cal_legend" text="K = kylvökuukausi, S = sadonkorjuukuukausi, kirkas solu on tämä kuu. Korjuukuukaudet seuraavat kasvin kasvua, kun se kylvetään kylvökuukausinaan."/>
+        <text name="fo_cal_legendFields" text="%s = seuraavaksi suunnitellun kasvin kylvökuukaudet, %s = nyt kasvavan kasvin korjuukuukaudet, %s %s (sininen) = molemmat samana kuukautena. Vaalea solu on kuluva kuukausi."/>
         <text name="fo_cal_letterHarvest" text="S"/>
         <text name="fo_cal_letterSow" text="K"/>
         <text name="fo_cal_noCrops" text="Tällä kartalla ei ole kylvettäviä kasveja."/>
@@ -1568,8 +1569,10 @@
         <text name="fo_home_colPriority" text="Tärkeys"/>
         <text name="fo_home_colSource" text="Lähde"/>
         <text name="fo_home_colStat" text="Tilasto"/>
-        <text name="fo_home_colWhat" text="Mitä"/>
+        <text name="fo_home_colTopic" text="Aihe"/>
+        <text name="fo_home_colWhat" text="Mihin"/>
         <text name="fo_home_colWhen" text="Milloin"/>
+        <text name="fo_home_colWhere" text="Missä"/>
         <text name="fo_home_critical" text="Kriittinen"/>
         <text name="fo_home_date" text="Päivä"/>
         <text name="fo_home_expensesToday" text="Kulut tänään"/>
@@ -1695,6 +1698,51 @@
         <text name="fo_home_searchNothing" text='Haulla "%s" ei löytynyt mitään.'/>
         <text name="fo_home_searchQuery" text="Haku"/>
         <text name="fo_home_searchQuerySub" text="Extra 2: haku"/>
+        <text name="fo_home_startIntro" text="Uusi FarmOpsissa? Käy nämä läpi ylhäältä alkaen: jokainen opas kertoo, mihin näkymä on tarkoitettu, ja Enter (Avaa) vie sinut sinne."/>
+        <text name="fo_home_startKpiKey" text="Avaa näkymä"/>
+        <text name="fo_home_startKpiKeySub" text="avaa valitun oppaan näkymän"/>
+        <text name="fo_home_startKpiKeyValue" text="Enter"/>
+        <text name="fo_home_startKpiTopics" text="Oppaat"/>
+        <text name="fo_home_startKpiTopicsSub" text="siinä järjestyksessä kuin uusi tila niitä tarvitsee"/>
+        <text name="fo_home_start_alerts" text="Hälytykset ja HUD"/>
+        <text name="fo_home_start_alerts_note" text="FarmOps varoittaa korjuuvalmiista pelloista, eläimistä, joilta rehu on loppumassa, täysistä varastoista ja muusta; yläreunan kello ja tämä lista säilyttävät ne. Asetukset määräävät, mitkä hälytykset saat ja mitä HUD näyttää."/>
+        <text name="fo_home_start_alerts_what" text="Mitä FarmOps kertoo pelatessasi"/>
+        <text name="fo_home_start_calendar" text="Vuosi yhdellä silmäyksellä"/>
+        <text name="fo_home_start_calendar_note" text="Omat pellot näyttää jokaisen pellon vuoden kuukausien nauhana: seuraavaksi suunnitellun kasvin kylvökuukaudet ja nyt kasvavan kasvin korjuukuukaudet (kortti selittää kirjaimet). Tämä kuu luettelee kaiken, mikä on nyt ajankohtaista."/>
+        <text name="fo_home_start_calendar_what" text="Jokaisen pellon kylvö- ja korjuukuukaudet"/>
+        <text name="fo_home_start_demand" text="Antaako suunnitelma tarpeeksi hehtaareja?"/>
+        <text name="fo_home_start_demand_note" text="Tarve vertaa sitä, mitä eläimesi ja tuotantolaitoksesi käyttävät vuodessa, varastoosi ja suunniteltuun satoon. Suunnitelma kattaa laskee tuotteet, joita peltosi voivat kasvattaa, ja alasarake näyttää suunnitellut hehtaarit verrattuna tarvittaviin hehtaareihin. Extra 2 vaihtaa vuotta. Vesi, diesel ja vastaavat eivät ole peltokasveja: osta tai tuota ne."/>
+        <text name="fo_home_start_demand_what" text="Eläintesi ja tuotantolaitostesi tarve suunnitelmaan verrattuna"/>
+        <text name="fo_home_start_fields" text="Tunne peltosi"/>
+        <text name="fo_home_start_fields_note" text="Jokaisen pellon kortti näyttää kasvin, kasvun, lannoituksen, kalkituksen, kynnön, rikkakasvit, odotetun sadon ja suunnitelman. Pellon, jota et viljele (esimerkiksi jolla on vain rakennuksia), voi merkitä kortistaan tilaan Ei viljelyssä: silloin se jää pois suunnitelmasta, työlistalta ja hälytyksistä."/>
+        <text name="fo_home_start_fields_what" text="Jokaisen pellon tila ja tarpeet"/>
+        <text name="fo_home_start_money" text="Missä raha on"/>
+        <text name="fo_home_start_money_note" text="Neuvoja arvioi katteen kasvia ja hehtaaria kohden, maan arvon ja sen, kannattaako laina. Talous näyttää tulot ja kulut, Markkinat parhaan paikan ja kuukauden myydä."/>
+        <text name="fo_home_start_money_what" text="Katteet, maa ja lainat; tulot ja myynti"/>
+        <text name="fo_home_start_multiplayer" text="Yhdessä pelaaminen"/>
+        <text name="fo_home_start_multiplayer_note" text="Viljelysuunnitelma, tehtävät ja karttamerkit kuuluvat tilalle, ja ne jaetaan kaikille sen pelaajille; vain tilan omat pelaajat voivat muuttaa niitä. Asetuksesi pysyvät PC:lläsi."/>
+        <text name="fo_home_start_multiplayer_what" text="Mitä tila jakaa ja kuka saa muuttaa sitä"/>
+        <text name="fo_home_start_plan" text="Tarkista ja muuta suunnitelmaa"/>
+        <text name="fo_home_start_planSettings" text="Viljelysuunnitelman asetukset"/>
+        <text name="fo_home_start_planSettings_note" text="Ennen suunnittelua: kuinka monta vuotta suunnitellaan, kuinka tiukka viljelykierto on, yhden kasvin enimmäisosuus ja oman tarpeen varmuusvara. Jätä pois kasvit, joita et halua ehdotettavan, esim. ne, joihin sinulla ei ole koneita. Pois jätetyt kasvit koskevat koko tilaa; muut asetukset ovat sinun."/>
+        <text name="fo_home_start_planSettings_what" text="Vuodet, kierto, enimmäisosuus, pois jätetyt kasvit"/>
+        <text name="fo_home_start_plan_note" text="5 v. suunnitelma näyttää jokaisen pellon kasvin joka vuodelle; kuluva vuosi näyttää nyt kasvavan kasvin. &lt; Kasvi ja Kasvi &gt; vaihtavat valitun vuoden kasvia (Extra 2 vaihtaa vuotta), Tyhjennä tyhjentää sen. Aloittaaksesi alusta: Viljelysuunnitelma &gt; Asetukset &gt; Tyhjennä suunnitelma. Koko tila jakaa tämän suunnitelman."/>
+        <text name="fo_home_start_plan_what" text="Rivi per pelto, sarake per vuosi"/>
+        <text name="fo_home_start_settings" text="Tee siitä omasi"/>
+        <text name="fo_home_start_settings_note" text="Asetukset &gt; Ulkoasu sisältää teeman, korostevärin ja FarmOpsin kielen. HUD määrää, mitä näytöllä näkyy pelatessa, Ilmoitukset mitkä hälytykset saat. Nämä asetukset ovat sinun (tämä PC)."/>
+        <text name="fo_home_start_settings_what" text="Teema, kieli, HUD ja hälytykset"/>
+        <text name="fo_home_start_suggest" text="Anna FarmOpsin täyttää suunnitelma"/>
+        <text name="fo_home_start_suggest_note" text="Ehdotukset ehdottaa kasvia jokaisen pellon jokaiselle vapaalle vuodelle: ensin mitä eläimesi ja tuotantolaitoksesi tarvitsevat, sitten paras kate. Käytä lisää vain valitun rivin; Käytä kaikki (Extra 2) lisää ne kaikki. Pelto, jolla kasvaa jo kasvi, alkaa seuraavasta vuodesta."/>
+        <text name="fo_home_start_suggest_what" text="Kasvi jokaisen pellon jokaiselle vapaalle vuodelle"/>
+        <text name="fo_home_start_why" text="Onko viljelykierto hyvä?"/>
+        <text name="fo_home_start_why_note" text="Miksi selittää jokaisen suunnitellun kasvin vaihe vaiheelta: mitä kasvoi ennen, nyrkkisääntö ja kuinka tiukaksi viljelykierto on asetettu. Extra 2 vaihtaa vuotta. Mietittävää tarkoittaa samaa kasvia uudelleen tai huonoa jatkoa."/>
+        <text name="fo_home_start_why_what" text="Arvio jokaiselle suunnitellulle kasville"/>
+        <text name="fo_home_start_window" text="Ikkunassa liikkuminen"/>
+        <text name="fo_home_start_window_note" text="Alt+C avaa ja sulkee FarmOpsin (voit vaihtaa näppäimen pelin ohjainasetuksista). Valitse moduuli vasemmalta ja välilehti ylhäältä. Alareunan painikkeet koskevat valittua riviä: Enter, Välilyönti, X ja Extra 2, tai napsauta niitä. Monet yläreunan ruudut avaavat näkymän, jota ne koskevat. Esc sulkee."/>
+        <text name="fo_home_start_window_what" text="Alt+C avaa FarmOpsin; moduulit vasemmalla, välilehdet ylhäällä"/>
+        <text name="fo_home_start_work" text="Mitä tehdä millekin pellolle"/>
+        <text name="fo_home_start_work_note" text="Työlista näyttää peltojesi työt kiireellisimmät ensin: sadonkorjuu, kyntö, kalkitus, lannoitus, rikkakasvien torjunta ja suunnitellun kasvin kylvö, kun pelto on korjattu. Aikataulu näyttää ne kuukausittain."/>
+        <text name="fo_home_start_work_what" text="Peltojesi työt, kiireellisimmät ensin"/>
         <text name="fo_home_statDaysAgo" text="%d pv sitten"/>
         <text name="fo_home_statDaysLogged" text="Kirjatut päivät"/>
         <text name="fo_home_statFarm" text="Tila"/>
@@ -2801,6 +2849,8 @@
         <text name="fo_pln_apply" text="Käytä"/>
         <text name="fo_pln_applyAll" text="Käytä kaikki"/>
         <text name="fo_pln_applyAllConfirm" text="Viedäänkö kaikki %d ehdotusta viljelysuunnitelmaan?"/>
+        <text name="fo_pln_areaNeeded" text="Tarvittava ala"/>
+        <text name="fo_pln_areaPlanned" text="Suunniteltu ala"/>
         <text name="fo_pln_calendarNote" text="K = suunnitellun kasvin kylvö, S = sen sadonkorjuukuukaudet, N = nyt kasvavan sadonkorjuu, V = väli- eli kerääjäkasvin kylvöikkuna (asetus). Extra 2 vaihtaa vuoden."/>
         <text name="fo_pln_catchTip" text="Kerääjäkasvi: kylvä %s sadonkorjuun jälkeen (alkaen: %s) peittämään maata seuraavaan kasviin asti."/>
         <text name="fo_pln_clear" text="Tyhjennä"/>
@@ -2808,6 +2858,7 @@
         <text name="fo_pln_clearAllConfirm" text="Poistetaanko kaikki %d suunniteltua viljelykasvia (tästä vuodesta alkaen) viljelysuunnitelmasta? Asetukset ja pois jätetyt kasvit säilyvät."/>
         <text name="fo_pln_clearedAll" text="Viljelysuunnitelma on taas tyhjä"/>
         <text name="fo_pln_colAdvice" text="Neuvo"/>
+        <text name="fo_pln_colAreaPlanNeed" text="Ala suunn. / tarve"/>
         <text name="fo_pln_colCatch" text="Kerääjäkasvi"/>
         <text name="fo_pln_colCover" text="Katettu"/>
         <text name="fo_pln_colFor" text="Viljellään"/>
@@ -2831,8 +2882,9 @@
         <text name="fo_pln_colYield" text="Sato"/>
         <text name="fo_pln_covered" text="Katettu"/>
         <text name="fo_pln_cropSettingSub" text="Tilan ehdotukset"/>
-        <text name="fo_pln_demandNote" text="Suunniteltu sato = mitä kasvaa nyt sekä tämän vuoden suunnitelma tyhjillä pelloilla, kasvin perussadolla. Rehuseoksia (TMR) ja muunnoksia (nurmi heinäksi tai säilörehuksi) ei lasketa."/>
+        <text name="fo_pln_demandNote" text="Suunniteltu sato = ensimmäisenä vuonna nyt kasvava sekä suunnitelma tyhjillä pelloilla, myöhempinä vuosina suunnitelma, kunkin pellon sadolla. Rehuseoksia (TMR) ja muunnoksia (nurmi heinäksi tai säilörehuksi) ei lasketa."/>
         <text name="fo_pln_demandSub" text="Tarve yhdelle vuodelle"/>
+        <text name="fo_pln_demandYearNote" text="Ensimmäisenä vuonna lasketaan varastosi ja nyt kasvavat kasvit, myöhempinä vuosina vain suunniteltu sato. Tarvittava ala = mitä vielä puuttuu, kasvatettuna sillä kasvilla, joka tuottaa eniten hehtaarilta, peltojesi keskisadolla (%s). Extra 2 vaihtaa vuotta."/>
         <text name="fo_pln_editPlan" text="Muokkaa suunnitelmaa"/>
         <text name="fo_pln_expectedValue" text="Odotettu arvo"/>
         <text name="fo_pln_expectedYield" text="Odotettu sato"/>
@@ -2843,6 +2895,9 @@
         <text name="fo_pln_forShare" text="Jaettu (enimmäisosuus)"/>
         <text name="fo_pln_forValue" text="Paras arvo"/>
         <text name="fo_pln_forecastNote" text="Arvo = perussato x peltokerroin (lannoitus, kalkki, rikkakasvit ...) x paras hinta nyt, miinus siemenet suunnitelluille kasveille. Hinnat muuttuvat vuoden mittaan."/>
+        <text name="fo_pln_fromFields" text="Omilta pelloilta"/>
+        <text name="fo_pln_fromFieldsNo" text="Ei: osta tai tuota se"/>
+        <text name="fo_pln_fromFieldsYes" text="%s  ·  %s/ha"/>
         <text name="fo_pln_from_now" text="Kasvaa"/>
         <text name="fo_pln_from_plan" text="Suunniteltu"/>
         <text name="fo_pln_good" text="Hyvä"/>
@@ -2876,6 +2931,8 @@
         <text name="fo_pln_kpiGoodSub" text="peltoa, joille seuraava kasvi sopii hyvin"/>
         <text name="fo_pln_kpiGoods" text="Tarvittavat tuotteet"/>
         <text name="fo_pln_kpiGoodsSub" text="eläimille ja tuotantolaitoksille"/>
+        <text name="fo_pln_kpiHectares" text="Suunnitellut hehtaarit"/>
+        <text name="fo_pln_kpiHectaresSub" text="hehtaareista, joita nämä tuotteet tarvitsevat"/>
         <text name="fo_pln_kpiHow" text="Miten"/>
         <text name="fo_pln_kpiHowSub" text="paras hinta, kierto ratkaisee tasatilanteen"/>
         <text name="fo_pln_kpiHowValue" text="Arvo / ha"/>
@@ -2885,12 +2942,16 @@
         <text name="fo_pln_kpiNeedsNone" text="ei mitään, mitä pellot tuottavat"/>
         <text name="fo_pln_kpiNeedsOff" text="ei suunnitella (asetus)"/>
         <text name="fo_pln_kpiNeedsSub" text="katettu joka vuosi  ·  %d kasvia siihen"/>
+        <text name="fo_pln_kpiNotFields" text="Ei pelloilta"/>
+        <text name="fo_pln_kpiNotFieldsSub" text="osta tai tuota ne (vesi, diesel, ...)"/>
         <text name="fo_pln_kpiOf" text="%d pellosta"/>
         <text name="fo_pln_kpiOpen" text="Suunnittelematta"/>
         <text name="fo_pln_kpiOpenForecast" text="peltoa, joilla ei ole laskettavaa"/>
         <text name="fo_pln_kpiOpenSub" text="peltoa ilman kasvia tänä vuonna"/>
         <text name="fo_pln_kpiPerHa" text="Hehtaaria kohden"/>
         <text name="fo_pln_kpiPerHaSub" text="keskiarvo"/>
+        <text name="fo_pln_kpiPlanCovers" text="Suunnitelma kattaa"/>
+        <text name="fo_pln_kpiPlanCoversSub" text="tuotteista, joita peltosi voivat kasvattaa"/>
         <text name="fo_pln_kpiPlanned" text="Suunn. pellot"/>
         <text name="fo_pln_kpiPoor" text="Mietittävää"/>
         <text name="fo_pln_kpiPoorSub" text="sama kasvi uudelleen tai huono jatko"/>
@@ -2926,6 +2987,7 @@
         <text name="fo_pln_noDemand" text="Eläimesi ja tuotantolaitoksesi eivät tarvitse mitään pelloilta (tai tilalla ei ole niitä)."/>
         <text name="fo_pln_noForecast" text="Mitään ei vielä kasva eikä ole suunniteltu."/>
         <text name="fo_pln_noSettings" text="Ei asetuksia."/>
+        <text name="fo_pln_notFromFields" text="ei peltokasvi"/>
         <text name="fo_pln_ok" text="OK"/>
         <text name="fo_pln_perMonth" text="Kuukaudessa"/>
         <text name="fo_pln_planToRate" text="Suunnittele seuraava kasvi nähdäksesi neuvon."/>
@@ -2964,6 +3026,7 @@
         <text name="fo_pln_suggestNote" text="Käytä vie sen viljelysuunnitelmaan; voit muuttaa sitä siellä milloin tahansa."/>
         <text name="fo_pln_suggestSub" text="Ehdotus: %s"/>
         <text name="fo_pln_suggested" text="Ehdotetaan"/>
+        <text name="fo_pln_target" text="Tavoite + varmuusvara"/>
         <text name="fo_pln_unplanned" text="Suunnittelematta"/>
         <text name="fo_pln_whyBefore" text="Ennen"/>
         <text name="fo_pln_whyLeftOut" text="Pois jätetyt"/>
@@ -4193,6 +4256,7 @@
         <text name="fo_tab_home_notifications" text="Ilmoitukset"/>
         <text name="fo_tab_home_overview" text="Yleiskatsaus"/>
         <text name="fo_tab_home_search" text="Haku"/>
+        <text name="fo_tab_home_start" text="Aloitusopas"/>
         <text name="fo_tab_home_statistics" text="Tilastot"/>
         <text name="fo_tab_home_todo" text="Tehtävät"/>
         <text name="fo_tab_machines_attention" text="Vaatii huomiota"/>

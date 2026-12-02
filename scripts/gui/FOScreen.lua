@@ -885,8 +885,9 @@ function FOScreen:renderTable(view)
             -- size first: the text is laid out (and cut) for the element's size when it is set
             self:place(head, g.x + item.x, g.headerY, item.w, g.headerH)
             self:place(button, g.x + item.x, g.headerY - 4, item.w, g.headerH + 8)
+            -- headings are centered over their column (CORE-065)
             if head.textAlignment ~= nil then
-                head.textAlignment = alignOf(item.col) or head.textAlignment
+                head.textAlignment = alignOf({align = "center"}) or head.textAlignment
             end
             setText(head, item.col.title or "")
         end
@@ -919,12 +920,8 @@ function FOScreen:renderTable(view)
                 FOScreen.setIcon(self.sortIcon, sortDesc and "down" or "up")
                 local tw = head ~= nil and head.getTextWidth ~= nil and head:getTextWidth() or 0
                 local textPx = tw / self.pxX
-                local x = g.x + item.x + math.min(textPx + 6, item.w - 12)
-                if item.col.align == "right" then
-                    x = g.x + item.x + item.w - textPx - 18
-                elseif item.col.align == "center" then
-                    x = g.x + item.x + (item.w + textPx) / 2 + 4
-                end
+                -- right after the centered heading, inside the column
+                local x = g.x + item.x + math.min((item.w + textPx) / 2 + 4, item.w - 12)
                 self:place(self.sortIcon, x, g.headerY + 8, 12, 12)
                 arrowShown = true
             end
@@ -1079,8 +1076,9 @@ function FOScreen:applyRowLayout(cell, els)
             local el = els["rowC" .. s]
             used["rowC" .. s] = true
             self:place(el, item.x, 0, item.w, h)
+            -- every cell's text is centered in its column, like the heading (CORE-065)
             if el ~= nil then
-                el.textAlignment = alignOf(item.col) or el.textAlignment
+                el.textAlignment = alignOf({align = "center"}) or el.textAlignment
             end
         elseif item.kind == "bar" then
             local barW = math.max(item.w - 70, 30)

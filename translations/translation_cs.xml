@@ -823,6 +823,7 @@
         <text name="fo_cal_kpiSprayDaysSub" text="干燥、微风"/>
         <text name="fo_cal_lastMonth" text="播种的最后一个月"/>
         <text name="fo_cal_legend" text="播 = 播种月，收 = 收获月，亮色格为本月。收获月按作物在其播种月播种后的生长推算。"/>
+        <text name="fo_cal_legendFields" text="%s = 下一个计划作物的播种月份，%s = 当前生长作物的收获月份，%s %s（蓝色）= 该月两者都有。亮色格子是本月。"/>
         <text name="fo_cal_letterHarvest" text="收"/>
         <text name="fo_cal_letterSow" text="播"/>
         <text name="fo_cal_noCrops" text="此地图没有可播种的作物。"/>
@@ -1568,8 +1569,10 @@
         <text name="fo_home_colPriority" text="优先级"/>
         <text name="fo_home_colSource" text="来源"/>
         <text name="fo_home_colStat" text="统计项"/>
-        <text name="fo_home_colWhat" text="事项"/>
+        <text name="fo_home_colTopic" text="主题"/>
+        <text name="fo_home_colWhat" text="用途"/>
         <text name="fo_home_colWhen" text="时间"/>
+        <text name="fo_home_colWhere" text="位置"/>
         <text name="fo_home_critical" text="严重"/>
         <text name="fo_home_date" text="日期"/>
         <text name="fo_home_expensesToday" text="今日支出"/>
@@ -1695,6 +1698,51 @@
         <text name="fo_home_searchNothing" text="没有与“%s”匹配的结果。"/>
         <text name="fo_home_searchQuery" text="搜索"/>
         <text name="fo_home_searchQuerySub" text="按 Extra 2 搜索"/>
+        <text name="fo_home_startIntro" text="初次使用 FarmOps？从上往下看：每条指南说明一个界面的用途，按 Enter（打开）即可前往。"/>
+        <text name="fo_home_startKpiKey" text="打开界面"/>
+        <text name="fo_home_startKpiKeySub" text="打开所选指南的界面"/>
+        <text name="fo_home_startKpiKeyValue" text="Enter"/>
+        <text name="fo_home_startKpiTopics" text="指南"/>
+        <text name="fo_home_startKpiTopicsSub" text="按新农场需要的顺序"/>
+        <text name="fo_home_start_alerts" text="提醒和 HUD"/>
+        <text name="fo_home_start_alerts_note" text="FarmOps 会提醒你可收获的田地、饲料不足的动物、已满的仓储等；顶部的铃铛和这个列表会保留这些提醒。在 设置 中决定你收到哪些提醒以及 HUD 显示什么。"/>
+        <text name="fo_home_start_alerts_what" text="游戏时 FarmOps 告诉你的事"/>
+        <text name="fo_home_start_calendar" text="一年概览"/>
+        <text name="fo_home_start_calendar_note" text="我的田地 将每块田地的一年显示为一条月份带：下一季计划作物的播种月份和当前作物的收获月份（信息卡会解释字母）。本月 列出现在要做的所有事。"/>
+        <text name="fo_home_start_calendar_what" text="每块田地的播种和收获月份"/>
+        <text name="fo_home_start_demand" text="计划的公顷数够吗？"/>
+        <text name="fo_home_start_demand_note" text="需求 将动物和生产设施一年的用量与库存和计划收获进行对比。计划满足度 统计你的田地能种出的货物，面积列显示计划的公顷数与所需公顷数。用 Extra 2 切换年份。水、柴油等不是田间作物：请购买或生产。"/>
+        <text name="fo_home_start_demand_what" text="动物和生产设施的需求与计划对比"/>
+        <text name="fo_home_start_fields" text="了解你的田地"/>
+        <text name="fo_home_start_fields_note" text="每块田地的信息卡显示作物、生长、肥料、石灰、犁地、杂草、预计收获和计划。不耕种的田地（例如上面只有建筑）可以在其信息卡上标记为不耕种：之后它不计入计划、作业列表和提醒。"/>
+        <text name="fo_home_start_fields_what" text="每块田地的状态和所需作业"/>
+        <text name="fo_home_start_money" text="钱在哪里"/>
+        <text name="fo_home_start_money_note" text="顾问 估算每种作物每公顷的毛利、土地价值以及贷款是否划算。经济 显示收入和支出，市场 显示最佳的出售地点和月份。"/>
+        <text name="fo_home_start_money_what" text="毛利、土地和贷款；收入和出售"/>
+        <text name="fo_home_start_multiplayer" text="一起游戏"/>
+        <text name="fo_home_start_multiplayer_note" text="种植计划、任务和地图标记属于农场，与农场的所有人共享；只有本农场的玩家才能更改。你的设置保留在你的电脑上。"/>
+        <text name="fo_home_start_multiplayer_what" text="农场共享什么，谁可以更改"/>
+        <text name="fo_home_start_plan" text="检查和修改计划"/>
+        <text name="fo_home_start_planSettings" text="设置种植计划"/>
+        <text name="fo_home_start_planSettings_note" text="规划之前：计划多少年、轮作多严格、单一作物最高占比，以及自用需求储备。排除你不想被建议的作物，例如没有相应机械的作物。排除的作物对整个农场有效；其他设置是你自己的。"/>
+        <text name="fo_home_start_planSettings_what" text="年数、轮作、占比上限、排除的作物"/>
+        <text name="fo_home_start_plan_note" text="五年计划 显示每块田地每年的作物；当年一栏显示正在生长的作物。&lt; 作物 和 作物 &gt; 更改所选年份（Extra 2 切换年份），清除 将其清空。要重新开始：种植计划 &gt; 设置 &gt; 清空计划。整个农场共享此计划。"/>
+        <text name="fo_home_start_plan_what" text="每块田地一行，每年一列"/>
+        <text name="fo_home_start_settings" text="个性化"/>
+        <text name="fo_home_start_settings_note" text="设置 &gt; 外观 中有主题、强调色和 FarmOps 的语言。HUD 决定游戏时屏幕上显示什么，通知 决定你会收到哪些提醒。这些设置是你自己的（这台电脑）。"/>
+        <text name="fo_home_start_settings_what" text="主题、语言、HUD 和提醒"/>
+        <text name="fo_home_start_suggest" text="让 FarmOps 填写计划"/>
+        <text name="fo_home_start_suggest_note" text="建议 会为每块田地的每个空闲年份推荐一种作物：先满足动物和生产设施的需要，再选利润最高的。采用 只放入所选行；全部采用（Extra 2）放入所有建议。正在生长作物的田地从下一年开始。"/>
+        <text name="fo_home_start_suggest_what" text="为每块田地的每个空闲年份选一种作物"/>
+        <text name="fo_home_start_why" text="轮作好不好？"/>
+        <text name="fo_home_start_why_note" text="原因 逐步说明每种计划作物：之前种了什么、经验法则以及轮作严格程度的设置。用 Extra 2 切换年份。需重新考虑 表示重茬或后茬较差。"/>
+        <text name="fo_home_start_why_what" text="每种计划作物的判断"/>
+        <text name="fo_home_start_window" text="熟悉界面"/>
+        <text name="fo_home_start_window_note" text="Alt+C 打开和关闭 FarmOps（可在游戏的控制设置中更改按键）。在左侧选择模块，在上方选择标签页。底部按钮作用于所选行：Enter、空格、X 和 Extra 2，也可以直接点击。顶部的许多信息块会打开相应的界面。Esc 关闭。"/>
+        <text name="fo_home_start_window_what" text="Alt+C 打开 FarmOps；左侧是模块，上方是标签页"/>
+        <text name="fo_home_start_work" text="哪块田地该做什么"/>
+        <text name="fo_home_start_work_note" text="作业列表 显示田地上的作业，最紧急的在前：收获、犁地、撒石灰、施肥、除草，以及田地收获后播种计划作物。日程 按月显示这些作业。"/>
+        <text name="fo_home_start_work_what" text="田地上的作业，最紧急的在前"/>
         <text name="fo_home_statDaysAgo" text="%d 天前"/>
         <text name="fo_home_statDaysLogged" text="已记录天数"/>
         <text name="fo_home_statFarm" text="农场"/>
@@ -2801,6 +2849,8 @@
         <text name="fo_pln_apply" text="采用"/>
         <text name="fo_pln_applyAll" text="全部采用"/>
         <text name="fo_pln_applyAllConfirm" text="将全部 %d 条建议放入种植计划？"/>
+        <text name="fo_pln_areaNeeded" text="所需面积"/>
+        <text name="fo_pln_areaPlanned" text="计划面积"/>
         <text name="fo_pln_calendarNote" text="播 = 播种计划作物，收 = 其收获月份，今 = 当前作物的收获，填 = 填闲作物的播种窗口（设置）。Extra 2 切换年份。"/>
         <text name="fo_pln_catchTip" text="填闲作物：收获后播种 %s（从 %s 起），在下一季作物之前覆盖土壤。"/>
         <text name="fo_pln_clear" text="清除"/>
@@ -2808,6 +2858,7 @@
         <text name="fo_pln_clearAllConfirm" text="从作物计划中移除全部 %d 个已计划作物（从今年起）？设置和排除的作物保留。"/>
         <text name="fo_pln_clearedAll" text="作物计划已清空"/>
         <text name="fo_pln_colAdvice" text="建议"/>
+        <text name="fo_pln_colAreaPlanNeed" text="面积 计划/需要"/>
         <text name="fo_pln_colCatch" text="填闲作物"/>
         <text name="fo_pln_colCover" text="满足度"/>
         <text name="fo_pln_colFor" text="用途"/>
@@ -2831,8 +2882,9 @@
         <text name="fo_pln_colYield" text="收获"/>
         <text name="fo_pln_covered" text="已满足"/>
         <text name="fo_pln_cropSettingSub" text="农场的建议"/>
-        <text name="fo_pln_demandNote" text="计划收获 = 当前生长的作物，加上今年空田地上的计划，按作物的基础产量计算。不计入饲料配比 (TMR) 和转换（牧草制成干草或青贮饲料）。"/>
+        <text name="fo_pln_demandNote" text="计划收获 = 第一年为当前生长的作物加上空田地上的计划，之后的年份为计划，按各田地的产量计算。不计入饲料配比 (TMR) 和转换（牧草制成干草或青贮饲料）。"/>
         <text name="fo_pln_demandSub" text="一年的需求"/>
+        <text name="fo_pln_demandYearNote" text="第一年计入库存和当前生长的作物，之后的年份只计入计划收获。所需面积 = 仍缺少的量，按每公顷产出最多的作物、以你田地的平均产量（%s）种植所需的面积。Extra 2 切换年份。"/>
         <text name="fo_pln_editPlan" text="编辑计划"/>
         <text name="fo_pln_expectedValue" text="预计价值"/>
         <text name="fo_pln_expectedYield" text="预计收获"/>
@@ -2843,6 +2895,9 @@
         <text name="fo_pln_forShare" text="分散（最高占比）"/>
         <text name="fo_pln_forValue" text="最佳价值"/>
         <text name="fo_pln_forecastNote" text="价值 = 基础产量 x 田地系数（肥料、石灰、杂草……）x 当前最佳价格，计划作物再减去种子费用。价格全年都会变动。"/>
+        <text name="fo_pln_fromFields" text="来自你的田地"/>
+        <text name="fo_pln_fromFieldsNo" text="否：购买或生产"/>
+        <text name="fo_pln_fromFieldsYes" text="%s  ·  每 ha %s"/>
         <text name="fo_pln_from_now" text="生长中"/>
         <text name="fo_pln_from_plan" text="已计划"/>
         <text name="fo_pln_good" text="良好"/>
@@ -2876,6 +2931,8 @@
         <text name="fo_pln_kpiGoodSub" text="下一季作物很合适的田地"/>
         <text name="fo_pln_kpiGoods" text="所需货物"/>
         <text name="fo_pln_kpiGoodsSub" text="动物和生产设施所需"/>
+        <text name="fo_pln_kpiHectares" text="已计划公顷"/>
+        <text name="fo_pln_kpiHectaresSub" text="占这些货物所需公顷"/>
         <text name="fo_pln_kpiHow" text="方式"/>
         <text name="fo_pln_kpiHowSub" text="最佳价格，轮作作为平局时的依据"/>
         <text name="fo_pln_kpiHowValue" text="价值/ha"/>
@@ -2885,12 +2942,16 @@
         <text name="fo_pln_kpiNeedsNone" text="田地种不出所需"/>
         <text name="fo_pln_kpiNeedsOff" text="不计划（设置）"/>
         <text name="fo_pln_kpiNeedsSub" text="每年都能满足  ·  为此安排 %d 种作物"/>
+        <text name="fo_pln_kpiNotFields" text="非田间来源"/>
+        <text name="fo_pln_kpiNotFieldsSub" text="购买或生产（水、柴油……）"/>
         <text name="fo_pln_kpiOf" text="共 %d 块田地"/>
         <text name="fo_pln_kpiOpen" text="未计划"/>
         <text name="fo_pln_kpiOpenForecast" text="没有可计算内容的田地"/>
         <text name="fo_pln_kpiOpenSub" text="今年没有作物的田地"/>
         <text name="fo_pln_kpiPerHa" text="每公顷"/>
         <text name="fo_pln_kpiPerHaSub" text="平均"/>
+        <text name="fo_pln_kpiPlanCovers" text="计划满足度"/>
+        <text name="fo_pln_kpiPlanCoversSub" text="占田地能种出的货物"/>
         <text name="fo_pln_kpiPlanned" text="已计划田地"/>
         <text name="fo_pln_kpiPoor" text="需重新考虑"/>
         <text name="fo_pln_kpiPoorSub" text="重茬或后茬较差"/>
@@ -2926,6 +2987,7 @@
         <text name="fo_pln_noDemand" text="你的动物和生产设施不需要田地产出（或农场没有这些）。"/>
         <text name="fo_pln_noForecast" text="尚无生长中或已计划的作物。"/>
         <text name="fo_pln_noSettings" text="没有设置。"/>
+        <text name="fo_pln_notFromFields" text="非田间作物"/>
         <text name="fo_pln_ok" text="尚可"/>
         <text name="fo_pln_perMonth" text="每月"/>
         <text name="fo_pln_planToRate" text="规划下一季作物即可查看建议。"/>
@@ -2964,6 +3026,7 @@
         <text name="fo_pln_suggestNote" text="“采用”会将其放入种植计划；你可以随时在那里修改。"/>
         <text name="fo_pln_suggestSub" text="建议：%s"/>
         <text name="fo_pln_suggested" text="已建议"/>
+        <text name="fo_pln_target" text="含储备的目标"/>
         <text name="fo_pln_unplanned" text="未计划"/>
         <text name="fo_pln_whyBefore" text="之前"/>
         <text name="fo_pln_whyLeftOut" text="已排除"/>
@@ -4193,6 +4256,7 @@
         <text name="fo_tab_home_notifications" text="通知"/>
         <text name="fo_tab_home_overview" text="概览"/>
         <text name="fo_tab_home_search" text="搜索"/>
+        <text name="fo_tab_home_start" text="新手入门"/>
         <text name="fo_tab_home_statistics" text="统计"/>
         <text name="fo_tab_home_todo" text="待办"/>
         <text name="fo_tab_machines_attention" text="需要关注"/>

@@ -1,5 +1,6 @@
 -- FOViewHome: the Home module.
 --   overview       the farm at a glance (balance, fields, animals, machines) and what needs you now
+--   start          getting started: short guides in the order a new farm needs them, Enter opens the screen
 --   todo           one list of everything waiting: alerts of every module and the most urgent field jobs
 --   notifications  the notification centre (FONotify): what popped up, read or not
 --   activity       the farm's activity log (FOHistory): sowings, harvests and more, newest first
@@ -1152,10 +1153,90 @@ local function buildSearch(ctx)
     }
 end
 
+---------------------------------------------------------------------------------------------------------------------
+-- getting started (asked by a player: "where do I begin?"): short guides in the order a new farm needs them, each
+-- with the screen it is about; Enter opens that screen
+---------------------------------------------------------------------------------------------------------------------
+
+local START_TOPICS = {
+    {key = "window", icon = "home", module = "home", tab = "overview"},
+    {key = "settings", icon = "gear", module = "settings", tab = "look"},
+    {key = "fields", icon = "field", module = "fields", tab = "list"},
+    {key = "planSettings", icon = "gear", module = "plan", tab = "settings"},
+    {key = "suggest", icon = "star", module = "plan", tab = "suggest"},
+    {key = "plan", icon = "plan", module = "plan", tab = "plan"},
+    {key = "why", icon = "info", module = "plan", tab = "why"},
+    {key = "demand", icon = "box", module = "plan", tab = "demand"},
+    {key = "work", icon = "work", module = "work", tab = "list"},
+    {key = "calendar", icon = "calendar", module = "calendar", tab = "fields"},
+    {key = "money", icon = "coins", module = "advisor", tab = "overview"},
+    {key = "alerts", icon = "bell", module = "home", tab = "notifications"},
+    {key = "multiplayer", icon = "people", module = "multiplayer", tab = "players"},
+}
+
+local function startWhere(topic)
+    return moduleName(topic.module) .. "  >  " .. T("tab_" .. topic.module .. "_" .. topic.tab)
+end
+
+local function buildStart(ctx)
+    local rows, byKey = {}, {}
+    for i, topic in ipairs(START_TOPICS) do
+        byKey[topic.key] = topic
+        table.insert(rows, {
+            key = topic.key,
+            icon = topic.icon,
+            cells = {
+                step = {text = tostring(i), color = "accent"},
+                topic = T("home_start_" .. topic.key),
+                where = {text = startWhere(topic), color = "info"},
+                what = {text = T("home_start_" .. topic.key .. "_what"), color = "dim"},
+            },
+            sort = {step = i, topic = i, where = F.lower(startWhere(topic))},
+        })
+    end
+    return {
+        live = false,
+        kpis = {
+            {label = T("home_startKpiTopics"), value = tostring(#rows), sub = T("home_startKpiTopicsSub"), icon = "info"},
+            {label = T("home_startKpiKey"), value = T("home_startKpiKeyValue"), sub = T("home_startKpiKeySub"), color = "info",
+             icon = "star"},
+        },
+        columns = {
+            {key = "step", title = "#", w = 40, align = "center"},
+            {key = "topic", title = T("home_colTopic"), w = 260},
+            {key = "where", title = T("home_colWhere"), w = 250},
+            {key = "what", title = T("home_colWhat")},
+        },
+        rows = rows,
+        sort = {key = "step"},
+        empty = "-",
+        summary = {title = T("tab_home_start"), icon = "info", notes = T("home_startIntro")},
+        detail = function(row)
+            local topic = byKey[row.key]
+            if topic == nil then
+                return nil
+            end
+            return {
+                title = T("home_start_" .. topic.key),
+                sub = startWhere(topic),
+                icon = topic.icon,
+                lines = {
+                    {label = T("home_colWhere"), value = startWhere(topic), color = "info"},
+                },
+                notes = T("home_start_" .. topic.key .. "_note"),
+                actions = {
+                    {text = T("ui_open"), run = function(_, c) c.open(topic.module, topic.tab) end},
+                },
+            }
+        end,
+    }
+end
+
 FarmOps.registerModule({
     id = "home",
     tabs = {
         {id = "overview", build = buildOverview},
+        {id = "start", build = buildStart},
         {id = "todo", build = buildTodo},
         {id = "notifications", build = buildNotifications},
         {id = "activity", build = buildActivity},

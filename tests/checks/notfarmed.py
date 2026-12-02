@@ -30,20 +30,20 @@ if fid is not None:
     check(has_key(plan_before, fid) and work_before > 0, "before: the field is in the plan and has jobs", f"{work_before}")
 
     ok = lua.eval(f"FOFields.setNotFarmed(FOFields.byId({fid}), true)")
-    check(ok is True, "marking an own field as not farmed is accepted")
+    check(ok is True, "FLD-041 marking an own field as not farmed is accepted")
     lua.execute("FOData.invalidate()")
     check(lua.eval(f"FOFields.isNotFarmed({fid}) and FOFields.byId({fid}).notFarmed == true and #FOFields.byId({fid}).needs == 0"),
-          "the field reads as not farmed, without needs")
+          "FLD-042 the field reads as not farmed, without needs")
     check(lua.eval("#FOFields.getOwn()") == own_before - 1 and lua.eval("#FOFields.getOwn(true)") == own_before,
-          "getOwn() leaves it out, getOwn(true) keeps it")
-    check(not has_key(row_keys("plan", "plan"), fid), "the crop plan leaves it out")
+          "FLD-043 getOwn() leaves it out, getOwn(true) keeps it")
+    check(not has_key(row_keys("plan", "plan"), fid), "PLAN-009, FLD-045 the crop plan leaves it out")
     jobs = lua.eval("(function() local n = 0 for _, j in ipairs(FOViewWork.getJobs(true)) do if j.info.id == %s then n = n + 1 end end return n end)()" % fid)
-    check(jobs == 0, "field work has no jobs for it", str(jobs))
+    check(jobs == 0, "FLD-044 field work has no jobs for it", str(jobs))
     # field alert keys are field_<kind>_<fieldId>[_<more>]
     alerts = lua.eval(f"""(function() local t = {{}} for _, a in ipairs(FOData.getAlerts()) do
         local id = string.match(a.key or "", "^field_[^_]+_([^_]+)")
         if id == "{fid}" then table.insert(t, a.key) end end return table.concat(t, " ") end)()""")
-    check(alerts == "", "no field alerts for it", f"{fid}: {alerts}")
+    check(alerts == "", "FLD-046 no field alerts for it", f"{fid}: {alerts}")
 
     # the Field list: still there (dimmed, "Not farmed" badge), and the farm-again button on its card
     state = lua.eval(f"""(function()
@@ -56,9 +56,9 @@ if fid is not None:
         return {{inList = row ~= nil, dim = row ~= nil and row.dim == true,
                 badge = row ~= nil and row.cells.state.text or "", action = last and last.text or ""}}
     end)()""")
-    check(state.inList and state.dim, "the Field list still shows it, dimmed")
-    check(state.badge == lua.eval('FarmOps.text("fld_notFarmed")'), "its state says Not farmed", state.badge)
-    check(state.action == lua.eval('FarmOps.text("fld_farmAgain")'), "its card offers Farm it again", state.action)
+    check(state.inList and state.dim, "FLD-047 the Field list still shows it, dimmed")
+    check(state.badge == lua.eval('FarmOps.text("fld_notFarmed")'), "FLD-048 its state says Not farmed", state.badge)
+    check(state.action == lua.eval('FarmOps.text("fld_farmAgain")'), "FLD-049 its card offers Farm it again", state.action)
 
     # the filter "Not farmed" shows only such fields
     only = lua.eval(f"""(function()
@@ -71,7 +71,7 @@ if fid is not None:
         s.ctx.state.filter = 1
         return #keys == 1 and keys[1] == {fid}
     end)()""")
-    check(only is True, "the filter Not farmed lists only that field")
+    check(only is True, "FLD-051 the filter Not farmed lists only that field")
 
     # farm it again: the card's button
     lua.execute(f"""
@@ -81,12 +81,12 @@ if fid is not None:
         FOData.invalidate()
     """)
     check(not lua.eval(f"FOFields.isNotFarmed({fid})") and has_key(row_keys("plan", "plan"), fid),
-          "Farm it again brings it back into the plan")
+          "PLAN-010, FLD-050 Farm it again brings it back into the plan")
     check(lua.eval(f"""(function()
         FOScreen.open("fields", "list", {fid})
         local d = FOScreen.instance.detail
         return d.actions[3] ~= nil and d.actions[3].text == FarmOps.text("fld_markNotFarmed")
-    end)()"""), "a farmed field's card offers Not farmed as its third button")
+    end)()"""), "FLD-040 a farmed field's card offers Not farmed as its third button")
 
 # only fields the farm owns can be marked (the server's check)
 foreign = lua.eval("""(function()
@@ -98,4 +98,4 @@ foreign = lua.eval("""(function()
     end
     return "none"
 end)()""")
-check(foreign is False, "the server refuses to mark a field of another farm", str(foreign))
+check(foreign is False, "FLD-053 the server refuses to mark a field of another farm", str(foreign))

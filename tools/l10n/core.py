@@ -200,7 +200,7 @@ TEXTS = {
     "rot_permanent": ("Permanent crop: fine to keep", "Dauerkultur: kann bleiben"),
     "rot_same": ("Same crop again: more disease and weeds", "Gleiche Frucht erneut: mehr Krankheiten und Unkraut"),
     "rot_afterLegume": ("After a legume: the soil got nitrogen", "Nach Leguminose: der Boden hat Stickstoff bekommen"),
-    "rot_afterCatch": ("After a catch crop: good soil", "Nach Zwischenfrucht: guter Boden"),
+    "rot_afterCatch": ("After a cover crop: good soil", "Nach Zwischenfrucht: guter Boden"),
     "rot_cerealCereal": ("Cereal after cereal: a break crop would be better",
                          "Getreide nach Getreide: eine Blattfrucht wäre besser"),
     "rot_rootRoot": ("Root crop after root crop: avoid", "Hackfrucht nach Hackfrucht: vermeiden"),

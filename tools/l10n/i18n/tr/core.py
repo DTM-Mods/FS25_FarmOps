@@ -159,7 +159,7 @@ TEXTS = {
     "rot_permanent": ("Kalıcı ekin: böyle kalabilir", "Permanent crop: fine to keep"),
     "rot_same": ("Yine aynı ekin: daha çok hastalık ve yabani ot", "Same crop again: more disease and weeds"),
     "rot_afterLegume": ("Baklagilden sonra: toprak azot kazandı", "After a legume: the soil got nitrogen"),
-    "rot_afterCatch": ("Ara ekinden sonra: iyi toprak", "After a catch crop: good soil"),
+    "rot_afterCatch": ("Ara ekinden sonra: iyi toprak", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Tahıldan sonra tahıl: araya bir nöbet ekini daha iyi olur", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Kök bitkisinden sonra kök bitkisi: kaçının", "Root crop after root crop: avoid"),
     "rot_maizeMaize": ("Mısırdan sonra mısır: olur, ama yakında değiştirin", "Maize after maize: works, but rotate soon"),

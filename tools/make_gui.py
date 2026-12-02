@@ -183,7 +183,7 @@ M.root.append(f'<SmoothList profile="foNavList" id="moduleList" position="40px {
               f'<ListItem profile="foNavItem">' + "".join(nav) + "</ListItem></SmoothList>")
 GEO["nav"] = dict(y=NAV_Y, item=NAV_ITEM, gap=NAV_GAP, count=NAV_COUNT)
 
-M.text(40, 1000, 240, 20, "small", ident="versionText", text="FarmOps 1.3.3.1", role="faint")
+M.text(40, 1000, 240, 20, "small", ident="versionText", text="FarmOps 1.3.4.0", role="faint")
 M.text(40, 1022, 240, 20, "small", ident="hotkeyText", text="Alt+F opens and closes", role="faint")
 
 # ---------------------------------------------------------------------------------------------------------------------

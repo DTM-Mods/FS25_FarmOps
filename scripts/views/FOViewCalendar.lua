@@ -141,7 +141,7 @@ local function buildCrops(ctx)
             {label = T("cal_kpiMonth"), value = F.periodName(now.period), sub = FarmOps.seasonName(now.period), icon = "calendar"},
             {label = T("cal_kpiSowNow"), value = tostring(sowNow), sub = T("cal_kpiCrops"), color = "good", icon = "plus"},
             {label = T("cal_kpiHarvestNow"), value = tostring(harvestNow), sub = T("cal_kpiCrops"), color = "accent", icon = "wheat"},
-            {label = T("cal_kpiLegend"), value = "S  ·  H", sub = T("cal_kpiLegendSub"), color = "info", icon = "info"},
+            {label = T("cal_kpiLegend"), value = T("cal_letterSow") .. "  ·  " .. T("cal_letterHarvest"), sub = T("cal_kpiLegendSub"), color = "info", icon = "info"},
         },
         columns = {
             {key = "crop", title = T("fld_colCrop"), w = 150},
@@ -154,6 +154,12 @@ local function buildCrops(ctx)
         empty = T("cal_noCrops"),
         detail = function(row) return FOCrops.detail(FOCrops.byName(row.key)) end,
     }
+end
+
+-- the legend of My fields' strip, with this language's letters
+local function legendFields()
+    local sow, harvest = T("cal_letterSow"), T("cal_letterHarvest")
+    return T("cal_legendFields", sow, harvest, sow, harvest)
 end
 
 local function buildFields(ctx)
@@ -181,7 +187,7 @@ local function buildFields(ctx)
     return {
         kpis = {
             {label = T("cal_kpiMonth"), value = F.periodName(now.period), sub = T("ui_year", now.year), icon = "calendar"},
-            {label = T("cal_kpiLegend"), value = "S  ·  H", sub = T("cal_kpiLegendFields"), color = "info", icon = "info"},
+            {label = T("cal_kpiLegend"), value = T("cal_letterSow") .. "  ·  " .. T("cal_letterHarvest"), sub = T("cal_kpiLegendFields"), color = "info", icon = "info"},
         },
         columns = {
             {key = "field", title = T("fld_colField"), w = 90},
@@ -192,7 +198,15 @@ local function buildFields(ctx)
         rows = rows,
         sort = {key = "field"},
         empty = T("fld_noFields"),
-        detail = function(row, c) return FOFields.detail(FOFields.byId(row.key), c) end,
+        summary = {title = T("tab_calendar_fields"), icon = "calendar", notes = legendFields()},
+        detail = function(row, c)
+            local d = FOFields.detail(FOFields.byId(row.key), c)
+            -- the strip's letters, under the field's own notes
+            if d ~= nil then
+                d.notes = (d.notes ~= nil and d.notes ~= "" and (d.notes .. "\n") or "") .. legendFields()
+            end
+            return d
+        end,
     }
 end
 

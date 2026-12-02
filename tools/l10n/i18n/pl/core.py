@@ -159,7 +159,7 @@ TEXTS = {
     "rot_permanent": ("Uprawa wieloletnia: można ją zostawić", "Permanent crop: fine to keep"),
     "rot_same": ("Ta sama uprawa ponownie: więcej chorób i chwastów", "Same crop again: more disease and weeds"),
     "rot_afterLegume": ("Po roślinie strączkowej: gleba dostała azot", "After a legume: the soil got nitrogen"),
-    "rot_afterCatch": ("Po międzyplonie: dobra gleba", "After a catch crop: good soil"),
+    "rot_afterCatch": ("Po międzyplonie: dobra gleba", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Zboże po zbożu: lepsza byłaby inna uprawa", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Okopowa po okopowej: unikaj", "Root crop after root crop: avoid"),
     "rot_maizeMaize": ("Kukurydza po kukurydzy: działa, ale wkrótce zmień uprawę", "Maize after maize: works, but rotate soon"),

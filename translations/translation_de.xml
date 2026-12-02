@@ -823,6 +823,7 @@
         <text name="fo_cal_kpiSprayDaysSub" text="trocken, wenig Wind"/>
         <text name="fo_cal_lastMonth" text="letzter Saatmonat"/>
         <text name="fo_cal_legend" text="S = Saatmonat, E = Erntemonat, die helle Zelle ist dieser Monat. Die Erntemonate folgen aus dem Wachstum nach einer Saat in den Saatmonaten."/>
+        <text name="fo_cal_legendFields" text="%s = Saatmonate der als Nächstes geplanten Frucht, %s = Erntemonate der jetzt wachsenden Frucht, %s %s (blau) = beides in dem Monat. Die helle Zelle ist dieser Monat."/>
         <text name="fo_cal_letterHarvest" text="E"/>
         <text name="fo_cal_letterSow" text="S"/>
         <text name="fo_cal_noCrops" text="Diese Karte hat keine säbaren Früchte."/>
@@ -1568,8 +1569,10 @@
         <text name="fo_home_colPriority" text="Priorität"/>
         <text name="fo_home_colSource" text="Quelle"/>
         <text name="fo_home_colStat" text="Kennzahl"/>
-        <text name="fo_home_colWhat" text="Was"/>
+        <text name="fo_home_colTopic" text="Thema"/>
+        <text name="fo_home_colWhat" text="Wofür"/>
         <text name="fo_home_colWhen" text="Wann"/>
+        <text name="fo_home_colWhere" text="Wo"/>
         <text name="fo_home_critical" text="Kritisch"/>
         <text name="fo_home_date" text="Datum"/>
         <text name="fo_home_expensesToday" text="Ausgaben heute"/>
@@ -1695,6 +1698,51 @@
         <text name="fo_home_searchNothing" text='Nichts passt zu "%s".'/>
         <text name="fo_home_searchQuery" text="Suche"/>
         <text name="fo_home_searchQuerySub" text="Extra 2 zum Suchen"/>
+        <text name="fo_home_startIntro" text="Neu bei FarmOps? Geh diese von oben durch: jede Anleitung sagt, wofür ein Bildschirm da ist, und Enter (Öffnen) bringt dich hin."/>
+        <text name="fo_home_startKpiKey" text="Bildschirm öffnen"/>
+        <text name="fo_home_startKpiKeySub" text="öffnet den Bildschirm der gewählten Anleitung"/>
+        <text name="fo_home_startKpiKeyValue" text="Enter"/>
+        <text name="fo_home_startKpiTopics" text="Anleitungen"/>
+        <text name="fo_home_startKpiTopicsSub" text="in der Reihenfolge, die ein neuer Hof braucht"/>
+        <text name="fo_home_start_alerts" text="Meldungen und HUD"/>
+        <text name="fo_home_start_alerts_note" text="FarmOps warnt vor erntereifen Feldern, Tieren ohne genug Futter, vollen Lagern und mehr; die Glocke oben und diese Liste behalten sie. In den Einstellungen legst du fest, welche Meldungen du bekommst und was das HUD zeigt."/>
+        <text name="fo_home_start_alerts_what" text="Was FarmOps dir beim Spielen meldet"/>
+        <text name="fo_home_start_calendar" text="Das Jahr im Überblick"/>
+        <text name="fo_home_start_calendar_note" text="Meine Felder zeigt das Jahr jedes Felds als Monatsleiste: die Saatmonate der als Nächstes geplanten Frucht und die Erntemonate der jetzt wachsenden (die Karte erklärt die Buchstaben). Dieser Monat listet alles, was jetzt ansteht."/>
+        <text name="fo_home_start_calendar_what" text="Saat- und Erntemonate jedes Felds"/>
+        <text name="fo_home_start_demand" text="Reicht die Fläche im Plan?"/>
+        <text name="fo_home_start_demand_note" text="Bedarf stellt, was Tiere und Produktionen im Jahr verbrauchen, dem Lager und der geplanten Ernte gegenüber. Plan deckt zählt die Güter, die deine Felder liefern können, und die Flächenspalte zeigt geplante gegen nötige Hektar. Das Jahr wechselt Extra 2. Wasser, Diesel und Ähnliches sind keine Feldfrüchte: kaufen oder herstellen."/>
+        <text name="fo_home_start_demand_what" text="Bedarf von Tieren und Produktionen gegen den Plan"/>
+        <text name="fo_home_start_fields" text="Felder kennen"/>
+        <text name="fo_home_start_fields_note" text="Die Karte jedes Felds zeigt Frucht, Wachstum, Dünger, Kalk, Pflügen, Unkraut, die erwartete Ernte und den Plan. Ein Feld, das du nicht bewirtschaftest (etwa nur mit Gebäuden), lässt sich auf seiner Karte als Nicht bewirtschaftet markieren: dann bleibt es aus Plan, Arbeitsliste und Meldungen heraus."/>
+        <text name="fo_home_start_fields_what" text="Zustand jedes Felds und was es braucht"/>
+        <text name="fo_home_start_money" text="Wo das Geld liegt"/>
+        <text name="fo_home_start_money_note" text="Der Berater schätzt die Marge je Frucht und Hektar, was Land wert ist und ob sich ein Kredit lohnt. Finanzen zeigt Einnahmen und Kosten, Markt den besten Ort und Monat zum Verkaufen."/>
+        <text name="fo_home_start_money_what" text="Margen, Land und Kredit; Einnahmen und Verkauf"/>
+        <text name="fo_home_start_multiplayer" text="Gemeinsam spielen"/>
+        <text name="fo_home_start_multiplayer_note" text="Anbauplan, Aufgaben und Kartenmarker gehören dem Hof und werden mit allen darauf geteilt; nur die Spieler des Hofs können sie ändern. Deine Einstellungen bleiben auf deinem PC."/>
+        <text name="fo_home_start_multiplayer_what" text="Was der Hof teilt und wer es ändern darf"/>
+        <text name="fo_home_start_plan" text="Plan prüfen und ändern"/>
+        <text name="fo_home_start_planSettings" text="Anbauplan einrichten"/>
+        <text name="fo_home_start_planSettings_note" text="Vor dem Planen: wie viele Jahre geplant werden, wie streng die Fruchtfolge ist, die Anteilsgrenze je Frucht und die Reserve für den Eigenbedarf. Lass Früchte aus, die nicht vorgeschlagen werden sollen, etwa solche, für die dir Maschinen fehlen. Ausgelassene Früchte gelten für den ganzen Hof, die anderen Einstellungen gehören dir."/>
+        <text name="fo_home_start_planSettings_what" text="Jahre, Fruchtfolge, Anteilsgrenze, ausgelassene Früchte"/>
+        <text name="fo_home_start_plan_note" text="Der 5-Jahres-Plan zeigt die Frucht jedes Felds für jedes Jahr; das laufende Jahr zeigt, was jetzt wächst. &lt; Frucht und Frucht &gt; ändern das gewählte Jahr (Extra 2 wechselt das Jahr), Leeren leert es. Für einen Neuanfang: Anbauplan &gt; Einstellungen &gt; Plan leeren. Der ganze Hof teilt diesen Plan."/>
+        <text name="fo_home_start_plan_what" text="Eine Zeile je Feld, eine Spalte je Jahr"/>
+        <text name="fo_home_start_settings" text="Einrichten"/>
+        <text name="fo_home_start_settings_note" text="Einstellungen &gt; Aussehen hat das Design, die Akzentfarbe und die Sprache von FarmOps. HUD legt fest, was beim Spielen angezeigt wird, Meldungen, welche Hinweise du bekommst. Diese Einstellungen gehören dir (dieser PC)."/>
+        <text name="fo_home_start_settings_what" text="Design, Sprache, HUD und Meldungen"/>
+        <text name="fo_home_start_suggest" text="Plan von FarmOps füllen lassen"/>
+        <text name="fo_home_start_suggest_note" text="Vorschläge schlägt für jedes offene Jahr jedes Felds eine Frucht vor: zuerst, was Tiere und Produktionen brauchen, dann die beste Marge. Übernehmen trägt nur die gewählte Zeile ein, Alle übernehmen (Extra 2) alle. Ein Feld, auf dem etwas wächst, beginnt im Jahr danach."/>
+        <text name="fo_home_start_suggest_what" text="Eine Frucht für jedes offene Jahr jedes Felds"/>
+        <text name="fo_home_start_why" text="Passt die Fruchtfolge?"/>
+        <text name="fo_home_start_why_note" text="Warum erklärt jede geplante Frucht Schritt für Schritt: was davor wuchs, die Faustregel und wie streng die Fruchtfolge eingestellt ist. Das Jahr wechselt Extra 2. Überdenken heißt: dieselbe Frucht wieder oder eine schlechte Folgefrucht."/>
+        <text name="fo_home_start_why_what" text="Das Urteil für jede geplante Frucht"/>
+        <text name="fo_home_start_window" text="Zurechtfinden"/>
+        <text name="fo_home_start_window_note" text="Alt+C öffnet und schließt FarmOps (die Taste lässt sich in der Steuerung des Spiels ändern). Wähle links ein Modul und oben einen Reiter. Die Tasten unten wirken auf die gewählte Zeile: Enter, Leertaste, X und Extra 2, oder klick sie an. Viele Kacheln oben öffnen den Bildschirm, um den es geht. Esc schließt."/>
+        <text name="fo_home_start_window_what" text="Alt+C öffnet FarmOps; Module links, Reiter oben"/>
+        <text name="fo_home_start_work" text="Was auf welchem Feld zu tun ist"/>
+        <text name="fo_home_start_work_note" text="Die Arbeitsliste zeigt die Arbeiten auf deinen Feldern, Dringendes zuerst: ernten, pflügen, kalken, düngen, Unkraut, und das Säen der geplanten Frucht, sobald ein Feld abgeerntet ist. Der Zeitplan zeigt sie Monat für Monat."/>
+        <text name="fo_home_start_work_what" text="Die Arbeiten auf deinen Feldern, Dringendes zuerst"/>
         <text name="fo_home_statDaysAgo" text="vor %d T."/>
         <text name="fo_home_statDaysLogged" text="Aufgezeichnete Tage"/>
         <text name="fo_home_statFarm" text="Hof"/>
@@ -2801,6 +2849,8 @@
         <text name="fo_pln_apply" text="Übernehmen"/>
         <text name="fo_pln_applyAll" text="Alle übernehmen"/>
         <text name="fo_pln_applyAllConfirm" text="Alle %d Vorschläge in den Anbauplan übernehmen?"/>
+        <text name="fo_pln_areaNeeded" text="Nötige Fläche"/>
+        <text name="fo_pln_areaPlanned" text="Geplante Fläche"/>
         <text name="fo_pln_calendarNote" text="S = geplante Frucht säen, E = ihre Erntemonate, J = Ernte dessen, was jetzt wächst, Z = Saatfenster einer Zwischenfrucht (Einstellung). Extra 2 wechselt das Jahr."/>
         <text name="fo_pln_catchTip" text="Zwischenfrucht: %s nach der Ernte säen (ab %s), sie deckt den Boden bis zur nächsten Frucht."/>
         <text name="fo_pln_clear" text="Leeren"/>
@@ -2808,6 +2858,7 @@
         <text name="fo_pln_clearAllConfirm" text="Alle %d geplanten Früchte (ab diesem Jahr) aus dem Anbauplan entfernen? Einstellungen und ausgelassene Früchte bleiben."/>
         <text name="fo_pln_clearedAll" text="Der Anbauplan ist wieder leer"/>
         <text name="fo_pln_colAdvice" text="Tipp"/>
+        <text name="fo_pln_colAreaPlanNeed" text="Fläche Plan / Bedarf"/>
         <text name="fo_pln_colCatch" text="Zwischenfrucht"/>
         <text name="fo_pln_colCover" text="Gedeckt"/>
         <text name="fo_pln_colFor" text="Angebaut für"/>
@@ -2831,8 +2882,9 @@
         <text name="fo_pln_colYield" text="Ernte"/>
         <text name="fo_pln_covered" text="Gedeckt"/>
         <text name="fo_pln_cropSettingSub" text="Vorschläge des Hofs"/>
-        <text name="fo_pln_demandNote" text="Geplante Ernte = was jetzt wächst plus der Plan dieses Jahres auf leeren Feldern, mit dem Basisertrag. Futtermischungen (TMR) und Umwandlungen (Gras zu Heu oder Silage) zählen nicht."/>
+        <text name="fo_pln_demandNote" text="Geplante Ernte = im ersten Jahr, was jetzt wächst, plus der Plan auf leeren Feldern, in späteren Jahren der Plan, mit dem Ertrag jedes Felds. Futtermischungen (TMR) und Umwandlungen (Gras zu Heu oder Silage) zählen nicht."/>
         <text name="fo_pln_demandSub" text="Bedarf für ein Jahr"/>
+        <text name="fo_pln_demandYearNote" text="Das erste Jahr zählt dein Lager und die wachsenden Früchte, spätere Jahre nur die geplante Ernte. Nötige Fläche = was noch fehlt, angebaut als die Frucht mit dem meisten Ertrag je ha, mit dem Durchschnittsertrag deiner Felder (%s). Extra 2 wechselt das Jahr."/>
         <text name="fo_pln_editPlan" text="Plan bearbeiten"/>
         <text name="fo_pln_expectedValue" text="Erwarteter Wert"/>
         <text name="fo_pln_expectedYield" text="Erwartete Ernte"/>
@@ -2843,6 +2895,9 @@
         <text name="fo_pln_forShare" text="Verteilt (Höchstanteil)"/>
         <text name="fo_pln_forValue" text="Bester Wert"/>
         <text name="fo_pln_forecastNote" text="Wert = Basisertrag x Feldfaktor (Dünger, Kalk, Unkraut ...) x bester Preis jetzt, abzüglich Saatgut für geplante Früchte. Preise ändern sich übers Jahr."/>
+        <text name="fo_pln_fromFields" text="Von deinen Feldern"/>
+        <text name="fo_pln_fromFieldsNo" text="Nein: kaufen oder herstellen"/>
+        <text name="fo_pln_fromFieldsYes" text="%s  ·  %s je ha"/>
         <text name="fo_pln_from_now" text="Wächst"/>
         <text name="fo_pln_from_plan" text="Geplant"/>
         <text name="fo_pln_good" text="Gut"/>
@@ -2876,6 +2931,8 @@
         <text name="fo_pln_kpiGoodSub" text="Felder, auf die die nächste Frucht gut passt"/>
         <text name="fo_pln_kpiGoods" text="Benötigte Waren"/>
         <text name="fo_pln_kpiGoodsSub" text="von Tieren und Produktionen"/>
+        <text name="fo_pln_kpiHectares" text="Geplante Hektar"/>
+        <text name="fo_pln_kpiHectaresSub" text="von den Hektar, die diese Güter brauchen"/>
         <text name="fo_pln_kpiHow" text="Wie"/>
         <text name="fo_pln_kpiHowSub" text="bester Preis, Fruchtfolge bei Gleichstand"/>
         <text name="fo_pln_kpiHowValue" text="Wert / ha"/>
@@ -2885,12 +2942,16 @@
         <text name="fo_pln_kpiNeedsNone" text="nichts, was die Felder liefern"/>
         <text name="fo_pln_kpiNeedsOff" text="nicht eingeplant (Einstellung)"/>
         <text name="fo_pln_kpiNeedsSub" text="jedes Jahr gedeckt  ·  %d Früchte dafür"/>
+        <text name="fo_pln_kpiNotFields" text="Nicht vom Feld"/>
+        <text name="fo_pln_kpiNotFieldsSub" text="kaufen oder herstellen (Wasser, Diesel, ...)"/>
         <text name="fo_pln_kpiOf" text="von %d Feldern"/>
         <text name="fo_pln_kpiOpen" text="Nicht geplant"/>
         <text name="fo_pln_kpiOpenForecast" text="Felder ohne Wert"/>
         <text name="fo_pln_kpiOpenSub" text="Felder ohne Frucht in diesem Jahr"/>
         <text name="fo_pln_kpiPerHa" text="Pro Hektar"/>
         <text name="fo_pln_kpiPerHaSub" text="Durchschnitt"/>
+        <text name="fo_pln_kpiPlanCovers" text="Plan deckt"/>
+        <text name="fo_pln_kpiPlanCoversSub" text="der Güter, die deine Felder liefern"/>
         <text name="fo_pln_kpiPlanned" text="Geplante Felder"/>
         <text name="fo_pln_kpiPoor" text="Überdenken"/>
         <text name="fo_pln_kpiPoorSub" text="gleiche Frucht oder schlechte Nachfrucht"/>
@@ -2926,6 +2987,7 @@
         <text name="fo_pln_noDemand" text="Deine Tiere und Produktionen brauchen nichts von den Feldern (oder der Hof hat keine)."/>
         <text name="fo_pln_noForecast" text="Noch nichts wächst oder ist geplant."/>
         <text name="fo_pln_noSettings" text="Keine Einstellungen."/>
+        <text name="fo_pln_notFromFields" text="keine Feldfrucht"/>
         <text name="fo_pln_ok" text="OK"/>
         <text name="fo_pln_perMonth" text="Pro Monat"/>
         <text name="fo_pln_planToRate" text="Plane die nächste Frucht, um den Tipp zu sehen."/>
@@ -2964,6 +3026,7 @@
         <text name="fo_pln_suggestNote" text="Übernehmen trägt sie in den Anbauplan ein; dort jederzeit änderbar."/>
         <text name="fo_pln_suggestSub" text="Vorschlag: %s"/>
         <text name="fo_pln_suggested" text="Wird vorgeschlagen"/>
+        <text name="fo_pln_target" text="Ziel mit Reserve"/>
         <text name="fo_pln_unplanned" text="Nicht geplant"/>
         <text name="fo_pln_whyBefore" text="Vorher"/>
         <text name="fo_pln_whyLeftOut" text="Ausgelassen"/>
@@ -4193,6 +4256,7 @@
         <text name="fo_tab_home_notifications" text="Meldungen"/>
         <text name="fo_tab_home_overview" text="Übersicht"/>
         <text name="fo_tab_home_search" text="Suche"/>
+        <text name="fo_tab_home_start" text="Erste Schritte"/>
         <text name="fo_tab_home_statistics" text="Statistik"/>
         <text name="fo_tab_home_todo" text="Zu tun"/>
         <text name="fo_tab_machines_attention" text="Braucht Pflege"/>

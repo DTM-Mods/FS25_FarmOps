@@ -159,7 +159,7 @@ TEXTS = {
     "rot_permanent": ("Monivuotinen kasvi: voi jatkaa", "Permanent crop: fine to keep"),
     "rot_same": ("Sama kasvi uudelleen: enemmän tauteja ja rikkakasveja", "Same crop again: more disease and weeds"),
     "rot_afterLegume": ("Palkokasvin jälkeen: maa sai typpeä", "After a legume: the soil got nitrogen"),
-    "rot_afterCatch": ("Kerääjäkasvin jälkeen: hyvä maa", "After a catch crop: good soil"),
+    "rot_afterCatch": ("Kerääjäkasvin jälkeen: hyvä maa", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Vilja viljan jälkeen: välissä muu kasvi olisi parempi", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Juurikasvi juurikasvin jälkeen: vältä", "Root crop after root crop: avoid"),
     "rot_maizeMaize": ("Maissi maissin jälkeen: toimii, mutta vaihda pian", "Maize after maize: works, but rotate soon"),

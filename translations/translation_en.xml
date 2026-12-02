@@ -823,6 +823,7 @@
         <text name="fo_cal_kpiSprayDaysSub" text="dry, little wind"/>
         <text name="fo_cal_lastMonth" text="last month to sow"/>
         <text name="fo_cal_legend" text="S = sowing month, H = harvest month, the bright cell is this month. Harvest months follow the crop's growth after sowing in its sowing months."/>
+        <text name="fo_cal_legendFields" text="%s = sowing months of the crop planned next, %s = harvest months of the crop growing now, %s %s (blue) = both in that month. The bright cell is this month."/>
         <text name="fo_cal_letterHarvest" text="H"/>
         <text name="fo_cal_letterSow" text="S"/>
         <text name="fo_cal_noCrops" text="This map has no crops to sow."/>
@@ -1523,7 +1524,7 @@
         <text name="fo_ground_cultivated" text="Cultivated"/>
         <text name="fo_ground_plowed" text="Plowed"/>
         <text name="fo_ground_seedbed" text="Seedbed"/>
-        <text name="fo_group_catch" text="Catch crop"/>
+        <text name="fo_group_catch" text="Cover crop"/>
         <text name="fo_group_cereal" text="Cereal"/>
         <text name="fo_group_grass" text="Grass"/>
         <text name="fo_group_legume" text="Legume"/>
@@ -1568,8 +1569,10 @@
         <text name="fo_home_colPriority" text="Priority"/>
         <text name="fo_home_colSource" text="Source"/>
         <text name="fo_home_colStat" text="Statistic"/>
-        <text name="fo_home_colWhat" text="What"/>
+        <text name="fo_home_colTopic" text="Topic"/>
+        <text name="fo_home_colWhat" text="What for"/>
         <text name="fo_home_colWhen" text="When"/>
+        <text name="fo_home_colWhere" text="Where"/>
         <text name="fo_home_critical" text="Critical"/>
         <text name="fo_home_date" text="Date"/>
         <text name="fo_home_expensesToday" text="Expenses today"/>
@@ -1695,6 +1698,51 @@
         <text name="fo_home_searchNothing" text='Nothing matches "%s".'/>
         <text name="fo_home_searchQuery" text="Search"/>
         <text name="fo_home_searchQuerySub" text="Extra 2 to search"/>
+        <text name="fo_home_startIntro" text="New to FarmOps? Go through these from the top: each guide says what a screen is for, and Enter (Open) takes you there."/>
+        <text name="fo_home_startKpiKey" text="Open a screen"/>
+        <text name="fo_home_startKpiKeySub" text="opens the screen of the selected guide"/>
+        <text name="fo_home_startKpiKeyValue" text="Enter"/>
+        <text name="fo_home_startKpiTopics" text="Guides"/>
+        <text name="fo_home_startKpiTopicsSub" text="in the order a new farm needs them"/>
+        <text name="fo_home_start_alerts" text="Alerts and the HUD"/>
+        <text name="fo_home_start_alerts_note" text="FarmOps warns you about fields ready to harvest, animals short of feed, full storage and more; the bell at the top and this list keep them. Settings decides which alerts you get and what the HUD shows."/>
+        <text name="fo_home_start_alerts_what" text="What FarmOps tells you while you play"/>
+        <text name="fo_home_start_calendar" text="The year at a glance"/>
+        <text name="fo_home_start_calendar_note" text="My fields shows every field's year as a strip of months: the sowing months of the crop planned next and the harvest months of the crop growing now (the card explains the letters). This month lists everything due now."/>
+        <text name="fo_home_start_calendar_what" text="Sowing and harvest months of every field"/>
+        <text name="fo_home_start_demand" text="Did the plan give enough hectares?"/>
+        <text name="fo_home_start_demand_note" text="Demand puts what your animals and productions use in a year against your stock and the planned harvest. Plan covers counts the goods your fields can grow, and the area column shows the hectares planned against the hectares needed. Switch the year with Extra 2. Water, diesel and the like are not field crops: buy or produce them."/>
+        <text name="fo_home_start_demand_what" text="Your animals' and productions' needs against the plan"/>
+        <text name="fo_home_start_fields" text="Know your fields"/>
+        <text name="fo_home_start_fields_note" text="Each field's card shows the crop, growth, fertilizer, lime, plowing, weeds, the expected harvest and the plan. A field you don't farm (only buildings on it, say) can be marked Not farmed on its card: it then stays out of the plan, the work list and the alerts."/>
+        <text name="fo_home_start_fields_what" text="Every field's state and what it needs"/>
+        <text name="fo_home_start_money" text="Where the money is"/>
+        <text name="fo_home_start_money_note" text="The Advisor estimates the margin per crop and hectare, what land is worth and whether a loan pays off. Economy shows income and costs, Market the best place and month to sell."/>
+        <text name="fo_home_start_money_what" text="Margins, land and loans; income and selling"/>
+        <text name="fo_home_start_multiplayer" text="Playing together"/>
+        <text name="fo_home_start_multiplayer_note" text="The crop plan, tasks and map pins belong to the farm and are shared with everyone on it; only the farm's own players can change them. Your settings stay on your PC."/>
+        <text name="fo_home_start_multiplayer_what" text="What the farm shares and who may change it"/>
+        <text name="fo_home_start_plan" text="Check and change the plan"/>
+        <text name="fo_home_start_planSettings" text="Set up the crop plan"/>
+        <text name="fo_home_start_planSettings_note" text="Before you plan: how many years to plan, how strict the rotation is, the crop share limit and the reserve for your own needs. Leave out crops you don't want suggested, e.g. ones you have no machines for. Left-out crops count for the whole farm; the other settings are yours."/>
+        <text name="fo_home_start_planSettings_what" text="Years, rotation, share limit, crops to leave out"/>
+        <text name="fo_home_start_plan_note" text="The 5-year plan shows every field's crop for each year; the current year shows the crop growing now. &lt; Crop and Crop &gt; change the selected year (Extra 2 switches the year), Clear empties it. To start over: Crop plan &gt; Settings &gt; Clear plan. The whole farm shares this plan."/>
+        <text name="fo_home_start_plan_what" text="One row per field, one column per year"/>
+        <text name="fo_home_start_settings" text="Make it yours"/>
+        <text name="fo_home_start_settings_note" text="Settings &gt; Look has the theme, the accent color and FarmOps's language. HUD decides what shows on screen while you play, Notifications which alerts you get. These settings are yours (this PC)."/>
+        <text name="fo_home_start_settings_what" text="Theme, language, HUD and alerts"/>
+        <text name="fo_home_start_suggest" text="Let FarmOps fill in the plan"/>
+        <text name="fo_home_start_suggest_note" text="Suggestions proposes a crop for every open year of every field: what your animals and productions need first, then the best margin. Apply puts in only the selected row; Apply all (Extra 2) puts in all of them. A field with a crop growing starts the year after."/>
+        <text name="fo_home_start_suggest_what" text="A crop for every open year of every field"/>
+        <text name="fo_home_start_why" text="Is the rotation good?"/>
+        <text name="fo_home_start_why_note" text="Why explains each planned crop step by step: what grew before, the rule of thumb and how strict the rotation is set. Switch the year with Extra 2. To rethink means the same crop again or a poor follow-up."/>
+        <text name="fo_home_start_why_what" text="The verdict for each planned crop"/>
+        <text name="fo_home_start_window" text="Find your way around"/>
+        <text name="fo_home_start_window_note" text="Alt+C opens and closes FarmOps (you can change the key in the game's controls). Pick a module on the left and a tab along the top. The buttons at the bottom act on the selected row: Enter, Space, X and Extra 2, or click them. Many tiles at the top open the screen they are about. Esc closes."/>
+        <text name="fo_home_start_window_what" text="Alt+C opens FarmOps; modules on the left, tabs on top"/>
+        <text name="fo_home_start_work" text="What to do on which field"/>
+        <text name="fo_home_start_work_note" text="The work list shows the jobs on your fields, most urgent first: harvest, plow, lime, fertilize, weed, and sowing the planned crop once a field is harvested. Schedule shows them month by month."/>
+        <text name="fo_home_start_work_what" text="The jobs on your fields, most urgent first"/>
         <text name="fo_home_statDaysAgo" text="%d d ago"/>
         <text name="fo_home_statDaysLogged" text="Days recorded"/>
         <text name="fo_home_statFarm" text="Farm"/>
@@ -2801,14 +2849,17 @@
         <text name="fo_pln_apply" text="Apply"/>
         <text name="fo_pln_applyAll" text="Apply all"/>
         <text name="fo_pln_applyAllConfirm" text="Put all %d suggestions into the crop plan?"/>
-        <text name="fo_pln_calendarNote" text="S = sow the planned crop, H = its harvest months, N = harvest of what grows now, C = sowing window of a catch crop (setting). Extra 2 switches the year."/>
-        <text name="fo_pln_catchTip" text="Catch crop: sow %s after the harvest (from %s) to cover the soil until the next crop."/>
+        <text name="fo_pln_areaNeeded" text="Area needed"/>
+        <text name="fo_pln_areaPlanned" text="Area planned"/>
+        <text name="fo_pln_calendarNote" text="S = sow the planned crop, H = its harvest months, N = harvest of what grows now, C = sowing window of a cover crop (setting). Extra 2 switches the year."/>
+        <text name="fo_pln_catchTip" text="Cover crop: sow %s after the harvest (from %s) to cover the soil until the next crop."/>
         <text name="fo_pln_clear" text="Clear"/>
         <text name="fo_pln_clearAll" text="Clear plan"/>
         <text name="fo_pln_clearAllConfirm" text="Remove all %d planned crops (this year on) from the crop plan? Settings and left-out crops stay."/>
         <text name="fo_pln_clearedAll" text="The crop plan is empty again"/>
         <text name="fo_pln_colAdvice" text="Advice"/>
-        <text name="fo_pln_colCatch" text="Catch crop"/>
+        <text name="fo_pln_colAreaPlanNeed" text="Area plan / need"/>
+        <text name="fo_pln_colCatch" text="Cover crop"/>
         <text name="fo_pln_colCover" text="Covered"/>
         <text name="fo_pln_colFor" text="Grown for"/>
         <text name="fo_pln_colFrom" text="From"/>
@@ -2831,8 +2882,9 @@
         <text name="fo_pln_colYield" text="Harvest"/>
         <text name="fo_pln_covered" text="Covered"/>
         <text name="fo_pln_cropSettingSub" text="Suggestions of the farm"/>
-        <text name="fo_pln_demandNote" text="Planned harvest = what grows now plus this year's plan on empty fields, at the crop's base yield. Feed mixes (TMR) and conversions (grass to hay or silage) are not counted."/>
+        <text name="fo_pln_demandNote" text="Planned harvest = in the first year what grows now plus the plan on empty fields, in later years the plan, at each field's yield. Feed mixes (TMR) and conversions (grass to hay or silage) are not counted."/>
         <text name="fo_pln_demandSub" text="Need for one year"/>
+        <text name="fo_pln_demandYearNote" text="The first year counts your stock and the crops growing now, later years only the planned harvest. Area needed = what is still missing, grown as the crop that gives the most per ha, at your fields' average yield (%s). Extra 2 switches the year."/>
         <text name="fo_pln_editPlan" text="Edit plan"/>
         <text name="fo_pln_expectedValue" text="Expected value"/>
         <text name="fo_pln_expectedYield" text="Expected harvest"/>
@@ -2843,11 +2895,14 @@
         <text name="fo_pln_forShare" text="Spread (share limit)"/>
         <text name="fo_pln_forValue" text="Best value"/>
         <text name="fo_pln_forecastNote" text="Value = base yield x field factor (fertilizer, lime, weeds ...) x best price now, minus seed for planned crops. Prices change through the year."/>
+        <text name="fo_pln_fromFields" text="From your fields"/>
+        <text name="fo_pln_fromFieldsNo" text="No: buy or produce it"/>
+        <text name="fo_pln_fromFieldsYes" text="%s  ·  %s per ha"/>
         <text name="fo_pln_from_now" text="Growing"/>
         <text name="fo_pln_from_plan" text="Planned"/>
         <text name="fo_pln_good" text="Good"/>
         <text name="fo_pln_group" text="Group"/>
-        <text name="fo_pln_group_catch" text="catch crop"/>
+        <text name="fo_pln_group_catch" text="cover crop"/>
         <text name="fo_pln_group_cereal" text="cereal"/>
         <text name="fo_pln_group_grass" text="grass"/>
         <text name="fo_pln_group_legume" text="legume"/>
@@ -2865,10 +2920,10 @@
         <text name="fo_pln_kpiArea" text="Area counted"/>
         <text name="fo_pln_kpiAreaSub" text="growing or planned"/>
         <text name="fo_pln_kpiBest" text="Best crop"/>
-        <text name="fo_pln_kpiCatch" text="Catch crops"/>
+        <text name="fo_pln_kpiCatch" text="Cover crops"/>
         <text name="fo_pln_kpiCatchOff" text="switched off in the settings"/>
         <text name="fo_pln_kpiCatchSetSub" text="between two main crops"/>
-        <text name="fo_pln_kpiCatchSub" text="gaps a catch crop fits in"/>
+        <text name="fo_pln_kpiCatchSub" text="gaps a cover crop fits in"/>
         <text name="fo_pln_kpiDiffer" text="Better crop possible"/>
         <text name="fo_pln_kpiDifferSub" text="fields where the suggestion differs"/>
         <text name="fo_pln_kpiForNeedsSub" text="Suggestions grow what the farm uses first"/>
@@ -2876,6 +2931,8 @@
         <text name="fo_pln_kpiGoodSub" text="fields where the next crop fits well"/>
         <text name="fo_pln_kpiGoods" text="Goods needed"/>
         <text name="fo_pln_kpiGoodsSub" text="by animals and productions"/>
+        <text name="fo_pln_kpiHectares" text="Hectares planned"/>
+        <text name="fo_pln_kpiHectaresSub" text="of the hectares these goods need"/>
         <text name="fo_pln_kpiHow" text="How"/>
         <text name="fo_pln_kpiHowSub" text="best price, rotation as a tie breaker"/>
         <text name="fo_pln_kpiHowValue" text="Value / ha"/>
@@ -2885,12 +2942,16 @@
         <text name="fo_pln_kpiNeedsNone" text="nothing the fields can grow"/>
         <text name="fo_pln_kpiNeedsOff" text="not planned for (setting)"/>
         <text name="fo_pln_kpiNeedsSub" text="covered every year  ·  %d crops for them"/>
+        <text name="fo_pln_kpiNotFields" text="Not from fields"/>
+        <text name="fo_pln_kpiNotFieldsSub" text="buy or produce them (water, diesel, ...)"/>
         <text name="fo_pln_kpiOf" text="of %d fields"/>
         <text name="fo_pln_kpiOpen" text="Not planned"/>
         <text name="fo_pln_kpiOpenForecast" text="fields with nothing to count"/>
         <text name="fo_pln_kpiOpenSub" text="fields without a crop this year"/>
         <text name="fo_pln_kpiPerHa" text="Per hectare"/>
         <text name="fo_pln_kpiPerHaSub" text="average"/>
+        <text name="fo_pln_kpiPlanCovers" text="Plan covers"/>
+        <text name="fo_pln_kpiPlanCoversSub" text="of the goods your fields can grow"/>
         <text name="fo_pln_kpiPlanned" text="Planned fields"/>
         <text name="fo_pln_kpiPoor" text="To rethink"/>
         <text name="fo_pln_kpiPoorSub" text="same crop again or a poor follow-up"/>
@@ -2926,6 +2987,7 @@
         <text name="fo_pln_noDemand" text="Your animals and productions need nothing from the fields (or the farm has none)."/>
         <text name="fo_pln_noForecast" text="Nothing growing or planned yet."/>
         <text name="fo_pln_noSettings" text="No settings."/>
+        <text name="fo_pln_notFromFields" text="not a field crop"/>
         <text name="fo_pln_ok" text="OK"/>
         <text name="fo_pln_perMonth" text="Per month"/>
         <text name="fo_pln_planToRate" text="Plan the next crop to see the advice."/>
@@ -2946,8 +3008,8 @@
         <text name="fo_pln_src_production" text="Productions"/>
         <text name="fo_pln_stepBefore" text="Before it grows %s (group: %s)."/>
         <text name="fo_pln_stepBetter" text="By value per hectare %s would be better (%s per ha)."/>
-        <text name="fo_pln_stepCatch" text="%s comes in between as a catch crop, so the rule looks at the main crop before it, %s."/>
-        <text name="fo_pln_stepCatchBonus" text="The catch crop %s covers and loosens the soil: one step better."/>
+        <text name="fo_pln_stepCatch" text="%s comes in between as a cover crop, so the rule looks at the main crop before it, %s."/>
+        <text name="fo_pln_stepCatchBonus" text="The cover crop %s covers and loosens the soil: one step better."/>
         <text name="fo_pln_stepGrowing" text="%s grows on the field this year already, so there is nothing to suggest for this year."/>
         <text name="fo_pln_stepNext" text="Next comes %s (group: %s)."/>
         <text name="fo_pln_stepNoBefore" text="FarmOps doesn't know what grew before, so it can't judge the rotation."/>
@@ -2964,6 +3026,7 @@
         <text name="fo_pln_suggestNote" text="Apply puts it into the crop plan; you can change it there any time."/>
         <text name="fo_pln_suggestSub" text="Suggested: %s"/>
         <text name="fo_pln_suggested" text="Suggested"/>
+        <text name="fo_pln_target" text="Target with reserve"/>
         <text name="fo_pln_unplanned" text="Not planned"/>
         <text name="fo_pln_whyBefore" text="Before"/>
         <text name="fo_pln_whyLeftOut" text="Left out"/>
@@ -3527,7 +3590,7 @@
         <text name="fo_rep_yearButton" text="Year: %d"/>
         <text name="fo_rep_yieldPerHa" text="Yield per ha"/>
         <text name="fo_rep_yieldTrend" text="Yield trend (last vs before)"/>
-        <text name="fo_rot_afterCatch" text="After a catch crop: good soil"/>
+        <text name="fo_rot_afterCatch" text="After a cover crop: good soil"/>
         <text name="fo_rot_afterGrass" text="After grass: a rich start"/>
         <text name="fo_rot_afterLegume" text="After a legume: the soil got nitrogen"/>
         <text name="fo_rot_breakCrop" text="Good break before a cereal"/>
@@ -3847,8 +3910,8 @@
         <text name="fo_set_notifyWeather" text="Weather"/>
         <text name="fo_set_notifyWeather_desc" text="Pop-ups when rain comes while fields are ready to harvest (Calendar &gt; Weather)."/>
         <text name="fo_set_notify_desc" text="The main switch: when off, no warning pops up (they still go into Home &gt; Notifications)."/>
-        <text name="fo_set_planCatchCrops" text="Prefer catch crops"/>
-        <text name="fo_set_planCatchCrops_desc" text="Where the field lies free for two months or more between harvest and the next sowing, FarmOps suggests a catch crop (e.g. oilseed radish) and counts it in the rotation."/>
+        <text name="fo_set_planCatchCrops" text="Prefer cover crops"/>
+        <text name="fo_set_planCatchCrops_desc" text="Where the field lies free for two months or more between harvest and the next sowing, FarmOps suggests a cover crop (e.g. oilseed radish) and counts it in the rotation."/>
         <text name="fo_set_planForNeeds" text="Plan for the farm's own needs"/>
         <text name="fo_set_planForNeeds_desc" text="Suggestions first grow what the farm's animals and productions use each year (Crop plan &gt; Demand), less the stock and what is already planned, then the most profitable crops on the other fields."/>
         <text name="fo_set_planMaxShare" text="Crop share limit"/>
@@ -4193,6 +4256,7 @@
         <text name="fo_tab_home_notifications" text="Notifications"/>
         <text name="fo_tab_home_overview" text="Overview"/>
         <text name="fo_tab_home_search" text="Search"/>
+        <text name="fo_tab_home_start" text="Getting started"/>
         <text name="fo_tab_home_statistics" text="Statistics"/>
         <text name="fo_tab_home_todo" text="To do"/>
         <text name="fo_tab_machines_attention" text="Needs attention"/>

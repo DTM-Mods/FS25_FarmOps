@@ -159,7 +159,7 @@ TEXTS = {
     "rot_permanent": ("多年生作物：可以保留", "Permanent crop: fine to keep"),
     "rot_same": ("重茬：病害和杂草更多", "Same crop again: more disease and weeds"),
     "rot_afterLegume": ("豆科作物之后：土壤已获得氮", "After a legume: the soil got nitrogen"),
-    "rot_afterCatch": ("填闲作物之后：土壤良好", "After a catch crop: good soil"),
+    "rot_afterCatch": ("填闲作物之后：土壤良好", "After a cover crop: good soil"),
     "rot_cerealCereal": ("谷物接谷物：最好换种其他作物", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("根茎作物接根茎作物：应避免", "Root crop after root crop: avoid"),
     "rot_maizeMaize": ("玉米接玉米：可行，但要尽快轮作", "Maize after maize: works, but rotate soon"),

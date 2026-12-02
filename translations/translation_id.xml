@@ -823,6 +823,7 @@
         <text name="fo_cal_kpiSprayDaysSub" text="kering, sedikit angin"/>
         <text name="fo_cal_lastMonth" text="bulan terakhir untuk menanam"/>
         <text name="fo_cal_legend" text="T = bulan tanam, P = bulan panen, sel terang adalah bulan ini. Bulan panen mengikuti pertumbuhan tanaman setelah ditanam pada bulan tanamnya."/>
+        <text name="fo_cal_legendFields" text="%s = bulan tanam tanaman terencana berikutnya, %s = bulan panen tanaman yang tumbuh sekarang, %s %s (biru) = keduanya di bulan itu. Sel terang adalah bulan ini."/>
         <text name="fo_cal_letterHarvest" text="P"/>
         <text name="fo_cal_letterSow" text="T"/>
         <text name="fo_cal_noCrops" text="Peta ini tidak punya tanaman untuk ditanam."/>
@@ -1568,8 +1569,10 @@
         <text name="fo_home_colPriority" text="Prioritas"/>
         <text name="fo_home_colSource" text="Sumber"/>
         <text name="fo_home_colStat" text="Statistik"/>
-        <text name="fo_home_colWhat" text="Apa"/>
+        <text name="fo_home_colTopic" text="Topik"/>
+        <text name="fo_home_colWhat" text="Untuk apa"/>
         <text name="fo_home_colWhen" text="Kapan"/>
+        <text name="fo_home_colWhere" text="Di mana"/>
         <text name="fo_home_critical" text="Kritis"/>
         <text name="fo_home_date" text="Tanggal"/>
         <text name="fo_home_expensesToday" text="Pengeluaran hari ini"/>
@@ -1695,6 +1698,51 @@
         <text name="fo_home_searchNothing" text='Tidak ada yang cocok dengan "%s".'/>
         <text name="fo_home_searchQuery" text="Pencarian"/>
         <text name="fo_home_searchQuerySub" text="Extra 2 untuk mencari"/>
+        <text name="fo_home_startIntro" text="Baru di FarmOps? Ikuti panduan ini dari atas: tiap panduan menjelaskan fungsi sebuah layar, dan Enter (Buka) membawa Anda ke sana."/>
+        <text name="fo_home_startKpiKey" text="Buka layar"/>
+        <text name="fo_home_startKpiKeySub" text="membuka layar dari panduan yang dipilih"/>
+        <text name="fo_home_startKpiKeyValue" text="Enter"/>
+        <text name="fo_home_startKpiTopics" text="Panduan"/>
+        <text name="fo_home_startKpiTopicsSub" text="sesuai urutan yang dibutuhkan pertanian baru"/>
+        <text name="fo_home_start_alerts" text="Peringatan dan HUD"/>
+        <text name="fo_home_start_alerts_note" text="FarmOps memperingatkan Anda tentang ladang yang siap panen, hewan yang kekurangan pakan, gudang penuh, dan lainnya; lonceng di atas dan daftar ini menyimpannya. Pengaturan menentukan peringatan mana yang Anda terima dan apa yang ditampilkan HUD."/>
+        <text name="fo_home_start_alerts_what" text="Apa yang FarmOps sampaikan saat Anda bermain"/>
+        <text name="fo_home_start_calendar" text="Setahun sekilas"/>
+        <text name="fo_home_start_calendar_note" text="Ladang saya menampilkan tahun tiap ladang sebagai deretan bulan: bulan tanam untuk tanaman yang direncanakan berikutnya dan bulan panen untuk tanaman yang sedang tumbuh (kartu menjelaskan hurufnya). Bulan ini mencantumkan semua yang jatuh tempo sekarang."/>
+        <text name="fo_home_start_calendar_what" text="Bulan tanam dan panen tiap ladang"/>
+        <text name="fo_home_start_demand" text="Apakah rencana memberi cukup hektare?"/>
+        <text name="fo_home_start_demand_note" text="Kebutuhan membandingkan apa yang dipakai hewan dan produksi Anda dalam setahun dengan stok dan panen rencana Anda. Rencana mencukupi menghitung barang yang bisa ditanam di ladang Anda, dan kolom luas menampilkan hektare terencana dibanding hektare yang dibutuhkan. Ganti tahun dengan Extra 2. Air, diesel, dan sejenisnya bukan tanaman ladang: beli atau produksi sendiri."/>
+        <text name="fo_home_start_demand_what" text="Kebutuhan hewan dan produksi Anda dibanding rencana"/>
+        <text name="fo_home_start_fields" text="Kenali ladang Anda"/>
+        <text name="fo_home_start_fields_note" text="Kartu tiap ladang menampilkan tanaman, pertumbuhan, pupuk, kapur, pembajakan, gulma, perkiraan panen, dan rencananya. Ladang yang tidak Anda garap (misalnya hanya berisi bangunan) bisa ditandai Tidak digarap di kartunya: ladang itu lalu tidak masuk rencana, daftar kerja, dan peringatan."/>
+        <text name="fo_home_start_fields_what" text="Kondisi tiap ladang dan kebutuhannya"/>
+        <text name="fo_home_start_money" text="Di mana uangnya"/>
+        <text name="fo_home_start_money_note" text="Penasihat memperkirakan margin per tanaman dan hektare, nilai lahan, dan apakah pinjaman menguntungkan. Ekonomi menampilkan pemasukan dan biaya, Pasar tempat dan bulan terbaik untuk menjual."/>
+        <text name="fo_home_start_money_what" text="Margin, lahan, dan pinjaman; pemasukan dan penjualan"/>
+        <text name="fo_home_start_multiplayer" text="Bermain bersama"/>
+        <text name="fo_home_start_multiplayer_note" text="Rencana tanam, tugas, dan penanda peta adalah milik pertanian dan dibagikan kepada semua anggotanya; hanya pemain pertanian itu sendiri yang bisa mengubahnya. Pengaturan Anda tetap di PC Anda."/>
+        <text name="fo_home_start_multiplayer_what" text="Apa yang dibagi pertanian dan siapa yang boleh mengubahnya"/>
+        <text name="fo_home_start_plan" text="Periksa dan ubah rencana"/>
+        <text name="fo_home_start_planSettings" text="Siapkan rencana tanam"/>
+        <text name="fo_home_start_planSettings_note" text="Sebelum merencanakan: berapa tahun yang direncanakan, seberapa ketat rotasinya, porsi maks. per tanaman, dan cadangan kebutuhan sendiri. Kecualikan tanaman yang tidak ingin disarankan, misalnya yang mesinnya tidak Anda miliki. Tanaman yang dikecualikan berlaku untuk seluruh pertanian; pengaturan lainnya milik Anda."/>
+        <text name="fo_home_start_planSettings_what" text="Tahun, rotasi, porsi maks., tanaman dikecualikan"/>
+        <text name="fo_home_start_plan_note" text="Rencana 5 tahun menampilkan tanaman tiap ladang untuk tiap tahun; tahun berjalan menampilkan tanaman yang sedang tumbuh. &lt; Tanaman dan Tanaman &gt; mengubah tahun yang dipilih (Extra 2 mengganti tahun), Kosongkan mengosongkannya. Untuk mulai dari awal: Rencana tanam &gt; Pengaturan &gt; Kosongkan rencana. Seluruh pertanian berbagi rencana ini."/>
+        <text name="fo_home_start_plan_what" text="Satu baris per ladang, satu kolom per tahun"/>
+        <text name="fo_home_start_settings" text="Sesuaikan"/>
+        <text name="fo_home_start_settings_note" text="Pengaturan &gt; Tampilan berisi tema, warna aksen, dan bahasa FarmOps. HUD menentukan apa yang tampil di layar saat Anda bermain, Notifikasi menentukan peringatan mana yang Anda terima. Pengaturan ini milik Anda (PC ini)."/>
+        <text name="fo_home_start_settings_what" text="Tema, bahasa, HUD, dan peringatan"/>
+        <text name="fo_home_start_suggest" text="Biarkan FarmOps mengisi rencana"/>
+        <text name="fo_home_start_suggest_note" text="Saran mengusulkan tanaman untuk tiap tahun kosong di tiap ladang: yang dibutuhkan hewan dan produksi Anda dulu, lalu margin terbaik. Terapkan hanya memasukkan baris yang dipilih; Terapkan semua (Extra 2) memasukkan semuanya. Ladang yang sedang ditanami mulai tahun berikutnya."/>
+        <text name="fo_home_start_suggest_what" text="Satu tanaman untuk tiap tahun kosong di tiap ladang"/>
+        <text name="fo_home_start_why" text="Apakah rotasinya baik?"/>
+        <text name="fo_home_start_why_note" text="Alasan menjelaskan tiap tanaman yang direncanakan langkah demi langkah: apa yang tumbuh sebelumnya, aturan praktisnya, dan seberapa ketat rotasi diatur. Ganti tahun dengan Extra 2. Perlu ditinjau berarti tanaman yang sama lagi atau penerus yang buruk."/>
+        <text name="fo_home_start_why_what" text="Penilaian untuk tiap tanaman yang direncanakan"/>
+        <text name="fo_home_start_window" text="Mengenal jendela"/>
+        <text name="fo_home_start_window_note" text="Alt+C membuka dan menutup FarmOps (Anda bisa mengubah tombolnya di pengaturan kontrol game). Pilih modul di kiri dan tab di atas. Tombol di bawah berlaku untuk baris yang dipilih: Enter, Spasi, X, dan Extra 2, atau klik tombolnya. Banyak kotak di atas membuka layar yang dibahasnya. Esc menutup."/>
+        <text name="fo_home_start_window_what" text="Alt+C membuka FarmOps; modul di kiri, tab di atas"/>
+        <text name="fo_home_start_work" text="Apa yang dikerjakan di ladang mana"/>
+        <text name="fo_home_start_work_note" text="Daftar kerja menampilkan pekerjaan di ladang Anda, yang paling mendesak dulu: panen, membajak, mengapur, memupuk, menyiangi gulma, dan menanam tanaman yang direncanakan setelah ladang dipanen. Jadwal menampilkannya per bulan."/>
+        <text name="fo_home_start_work_what" text="Pekerjaan di ladang Anda, yang paling mendesak dulu"/>
         <text name="fo_home_statDaysAgo" text="%d hr lalu"/>
         <text name="fo_home_statDaysLogged" text="Hari tercatat"/>
         <text name="fo_home_statFarm" text="Pertanian"/>
@@ -2801,6 +2849,8 @@
         <text name="fo_pln_apply" text="Terapkan"/>
         <text name="fo_pln_applyAll" text="Terapkan semua"/>
         <text name="fo_pln_applyAllConfirm" text="Masukkan semua %d saran ke rencana tanam?"/>
+        <text name="fo_pln_areaNeeded" text="Luas dibutuhkan"/>
+        <text name="fo_pln_areaPlanned" text="Luas terencana"/>
         <text name="fo_pln_calendarNote" text="T = tanam tanaman rencana, P = bulan panennya, K = panen tanaman yang tumbuh kini, S = jendela tanam tanaman sela (pengaturan). Extra 2 mengganti tahun."/>
         <text name="fo_pln_catchTip" text="Tanaman sela: tanam %s setelah panen (mulai %s) untuk menutup tanah sampai tanaman berikutnya."/>
         <text name="fo_pln_clear" text="Kosongkan"/>
@@ -2808,6 +2858,7 @@
         <text name="fo_pln_clearAllConfirm" text="Hapus semua %d tanaman terencana (mulai tahun ini) dari rencana tanam? Pengaturan dan tanaman yang dikecualikan tetap."/>
         <text name="fo_pln_clearedAll" text="Rencana tanam kosong lagi"/>
         <text name="fo_pln_colAdvice" text="Saran"/>
+        <text name="fo_pln_colAreaPlanNeed" text="Luas rencana / butuh"/>
         <text name="fo_pln_colCatch" text="Tanaman sela"/>
         <text name="fo_pln_colCover" text="Tercukupi"/>
         <text name="fo_pln_colFor" text="Ditanam untuk"/>
@@ -2831,8 +2882,9 @@
         <text name="fo_pln_colYield" text="Panen"/>
         <text name="fo_pln_covered" text="Tercukupi"/>
         <text name="fo_pln_cropSettingSub" text="Saran pertanian"/>
-        <text name="fo_pln_demandNote" text="Panen rencana = yang tumbuh sekarang ditambah rencana tahun ini di ladang kosong, dengan hasil dasar tanaman. Campuran pakan (TMR) dan konversi (rumput menjadi rumput kering atau silase) tidak dihitung."/>
+        <text name="fo_pln_demandNote" text="Panen rencana = pada tahun pertama yang tumbuh sekarang ditambah rencana di ladang kosong, pada tahun berikutnya rencananya, dengan hasil tiap ladang. Campuran pakan (TMR) dan konversi (rumput menjadi rumput kering atau silase) tidak dihitung."/>
         <text name="fo_pln_demandSub" text="Kebutuhan satu tahun"/>
+        <text name="fo_pln_demandYearNote" text="Tahun pertama menghitung stok Anda dan tanaman yang sedang tumbuh, tahun berikutnya hanya panen rencana. Luas dibutuhkan = yang masih kurang, ditanam sebagai tanaman yang memberi hasil terbanyak per ha, dengan hasil rata-rata ladang Anda (%s). Extra 2 mengganti tahun."/>
         <text name="fo_pln_editPlan" text="Edit rencana"/>
         <text name="fo_pln_expectedValue" text="Perkiraan nilai"/>
         <text name="fo_pln_expectedYield" text="Perkiraan panen"/>
@@ -2843,6 +2895,9 @@
         <text name="fo_pln_forShare" text="Disebar (porsi maks.)"/>
         <text name="fo_pln_forValue" text="Nilai terbaik"/>
         <text name="fo_pln_forecastNote" text="Nilai = hasil dasar x faktor ladang (pupuk, kapur, gulma ...) x harga terbaik sekarang, dikurangi benih untuk tanaman rencana. Harga berubah sepanjang tahun."/>
+        <text name="fo_pln_fromFields" text="Dari ladang Anda"/>
+        <text name="fo_pln_fromFieldsNo" text="Tidak: beli atau produksi"/>
+        <text name="fo_pln_fromFieldsYes" text="%s  ·  %s per ha"/>
         <text name="fo_pln_from_now" text="Tumbuh"/>
         <text name="fo_pln_from_plan" text="Terencana"/>
         <text name="fo_pln_good" text="Baik"/>
@@ -2876,6 +2931,8 @@
         <text name="fo_pln_kpiGoodSub" text="ladang dengan tanaman berikutnya yang cocok"/>
         <text name="fo_pln_kpiGoods" text="Barang dibutuhkan"/>
         <text name="fo_pln_kpiGoodsSub" text="oleh hewan dan produksi"/>
+        <text name="fo_pln_kpiHectares" text="Hektare terencana"/>
+        <text name="fo_pln_kpiHectaresSub" text="dari hektare yang dibutuhkan barang ini"/>
         <text name="fo_pln_kpiHow" text="Cara"/>
         <text name="fo_pln_kpiHowSub" text="harga terbaik, rotasi sebagai penentu bila seri"/>
         <text name="fo_pln_kpiHowValue" text="Nilai / ha"/>
@@ -2885,12 +2942,16 @@
         <text name="fo_pln_kpiNeedsNone" text="tidak ada yang bisa dihasilkan ladang"/>
         <text name="fo_pln_kpiNeedsOff" text="tidak direncanakan (pengaturan)"/>
         <text name="fo_pln_kpiNeedsSub" text="tercukupi tiap tahun  ·  %d tanaman untuknya"/>
+        <text name="fo_pln_kpiNotFields" text="Bukan dari ladang"/>
+        <text name="fo_pln_kpiNotFieldsSub" text="beli atau produksi (air, diesel, ...)"/>
         <text name="fo_pln_kpiOf" text="dari %d ladang"/>
         <text name="fo_pln_kpiOpen" text="Belum direncanakan"/>
         <text name="fo_pln_kpiOpenForecast" text="ladang tanpa apa pun untuk dihitung"/>
         <text name="fo_pln_kpiOpenSub" text="ladang tanpa tanaman tahun ini"/>
         <text name="fo_pln_kpiPerHa" text="Per hektare"/>
         <text name="fo_pln_kpiPerHaSub" text="rata-rata"/>
+        <text name="fo_pln_kpiPlanCovers" text="Rencana mencukupi"/>
+        <text name="fo_pln_kpiPlanCoversSub" text="dari barang yang bisa ditanam di ladang Anda"/>
         <text name="fo_pln_kpiPlanned" text="Ladang terencana"/>
         <text name="fo_pln_kpiPoor" text="Perlu ditinjau"/>
         <text name="fo_pln_kpiPoorSub" text="tanaman sama lagi atau penerus yang buruk"/>
@@ -2926,6 +2987,7 @@
         <text name="fo_pln_noDemand" text="Hewan dan produksi Anda tidak membutuhkan apa pun dari ladang (atau pertanian tidak memilikinya)."/>
         <text name="fo_pln_noForecast" text="Belum ada yang tumbuh atau direncanakan."/>
         <text name="fo_pln_noSettings" text="Tidak ada pengaturan."/>
+        <text name="fo_pln_notFromFields" text="bukan tanaman ladang"/>
         <text name="fo_pln_ok" text="OK"/>
         <text name="fo_pln_perMonth" text="Per bulan"/>
         <text name="fo_pln_planToRate" text="Rencanakan tanaman berikutnya untuk melihat sarannya."/>
@@ -2964,6 +3026,7 @@
         <text name="fo_pln_suggestNote" text="Terapkan memasukkannya ke rencana tanam; Anda bisa mengubahnya di sana kapan saja."/>
         <text name="fo_pln_suggestSub" text="Disarankan: %s"/>
         <text name="fo_pln_suggested" text="Disarankan"/>
+        <text name="fo_pln_target" text="Target dengan cadangan"/>
         <text name="fo_pln_unplanned" text="Belum direncanakan"/>
         <text name="fo_pln_whyBefore" text="Sebelum"/>
         <text name="fo_pln_whyLeftOut" text="Dikecualikan"/>
@@ -4193,6 +4256,7 @@
         <text name="fo_tab_home_notifications" text="Notifikasi"/>
         <text name="fo_tab_home_overview" text="Ikhtisar"/>
         <text name="fo_tab_home_search" text="Cari"/>
+        <text name="fo_tab_home_start" text="Memulai"/>
         <text name="fo_tab_home_statistics" text="Statistik"/>
         <text name="fo_tab_home_todo" text="Tugas"/>
         <text name="fo_tab_machines_attention" text="Perlu perhatian"/>

@@ -823,6 +823,7 @@
         <text name="fo_cal_kpiSprayDaysSub" text="乾燥・弱風"/>
         <text name="fo_cal_lastMonth" text="種まきは今月まで"/>
         <text name="fo_cal_legend" text="種 = 種まき月、収 = 収穫月、明るいセルが今月です。収穫月は、種まき月に種をまいた後の作物の生育に基づきます。"/>
+        <text name="fo_cal_legendFields" text="%s = 次に計画した作物の播種月、%s = 今育っている作物の収穫月、%s %s（青）= その月に両方。明るいマスが今月です。"/>
         <text name="fo_cal_letterHarvest" text="収"/>
         <text name="fo_cal_letterSow" text="種"/>
         <text name="fo_cal_noCrops" text="このマップには種まきできる作物がありません。"/>
@@ -1568,8 +1569,10 @@
         <text name="fo_home_colPriority" text="優先度"/>
         <text name="fo_home_colSource" text="ソース"/>
         <text name="fo_home_colStat" text="統計項目"/>
-        <text name="fo_home_colWhat" text="内容"/>
+        <text name="fo_home_colTopic" text="項目"/>
+        <text name="fo_home_colWhat" text="用途"/>
         <text name="fo_home_colWhen" text="時期"/>
+        <text name="fo_home_colWhere" text="場所"/>
         <text name="fo_home_critical" text="重大"/>
         <text name="fo_home_date" text="日付"/>
         <text name="fo_home_expensesToday" text="本日の支出"/>
@@ -1695,6 +1698,51 @@
         <text name="fo_home_searchNothing" text="「%s」に一致するものはありません。"/>
         <text name="fo_home_searchQuery" text="検索"/>
         <text name="fo_home_searchQuerySub" text="Extra 2 で検索"/>
+        <text name="fo_home_startIntro" text="FarmOps は初めてですか？上から順に進めてください。各ガイドで画面の用途が分かり、Enter（開く）でその画面に移動します。"/>
+        <text name="fo_home_startKpiKey" text="画面を開く"/>
+        <text name="fo_home_startKpiKeySub" text="選択したガイドの画面を開く"/>
+        <text name="fo_home_startKpiKeyValue" text="Enter"/>
+        <text name="fo_home_startKpiTopics" text="ガイド"/>
+        <text name="fo_home_startKpiTopicsSub" text="新しい農場で必要になる順"/>
+        <text name="fo_home_start_alerts" text="通知と HUD"/>
+        <text name="fo_home_start_alerts_note" text="FarmOps は収穫できる畑、飼料が足りない動物、満杯の保管庫などを知らせます。上部のベルとこの一覧に記録されます。設定 で受け取る通知と HUD の表示内容を決めます。"/>
+        <text name="fo_home_start_alerts_what" text="プレイ中に FarmOps が知らせること"/>
+        <text name="fo_home_start_calendar" text="1年を一目で"/>
+        <text name="fo_home_start_calendar_note" text="自分の畑 では、各畑の1年を月の帯で表示します：次に計画した作物の種まき月と、現在生育中の作物の収穫月（文字の意味はカードで説明）。今月 には今やるべきことがすべて表示されます。"/>
+        <text name="fo_home_start_calendar_what" text="全畑の種まき月と収穫月"/>
+        <text name="fo_home_start_demand" text="計画の面積は十分？"/>
+        <text name="fo_home_start_demand_note" text="需要 では、動物と生産施設が1年に使う量を、在庫と計画収穫量と比べます。計画の充足 は畑で作れる品目を数え、面積の列は計画した面積と必要な面積（ha）を示します。Extra 2 で年を切り替えます。水やディーゼルなどは畑の作物ではないので、購入するか生産してください。"/>
+        <text name="fo_home_start_demand_what" text="動物と生産施設の必要量と計画の比較"/>
+        <text name="fo_home_start_fields" text="畑を把握する"/>
+        <text name="fo_home_start_fields_note" text="各畑のカードには、作物、生育、肥料、石灰、耕起、雑草、予想収穫量、計画が表示されます。耕作しない畑（建物しかない畑など）は、カードで「未耕作」にできます。その畑は計画、作業一覧、通知から外れます。"/>
+        <text name="fo_home_start_fields_what" text="各畑の状態と必要な作業"/>
+        <text name="fo_home_start_money" text="稼ぎどころ"/>
+        <text name="fo_home_start_money_note" text="アドバイザー は作物とhaあたりの粗利、土地の価値、借入が得かどうかを見積もります。経済 は収入と支出を、市場 は最も良い販売先と販売月を示します。"/>
+        <text name="fo_home_start_money_what" text="粗利、土地、借入金、収入と販売"/>
+        <text name="fo_home_start_multiplayer" text="みんなでプレイ"/>
+        <text name="fo_home_start_multiplayer_note" text="作付計画、タスク、マップピンは農場のもので、農場の全員と共有されます。変更できるのはその農場のプレイヤーだけです。自分の設定は自分のPCに残ります。"/>
+        <text name="fo_home_start_multiplayer_what" text="農場が共有するものと変更できる人"/>
+        <text name="fo_home_start_plan" text="計画を確認・変更する"/>
+        <text name="fo_home_start_planSettings" text="作付計画を設定する"/>
+        <text name="fo_home_start_planSettings_note" text="計画の前に：何年先まで計画するか、輪作の厳しさ、1作物の上限割合、自家需要の予備を決めます。提案してほしくない作物（専用機械がないものなど）は対象外にします。対象外の作物は農場全体に適用され、ほかの設定は自分のものです。"/>
+        <text name="fo_home_start_planSettings_what" text="年数、輪作、上限割合、対象外の作物"/>
+        <text name="fo_home_start_plan_note" text="5年計画 には各畑の毎年の作物が表示され、今年の欄には現在生育中の作物が表示されます。&lt; 作物 と 作物 &gt; で選択中の年を変更し（Extra 2 で年を切り替え）、クリア で空にします。最初からやり直すには：作付計画 &gt; 設定 &gt; 計画をクリア。この計画は農場全体で共有されます。"/>
+        <text name="fo_home_start_plan_what" text="畑ごとに1行、年ごとに1列"/>
+        <text name="fo_home_start_settings" text="自分好みに"/>
+        <text name="fo_home_start_settings_note" text="設定 &gt; 外観 では、テーマ、アクセントカラー、FarmOps の言語を設定できます。HUD ではプレイ中に画面に表示する内容を、通知 では受け取る通知を決めます。これらの設定は自分のもの（このPC）です。"/>
+        <text name="fo_home_start_settings_what" text="テーマ、言語、HUD、通知"/>
+        <text name="fo_home_start_suggest" text="FarmOps に計画を埋めてもらう"/>
+        <text name="fo_home_start_suggest_note" text="提案 は、全畑の空いている年すべてに作物を提案します。まず動物と生産施設が必要とするもの、次に最良の利益です。適用 は選択した行だけを、すべて適用（Extra 2）はすべてを計画に入れます。作物が生育中の畑は翌年から始まります。"/>
+        <text name="fo_home_start_suggest_what" text="全畑の空いている年すべてに作物を"/>
+        <text name="fo_home_start_why" text="輪作は適切？"/>
+        <text name="fo_home_start_why_note" text="理由 では、計画した各作物を順を追って説明します：前作、目安、輪作の厳しさの設定。Extra 2 で年を切り替えます。要再検討 は同じ作物の連作か相性の悪い後作です。"/>
+        <text name="fo_home_start_why_what" text="計画した各作物の判定"/>
+        <text name="fo_home_start_window" text="基本操作"/>
+        <text name="fo_home_start_window_note" text="Alt+C で FarmOps を開閉します（キーはゲームの操作設定で変更できます）。左側でモジュールを、上部でタブを選びます。下部のボタンは選択中の行に作用します：Enter、Space、X、Extra 2、またはクリック。上部の多くのタイルは、その内容の画面を開きます。Esc で閉じます。"/>
+        <text name="fo_home_start_window_what" text="Alt+C で FarmOps を開く。左にモジュール、上にタブ"/>
+        <text name="fo_home_start_work" text="どの畑で何をするか"/>
+        <text name="fo_home_start_work_note" text="作業一覧 には畑の作業が緊急度の高い順に表示されます：収穫、耕起、石灰散布、施肥、除草、そして収穫後の計画作物の種まき。予定 では月ごとに表示されます。"/>
+        <text name="fo_home_start_work_what" text="畑の作業を緊急度順に"/>
         <text name="fo_home_statDaysAgo" text="%d 日前"/>
         <text name="fo_home_statDaysLogged" text="記録日数"/>
         <text name="fo_home_statFarm" text="農場"/>
@@ -2801,6 +2849,8 @@
         <text name="fo_pln_apply" text="適用"/>
         <text name="fo_pln_applyAll" text="すべて適用"/>
         <text name="fo_pln_applyAllConfirm" text="%d 件の提案をすべて作付計画に入れますか？"/>
+        <text name="fo_pln_areaNeeded" text="必要面積"/>
+        <text name="fo_pln_areaPlanned" text="計画面積"/>
         <text name="fo_pln_calendarNote" text="種 = 計画作物の種まき、収 = その収穫月、今 = 現在育っている作物の収穫、緑 = 緑肥作物の種まき期間（設定）。Extra 2 で年を切り替えます。"/>
         <text name="fo_pln_catchTip" text="緑肥作物：収穫後に%sをまくと（%s から）、次の作物まで土壌を覆えます。"/>
         <text name="fo_pln_clear" text="クリア"/>
@@ -2808,6 +2858,7 @@
         <text name="fo_pln_clearAllConfirm" text="作付計画から計画済みの作物 %d 件（今年以降）をすべて削除しますか？設定と除外した作物はそのままです。"/>
         <text name="fo_pln_clearedAll" text="作付計画を空にしました"/>
         <text name="fo_pln_colAdvice" text="助言"/>
+        <text name="fo_pln_colAreaPlanNeed" text="面積 計画 / 必要"/>
         <text name="fo_pln_colCatch" text="緑肥作物"/>
         <text name="fo_pln_colCover" text="充足"/>
         <text name="fo_pln_colFor" text="目的"/>
@@ -2831,8 +2882,9 @@
         <text name="fo_pln_colYield" text="収穫量"/>
         <text name="fo_pln_covered" text="充足"/>
         <text name="fo_pln_cropSettingSub" text="農場の提案"/>
-        <text name="fo_pln_demandNote" text="計画収穫量 = 現在育っている作物 + 空いている畑への今年の計画（作物の基準収量で計算）。混合飼料（TMR）や変換（牧草から乾草やサイレージ）は含みません。"/>
+        <text name="fo_pln_demandNote" text="計画収穫量 = 初年度は現在育っている作物 + 空いている畑の計画、以降の年は計画（各畑の収量で計算）。混合飼料（TMR）や変換（牧草から乾草やサイレージ）は含みません。"/>
         <text name="fo_pln_demandSub" text="1年分の必要量"/>
+        <text name="fo_pln_demandYearNote" text="初年度は在庫と現在生育中の作物を、以降の年は計画収穫量だけを数えます。必要面積 = まだ不足している分を、haあたり最も多く取れる作物で、畑の平均収量（%s）で栽培した場合の面積です。Extra 2 で年を切り替えます。"/>
         <text name="fo_pln_editPlan" text="計画を編集"/>
         <text name="fo_pln_expectedValue" text="予想価値"/>
         <text name="fo_pln_expectedYield" text="予想収穫量"/>
@@ -2843,6 +2895,9 @@
         <text name="fo_pln_forShare" text="分散（上限割合）"/>
         <text name="fo_pln_forValue" text="最良の価値"/>
         <text name="fo_pln_forecastNote" text="価値 = 基準収量 x 畑係数（肥料、石灰、雑草 ...）x 現在の最高価格 − 計画作物の種子代。価格は1年を通して変わります。"/>
+        <text name="fo_pln_fromFields" text="自分の畑から"/>
+        <text name="fo_pln_fromFieldsNo" text="いいえ：購入または生産"/>
+        <text name="fo_pln_fromFieldsYes" text="%s  ·  haあたり %s"/>
         <text name="fo_pln_from_now" text="生育中"/>
         <text name="fo_pln_from_plan" text="計画"/>
         <text name="fo_pln_good" text="良好"/>
@@ -2876,6 +2931,8 @@
         <text name="fo_pln_kpiGoodSub" text="次の作物が合う畑"/>
         <text name="fo_pln_kpiGoods" text="必要な品目"/>
         <text name="fo_pln_kpiGoodsSub" text="動物と生産施設が使用"/>
+        <text name="fo_pln_kpiHectares" text="計画面積"/>
+        <text name="fo_pln_kpiHectaresSub" text="これらの品目に必要な面積のうち"/>
         <text name="fo_pln_kpiHow" text="方法"/>
         <text name="fo_pln_kpiHowSub" text="最高価格、同点なら輪作"/>
         <text name="fo_pln_kpiHowValue" text="価値 / ha"/>
@@ -2885,12 +2942,16 @@
         <text name="fo_pln_kpiNeedsNone" text="畑で作れるものはなし"/>
         <text name="fo_pln_kpiNeedsOff" text="計画しない（設定）"/>
         <text name="fo_pln_kpiNeedsSub" text="毎年まかなえる  ·  そのための作物 %d"/>
+        <text name="fo_pln_kpiNotFields" text="畑以外"/>
+        <text name="fo_pln_kpiNotFieldsSub" text="購入または生産（水、ディーゼルなど）"/>
         <text name="fo_pln_kpiOf" text="全 %d 枚中"/>
         <text name="fo_pln_kpiOpen" text="未計画"/>
         <text name="fo_pln_kpiOpenForecast" text="計算対象のない畑"/>
         <text name="fo_pln_kpiOpenSub" text="今年作物のない畑"/>
         <text name="fo_pln_kpiPerHa" text="haあたり"/>
         <text name="fo_pln_kpiPerHaSub" text="平均"/>
+        <text name="fo_pln_kpiPlanCovers" text="計画の充足"/>
+        <text name="fo_pln_kpiPlanCoversSub" text="畑で作れる品目のうち"/>
         <text name="fo_pln_kpiPlanned" text="計画済みの畑"/>
         <text name="fo_pln_kpiPoor" text="要再検討"/>
         <text name="fo_pln_kpiPoorSub" text="連作か相性の悪い後作"/>
@@ -2926,6 +2987,7 @@
         <text name="fo_pln_noDemand" text="動物と生産施設は畑からの品目を必要としていません（または農場にありません）。"/>
         <text name="fo_pln_noForecast" text="まだ生育中・計画中のものはありません。"/>
         <text name="fo_pln_noSettings" text="設定はありません。"/>
+        <text name="fo_pln_notFromFields" text="畑の作物ではない"/>
         <text name="fo_pln_ok" text="普通"/>
         <text name="fo_pln_perMonth" text="月あたり"/>
         <text name="fo_pln_planToRate" text="次の作物を計画すると助言が表示されます。"/>
@@ -2964,6 +3026,7 @@
         <text name="fo_pln_suggestNote" text="「適用」で作付計画に入ります。いつでもそこで変更できます。"/>
         <text name="fo_pln_suggestSub" text="提案：%s"/>
         <text name="fo_pln_suggested" text="提案する"/>
+        <text name="fo_pln_target" text="予備込みの目標"/>
         <text name="fo_pln_unplanned" text="未計画"/>
         <text name="fo_pln_whyBefore" text="前作"/>
         <text name="fo_pln_whyLeftOut" text="対象外"/>
@@ -4193,6 +4256,7 @@
         <text name="fo_tab_home_notifications" text="通知"/>
         <text name="fo_tab_home_overview" text="概要"/>
         <text name="fo_tab_home_search" text="検索"/>
+        <text name="fo_tab_home_start" text="はじめに"/>
         <text name="fo_tab_home_statistics" text="統計"/>
         <text name="fo_tab_home_todo" text="やること"/>
         <text name="fo_tab_machines_attention" text="要対応"/>

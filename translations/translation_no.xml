@@ -823,6 +823,7 @@
         <text name="fo_cal_kpiSprayDaysSub" text="tørt, lite vind"/>
         <text name="fo_cal_lastMonth" text="siste måned for såing"/>
         <text name="fo_cal_legend" text="S = såmåned, H = høstemåned, den lyse cellen er denne måneden. Høstemånedene følger avlingens vekst etter såing i såmånedene."/>
+        <text name="fo_cal_legendFields" text="%s = såmåneder for den neste planlagte avlingen, %s = høstemåneder for avlingen som vokser nå, %s %s (blå) = begge den måneden. Den lyse cellen er denne måneden."/>
         <text name="fo_cal_letterHarvest" text="H"/>
         <text name="fo_cal_letterSow" text="S"/>
         <text name="fo_cal_noCrops" text="Dette kartet har ingen avlinger å så."/>
@@ -1568,8 +1569,10 @@
         <text name="fo_home_colPriority" text="Prioritet"/>
         <text name="fo_home_colSource" text="Kilde"/>
         <text name="fo_home_colStat" text="Statistikk"/>
-        <text name="fo_home_colWhat" text="Hva"/>
+        <text name="fo_home_colTopic" text="Emne"/>
+        <text name="fo_home_colWhat" text="Til hva"/>
         <text name="fo_home_colWhen" text="Når"/>
+        <text name="fo_home_colWhere" text="Hvor"/>
         <text name="fo_home_critical" text="Kritisk"/>
         <text name="fo_home_date" text="Dato"/>
         <text name="fo_home_expensesToday" text="Utgifter i dag"/>
@@ -1695,6 +1698,51 @@
         <text name="fo_home_searchNothing" text="Ingenting passer med «%s»."/>
         <text name="fo_home_searchQuery" text="Søk"/>
         <text name="fo_home_searchQuerySub" text="Extra 2 for å søke"/>
+        <text name="fo_home_startIntro" text="Ny i FarmOps? Gå gjennom disse ovenfra: hver guide forteller hva en skjerm er til, og Enter (Åpne) tar deg dit."/>
+        <text name="fo_home_startKpiKey" text="Åpne en skjerm"/>
+        <text name="fo_home_startKpiKeySub" text="åpner skjermen til den valgte guiden"/>
+        <text name="fo_home_startKpiKeyValue" text="Enter"/>
+        <text name="fo_home_startKpiTopics" text="Guider"/>
+        <text name="fo_home_startKpiTopicsSub" text="i den rekkefølgen en ny gård trenger dem"/>
+        <text name="fo_home_start_alerts" text="Varsler og HUD"/>
+        <text name="fo_home_start_alerts_note" text="FarmOps varsler deg om jorder klare for høsting, dyr som mangler fôr, fulle lagre og mer; bjella øverst og denne listen tar vare på dem. Innstillinger bestemmer hvilke varsler du får og hva HUD-en viser."/>
+        <text name="fo_home_start_alerts_what" text="Hva FarmOps forteller deg mens du spiller"/>
+        <text name="fo_home_start_calendar" text="Året i et overblikk"/>
+        <text name="fo_home_start_calendar_note" text="Mine jorder viser året til hvert jorde som en stripe med måneder: såmånedene for avlingen som er planlagt som neste, og høstemånedene for avlingen som vokser nå (kortet forklarer bokstavene). Denne måneden viser alt som skal gjøres nå."/>
+        <text name="fo_home_start_calendar_what" text="Så- og høstemåneder for hvert jorde"/>
+        <text name="fo_home_start_demand" text="Gir planen nok hektar?"/>
+        <text name="fo_home_start_demand_note" text="Behov stiller det dyrene og produksjonene dine bruker på et år opp mot lageret ditt og den planlagte avlingen. Planen dekker teller varene jordene dine kan dyrke, og arealkolonnen viser planlagte hektar mot hektar som trengs. Bytt år med Extra 2. Vann, diesel og lignende er ikke åkervekster: kjøp eller produser dem."/>
+        <text name="fo_home_start_demand_what" text="Behovene til dyrene og produksjonene dine mot planen"/>
+        <text name="fo_home_start_fields" text="Kjenn jordene dine"/>
+        <text name="fo_home_start_fields_note" text="Kortet til hvert jorde viser avlingen, veksten, gjødsel, kalk, pløying, ugress, forventet avling og planen. Et jorde du ikke dyrker (for eksempel med bare bygninger på), kan merkes som Ikke dyrket på kortet sitt: da holdes det utenfor planen, arbeidslisten og varslene."/>
+        <text name="fo_home_start_fields_what" text="Hvert jordes tilstand og hva det trenger"/>
+        <text name="fo_home_start_money" text="Hvor pengene er"/>
+        <text name="fo_home_start_money_note" text="Rådgiver anslår marginen per avling og hektar, hva jord er verdt og om et lån lønner seg. Økonomi viser inntekter og kostnader, Marked det beste stedet og den beste måneden å selge."/>
+        <text name="fo_home_start_money_what" text="Marginer, jord og lån; inntekter og salg"/>
+        <text name="fo_home_start_multiplayer" text="Spille sammen"/>
+        <text name="fo_home_start_multiplayer_note" text="Avlingsplanen, oppgavene og kartmarkørene tilhører gården og deles med alle på den; bare gårdens egne spillere kan endre dem. Innstillingene dine blir på PC-en din."/>
+        <text name="fo_home_start_multiplayer_what" text="Hva gården deler og hvem som kan endre det"/>
+        <text name="fo_home_start_plan" text="Sjekk og endre planen"/>
+        <text name="fo_home_start_planSettings" text="Sett opp avlingsplanen"/>
+        <text name="fo_home_start_planSettings_note" text="Før du planlegger: hvor mange år som skal planlegges, hvor strengt vekstskiftet er, maks. andel per avling og reserven for eget behov. Utelat avlinger du ikke vil ha foreslått, for eksempel de du ikke har maskiner til. Utelatte avlinger gjelder hele gården; de andre innstillingene er dine."/>
+        <text name="fo_home_start_planSettings_what" text="År, vekstskifte, maks. andel, utelatte avlinger"/>
+        <text name="fo_home_start_plan_note" text="5-årsplan viser hvert jordes avling for hvert år; inneværende år viser avlingen som vokser nå. &lt; Avling og Avling &gt; endrer det valgte året (Extra 2 bytter år), Tøm tømmer det. For å begynne på nytt: Avlingsplan &gt; Innstillinger &gt; Tøm plan. Hele gården deler denne planen."/>
+        <text name="fo_home_start_plan_what" text="Én rad per jorde, én kolonne per år"/>
+        <text name="fo_home_start_settings" text="Gjør den til din"/>
+        <text name="fo_home_start_settings_note" text="Innstillinger &gt; Utseende har temaet, aksentfargen og språket til FarmOps. HUD bestemmer hva som vises på skjermen mens du spiller, Varsler hvilke varsler du får. Disse innstillingene er dine (denne PC-en)."/>
+        <text name="fo_home_start_settings_what" text="Tema, språk, HUD og varsler"/>
+        <text name="fo_home_start_suggest" text="La FarmOps fylle ut planen"/>
+        <text name="fo_home_start_suggest_note" text="Forslag foreslår en avling for hvert ledige år på hvert jorde: først det dyrene og produksjonene dine trenger, deretter den beste marginen. Bruk legger inn bare den valgte raden; Bruk alle (Extra 2) legger inn alle. Et jorde med en avling i vekst starter året etter."/>
+        <text name="fo_home_start_suggest_what" text="En avling for hvert ledige år på hvert jorde"/>
+        <text name="fo_home_start_why" text="Er vekstskiftet godt?"/>
+        <text name="fo_home_start_why_note" text="Hvorfor forklarer hver planlagte avling steg for steg: hva som vokste før, tommelfingerregelen og hvor strengt vekstskiftet er satt. Bytt år med Extra 2. Tenk nytt betyr samme avling igjen eller en dårlig etterfølger."/>
+        <text name="fo_home_start_why_what" text="Vurderingen av hver planlagte avling"/>
+        <text name="fo_home_start_window" text="Finn fram"/>
+        <text name="fo_home_start_window_note" text="Alt+C åpner og lukker FarmOps (du kan endre tasten i spillets kontroller). Velg en modul til venstre og en fane øverst. Knappene nederst virker på den valgte raden: Enter, Mellomrom, X og Extra 2, eller klikk på dem. Mange av feltene øverst åpner skjermen de handler om. Esc lukker."/>
+        <text name="fo_home_start_window_what" text="Alt+C åpner FarmOps; moduler til venstre, faner øverst"/>
+        <text name="fo_home_start_work" text="Hva som skal gjøres på hvilket jorde"/>
+        <text name="fo_home_start_work_note" text="Arbeidslisten viser jobbene på jordene dine, de mest presserende først: høsting, pløying, kalking, gjødsling, ugressbekjempelse og såing av den planlagte avlingen når et jorde er høstet. Tidsplan viser dem måned for måned."/>
+        <text name="fo_home_start_work_what" text="Jobbene på jordene dine, de mest presserende først"/>
         <text name="fo_home_statDaysAgo" text="for %d d siden"/>
         <text name="fo_home_statDaysLogged" text="Dager registrert"/>
         <text name="fo_home_statFarm" text="Gård"/>
@@ -2801,6 +2849,8 @@
         <text name="fo_pln_apply" text="Bruk"/>
         <text name="fo_pln_applyAll" text="Bruk alle"/>
         <text name="fo_pln_applyAllConfirm" text="Legge alle %d forslagene inn i avlingsplanen?"/>
+        <text name="fo_pln_areaNeeded" text="Areal som trengs"/>
+        <text name="fo_pln_areaPlanned" text="Areal planlagt"/>
         <text name="fo_pln_calendarNote" text="S = så den planlagte avlingen, H = høstemånedene, N = høsting av det som vokser nå, F = såvindu for en fangvekst (innstilling). Extra 2 bytter år."/>
         <text name="fo_pln_catchTip" text="Fangvekst: så %s etter høsting (fra %s) for å dekke jorda til neste avling."/>
         <text name="fo_pln_clear" text="Tøm"/>
@@ -2808,6 +2858,7 @@
         <text name="fo_pln_clearAllConfirm" text="Fjerne alle %d planlagte avlinger (fra i år) fra avlingsplanen? Innstillinger og utelatte avlinger blir."/>
         <text name="fo_pln_clearedAll" text="Avlingsplanen er tom igjen"/>
         <text name="fo_pln_colAdvice" text="Råd"/>
+        <text name="fo_pln_colAreaPlanNeed" text="Areal plan / behov"/>
         <text name="fo_pln_colCatch" text="Fangvekst"/>
         <text name="fo_pln_colCover" text="Dekket"/>
         <text name="fo_pln_colFor" text="Dyrket for"/>
@@ -2831,8 +2882,9 @@
         <text name="fo_pln_colYield" text="Avling"/>
         <text name="fo_pln_covered" text="Dekket"/>
         <text name="fo_pln_cropSettingSub" text="Gårdens forslag"/>
-        <text name="fo_pln_demandNote" text="Planlagt avling = det som vokser nå pluss årets plan på tomme jorder, med avlingens grunnavling. Fôrblandinger (TMR) og omdanninger (gress til høy eller surfôr) er ikke medregnet."/>
+        <text name="fo_pln_demandNote" text="Planlagt avling = i første år det som vokser nå pluss planen på tomme jorder, i senere år planen, med hvert jordes avling. Fôrblandinger (TMR) og omdanninger (gress til høy eller surfôr) er ikke medregnet."/>
         <text name="fo_pln_demandSub" text="Behov for ett år"/>
+        <text name="fo_pln_demandYearNote" text="Første år teller lageret ditt og avlingene som vokser nå, senere år bare den planlagte avlingen. Areal som trengs = det som fortsatt mangler, dyrket som avlingen som gir mest per ha, med jordenes gjennomsnittsavling (%s). Extra 2 bytter år."/>
         <text name="fo_pln_editPlan" text="Rediger plan"/>
         <text name="fo_pln_expectedValue" text="Forventet verdi"/>
         <text name="fo_pln_expectedYield" text="Forventet avling"/>
@@ -2843,6 +2895,9 @@
         <text name="fo_pln_forShare" text="Spredt (maks. andel)"/>
         <text name="fo_pln_forValue" text="Beste verdi"/>
         <text name="fo_pln_forecastNote" text="Verdi = grunnavling x jordefaktor (gjødsel, kalk, ugress ...) x beste pris nå, minus såfrø for planlagte avlinger. Prisene endrer seg gjennom året."/>
+        <text name="fo_pln_fromFields" text="Fra jordene dine"/>
+        <text name="fo_pln_fromFieldsNo" text="Nei: kjøp eller produser det"/>
+        <text name="fo_pln_fromFieldsYes" text="%s  ·  %s per ha"/>
         <text name="fo_pln_from_now" text="Vokser"/>
         <text name="fo_pln_from_plan" text="Planlagt"/>
         <text name="fo_pln_good" text="God"/>
@@ -2876,6 +2931,8 @@
         <text name="fo_pln_kpiGoodSub" text="jorder der neste avling passer godt"/>
         <text name="fo_pln_kpiGoods" text="Varer som trengs"/>
         <text name="fo_pln_kpiGoodsSub" text="av dyr og produksjoner"/>
+        <text name="fo_pln_kpiHectares" text="Hektar planlagt"/>
+        <text name="fo_pln_kpiHectaresSub" text="av hektarene disse varene trenger"/>
         <text name="fo_pln_kpiHow" text="Hvordan"/>
         <text name="fo_pln_kpiHowSub" text="beste pris, vekstskifte ved likhet"/>
         <text name="fo_pln_kpiHowValue" text="Verdi / ha"/>
@@ -2885,12 +2942,16 @@
         <text name="fo_pln_kpiNeedsNone" text="ingenting jordene kan gi"/>
         <text name="fo_pln_kpiNeedsOff" text="planlegges ikke (innstilling)"/>
         <text name="fo_pln_kpiNeedsSub" text="dekket hvert år  ·  %d vekster til det"/>
+        <text name="fo_pln_kpiNotFields" text="Ikke fra jorder"/>
+        <text name="fo_pln_kpiNotFieldsSub" text="kjøp eller produser dem (vann, diesel, ...)"/>
         <text name="fo_pln_kpiOf" text="av %d jorder"/>
         <text name="fo_pln_kpiOpen" text="Ikke planlagt"/>
         <text name="fo_pln_kpiOpenForecast" text="jorder uten noe å regne med"/>
         <text name="fo_pln_kpiOpenSub" text="jorder uten avling i år"/>
         <text name="fo_pln_kpiPerHa" text="Per hektar"/>
         <text name="fo_pln_kpiPerHaSub" text="snitt"/>
+        <text name="fo_pln_kpiPlanCovers" text="Planen dekker"/>
+        <text name="fo_pln_kpiPlanCoversSub" text="av varene jordene dine kan dyrke"/>
         <text name="fo_pln_kpiPlanned" text="Planlagte jorder"/>
         <text name="fo_pln_kpiPoor" text="Tenk nytt"/>
         <text name="fo_pln_kpiPoorSub" text="samme avling igjen eller en dårlig etterfølger"/>
@@ -2926,6 +2987,7 @@
         <text name="fo_pln_noDemand" text="Dyrene og produksjonene dine trenger ingenting fra jordene (eller gården har ingen)."/>
         <text name="fo_pln_noForecast" text="Ingenting vokser eller er planlagt ennå."/>
         <text name="fo_pln_noSettings" text="Ingen innstillinger."/>
+        <text name="fo_pln_notFromFields" text="ikke en åkervekst"/>
         <text name="fo_pln_ok" text="OK"/>
         <text name="fo_pln_perMonth" text="Per måned"/>
         <text name="fo_pln_planToRate" text="Planlegg neste avling for å se rådet."/>
@@ -2964,6 +3026,7 @@
         <text name="fo_pln_suggestNote" text="Bruk legger det inn i avlingsplanen; du kan endre det der når som helst."/>
         <text name="fo_pln_suggestSub" text="Foreslått: %s"/>
         <text name="fo_pln_suggested" text="Foreslått"/>
+        <text name="fo_pln_target" text="Mål med reserve"/>
         <text name="fo_pln_unplanned" text="Ikke planlagt"/>
         <text name="fo_pln_whyBefore" text="Før"/>
         <text name="fo_pln_whyLeftOut" text="Utelatt"/>
@@ -4193,6 +4256,7 @@
         <text name="fo_tab_home_notifications" text="Varsler"/>
         <text name="fo_tab_home_overview" text="Oversikt"/>
         <text name="fo_tab_home_search" text="Søk"/>
+        <text name="fo_tab_home_start" text="Kom i gang"/>
         <text name="fo_tab_home_statistics" text="Statistikk"/>
         <text name="fo_tab_home_todo" text="Gjøremål"/>
         <text name="fo_tab_machines_attention" text="Trenger tilsyn"/>

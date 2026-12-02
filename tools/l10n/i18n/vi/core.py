@@ -159,7 +159,7 @@ TEXTS = {
     "rot_permanent": ("Cây lâu năm: có thể giữ nguyên", "Permanent crop: fine to keep"),
     "rot_same": ("Lặp lại cùng cây: nhiều bệnh và cỏ dại hơn", "Same crop again: more disease and weeds"),
     "rot_afterLegume": ("Sau cây họ đậu: đất đã có thêm nitơ", "After a legume: the soil got nitrogen"),
-    "rot_afterCatch": ("Sau cây che phủ: đất tốt", "After a catch crop: good soil"),
+    "rot_afterCatch": ("Sau cây che phủ: đất tốt", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Ngũ cốc sau ngũ cốc: nên xen một vụ cây khác", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Cây lấy củ sau cây lấy củ: nên tránh", "Root crop after root crop: avoid"),
     "rot_maizeMaize": ("Ngô sau ngô: được, nhưng sớm luân canh", "Maize after maize: works, but rotate soon"),

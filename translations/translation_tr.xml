@@ -823,6 +823,7 @@
         <text name="fo_cal_kpiSprayDaysSub" text="kuru, az rüzgâr"/>
         <text name="fo_cal_lastMonth" text="ekim için son ay"/>
         <text name="fo_cal_legend" text="E = ekim ayı, H = hasat ayı, parlak hücre bu aydır. Hasat ayları, ekinin ekim aylarında ekildikten sonraki büyümesine göre belirlenir."/>
+        <text name="fo_cal_legendFields" text="%s = sıradaki planlanan ürünün ekim ayları, %s = şu an büyüyen ürünün hasat ayları, %s %s (mavi) = o ayda ikisi birden. Açık renkli hücre bu aydır."/>
         <text name="fo_cal_letterHarvest" text="H"/>
         <text name="fo_cal_letterSow" text="E"/>
         <text name="fo_cal_noCrops" text="Bu haritada ekilecek ekin yok."/>
@@ -1568,8 +1569,10 @@
         <text name="fo_home_colPriority" text="Öncelik"/>
         <text name="fo_home_colSource" text="Kaynak"/>
         <text name="fo_home_colStat" text="İstatistik"/>
-        <text name="fo_home_colWhat" text="Ne"/>
+        <text name="fo_home_colTopic" text="Konu"/>
+        <text name="fo_home_colWhat" text="Ne için"/>
         <text name="fo_home_colWhen" text="Ne zaman"/>
+        <text name="fo_home_colWhere" text="Nerede"/>
         <text name="fo_home_critical" text="Kritik"/>
         <text name="fo_home_date" text="Tarih"/>
         <text name="fo_home_expensesToday" text="Bugünkü gider"/>
@@ -1695,6 +1698,51 @@
         <text name="fo_home_searchNothing" text='"%s" ile eşleşen bir şey yok.'/>
         <text name="fo_home_searchQuery" text="Arama"/>
         <text name="fo_home_searchQuerySub" text="aramak için Extra 2"/>
+        <text name="fo_home_startIntro" text="FarmOps'ta yeni misiniz? Bunları yukarıdan başlayarak gözden geçirin: her rehber bir ekranın ne işe yaradığını söyler, Enter (Aç) sizi oraya götürür."/>
+        <text name="fo_home_startKpiKey" text="Ekran aç"/>
+        <text name="fo_home_startKpiKeySub" text="seçili rehberin ekranını açar"/>
+        <text name="fo_home_startKpiKeyValue" text="Enter"/>
+        <text name="fo_home_startKpiTopics" text="Rehberler"/>
+        <text name="fo_home_startKpiTopicsSub" text="yeni bir çiftliğin ihtiyaç duyduğu sırayla"/>
+        <text name="fo_home_start_alerts" text="Uyarılar ve HUD"/>
+        <text name="fo_home_start_alerts_note" text="FarmOps sizi hasada hazır tarlalar, yemi azalan hayvanlar, dolan depolar ve daha fazlası hakkında uyarır; üstteki zil ve bu liste onları saklar. Hangi uyarıları alacağınızı ve HUD'un ne göstereceğini Ayarlar belirler."/>
+        <text name="fo_home_start_alerts_what" text="FarmOps oyun sırasında size neler söyler"/>
+        <text name="fo_home_start_calendar" text="Bir bakışta yıl"/>
+        <text name="fo_home_start_calendar_note" text="Tarlalarım her tarlanın yılını bir ay şeridi olarak gösterir: sıradaki planlanan ekinin ekim ayları ve şu an büyüyen ekinin hasat ayları (kart harfleri açıklar). Bu ay, şu an yapılması gereken her şeyi listeler."/>
+        <text name="fo_home_start_calendar_what" text="Her tarlanın ekim ve hasat ayları"/>
+        <text name="fo_home_start_demand" text="Plan yeterli hektar veriyor mu?"/>
+        <text name="fo_home_start_demand_note" text='İhtiyaç, hayvanlarınızın ve üretimlerinizin bir yılda kullandıklarını stokunuz ve planlı hasatla karşılaştırır. "Planla karşılanan", tarlalarınızın yetiştirebileceği ürünleri sayar; alan sütunu ise planlanan hektarı gereken hektarla karşılaştırır. Yılı Extra 2 ile değiştirin. Su, dizel ve benzerleri tarla ekini değildir: satın alın veya üretin.'/>
+        <text name="fo_home_start_demand_what" text="Hayvanlarınızın ve üretimlerinizin ihtiyacı ile plan"/>
+        <text name="fo_home_start_fields" text="Tarlalarınızı tanıyın"/>
+        <text name="fo_home_start_fields_note" text="Her tarlanın kartı ekini, büyümeyi, gübreyi, kireci, sürmeyi, yabani otları, beklenen hasadı ve planı gösterir. İşlemediğiniz bir tarla (örneğin üzerinde yalnızca binalar varsa) kartında Ekilmiyor olarak işaretlenebilir: o zaman plana, iş listesine ve uyarılara girmez."/>
+        <text name="fo_home_start_fields_what" text="Her tarlanın durumu ve ihtiyaçları"/>
+        <text name="fo_home_start_money" text="Para nerede"/>
+        <text name="fo_home_start_money_note" text="Danışman ekin ve hektar başına marjı, arazinin değerini ve bir kredinin kârlı olup olmadığını tahmin eder. Ekonomi gelir ve giderleri, Piyasa en iyi satış yerini ve ayını gösterir."/>
+        <text name="fo_home_start_money_what" text="Marjlar, arazi ve krediler; gelir ve satış"/>
+        <text name="fo_home_start_multiplayer" text="Birlikte oynamak"/>
+        <text name="fo_home_start_multiplayer_note" text="Ekin planı, görevler ve harita işaretleri çiftliğe aittir ve çiftlikteki herkesle paylaşılır; bunları yalnızca çiftliğin kendi oyuncuları değiştirebilir. Ayarlarınız bilgisayarınızda kalır."/>
+        <text name="fo_home_start_multiplayer_what" text="Çiftlik neyi paylaşır, kim değiştirebilir"/>
+        <text name="fo_home_start_plan" text="Planı kontrol edin ve değiştirin"/>
+        <text name="fo_home_start_planSettings" text="Ekin planını ayarlayın"/>
+        <text name="fo_home_start_planSettings_note" text="Planlamadan önce: kaç yıl planlanacağı, ekim nöbetinin ne kadar katı olduğu, bir ekinin azami payı ve kendi ihtiyacınız için yedek. Önerilmesini istemediğiniz ekinleri dışarıda bırakın, örneğin makineniz olmayanları. Dışarıda bırakılan ekinler tüm çiftlik için geçerlidir; diğer ayarlar size aittir."/>
+        <text name="fo_home_start_planSettings_what" text="Yıllar, ekim nöbeti, pay sınırı, dışarıda bırakılanlar"/>
+        <text name="fo_home_start_plan_note" text="5 yıllık plan her tarlanın her yılki ekinini gösterir; bu yıl şu an büyüyen ekini gösterir. &lt; Ekin ve Ekin &gt; seçili yılın ekinini değiştirir (Extra 2 yıl değiştirir), Temizle onu boşaltır. Baştan başlamak için: Ekin planı &gt; Ayarlar &gt; Planı temizle. Tüm çiftlik bu planı paylaşır."/>
+        <text name="fo_home_start_plan_what" text="Tarla başına bir satır, yıl başına bir sütun"/>
+        <text name="fo_home_start_settings" text="Kendinize göre ayarlayın"/>
+        <text name="fo_home_start_settings_note" text="Ayarlar &gt; Görünüm'de tema, vurgu rengi ve FarmOps'un dili bulunur. HUD oyun sırasında ekranda neyin görüneceğini, Bildirimler hangi uyarıları alacağınızı belirler. Bu ayarlar size aittir (bu bilgisayar)."/>
+        <text name="fo_home_start_settings_what" text="Tema, dil, HUD ve uyarılar"/>
+        <text name="fo_home_start_suggest" text="Planı FarmOps doldursun"/>
+        <text name="fo_home_start_suggest_note" text="Öneriler her tarlanın her boş yılı için bir ekin önerir: önce hayvanlarınızın ve üretimlerinizin ihtiyacı, sonra en iyi marj. Uygula yalnızca seçili satırı plana ekler; Tümünü uygula (Extra 2) hepsini ekler. Üzerinde ekin büyüyen bir tarla bir sonraki yıldan başlar."/>
+        <text name="fo_home_start_suggest_what" text="Her tarlanın her boş yılı için bir ekin"/>
+        <text name="fo_home_start_why" text="Ekim nöbeti iyi mi?"/>
+        <text name="fo_home_start_why_note" text='Neden, planlanan her ekini adım adım açıklar: önce ne yetişti, pratik kural ve ekim nöbetinin ne kadar katı ayarlandığı. Yılı Extra 2 ile değiştirin. "Yeniden düşünün", yine aynı ekin veya zayıf bir ardıl demektir.'/>
+        <text name="fo_home_start_why_what" text="Planlanan her ekin için karar"/>
+        <text name="fo_home_start_window" text="Yolunuzu bulun"/>
+        <text name="fo_home_start_window_note" text="Alt+C FarmOps'u açar ve kapatır (tuşu oyunun kontrol ayarlarından değiştirebilirsiniz). Soldan bir modül, üstten bir sekme seçin. Alttaki düğmeler seçili satıra uygulanır: Enter, Boşluk, X ve Extra 2; ya da üzerlerine tıklayın. Üstteki kutucukların çoğu, ilgili oldukları ekranı açar. Esc kapatır."/>
+        <text name="fo_home_start_window_what" text="Alt+C FarmOps'u açar; modüller solda, sekmeler üstte"/>
+        <text name="fo_home_start_work" text="Hangi tarlada ne yapılacak"/>
+        <text name="fo_home_start_work_note" text="İş listesi tarlalarınızdaki işleri en acil olandan başlayarak gösterir: hasat, sürme, kireçleme, gübreleme, ot temizleme ve bir tarla hasat edildikten sonra planlanan ekinin ekimi. Program bunları ay ay gösterir."/>
+        <text name="fo_home_start_work_what" text="Tarlalarınızdaki işler, en acil olan önce"/>
         <text name="fo_home_statDaysAgo" text="%d g önce"/>
         <text name="fo_home_statDaysLogged" text="Kayıtlı günler"/>
         <text name="fo_home_statFarm" text="Çiftlik"/>
@@ -2801,6 +2849,8 @@
         <text name="fo_pln_apply" text="Uygula"/>
         <text name="fo_pln_applyAll" text="Tümünü uygula"/>
         <text name="fo_pln_applyAllConfirm" text="%d önerinin tümü ekin planına konsun mu?"/>
+        <text name="fo_pln_areaNeeded" text="Gereken alan"/>
+        <text name="fo_pln_areaPlanned" text="Planlanan alan"/>
         <text name="fo_pln_calendarNote" text="E = planlı ekini ekin, H = onun hasat ayları, Ş = şu an büyüyenin hasadı, A = ara ekinin ekim penceresi (ayar). Extra 2 yılı değiştirir."/>
         <text name="fo_pln_catchTip" text="Ara ekin: hasattan sonra %s ekin (%s itibarıyla), böylece toprak sonraki ekine kadar örtülü kalır."/>
         <text name="fo_pln_clear" text="Temizle"/>
@@ -2808,6 +2858,7 @@
         <text name="fo_pln_clearAllConfirm" text="Planlanan %d ürünün tümü (bu yıldan itibaren) ekim planından kaldırılsın mı? Ayarlar ve hariç tutulan ürünler kalır."/>
         <text name="fo_pln_clearedAll" text="Ekim planı yeniden boş"/>
         <text name="fo_pln_colAdvice" text="Öneri"/>
+        <text name="fo_pln_colAreaPlanNeed" text="Alan plan / ihtiyaç"/>
         <text name="fo_pln_colCatch" text="Ara ekin"/>
         <text name="fo_pln_colCover" text="Karşılanan"/>
         <text name="fo_pln_colFor" text="Yetiştirme amacı"/>
@@ -2831,8 +2882,9 @@
         <text name="fo_pln_colYield" text="Hasat"/>
         <text name="fo_pln_covered" text="Karşılandı"/>
         <text name="fo_pln_cropSettingSub" text="Çiftliğin önerileri"/>
-        <text name="fo_pln_demandNote" text="Planlı hasat = şu an büyüyenler artı boş tarlalarda bu yılın planı, ekinin temel veriminde. Yem karışımları (TMR) ve dönüşümler (çimenden kuru ota veya silaja) sayılmaz."/>
+        <text name="fo_pln_demandNote" text="Planlı hasat = ilk yıl şu an büyüyenler artı boş tarlalardaki plan, sonraki yıllarda plan; her tarlanın kendi veriminde. Yem karışımları (TMR) ve dönüşümler (çimenden kuru ota veya silaja) sayılmaz."/>
         <text name="fo_pln_demandSub" text="Bir yıllık ihtiyaç"/>
+        <text name="fo_pln_demandYearNote" text="İlk yıl stokunuzu ve şu an büyüyen ekinleri sayar, sonraki yıllar yalnızca planlı hasadı. Gereken alan = hâlâ eksik olan miktar, hektar başına en çok veren ekinle, tarlalarınızın ortalama veriminde (%s) yetiştirildiğinde. Extra 2 yılı değiştirir."/>
         <text name="fo_pln_editPlan" text="Planı düzenle"/>
         <text name="fo_pln_expectedValue" text="Beklenen değer"/>
         <text name="fo_pln_expectedYield" text="Beklenen hasat"/>
@@ -2843,6 +2895,9 @@
         <text name="fo_pln_forShare" text="Dağıtıldı (azami pay)"/>
         <text name="fo_pln_forValue" text="En iyi değer"/>
         <text name="fo_pln_forecastNote" text="Değer = temel verim x tarla çarpanı (gübre, kireç, yabani ot ...) x şu anki en iyi fiyat, eksi planlı ekinler için tohum. Fiyatlar yıl boyunca değişir."/>
+        <text name="fo_pln_fromFields" text="Tarlalarınızdan"/>
+        <text name="fo_pln_fromFieldsNo" text="Hayır: satın alın veya üretin"/>
+        <text name="fo_pln_fromFieldsYes" text="%s  ·  hektar başına %s"/>
         <text name="fo_pln_from_now" text="Büyüyor"/>
         <text name="fo_pln_from_plan" text="Planlı"/>
         <text name="fo_pln_good" text="İyi"/>
@@ -2876,6 +2931,8 @@
         <text name="fo_pln_kpiGoodSub" text="sonraki ekinin iyi uyduğu tarlalar"/>
         <text name="fo_pln_kpiGoods" text="Gereken ürünler"/>
         <text name="fo_pln_kpiGoodsSub" text="hayvanlar ve üretimler için"/>
+        <text name="fo_pln_kpiHectares" text="Planlanan hektar"/>
+        <text name="fo_pln_kpiHectaresSub" text="bu ürünlerin gerektirdiği hektardan"/>
         <text name="fo_pln_kpiHow" text="Nasıl"/>
         <text name="fo_pln_kpiHowSub" text="en iyi fiyat, eşitlikte ekim nöbeti"/>
         <text name="fo_pln_kpiHowValue" text="Değer / ha"/>
@@ -2885,12 +2942,16 @@
         <text name="fo_pln_kpiNeedsNone" text="tarlaların verebileceği bir şey yok"/>
         <text name="fo_pln_kpiNeedsOff" text="planlanmıyor (ayar)"/>
         <text name="fo_pln_kpiNeedsSub" text="her yıl karşılanıyor  ·  bunun için %d ürün"/>
+        <text name="fo_pln_kpiNotFields" text="Tarladan değil"/>
+        <text name="fo_pln_kpiNotFieldsSub" text="satın alın veya üretin (su, dizel, ...)"/>
         <text name="fo_pln_kpiOf" text="toplam %d tarladan"/>
         <text name="fo_pln_kpiOpen" text="Planlanmamış"/>
         <text name="fo_pln_kpiOpenForecast" text="sayılacak bir şeyi olmayan tarlalar"/>
         <text name="fo_pln_kpiOpenSub" text="bu yıl ekini olmayan tarlalar"/>
         <text name="fo_pln_kpiPerHa" text="Hektar başına"/>
         <text name="fo_pln_kpiPerHaSub" text="ortalama"/>
+        <text name="fo_pln_kpiPlanCovers" text="Planla karşılanan"/>
+        <text name="fo_pln_kpiPlanCoversSub" text="tarlalarınızın yetiştirebileceği ürünlerden"/>
         <text name="fo_pln_kpiPlanned" text="Planlanan tarlalar"/>
         <text name="fo_pln_kpiPoor" text="Yeniden düşünün"/>
         <text name="fo_pln_kpiPoorSub" text="yine aynı ekin veya zayıf bir ardıl"/>
@@ -2926,6 +2987,7 @@
         <text name="fo_pln_noDemand" text="Hayvanlarınızın ve üretimlerinizin tarlalardan bir ihtiyacı yok (veya çiftlikte hiç yok)."/>
         <text name="fo_pln_noForecast" text="Henüz büyüyen veya planlanan bir şey yok."/>
         <text name="fo_pln_noSettings" text="Ayar yok."/>
+        <text name="fo_pln_notFromFields" text="tarla ekini değil"/>
         <text name="fo_pln_ok" text="Olur"/>
         <text name="fo_pln_perMonth" text="Aylık"/>
         <text name="fo_pln_planToRate" text="Öneriyi görmek için sonraki ekini planlayın."/>
@@ -2964,6 +3026,7 @@
         <text name="fo_pln_suggestNote" text="Uygula öneriyi ekin planına koyar; orada istediğiniz zaman değiştirebilirsiniz."/>
         <text name="fo_pln_suggestSub" text="Önerilen: %s"/>
         <text name="fo_pln_suggested" text="Önerilen"/>
+        <text name="fo_pln_target" text="Yedekli hedef"/>
         <text name="fo_pln_unplanned" text="Planlanmamış"/>
         <text name="fo_pln_whyBefore" text="Önce"/>
         <text name="fo_pln_whyLeftOut" text="Dışarıda bırakılan"/>
@@ -4193,6 +4256,7 @@
         <text name="fo_tab_home_notifications" text="Bildirimler"/>
         <text name="fo_tab_home_overview" text="Genel bakış"/>
         <text name="fo_tab_home_search" text="Arama"/>
+        <text name="fo_tab_home_start" text="Başlarken"/>
         <text name="fo_tab_home_statistics" text="İstatistikler"/>
         <text name="fo_tab_home_todo" text="Yapılacaklar"/>
         <text name="fo_tab_machines_attention" text="İlgi gerekiyor"/>

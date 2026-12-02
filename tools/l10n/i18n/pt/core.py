@@ -159,7 +159,7 @@ TEXTS = {
     "rot_permanent": ("Cultura permanente: pode mantê-la", "Permanent crop: fine to keep"),
     "rot_same": ("A mesma cultura outra vez: mais doenças e ervas daninhas", "Same crop again: more disease and weeds"),
     "rot_afterLegume": ("Depois de uma leguminosa: o solo ganhou azoto", "After a legume: the soil got nitrogen"),
-    "rot_afterCatch": ("Depois de uma cultura de cobertura: bom solo", "After a catch crop: good soil"),
+    "rot_afterCatch": ("Depois de uma cultura de cobertura: bom solo", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Cereal após cereal: seria melhor uma cultura de rotação", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Cultura de raiz após cultura de raiz: evitar", "Root crop after root crop: avoid"),
     "rot_maizeMaize": ("Milho após milho: funciona, mas faça rotação em breve", "Maize after maize: works, but rotate soon"),

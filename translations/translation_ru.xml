@@ -823,6 +823,7 @@
         <text name="fo_cal_kpiSprayDaysSub" text="сухо, слабый ветер"/>
         <text name="fo_cal_lastMonth" text="последний месяц посева"/>
         <text name="fo_cal_legend" text="С = месяц сева, У = месяц уборки, яркая ячейка — текущий месяц. Месяцы уборки следуют из роста культуры после посева в её месяцы посева."/>
+        <text name="fo_cal_legendFields" text="%s = месяцы сева следующей запланированной культуры, %s = месяцы уборки растущей сейчас культуры, %s %s (синий) = и то и другое в этом месяце. Светлая клетка — текущий месяц."/>
         <text name="fo_cal_letterHarvest" text="У"/>
         <text name="fo_cal_letterSow" text="С"/>
         <text name="fo_cal_noCrops" text="На этой карте нет культур для посева."/>
@@ -1568,8 +1569,10 @@
         <text name="fo_home_colPriority" text="Приоритет"/>
         <text name="fo_home_colSource" text="Источник"/>
         <text name="fo_home_colStat" text="Показатель"/>
-        <text name="fo_home_colWhat" text="Что"/>
+        <text name="fo_home_colTopic" text="Тема"/>
+        <text name="fo_home_colWhat" text="Для чего"/>
         <text name="fo_home_colWhen" text="Когда"/>
+        <text name="fo_home_colWhere" text="Где"/>
         <text name="fo_home_critical" text="Критично"/>
         <text name="fo_home_date" text="Дата"/>
         <text name="fo_home_expensesToday" text="Расходы сегодня"/>
@@ -1695,6 +1698,51 @@
         <text name="fo_home_searchNothing" text="По запросу «%s» ничего не найдено."/>
         <text name="fo_home_searchQuery" text="Поиск"/>
         <text name="fo_home_searchQuerySub" text="Extra 2 — поиск"/>
+        <text name="fo_home_startIntro" text="Впервые в FarmOps? Пройдите их сверху вниз: каждое руководство объясняет, для чего нужен экран, а Enter («Открыть») переносит вас туда."/>
+        <text name="fo_home_startKpiKey" text="Открыть экран"/>
+        <text name="fo_home_startKpiKeySub" text="открывает экран выбранного руководства"/>
+        <text name="fo_home_startKpiKeyValue" text="Enter"/>
+        <text name="fo_home_startKpiTopics" text="Руководства"/>
+        <text name="fo_home_startKpiTopicsSub" text="в том порядке, в каком они нужны новой ферме"/>
+        <text name="fo_home_start_alerts" text="Оповещения и HUD"/>
+        <text name="fo_home_start_alerts_note" text="FarmOps предупреждает о полях, готовых к уборке, животных без корма, заполненных хранилищах и многом другом; колокольчик сверху и этот список хранят их. В «Настройках» вы выбираете, какие оповещения получать и что показывает HUD."/>
+        <text name="fo_home_start_alerts_what" text="Что FarmOps сообщает вам во время игры"/>
+        <text name="fo_home_start_calendar" text="Год с первого взгляда"/>
+        <text name="fo_home_start_calendar_note" text="«Мои поля» показывают год каждого поля полосой месяцев: месяцы посева следующей запланированной культуры и месяцы уборки той, что растёт сейчас (карточка объясняет буквы). «Этот месяц» перечисляет всё, что нужно сделать сейчас."/>
+        <text name="fo_home_start_calendar_what" text="Месяцы посева и уборки каждого поля"/>
+        <text name="fo_home_start_demand" text="Хватает ли гектаров в плане?"/>
+        <text name="fo_home_start_demand_note" text="«Потребность» сопоставляет то, что ваши животные и производства расходуют за год, с вашими запасами и планом урожая. «Покрыто планом» считает продукты, которые могут дать ваши поля, а столбец площади показывает запланированные гектары против нужных. Год переключается кнопкой Extra 2. Вода, дизель и подобное — не полевые культуры: покупайте или производите их."/>
+        <text name="fo_home_start_demand_what" text="Нужды животных и производств против плана"/>
+        <text name="fo_home_start_fields" text="Знайте свои поля"/>
+        <text name="fo_home_start_fields_note" text="Карточка каждого поля показывает культуру, рост, удобрение, известь, вспашку, сорняки, ожидаемый урожай и план. Поле, которое вы не обрабатываете (например, на нём только постройки), можно отметить на его карточке кнопкой «Не обрабатывать»: тогда оно не попадает в план, список работ и оповещения."/>
+        <text name="fo_home_start_fields_what" text="Состояние каждого поля и что ему нужно"/>
+        <text name="fo_home_start_money" text="Где деньги"/>
+        <text name="fo_home_start_money_note" text="«Советник» оценивает маржу на культуру и гектар, стоимость земли и окупится ли кредит. «Экономика» показывает доходы и расходы, «Рынок» — лучшее место и месяц для продажи."/>
+        <text name="fo_home_start_money_what" text="Маржа, земля и кредиты; доходы и продажа"/>
+        <text name="fo_home_start_multiplayer" text="Совместная игра"/>
+        <text name="fo_home_start_multiplayer_note" text="План посевов, задачи и метки на карте принадлежат ферме и общие для всех её игроков; изменять их могут только игроки этой фермы. Ваши настройки остаются на вашем ПК."/>
+        <text name="fo_home_start_multiplayer_what" text="Что общее для фермы и кто может это менять"/>
+        <text name="fo_home_start_plan" text="Проверьте и измените план"/>
+        <text name="fo_home_start_planSettings" text="Настройте план посевов"/>
+        <text name="fo_home_start_planSettings_note" text="Перед планированием: на сколько лет планировать, насколько строгий севооборот, макс. доля одной культуры и запас на свои нужды. Исключите культуры, которые не хотите видеть в советах, например те, для которых у вас нет техники. Исключённые культуры действуют для всей фермы; остальные настройки ваши."/>
+        <text name="fo_home_start_planSettings_what" text="Годы, севооборот, лимит доли, исключённые культуры"/>
+        <text name="fo_home_start_plan_note" text="«План на 5 лет» показывает культуру каждого поля на каждый год; текущий год показывает культуру, растущую сейчас. «&lt; Культура» и «Культура &gt;» меняют культуру выбранного года (Extra 2 переключает год), «Очистить» очищает его. Чтобы начать заново: План посевов &gt; Настройки &gt; Очистить план. Этот план общий для всей фермы."/>
+        <text name="fo_home_start_plan_what" text="Одна строка на поле, один столбец на год"/>
+        <text name="fo_home_start_settings" text="Настройте под себя"/>
+        <text name="fo_home_start_settings_note" text="В «Настройки &gt; Вид» — тема, цвет акцента и язык FarmOps. «HUD» определяет, что видно на экране во время игры, «Уведомления» — какие оповещения вы получаете. Эти настройки ваши (на этом ПК)."/>
+        <text name="fo_home_start_settings_what" text="Тема, язык, HUD и оповещения"/>
+        <text name="fo_home_start_suggest" text="Пусть FarmOps заполнит план"/>
+        <text name="fo_home_start_suggest_note" text="«Советы» предлагают культуру на каждый свободный год каждого поля: сначала то, что нужно вашим животным и производствам, затем лучшая маржа. «Применить» вносит только выбранную строку; «Применить все» (Extra 2) — все. Для поля, на котором растёт культура, советы начинаются со следующего года."/>
+        <text name="fo_home_start_suggest_what" text="Культура на каждый свободный год каждого поля"/>
+        <text name="fo_home_start_why" text="Хорош ли севооборот?"/>
+        <text name="fo_home_start_why_note" text="«Почему» шаг за шагом объясняет каждую запланированную культуру: что росло до неё, простое правило и насколько строго настроен севооборот. Год переключается кнопкой Extra 2. «Пересмотреть» означает ту же культуру снова или плохого преемника."/>
+        <text name="fo_home_start_why_what" text="Оценка каждой запланированной культуры"/>
+        <text name="fo_home_start_window" text="Как здесь всё устроено"/>
+        <text name="fo_home_start_window_note" text="Alt+C открывает и закрывает FarmOps (клавишу можно изменить в настройках управления игры). Выберите модуль слева и вкладку сверху. Кнопки внизу действуют на выбранную строку: Enter, Пробел, X и Extra 2, или нажмите на них мышью. Многие плитки сверху открывают экран, к которому относятся. Esc закрывает."/>
+        <text name="fo_home_start_window_what" text="Alt+C открывает FarmOps; модули слева, вкладки сверху"/>
+        <text name="fo_home_start_work" text="Что делать на каком поле"/>
+        <text name="fo_home_start_work_note" text="«Список работ» показывает работы на ваших полях, самые срочные первыми: уборка, вспашка, известкование, удобрение, прополка и посев запланированной культуры, когда поле убрано. «График» показывает их по месяцам."/>
+        <text name="fo_home_start_work_what" text="Работы на ваших полях, самые срочные первыми"/>
         <text name="fo_home_statDaysAgo" text="%d дн. назад"/>
         <text name="fo_home_statDaysLogged" text="Дней записано"/>
         <text name="fo_home_statFarm" text="Ферма"/>
@@ -2801,6 +2849,8 @@
         <text name="fo_pln_apply" text="Применить"/>
         <text name="fo_pln_applyAll" text="Применить все"/>
         <text name="fo_pln_applyAllConfirm" text="Внести все предложения (%d) в план посевов?"/>
+        <text name="fo_pln_areaNeeded" text="Нужна площадь"/>
+        <text name="fo_pln_areaPlanned" text="Площадь в плане"/>
         <text name="fo_pln_calendarNote" text="С = сев запланированной культуры, У = её месяцы уборки, Т = уборка того, что растёт теперь, П = окно посева промежуточной культуры (настройка). Extra 2 переключает год."/>
         <text name="fo_pln_catchTip" text="Промежуточная культура: посейте %s после уборки (с %s), чтобы почва была укрыта до следующей культуры."/>
         <text name="fo_pln_clear" text="Очистить"/>
@@ -2808,6 +2858,7 @@
         <text name="fo_pln_clearAllConfirm" text="Убрать все %d запланированных культур (с этого года) из плана посевов? Настройки и исключённые культуры останутся."/>
         <text name="fo_pln_clearedAll" text="План посевов снова пуст"/>
         <text name="fo_pln_colAdvice" text="Совет"/>
+        <text name="fo_pln_colAreaPlanNeed" text="Площадь план / нужно"/>
         <text name="fo_pln_colCatch" text="Промеж. культура"/>
         <text name="fo_pln_colCover" text="Покрыто"/>
         <text name="fo_pln_colFor" text="Для чего"/>
@@ -2831,8 +2882,9 @@
         <text name="fo_pln_colYield" text="Урожай"/>
         <text name="fo_pln_covered" text="Покрыто"/>
         <text name="fo_pln_cropSettingSub" text="Советы фермы"/>
-        <text name="fo_pln_demandNote" text="План урожая = то, что растёт сейчас, плюс план этого года на пустых полях, по базовой урожайности культуры. Кормовые смеси (TMR) и переработка (трава в сено или силос) не учитываются."/>
+        <text name="fo_pln_demandNote" text="План урожая = в первый год то, что растёт сейчас, плюс план на пустых полях, в следующие годы — план, по урожайности каждого поля. Кормовые смеси (TMR) и переработка (трава в сено или силос) не учитываются."/>
         <text name="fo_pln_demandSub" text="Потребность на год"/>
+        <text name="fo_pln_demandYearNote" text="Первый год учитывает ваши запасы и растущие сейчас культуры, следующие годы — только план урожая. Нужна площадь = то, чего ещё не хватает, если выращивать культуру, дающую больше всего с га, при средней урожайности ваших полей (%s). Extra 2 переключает год."/>
         <text name="fo_pln_editPlan" text="Изменить план"/>
         <text name="fo_pln_expectedValue" text="Ожидаемая стоимость"/>
         <text name="fo_pln_expectedYield" text="Ожидаемый урожай"/>
@@ -2843,6 +2895,9 @@
         <text name="fo_pln_forShare" text="Распределено (макс. доля)"/>
         <text name="fo_pln_forValue" text="Лучшая стоимость"/>
         <text name="fo_pln_forecastNote" text="Стоимость = базовая урожайность x коэффициент поля (удобрение, известь, сорняки ...) x лучшая цена сейчас, минус семена для запланированных культур. Цены меняются в течение года."/>
+        <text name="fo_pln_fromFields" text="С ваших полей"/>
+        <text name="fo_pln_fromFieldsNo" text="Нет: покупайте или производите"/>
+        <text name="fo_pln_fromFieldsYes" text="%s  ·  %s на га"/>
         <text name="fo_pln_from_now" text="Растёт"/>
         <text name="fo_pln_from_plan" text="В плане"/>
         <text name="fo_pln_good" text="Хорошо"/>
@@ -2876,6 +2931,8 @@
         <text name="fo_pln_kpiGoodSub" text="поля, где следующая культура хорошо подходит"/>
         <text name="fo_pln_kpiGoods" text="Нужно продуктов"/>
         <text name="fo_pln_kpiGoodsSub" text="животным и производствам"/>
+        <text name="fo_pln_kpiHectares" text="Гектаров в плане"/>
+        <text name="fo_pln_kpiHectaresSub" text="из гектаров, нужных этим продуктам"/>
         <text name="fo_pln_kpiHow" text="Как"/>
         <text name="fo_pln_kpiHowSub" text="лучшая цена, при равенстве — севооборот"/>
         <text name="fo_pln_kpiHowValue" text="Доход / ha"/>
@@ -2885,12 +2942,16 @@
         <text name="fo_pln_kpiNeedsNone" text="ничего, что дают поля"/>
         <text name="fo_pln_kpiNeedsOff" text="не планируются (настройка)"/>
         <text name="fo_pln_kpiNeedsSub" text="покрыты каждый год  ·  культур для них: %d"/>
+        <text name="fo_pln_kpiNotFields" text="Не с полей"/>
+        <text name="fo_pln_kpiNotFieldsSub" text="покупайте или производите (вода, дизель, ...)"/>
         <text name="fo_pln_kpiOf" text="из %d полей"/>
         <text name="fo_pln_kpiOpen" text="Не в плане"/>
         <text name="fo_pln_kpiOpenForecast" text="полей без данных для расчёта"/>
         <text name="fo_pln_kpiOpenSub" text="поля без культуры в этом году"/>
         <text name="fo_pln_kpiPerHa" text="На гектар"/>
         <text name="fo_pln_kpiPerHaSub" text="в среднем"/>
+        <text name="fo_pln_kpiPlanCovers" text="Покрыто планом"/>
+        <text name="fo_pln_kpiPlanCoversSub" text="из продуктов, которые дают ваши поля"/>
         <text name="fo_pln_kpiPlanned" text="Полей в плане"/>
         <text name="fo_pln_kpiPoor" text="Пересмотреть"/>
         <text name="fo_pln_kpiPoorSub" text="та же культура или плохой преемник"/>
@@ -2926,6 +2987,7 @@
         <text name="fo_pln_noDemand" text="Вашим животным и производствам ничего не нужно с полей (или у фермы их нет)."/>
         <text name="fo_pln_noForecast" text="Пока ничего не растёт и не запланировано."/>
         <text name="fo_pln_noSettings" text="Нет настроек."/>
+        <text name="fo_pln_notFromFields" text="не полевая культура"/>
         <text name="fo_pln_ok" text="OK"/>
         <text name="fo_pln_perMonth" text="В месяц"/>
         <text name="fo_pln_planToRate" text="Запланируйте следующую культуру, чтобы увидеть совет."/>
@@ -2964,6 +3026,7 @@
         <text name="fo_pln_suggestNote" text="«Применить» вносит её в план посевов, там её можно изменить в любой момент."/>
         <text name="fo_pln_suggestSub" text="Предложено: %s"/>
         <text name="fo_pln_suggested" text="Предлагается"/>
+        <text name="fo_pln_target" text="Цель с запасом"/>
         <text name="fo_pln_unplanned" text="Не в плане"/>
         <text name="fo_pln_whyBefore" text="До"/>
         <text name="fo_pln_whyLeftOut" text="Исключено"/>
@@ -4193,6 +4256,7 @@
         <text name="fo_tab_home_notifications" text="Уведомления"/>
         <text name="fo_tab_home_overview" text="Обзор"/>
         <text name="fo_tab_home_search" text="Поиск"/>
+        <text name="fo_tab_home_start" text="Первые шаги"/>
         <text name="fo_tab_home_statistics" text="Статистика"/>
         <text name="fo_tab_home_todo" text="Задачи"/>
         <text name="fo_tab_machines_attention" text="Требует внимания"/>

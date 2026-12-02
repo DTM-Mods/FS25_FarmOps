@@ -823,6 +823,7 @@
         <text name="fo_cal_kpiSprayDaysSub" text="torrt, lite vind"/>
         <text name="fo_cal_lastMonth" text="sista månaden att så"/>
         <text name="fo_cal_legend" text="P = så- och planteringsmånad, S = skördemånad, den ljusa cellen är denna månad. Skördemånaderna följer grödans tillväxt efter sådd under dess såmånader."/>
+        <text name="fo_cal_legendFields" text="%s = såmånader för nästa planerade gröda, %s = skördemånader för grödan som växer nu, %s %s (blå) = båda den månaden. Den ljusa cellen är denna månad."/>
         <text name="fo_cal_letterHarvest" text="S"/>
         <text name="fo_cal_letterSow" text="P"/>
         <text name="fo_cal_noCrops" text="Den här kartan har inga grödor att så."/>
@@ -1568,8 +1569,10 @@
         <text name="fo_home_colPriority" text="Prioritet"/>
         <text name="fo_home_colSource" text="Källa"/>
         <text name="fo_home_colStat" text="Statistik"/>
-        <text name="fo_home_colWhat" text="Vad"/>
+        <text name="fo_home_colTopic" text="Ämne"/>
+        <text name="fo_home_colWhat" text="Till vad"/>
         <text name="fo_home_colWhen" text="När"/>
+        <text name="fo_home_colWhere" text="Var"/>
         <text name="fo_home_critical" text="Kritiskt"/>
         <text name="fo_home_date" text="Datum"/>
         <text name="fo_home_expensesToday" text="Utgifter idag"/>
@@ -1695,6 +1698,51 @@
         <text name="fo_home_searchNothing" text='Inget matchar "%s".'/>
         <text name="fo_home_searchQuery" text="Sök"/>
         <text name="fo_home_searchQuerySub" text="Extra 2 för att söka"/>
+        <text name="fo_home_startIntro" text="Ny i FarmOps? Gå igenom dessa uppifrån: varje guide berättar vad en skärm är till för, och Enter (Öppna) tar dig dit."/>
+        <text name="fo_home_startKpiKey" text="Öppna en skärm"/>
+        <text name="fo_home_startKpiKeySub" text="öppnar skärmen för den valda guiden"/>
+        <text name="fo_home_startKpiKeyValue" text="Enter"/>
+        <text name="fo_home_startKpiTopics" text="Guider"/>
+        <text name="fo_home_startKpiTopicsSub" text="i den ordning en ny gård behöver dem"/>
+        <text name="fo_home_start_alerts" text="Varningar och HUD"/>
+        <text name="fo_home_start_alerts_note" text="FarmOps varnar dig för fält som är redo att skördas, djur som har ont om foder, fulla lager och mer; klockan överst och den här listan sparar dem. Inställningar avgör vilka varningar du får och vad HUD:en visar."/>
+        <text name="fo_home_start_alerts_what" text="Vad FarmOps berättar medan du spelar"/>
+        <text name="fo_home_start_calendar" text="Året i överblick"/>
+        <text name="fo_home_start_calendar_note" text="Mina fält visar varje fälts år som en remsa av månader: såmånaderna för grödan som är planerad härnäst och skördemånaderna för grödan som växer nu (kortet förklarar bokstäverna). Denna månad listar allt som ska göras nu."/>
+        <text name="fo_home_start_calendar_what" text="Så- och skördemånader för varje fält"/>
+        <text name="fo_home_start_demand" text="Ger planen tillräckligt med hektar?"/>
+        <text name="fo_home_start_demand_note" text="Behov ställer det dina djur och produktioner använder på ett år mot ditt lager och den planerade skörden. Planen täcker räknar de varor dina fält kan odla, och arealkolumnen visar planerade hektar mot behövda hektar. Byt år med Extra 2. Vatten, diesel och liknande är inga fältgrödor: köp eller producera dem."/>
+        <text name="fo_home_start_demand_what" text="Dina djurs och produktioners behov mot planen"/>
+        <text name="fo_home_start_fields" text="Känn dina fält"/>
+        <text name="fo_home_start_fields_note" text="Varje fälts kort visar grödan, tillväxten, gödsling, kalk, plöjning, ogräs, den förväntade skörden och planen. Ett fält du inte brukar (med bara byggnader på, till exempel) kan markeras som Ej brukat på sitt kort: då hålls det utanför planen, arbetslistan och varningarna."/>
+        <text name="fo_home_start_fields_what" text="Varje fälts tillstånd och vad det behöver"/>
+        <text name="fo_home_start_money" text="Var pengarna finns"/>
+        <text name="fo_home_start_money_note" text="Rådgivare uppskattar marginalen per gröda och hektar, vad mark är värd och om ett lån lönar sig. Ekonomi visar intäkter och kostnader, Marknad det bästa stället och den bästa månaden att sälja."/>
+        <text name="fo_home_start_money_what" text="Marginaler, mark och lån; intäkter och försäljning"/>
+        <text name="fo_home_start_multiplayer" text="Spela tillsammans"/>
+        <text name="fo_home_start_multiplayer_note" text="Odlingsplanen, uppgifterna och kartnålarna tillhör gården och delas med alla på den; bara gårdens egna spelare kan ändra dem. Dina inställningar stannar på din dator."/>
+        <text name="fo_home_start_multiplayer_what" text="Vad gården delar och vem som får ändra det"/>
+        <text name="fo_home_start_plan" text="Kontrollera och ändra planen"/>
+        <text name="fo_home_start_planSettings" text="Ställ in odlingsplanen"/>
+        <text name="fo_home_start_planSettings_note" text="Innan du planerar: hur många år som ska planeras, hur strikt växtföljden är, max. andel per gröda och reserven för eget behov. Utelämna grödor du inte vill få föreslagna, t.ex. sådana du saknar maskiner för. Utelämnade grödor gäller hela gården; de andra inställningarna är dina."/>
+        <text name="fo_home_start_planSettings_what" text="År, växtföljd, max. andel, utelämnade grödor"/>
+        <text name="fo_home_start_plan_note" text="5-årsplan visar varje fälts gröda för varje år; innevarande år visar grödan som växer nu. &lt; Gröda och Gröda &gt; ändrar det valda året (Extra 2 byter år), Rensa tömmer det. För att börja om: Odlingsplan &gt; Inställningar &gt; Töm plan. Hela gården delar den här planen."/>
+        <text name="fo_home_start_plan_what" text="En rad per fält, en kolumn per år"/>
+        <text name="fo_home_start_settings" text="Gör den till din"/>
+        <text name="fo_home_start_settings_note" text="Inställningar &gt; Utseende har temat, accentfärgen och FarmOps språk. HUD avgör vad som visas på skärmen medan du spelar, Aviseringar vilka varningar du får. Dessa inställningar är dina (denna dator)."/>
+        <text name="fo_home_start_settings_what" text="Tema, språk, HUD och varningar"/>
+        <text name="fo_home_start_suggest" text="Låt FarmOps fylla i planen"/>
+        <text name="fo_home_start_suggest_note" text="Förslag föreslår en gröda för varje ledigt år på varje fält: först det dina djur och produktioner behöver, sedan den bästa marginalen. Använd lägger in bara den valda raden; Använd alla (Extra 2) lägger in alla. Ett fält med en växande gröda börjar året efter."/>
+        <text name="fo_home_start_suggest_what" text="En gröda för varje ledigt år på varje fält"/>
+        <text name="fo_home_start_why" text="Är växtföljden bra?"/>
+        <text name="fo_home_start_why_note" text="Varför förklarar varje planerad gröda steg för steg: vad som växte innan, tumregeln och hur strikt växtföljden är inställd. Byt år med Extra 2. Att tänka om betyder samma gröda igen eller en dålig efterföljare."/>
+        <text name="fo_home_start_why_what" text="Omdömet för varje planerad gröda"/>
+        <text name="fo_home_start_window" text="Hitta rätt"/>
+        <text name="fo_home_start_window_note" text="Alt+C öppnar och stänger FarmOps (du kan ändra tangenten i spelets kontroller). Välj en modul till vänster och en flik överst. Knapparna längst ner verkar på den valda raden: Enter, Mellanslag, X och Extra 2, eller klicka på dem. Många av rutorna överst öppnar skärmen de handlar om. Esc stänger."/>
+        <text name="fo_home_start_window_what" text="Alt+C öppnar FarmOps; moduler till vänster, flikar överst"/>
+        <text name="fo_home_start_work" text="Vad som ska göras på vilket fält"/>
+        <text name="fo_home_start_work_note" text="Arbetslistan visar jobben på dina fält, de mest brådskande först: skörd, plöjning, kalkning, gödsling, ogräsbekämpning och sådd av den planerade grödan när ett fält är skördat. Schema visar dem månad för månad."/>
+        <text name="fo_home_start_work_what" text="Jobben på dina fält, de mest brådskande först"/>
         <text name="fo_home_statDaysAgo" text="för %d d sedan"/>
         <text name="fo_home_statDaysLogged" text="Registrerade dagar"/>
         <text name="fo_home_statFarm" text="Gård"/>
@@ -2801,6 +2849,8 @@
         <text name="fo_pln_apply" text="Använd"/>
         <text name="fo_pln_applyAll" text="Använd alla"/>
         <text name="fo_pln_applyAllConfirm" text="Lägga in alla %d förslag i odlingsplanen?"/>
+        <text name="fo_pln_areaNeeded" text="Behövd areal"/>
+        <text name="fo_pln_areaPlanned" text="Planerad areal"/>
         <text name="fo_pln_calendarNote" text="P = så eller plantera den planerade grödan, S = dess skördemånader, N = skörd av det som växer nu, F = såfönster för en fånggröda (inställning). Extra 2 byter år."/>
         <text name="fo_pln_catchTip" text="Fånggröda: så %s efter skörden (från %s) för att täcka jorden till nästa gröda."/>
         <text name="fo_pln_clear" text="Rensa"/>
@@ -2808,6 +2858,7 @@
         <text name="fo_pln_clearAllConfirm" text="Ta bort alla %d planerade grödor (från i år) från odlingsplanen? Inställningar och uteslutna grödor finns kvar."/>
         <text name="fo_pln_clearedAll" text="Odlingsplanen är tom igen"/>
         <text name="fo_pln_colAdvice" text="Råd"/>
+        <text name="fo_pln_colAreaPlanNeed" text="Areal plan / behov"/>
         <text name="fo_pln_colCatch" text="Fånggröda"/>
         <text name="fo_pln_colCover" text="Täckt"/>
         <text name="fo_pln_colFor" text="Odlat för"/>
@@ -2831,8 +2882,9 @@
         <text name="fo_pln_colYield" text="Skörd"/>
         <text name="fo_pln_covered" text="Täckt"/>
         <text name="fo_pln_cropSettingSub" text="Gårdens förslag"/>
-        <text name="fo_pln_demandNote" text="Planerad skörd = det som växer nu plus årets plan på tomma fält, med grödans basavkastning. Foderblandningar (TMR) och omvandlingar (gräs till hö eller ensilage) räknas inte."/>
+        <text name="fo_pln_demandNote" text="Planerad skörd = första året det som växer nu plus planen på tomma fält, senare år planen, med varje fälts avkastning. Foderblandningar (TMR) och omvandlingar (gräs till hö eller ensilage) räknas inte."/>
         <text name="fo_pln_demandSub" text="Behov för ett år"/>
+        <text name="fo_pln_demandYearNote" text="Första året räknar ditt lager och grödorna som växer nu, senare år bara den planerade skörden. Behövd areal = det som fortfarande saknas, odlat som den gröda som ger mest per ha, med dina fälts genomsnittliga avkastning (%s). Extra 2 byter år."/>
         <text name="fo_pln_editPlan" text="Redigera plan"/>
         <text name="fo_pln_expectedValue" text="Förväntat värde"/>
         <text name="fo_pln_expectedYield" text="Förväntad skörd"/>
@@ -2843,6 +2895,9 @@
         <text name="fo_pln_forShare" text="Spridd (max. andel)"/>
         <text name="fo_pln_forValue" text="Bästa värde"/>
         <text name="fo_pln_forecastNote" text="Värde = basavkastning x fältfaktor (gödsling, kalk, ogräs ...) x bästa pris nu, minus utsäde för planerade grödor. Priserna ändras under året."/>
+        <text name="fo_pln_fromFields" text="Från dina fält"/>
+        <text name="fo_pln_fromFieldsNo" text="Nej: köp eller producera den"/>
+        <text name="fo_pln_fromFieldsYes" text="%s  ·  %s per ha"/>
         <text name="fo_pln_from_now" text="Växer"/>
         <text name="fo_pln_from_plan" text="Planerad"/>
         <text name="fo_pln_good" text="Bra"/>
@@ -2876,6 +2931,8 @@
         <text name="fo_pln_kpiGoodSub" text="fält där nästa gröda passar bra"/>
         <text name="fo_pln_kpiGoods" text="Varor som behövs"/>
         <text name="fo_pln_kpiGoodsSub" text="av djur och produktioner"/>
+        <text name="fo_pln_kpiHectares" text="Planerade hektar"/>
+        <text name="fo_pln_kpiHectaresSub" text="av hektaren dessa varor behöver"/>
         <text name="fo_pln_kpiHow" text="Hur"/>
         <text name="fo_pln_kpiHowSub" text="bästa pris, växtföljd avgör vid lika"/>
         <text name="fo_pln_kpiHowValue" text="Värde / ha"/>
@@ -2885,12 +2942,16 @@
         <text name="fo_pln_kpiNeedsNone" text="inget som fälten kan ge"/>
         <text name="fo_pln_kpiNeedsOff" text="planeras inte (inställning)"/>
         <text name="fo_pln_kpiNeedsSub" text="täckt varje år  ·  %d grödor för det"/>
+        <text name="fo_pln_kpiNotFields" text="Inte från fält"/>
+        <text name="fo_pln_kpiNotFieldsSub" text="köp eller producera dem (vatten, diesel, ...)"/>
         <text name="fo_pln_kpiOf" text="av %d fält"/>
         <text name="fo_pln_kpiOpen" text="Ej planerade"/>
         <text name="fo_pln_kpiOpenForecast" text="fält utan något att räkna"/>
         <text name="fo_pln_kpiOpenSub" text="fält utan gröda i år"/>
         <text name="fo_pln_kpiPerHa" text="Per hektar"/>
         <text name="fo_pln_kpiPerHaSub" text="snitt"/>
+        <text name="fo_pln_kpiPlanCovers" text="Planen täcker"/>
+        <text name="fo_pln_kpiPlanCoversSub" text="av varorna dina fält kan odla"/>
         <text name="fo_pln_kpiPlanned" text="Planerade fält"/>
         <text name="fo_pln_kpiPoor" text="Att tänka om"/>
         <text name="fo_pln_kpiPoorSub" text="samma gröda igen eller en dålig efterföljare"/>
@@ -2926,6 +2987,7 @@
         <text name="fo_pln_noDemand" text="Dina djur och produktioner behöver inget från fälten (eller så har gården inga)."/>
         <text name="fo_pln_noForecast" text="Inget växer eller är planerat än."/>
         <text name="fo_pln_noSettings" text="Inga inställningar."/>
+        <text name="fo_pln_notFromFields" text="ingen fältgröda"/>
         <text name="fo_pln_ok" text="OK"/>
         <text name="fo_pln_perMonth" text="Per månad"/>
         <text name="fo_pln_planToRate" text="Planera nästa gröda för att se rådet."/>
@@ -2964,6 +3026,7 @@
         <text name="fo_pln_suggestNote" text="Använd lägger in det i odlingsplanen; du kan ändra det där när som helst."/>
         <text name="fo_pln_suggestSub" text="Föreslaget: %s"/>
         <text name="fo_pln_suggested" text="Föreslås"/>
+        <text name="fo_pln_target" text="Mål med reserv"/>
         <text name="fo_pln_unplanned" text="Ej planerad"/>
         <text name="fo_pln_whyBefore" text="Före"/>
         <text name="fo_pln_whyLeftOut" text="Utelämnade"/>
@@ -4193,6 +4256,7 @@
         <text name="fo_tab_home_notifications" text="Aviseringar"/>
         <text name="fo_tab_home_overview" text="Översikt"/>
         <text name="fo_tab_home_search" text="Sök"/>
+        <text name="fo_tab_home_start" text="Kom igång"/>
         <text name="fo_tab_home_statistics" text="Statistik"/>
         <text name="fo_tab_home_todo" text="Att göra"/>
         <text name="fo_tab_machines_attention" text="Behöver åtgärd"/>

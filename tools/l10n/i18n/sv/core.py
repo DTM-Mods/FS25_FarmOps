@@ -159,7 +159,7 @@ TEXTS = {
     "rot_permanent": ("Flerårig gröda: bra att behålla", "Permanent crop: fine to keep"),
     "rot_same": ("Samma gröda igen: mer sjukdomar och ogräs", "Same crop again: more disease and weeds"),
     "rot_afterLegume": ("Efter en baljväxt: jorden fick kväve", "After a legume: the soil got nitrogen"),
-    "rot_afterCatch": ("Efter en fånggröda: bra jord", "After a catch crop: good soil"),
+    "rot_afterCatch": ("Efter en fånggröda: bra jord", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Stråsäd efter stråsäd: en avbrottsgröda vore bättre", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Rotfrukt efter rotfrukt: undvik", "Root crop after root crop: avoid"),
     "rot_maizeMaize": ("Majs efter majs: fungerar, men byt snart", "Maize after maize: works, but rotate soon"),

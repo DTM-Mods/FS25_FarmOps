@@ -25,6 +25,12 @@ HUD: saldo, l'avviso più urgente, il campo su cui ti trovi, cosa sta facendo la
 Precision Farming: tipo di suolo, pH e azoto compaiono nell'elenco dei campi, nei dettagli del campo, sulla mappa e nell'HUD quando il DLC è attivo.
 Multigiocatore: supportato. Piano colture, bacheca compiti, segnaposto, piano trattamenti, promemoria, obiettivi, budget, avvisi prezzo e aree dei campi appartengono alla fattoria e vengono salvati dal server; solo i giocatori della fattoria (o un admin) possono modificarli. Il server tiene anche i registri di denaro, raccolti, macchine e scorte della fattoria, così ogni giocatore della fattoria vede lo stesso storico.
 
+Changelog 1.3.4.0:
+- Home > Per iniziare: brevi guide alle schermate che contano, Enter apre ciascuna. Piano colture > Fabbisogno mostra per ogni anno se il piano dà abbastanza ettari per ciò che usano i tuoi animali e le produzioni
+
+Changelog 1.3.3.2:
+- Calendario > I miei campi spiega le sue lettere; le intestazioni delle tabelle sono centrate
+
 Changelog 1.3.3.1:
 - Piano colturale: l'anno in corso mostra la coltura in crescita, Applica dice cosa è entrato nel piano e Svuota piano (Piano colturale > Impostazioni) ricomincia da capo
 

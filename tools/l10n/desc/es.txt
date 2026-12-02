@@ -25,6 +25,12 @@ HUD: saldo, el aviso más urgente, el campo en el que estás, lo que está hacie
 Precision Farming: el tipo de suelo, el pH y el nitrógeno aparecen en la lista de campos, los detalles del campo, el mapa y el HUD cuando el DLC está activo.
 Multijugador: compatible. El plan de cultivos, el tablón de tareas, los marcadores del mapa, el plan de tratamientos, los recordatorios, los objetivos, los presupuestos, los avisos de precio y las zonas de campo pertenecen a la granja y los guarda el servidor; solo los jugadores de la granja (o un administrador) pueden cambiarlos. El servidor también guarda los registros de dinero, cosechas, máquinas y existencias de la granja, así que todos los jugadores de la granja ven el mismo historial.
 
+Changelog 1.3.4.0:
+- Inicio > Primeros pasos: guías breves de las pantallas que importan, Enter abre cada una. Plan de cultivos > Demanda muestra por año si el plan da suficientes hectáreas para lo que usan tus animales y producciones
+
+Changelog 1.3.3.2:
+- Calendario > Mis campos explica sus letras; los encabezados de las tablas están centrados
+
 Changelog 1.3.3.1:
 - Plan de cultivos: el año actual muestra el cultivo que crece, Aplicar dice qué entró en el plan y Vaciar plan (Plan de cultivos > Ajustes) empieza de nuevo
 

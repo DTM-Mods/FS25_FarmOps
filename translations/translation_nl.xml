@@ -823,6 +823,7 @@
         <text name="fo_cal_kpiSprayDaysSub" text="droog, weinig wind"/>
         <text name="fo_cal_lastMonth" text="laatste zaaimaand"/>
         <text name="fo_cal_legend" text="Z = zaaimaand, O = oogstmaand, de lichte cel is deze maand. De oogstmaanden volgen uit de groei van het gewas na zaaien in de zaaimaanden."/>
+        <text name="fo_cal_legendFields" text="%s = zaaimaanden van het volgende geplande gewas, %s = oogstmaanden van het gewas dat nu groeit, %s %s (blauw) = beide in die maand. De lichte cel is deze maand."/>
         <text name="fo_cal_letterHarvest" text="O"/>
         <text name="fo_cal_letterSow" text="Z"/>
         <text name="fo_cal_noCrops" text="Deze kaart heeft geen gewassen om te zaaien."/>
@@ -1568,8 +1569,10 @@
         <text name="fo_home_colPriority" text="Prioriteit"/>
         <text name="fo_home_colSource" text="Bron"/>
         <text name="fo_home_colStat" text="Statistiek"/>
-        <text name="fo_home_colWhat" text="Wat"/>
+        <text name="fo_home_colTopic" text="Onderwerp"/>
+        <text name="fo_home_colWhat" text="Waarvoor"/>
         <text name="fo_home_colWhen" text="Wanneer"/>
+        <text name="fo_home_colWhere" text="Waar"/>
         <text name="fo_home_critical" text="Kritiek"/>
         <text name="fo_home_date" text="Datum"/>
         <text name="fo_home_expensesToday" text="Uitgaven vandaag"/>
@@ -1695,6 +1698,51 @@
         <text name="fo_home_searchNothing" text='Niets gevonden voor "%s".'/>
         <text name="fo_home_searchQuery" text="Zoekterm"/>
         <text name="fo_home_searchQuerySub" text="Extra 2 om te zoeken"/>
+        <text name="fo_home_startIntro" text="Nieuw in FarmOps? Loop ze van boven af door: elke gids zegt waar een scherm voor is, en Enter (Openen) brengt je erheen."/>
+        <text name="fo_home_startKpiKey" text="Scherm openen"/>
+        <text name="fo_home_startKpiKeySub" text="opent het scherm van de gekozen gids"/>
+        <text name="fo_home_startKpiKeyValue" text="Enter"/>
+        <text name="fo_home_startKpiTopics" text="Gidsen"/>
+        <text name="fo_home_startKpiTopicsSub" text="in de volgorde waarin een nieuwe boerderij ze nodig heeft"/>
+        <text name="fo_home_start_alerts" text="Meldingen en de HUD"/>
+        <text name="fo_home_start_alerts_note" text="FarmOps waarschuwt je voor velden die klaar zijn om te oogsten, dieren met te weinig voer, volle opslag en meer; de bel bovenaan en deze lijst bewaren ze. Instellingen bepaalt welke meldingen je krijgt en wat de HUD toont."/>
+        <text name="fo_home_start_alerts_what" text="Wat FarmOps je vertelt tijdens het spelen"/>
+        <text name="fo_home_start_calendar" text="Het jaar in één oogopslag"/>
+        <text name="fo_home_start_calendar_note" text="Mijn velden toont het jaar van elk veld als een strook maanden: de zaaimaanden van het volgende geplande gewas en de oogstmaanden van het gewas dat nu groeit (de infokaart legt de letters uit). Deze maand toont alles wat nu moet."/>
+        <text name="fo_home_start_calendar_what" text="Zaai- en oogstmaanden van elk veld"/>
+        <text name="fo_home_start_demand" text="Geeft het plan genoeg hectares?"/>
+        <text name="fo_home_start_demand_note" text="Behoefte zet wat je dieren en producties in een jaar gebruiken tegenover je voorraad en de geplande oogst. Plan dekt telt de producten die je velden kunnen opleveren, en de oppervlaktekolom toont de geplande hectares tegenover de benodigde hectares. Wissel het jaar met Extra 2. Water, diesel en dergelijke zijn geen veldgewassen: koop of produceer ze."/>
+        <text name="fo_home_start_demand_what" text="Wat je dieren en producties nodig hebben tegenover het plan"/>
+        <text name="fo_home_start_fields" text="Ken je velden"/>
+        <text name="fo_home_start_fields_note" text="De infokaart van elk veld toont het gewas, de groei, kunstmest, kalk, ploegen, onkruid, de verwachte oogst en het plan. Een veld dat je niet bewerkt (er staan bijvoorbeeld alleen gebouwen op) kun je op zijn infokaart als Niet bewerkt markeren: dan blijft het buiten het plan, de werklijst en de meldingen."/>
+        <text name="fo_home_start_fields_what" text="De staat van elk veld en wat het nodig heeft"/>
+        <text name="fo_home_start_money" text="Waar het geld zit"/>
+        <text name="fo_home_start_money_note" text="De Adviseur schat de marge per gewas en hectare, wat land waard is en of een lening loont. Economie toont inkomsten en kosten, Markt de beste plek en maand om te verkopen."/>
+        <text name="fo_home_start_money_what" text="Marges, land en leningen; inkomsten en verkoop"/>
+        <text name="fo_home_start_multiplayer" text="Samen spelen"/>
+        <text name="fo_home_start_multiplayer_note" text="Het bouwplan, de taken en de kaartmarkers horen bij de boerderij en worden gedeeld met iedereen erop; alleen de eigen spelers van de boerderij kunnen ze wijzigen. Je instellingen blijven op je pc."/>
+        <text name="fo_home_start_multiplayer_what" text="Wat de boerderij deelt en wie het mag wijzigen"/>
+        <text name="fo_home_start_plan" text="Het plan controleren en wijzigen"/>
+        <text name="fo_home_start_planSettings" text="Het bouwplan instellen"/>
+        <text name="fo_home_start_planSettings_note" text="Voordat je plant: hoeveel jaren je plant, hoe streng de rotatie is, het max. aandeel per gewas en de reserve voor je eigen behoefte. Laat gewassen weg die je niet voorgesteld wilt zien, bijv. die waarvoor je geen machines hebt. Weggelaten gewassen gelden voor de hele boerderij; de andere instellingen zijn van jou."/>
+        <text name="fo_home_start_planSettings_what" text="Jaren, rotatie, max. aandeel, gewassen weglaten"/>
+        <text name="fo_home_start_plan_note" text="Het 5-jarenplan toont het gewas van elk veld voor elk jaar; het lopende jaar toont het gewas dat nu groeit. &lt; Gewas en Gewas &gt; wijzigen het gekozen jaar (Extra 2 wisselt het jaar), Wissen maakt het leeg. Opnieuw beginnen: Bouwplan &gt; Instellingen &gt; Plan leegmaken. De hele boerderij deelt dit plan."/>
+        <text name="fo_home_start_plan_what" text="Eén rij per veld, één kolom per jaar"/>
+        <text name="fo_home_start_settings" text="Naar je eigen smaak"/>
+        <text name="fo_home_start_settings_note" text="Instellingen &gt; Uiterlijk heeft het thema, de accentkleur en de taal van FarmOps. HUD bepaalt wat je tijdens het spelen op het scherm ziet, Meldingen welke meldingen je krijgt. Deze instellingen zijn van jou (deze pc)."/>
+        <text name="fo_home_start_settings_what" text="Thema, taal, HUD en meldingen"/>
+        <text name="fo_home_start_suggest" text="Laat FarmOps het plan invullen"/>
+        <text name="fo_home_start_suggest_note" text="Suggesties stelt voor elk open jaar van elk veld een gewas voor: eerst wat je dieren en producties nodig hebben, dan de beste marge. Toepassen zet alleen de gekozen rij erin; Alles toepassen (Extra 2) zet ze allemaal erin. Een veld waar een gewas op groeit, begint het jaar erna."/>
+        <text name="fo_home_start_suggest_what" text="Een gewas voor elk open jaar van elk veld"/>
+        <text name="fo_home_start_why" text="Is de rotatie goed?"/>
+        <text name="fo_home_start_why_note" text="Waarom legt elk gepland gewas stap voor stap uit: wat er eerder groeide, de vuistregel en hoe streng de rotatie is ingesteld. Wissel het jaar met Extra 2. Heroverwegen betekent weer hetzelfde gewas of een slechte opvolger."/>
+        <text name="fo_home_start_why_what" text="Het oordeel over elk gepland gewas"/>
+        <text name="fo_home_start_window" text="Je weg vinden"/>
+        <text name="fo_home_start_window_note" text="Alt+C opent en sluit FarmOps (de toets kun je wijzigen in de besturing van het spel). Kies links een module en bovenaan een tabblad. De knoppen onderaan werken op de gekozen rij: Enter, Spatie, X en Extra 2, of klik erop. Veel tegels bovenaan openen het scherm waar ze over gaan. Esc sluit."/>
+        <text name="fo_home_start_window_what" text="Alt+C opent FarmOps; modules links, tabbladen bovenaan"/>
+        <text name="fo_home_start_work" text="Wat te doen op welk veld"/>
+        <text name="fo_home_start_work_note" text="De werklijst toont het werk op je velden, het dringendste eerst: oogsten, ploegen, kalken, bemesten, onkruid bestrijden, en het geplande gewas zaaien zodra een veld geoogst is. Planning toont ze maand per maand."/>
+        <text name="fo_home_start_work_what" text="Het werk op je velden, het dringendste eerst"/>
         <text name="fo_home_statDaysAgo" text="%d d geleden"/>
         <text name="fo_home_statDaysLogged" text="Dagen vastgelegd"/>
         <text name="fo_home_statFarm" text="Boerderij"/>
@@ -2801,6 +2849,8 @@
         <text name="fo_pln_apply" text="Toepassen"/>
         <text name="fo_pln_applyAll" text="Alles toepassen"/>
         <text name="fo_pln_applyAllConfirm" text="Alle %d suggesties in het bouwplan zetten?"/>
+        <text name="fo_pln_areaNeeded" text="Benodigd oppervlak"/>
+        <text name="fo_pln_areaPlanned" text="Gepland oppervlak"/>
         <text name="fo_pln_calendarNote" text="Z = het geplande gewas zaaien, O = de oogstmaanden ervan, N = oogst van wat nu groeit, V = zaaivenster van een vanggewas (instelling). Extra 2 wisselt het jaar."/>
         <text name="fo_pln_catchTip" text="Vanggewas: zaai %s na de oogst (vanaf %s) om de bodem te bedekken tot het volgende gewas."/>
         <text name="fo_pln_clear" text="Wissen"/>
@@ -2808,6 +2858,7 @@
         <text name="fo_pln_clearAllConfirm" text="Alle %d geplande gewassen (vanaf dit jaar) uit het teeltplan halen? Instellingen en weggelaten gewassen blijven."/>
         <text name="fo_pln_clearedAll" text="Het teeltplan is weer leeg"/>
         <text name="fo_pln_colAdvice" text="Advies"/>
+        <text name="fo_pln_colAreaPlanNeed" text="Oppervl. plan / nodig"/>
         <text name="fo_pln_colCatch" text="Vanggewas"/>
         <text name="fo_pln_colCover" text="Gedekt"/>
         <text name="fo_pln_colFor" text="Geteeld voor"/>
@@ -2831,8 +2882,9 @@
         <text name="fo_pln_colYield" text="Oogst"/>
         <text name="fo_pln_covered" text="Gedekt"/>
         <text name="fo_pln_cropSettingSub" text="Suggesties van de boerderij"/>
-        <text name="fo_pln_demandNote" text="Geplande oogst = wat nu groeit plus het plan van dit jaar op lege velden, tegen de basisopbrengst van het gewas. Voermengsels (TMR) en omzettingen (gras naar hooi of kuilvoer) worden niet meegeteld."/>
+        <text name="fo_pln_demandNote" text="Geplande oogst = in het eerste jaar wat nu groeit plus het plan op lege velden, in latere jaren het plan, tegen de opbrengst van elk veld. Voermengsels (TMR) en omzettingen (gras naar hooi of kuilvoer) worden niet meegeteld."/>
         <text name="fo_pln_demandSub" text="Behoefte voor één jaar"/>
+        <text name="fo_pln_demandYearNote" text="Het eerste jaar telt je voorraad en de gewassen die nu groeien, latere jaren alleen de geplande oogst. Benodigd oppervlak = wat nog ontbreekt, geteeld als het gewas dat per ha het meest oplevert, tegen de gemiddelde opbrengst van je velden (%s). Extra 2 wisselt het jaar."/>
         <text name="fo_pln_editPlan" text="Plan bewerken"/>
         <text name="fo_pln_expectedValue" text="Verwachte waarde"/>
         <text name="fo_pln_expectedYield" text="Verwachte oogst"/>
@@ -2843,6 +2895,9 @@
         <text name="fo_pln_forShare" text="Gespreid (max. aandeel)"/>
         <text name="fo_pln_forValue" text="Beste waarde"/>
         <text name="fo_pln_forecastNote" text="Waarde = basisopbrengst x veldfactor (bemesting, kalk, onkruid ...) x beste prijs nu, min zaad voor geplande gewassen. Prijzen veranderen door het jaar."/>
+        <text name="fo_pln_fromFields" text="Van je velden"/>
+        <text name="fo_pln_fromFieldsNo" text="Nee: koop of produceer het"/>
+        <text name="fo_pln_fromFieldsYes" text="%s  ·  %s per ha"/>
         <text name="fo_pln_from_now" text="Groeit"/>
         <text name="fo_pln_from_plan" text="Gepland"/>
         <text name="fo_pln_good" text="Goed"/>
@@ -2876,6 +2931,8 @@
         <text name="fo_pln_kpiGoodSub" text="velden waar het volgende gewas goed past"/>
         <text name="fo_pln_kpiGoods" text="Benodigde producten"/>
         <text name="fo_pln_kpiGoodsSub" text="door dieren en producties"/>
+        <text name="fo_pln_kpiHectares" text="Geplande hectares"/>
+        <text name="fo_pln_kpiHectaresSub" text="van de hectares die deze producten vragen"/>
         <text name="fo_pln_kpiHow" text="Hoe"/>
         <text name="fo_pln_kpiHowSub" text="beste prijs, rotatie bij gelijke stand"/>
         <text name="fo_pln_kpiHowValue" text="Waarde / ha"/>
@@ -2885,12 +2942,16 @@
         <text name="fo_pln_kpiNeedsNone" text="niets wat de velden opleveren"/>
         <text name="fo_pln_kpiNeedsOff" text="niet ingepland (instelling)"/>
         <text name="fo_pln_kpiNeedsSub" text="elk jaar gedekt  ·  %d gewassen ervoor"/>
+        <text name="fo_pln_kpiNotFields" text="Niet van velden"/>
+        <text name="fo_pln_kpiNotFieldsSub" text="koop of produceer ze (water, diesel, ...)"/>
         <text name="fo_pln_kpiOf" text="van %d velden"/>
         <text name="fo_pln_kpiOpen" text="Niet gepland"/>
         <text name="fo_pln_kpiOpenForecast" text="velden zonder iets om te tellen"/>
         <text name="fo_pln_kpiOpenSub" text="velden zonder gewas dit jaar"/>
         <text name="fo_pln_kpiPerHa" text="Per hectare"/>
         <text name="fo_pln_kpiPerHaSub" text="gemiddeld"/>
+        <text name="fo_pln_kpiPlanCovers" text="Plan dekt"/>
+        <text name="fo_pln_kpiPlanCoversSub" text="van de producten die je velden kunnen leveren"/>
         <text name="fo_pln_kpiPlanned" text="Geplande velden"/>
         <text name="fo_pln_kpiPoor" text="Heroverwegen"/>
         <text name="fo_pln_kpiPoorSub" text="weer hetzelfde gewas of een slechte opvolger"/>
@@ -2926,6 +2987,7 @@
         <text name="fo_pln_noDemand" text="Je dieren en producties hebben niets van de velden nodig (of de boerderij heeft er geen)."/>
         <text name="fo_pln_noForecast" text="Nog niets groeiend of gepland."/>
         <text name="fo_pln_noSettings" text="Geen instellingen."/>
+        <text name="fo_pln_notFromFields" text="geen veldgewas"/>
         <text name="fo_pln_ok" text="OK"/>
         <text name="fo_pln_perMonth" text="Per maand"/>
         <text name="fo_pln_planToRate" text="Plan het volgende gewas om het advies te zien."/>
@@ -2964,6 +3026,7 @@
         <text name="fo_pln_suggestNote" text="Toepassen zet het in het bouwplan; je kunt het daar altijd wijzigen."/>
         <text name="fo_pln_suggestSub" text="Voorgesteld: %s"/>
         <text name="fo_pln_suggested" text="Voorgesteld"/>
+        <text name="fo_pln_target" text="Doel met reserve"/>
         <text name="fo_pln_unplanned" text="Niet gepland"/>
         <text name="fo_pln_whyBefore" text="Vorig"/>
         <text name="fo_pln_whyLeftOut" text="Weggelaten"/>
@@ -4193,6 +4256,7 @@
         <text name="fo_tab_home_notifications" text="Meldingen"/>
         <text name="fo_tab_home_overview" text="Overzicht"/>
         <text name="fo_tab_home_search" text="Zoeken"/>
+        <text name="fo_tab_home_start" text="Aan de slag"/>
         <text name="fo_tab_home_statistics" text="Statistieken"/>
         <text name="fo_tab_home_todo" text="Te doen"/>
         <text name="fo_tab_machines_attention" text="Vraagt aandacht"/>

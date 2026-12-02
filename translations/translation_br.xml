@@ -823,6 +823,7 @@
         <text name="fo_cal_kpiSprayDaysSub" text="seco, pouco vento"/>
         <text name="fo_cal_lastMonth" text="último mês para semear"/>
         <text name="fo_cal_legend" text="S = mês de semeadura, C = mês de colheita, a célula clara é este mês. Os meses de colheita seguem o crescimento da cultura depois da semeadura nos seus meses de semeadura."/>
+        <text name="fo_cal_legendFields" text="%s = meses de plantio da próxima cultura planejada, %s = meses de colheita da cultura que cresce agora, %s %s (azul) = ambos nesse mês. A célula clara é este mês."/>
         <text name="fo_cal_letterHarvest" text="C"/>
         <text name="fo_cal_letterSow" text="S"/>
         <text name="fo_cal_noCrops" text="Este mapa não tem culturas para semear."/>
@@ -1568,8 +1569,10 @@
         <text name="fo_home_colPriority" text="Prioridade"/>
         <text name="fo_home_colSource" text="Fonte"/>
         <text name="fo_home_colStat" text="Estatística"/>
-        <text name="fo_home_colWhat" text="O quê"/>
+        <text name="fo_home_colTopic" text="Assunto"/>
+        <text name="fo_home_colWhat" text="Para quê"/>
         <text name="fo_home_colWhen" text="Quando"/>
+        <text name="fo_home_colWhere" text="Onde"/>
         <text name="fo_home_critical" text="Crítico"/>
         <text name="fo_home_date" text="Data"/>
         <text name="fo_home_expensesToday" text="Despesas hoje"/>
@@ -1695,6 +1698,51 @@
         <text name="fo_home_searchNothing" text='Nada corresponde a "%s".'/>
         <text name="fo_home_searchQuery" text="Pesquisa"/>
         <text name="fo_home_searchQuerySub" text="Extra 2 para pesquisar"/>
+        <text name="fo_home_startIntro" text="Novo no FarmOps? Siga os guias de cima para baixo: cada um diz para que serve uma tela, e Enter (Abrir) leva você até ela."/>
+        <text name="fo_home_startKpiKey" text="Abrir uma tela"/>
+        <text name="fo_home_startKpiKeySub" text="abre a tela do guia selecionado"/>
+        <text name="fo_home_startKpiKeyValue" text="Enter"/>
+        <text name="fo_home_startKpiTopics" text="Guias"/>
+        <text name="fo_home_startKpiTopicsSub" text="na ordem em que uma fazenda nova precisa deles"/>
+        <text name="fo_home_start_alerts" text="Alertas e o HUD"/>
+        <text name="fo_home_start_alerts_note" text="O FarmOps avisa sobre campos prontos para colheita, animais com pouca ração, armazéns cheios e mais; o sino no topo e esta lista guardam esses avisos. Configurações decide quais alertas você recebe e o que o HUD mostra."/>
+        <text name="fo_home_start_alerts_what" text="O que o FarmOps avisa enquanto você joga"/>
+        <text name="fo_home_start_calendar" text="O ano de relance"/>
+        <text name="fo_home_start_calendar_note" text="Meus campos mostra o ano de cada campo como uma faixa de meses: os meses de semeadura da próxima cultura planejada e os meses de colheita da cultura crescendo agora (o card explica as letras). Este mês lista tudo o que vence agora."/>
+        <text name="fo_home_start_calendar_what" text="Meses de semeadura e colheita de cada campo"/>
+        <text name="fo_home_start_demand" text="O plano deu hectares suficientes?"/>
+        <text name="fo_home_start_demand_note" text="Demanda compara o que seus animais e produções usam em um ano com seu estoque e a colheita planejada. Plano cobre conta os produtos que seus campos podem produzir, e a coluna de área mostra os hectares planejados frente aos hectares necessários. Troque o ano com Extra 2. Água, diesel e afins não são culturas de campo: compre ou produza."/>
+        <text name="fo_home_start_demand_what" text="O que seus animais e produções precisam frente ao plano"/>
+        <text name="fo_home_start_fields" text="Conheça seus campos"/>
+        <text name="fo_home_start_fields_note" text="O card de cada campo mostra a cultura, o crescimento, o fertilizante, o calcário, a aração, as ervas daninhas, a colheita prevista e o plano. Um campo que você não cultiva (só com construções, por exemplo) pode ser marcado como Não cultivado no card dele: aí ele fica fora do plano, da lista de trabalhos e dos alertas."/>
+        <text name="fo_home_start_fields_what" text="O estado de cada campo e o que ele precisa"/>
+        <text name="fo_home_start_money" text="Onde está o dinheiro"/>
+        <text name="fo_home_start_money_note" text="O Conselheiro estima a margem por cultura e hectare, quanto vale a terra e se um empréstimo compensa. Economia mostra receitas e custos, Mercado o melhor lugar e mês para vender."/>
+        <text name="fo_home_start_money_what" text="Margens, terras e empréstimos; receitas e vendas"/>
+        <text name="fo_home_start_multiplayer" text="Jogando junto"/>
+        <text name="fo_home_start_multiplayer_note" text="O plano de cultivo, as tarefas e os marcadores do mapa pertencem à fazenda e são compartilhados com todos nela; só os jogadores da própria fazenda podem mudá-los. Suas configurações ficam no seu PC."/>
+        <text name="fo_home_start_multiplayer_what" text="O que a fazenda compartilha e quem pode mudar"/>
+        <text name="fo_home_start_plan" text="Confira e mude o plano"/>
+        <text name="fo_home_start_planSettings" text="Configure o plano de cultivo"/>
+        <text name="fo_home_start_planSettings_note" text="Antes de planejar: quantos anos planejar, quão rígida é a rotação, a cota máx. por cultura e a reserva no consumo próprio. Deixe de fora as culturas que você não quer ver sugeridas, por ex. aquelas para as quais não tem máquinas. As culturas deixadas de fora valem para a fazenda toda; as outras configurações são suas."/>
+        <text name="fo_home_start_planSettings_what" text="Anos, rotação, cota por cultura, culturas de fora"/>
+        <text name="fo_home_start_plan_note" text="O Plano de 5 anos mostra a cultura de cada campo em cada ano; o ano atual mostra a cultura crescendo agora. &lt; Cultura e Cultura &gt; mudam o ano selecionado (Extra 2 troca o ano), Limpar o esvazia. Para recomeçar: Plano de cultivo &gt; Configurações &gt; Limpar plano. A fazenda toda compartilha este plano."/>
+        <text name="fo_home_start_plan_what" text="Uma linha por campo, uma coluna por ano"/>
+        <text name="fo_home_start_settings" text="Do seu jeito"/>
+        <text name="fo_home_start_settings_note" text="Configurações &gt; Aparência tem o tema, a cor de destaque e o idioma do FarmOps. HUD decide o que aparece na tela enquanto você joga, Notificações quais alertas você recebe. Essas configurações são suas (neste PC)."/>
+        <text name="fo_home_start_settings_what" text="Tema, idioma, HUD e alertas"/>
+        <text name="fo_home_start_suggest" text="Deixe o FarmOps preencher o plano"/>
+        <text name="fo_home_start_suggest_note" text="Sugestões propõe uma cultura para cada ano livre de cada campo: primeiro o que seus animais e produções precisam, depois a melhor margem. Aplicar coloca só a linha selecionada; Aplicar tudo (Extra 2) coloca todas. Um campo com uma cultura crescendo começa no ano seguinte."/>
+        <text name="fo_home_start_suggest_what" text="Uma cultura para cada ano livre de cada campo"/>
+        <text name="fo_home_start_why" text="A rotação está boa?"/>
+        <text name="fo_home_start_why_note" text="Por quê explica cada cultura planejada passo a passo: o que cresceu antes, a regra prática e quão rígida está a rotação. Troque o ano com Extra 2. Para repensar significa a mesma cultura de novo ou uma sucessão ruim."/>
+        <text name="fo_home_start_why_what" text="O veredito de cada cultura planejada"/>
+        <text name="fo_home_start_window" text="Como se orientar"/>
+        <text name="fo_home_start_window_note" text="Alt+C abre e fecha o FarmOps (você pode mudar a tecla nos controles do jogo). Escolha um módulo à esquerda e uma aba em cima. Os botões embaixo agem na linha selecionada: Enter, Espaço, X e Extra 2, ou clique neles. Muitos blocos no topo abrem a tela de que tratam. Esc fecha."/>
+        <text name="fo_home_start_window_what" text="Alt+C abre o FarmOps; módulos à esquerda, abas em cima"/>
+        <text name="fo_home_start_work" text="O que fazer em qual campo"/>
+        <text name="fo_home_start_work_note" text="A Lista de trabalhos mostra os trabalhos nos seus campos, os mais urgentes primeiro: colher, arar, aplicar calcário, adubar, controlar ervas daninhas e semear a cultura planejada assim que um campo for colhido. O Cronograma mostra tudo mês a mês."/>
+        <text name="fo_home_start_work_what" text="Os trabalhos nos seus campos, os mais urgentes primeiro"/>
         <text name="fo_home_statDaysAgo" text="há %d d"/>
         <text name="fo_home_statDaysLogged" text="Dias registrados"/>
         <text name="fo_home_statFarm" text="Fazenda"/>
@@ -2801,6 +2849,8 @@
         <text name="fo_pln_apply" text="Aplicar"/>
         <text name="fo_pln_applyAll" text="Aplicar tudo"/>
         <text name="fo_pln_applyAllConfirm" text="Colocar todas as %d sugestões no plano de cultivo?"/>
+        <text name="fo_pln_areaNeeded" text="Área necessária"/>
+        <text name="fo_pln_areaPlanned" text="Área planejada"/>
         <text name="fo_pln_calendarNote" text="S = semear a cultura planejada, C = meses de colheita dela, A = colheita do que cresce agora, E = janela de semeadura de uma cultura de cobertura na entressafra (configuração). Extra 2 troca o ano."/>
         <text name="fo_pln_catchTip" text="Cultura de cobertura: semeie %s depois da colheita (a partir de %s) para cobrir o solo até a próxima cultura."/>
         <text name="fo_pln_clear" text="Limpar"/>
@@ -2808,6 +2858,7 @@
         <text name="fo_pln_clearAllConfirm" text="Remover todas as %d culturas planejadas (deste ano em diante) do plano de cultivo? Configurações e culturas excluídas permanecem."/>
         <text name="fo_pln_clearedAll" text="O plano de cultivo está vazio de novo"/>
         <text name="fo_pln_colAdvice" text="Sugestão"/>
+        <text name="fo_pln_colAreaPlanNeed" text="Área plano / nec."/>
         <text name="fo_pln_colCatch" text="Cobertura"/>
         <text name="fo_pln_colCover" text="Coberto"/>
         <text name="fo_pln_colFor" text="Cultivado para"/>
@@ -2831,8 +2882,9 @@
         <text name="fo_pln_colYield" text="Colheita"/>
         <text name="fo_pln_covered" text="Coberto"/>
         <text name="fo_pln_cropSettingSub" text="Sugestões da fazenda"/>
-        <text name="fo_pln_demandNote" text="Colheita planejada = o que cresce agora mais o plano deste ano nos campos vazios, com o rendimento base da cultura. Misturas de ração (TMR) e conversões (grama em feno ou silagem) não são contadas."/>
+        <text name="fo_pln_demandNote" text="Colheita planejada = no primeiro ano o que cresce agora mais o plano nos campos vazios, nos anos seguintes o plano, com o rendimento de cada campo. Misturas de ração (TMR) e conversões (grama em feno ou silagem) não são contadas."/>
         <text name="fo_pln_demandSub" text="Necessidade para um ano"/>
+        <text name="fo_pln_demandYearNote" text="O primeiro ano conta seu estoque e as culturas crescendo agora, os anos seguintes só a colheita planejada. Área necessária = o que ainda falta, cultivado como a cultura que mais rende por ha, com o rendimento médio dos seus campos (%s). Extra 2 troca o ano."/>
         <text name="fo_pln_editPlan" text="Editar plano"/>
         <text name="fo_pln_expectedValue" text="Valor previsto"/>
         <text name="fo_pln_expectedYield" text="Colheita prevista"/>
@@ -2843,6 +2895,9 @@
         <text name="fo_pln_forShare" text="Distribuído (cota máx.)"/>
         <text name="fo_pln_forValue" text="Melhor valor"/>
         <text name="fo_pln_forecastNote" text="Valor = rendimento base x fator do campo (fertilizante, calcário, ervas daninhas ...) x melhor preço agora, menos as sementes das culturas planejadas. Os preços mudam ao longo do ano."/>
+        <text name="fo_pln_fromFields" text="Dos seus campos"/>
+        <text name="fo_pln_fromFieldsNo" text="Não: compre ou produza"/>
+        <text name="fo_pln_fromFieldsYes" text="%s  ·  %s por ha"/>
         <text name="fo_pln_from_now" text="Crescendo"/>
         <text name="fo_pln_from_plan" text="Planejado"/>
         <text name="fo_pln_good" text="Boa"/>
@@ -2876,6 +2931,8 @@
         <text name="fo_pln_kpiGoodSub" text="campos onde a próxima cultura combina bem"/>
         <text name="fo_pln_kpiGoods" text="Produtos necessários"/>
         <text name="fo_pln_kpiGoodsSub" text="para animais e produções"/>
+        <text name="fo_pln_kpiHectares" text="Hectares planejados"/>
+        <text name="fo_pln_kpiHectaresSub" text="dos hectares de que esses produtos precisam"/>
         <text name="fo_pln_kpiHow" text="Como"/>
         <text name="fo_pln_kpiHowSub" text="melhor preço, rotação como desempate"/>
         <text name="fo_pln_kpiHowValue" text="Valor / ha"/>
@@ -2885,12 +2942,16 @@
         <text name="fo_pln_kpiNeedsNone" text="nada que os campos produzam"/>
         <text name="fo_pln_kpiNeedsOff" text="não planejado (configuração)"/>
         <text name="fo_pln_kpiNeedsSub" text="coberto todo ano  ·  %d culturas para isso"/>
+        <text name="fo_pln_kpiNotFields" text="Não vêm dos campos"/>
+        <text name="fo_pln_kpiNotFieldsSub" text="compre ou produza (água, diesel, ...)"/>
         <text name="fo_pln_kpiOf" text="de %d campos"/>
         <text name="fo_pln_kpiOpen" text="Não planejados"/>
         <text name="fo_pln_kpiOpenForecast" text="campos sem nada para contar"/>
         <text name="fo_pln_kpiOpenSub" text="campos sem cultura neste ano"/>
         <text name="fo_pln_kpiPerHa" text="Por hectare"/>
         <text name="fo_pln_kpiPerHaSub" text="média"/>
+        <text name="fo_pln_kpiPlanCovers" text="Plano cobre"/>
+        <text name="fo_pln_kpiPlanCoversSub" text="dos produtos que seus campos podem produzir"/>
         <text name="fo_pln_kpiPlanned" text="Campos planejados"/>
         <text name="fo_pln_kpiPoor" text="Para repensar"/>
         <text name="fo_pln_kpiPoorSub" text="mesma cultura de novo ou uma sucessão ruim"/>
@@ -2926,6 +2987,7 @@
         <text name="fo_pln_noDemand" text="Seus animais e produções não precisam de nada dos campos (ou a fazenda não tem nenhum)."/>
         <text name="fo_pln_noForecast" text="Nada crescendo ou planejado ainda."/>
         <text name="fo_pln_noSettings" text="Nenhuma configuração."/>
+        <text name="fo_pln_notFromFields" text="não é cultura de campo"/>
         <text name="fo_pln_ok" text="OK"/>
         <text name="fo_pln_perMonth" text="Por mês"/>
         <text name="fo_pln_planToRate" text="Planeje a próxima cultura para ver a sugestão."/>
@@ -2964,6 +3026,7 @@
         <text name="fo_pln_suggestNote" text="Aplicar coloca no plano de cultivo; você pode mudar lá quando quiser."/>
         <text name="fo_pln_suggestSub" text="Sugerido: %s"/>
         <text name="fo_pln_suggested" text="Sugerida"/>
+        <text name="fo_pln_target" text="Meta com reserva"/>
         <text name="fo_pln_unplanned" text="Não planejado"/>
         <text name="fo_pln_whyBefore" text="Antes"/>
         <text name="fo_pln_whyLeftOut" text="Deixadas de fora"/>
@@ -4193,6 +4256,7 @@
         <text name="fo_tab_home_notifications" text="Notificações"/>
         <text name="fo_tab_home_overview" text="Visão geral"/>
         <text name="fo_tab_home_search" text="Pesquisar"/>
+        <text name="fo_tab_home_start" text="Primeiros passos"/>
         <text name="fo_tab_home_statistics" text="Estatísticas"/>
         <text name="fo_tab_home_todo" text="A fazer"/>
         <text name="fo_tab_machines_attention" text="Precisa de atenção"/>

@@ -159,7 +159,7 @@ TEXTS = {
     "rot_permanent": ("다년생 작물: 유지해도 좋음", "Permanent crop: fine to keep"),
     "rot_same": ("같은 작물 반복: 병해와 잡초 증가", "Same crop again: more disease and weeds"),
     "rot_afterLegume": ("콩과 작물 후: 토양에 질소 공급됨", "After a legume: the soil got nitrogen"),
-    "rot_afterCatch": ("녹비 작물 후: 좋은 토양", "After a catch crop: good soil"),
+    "rot_afterCatch": ("녹비 작물 후: 좋은 토양", "After a cover crop: good soil"),
     "rot_cerealCereal": ("곡물 후 곡물: 다른 작물을 끼우는 것이 좋음", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("뿌리 작물 후 뿌리 작물: 피하세요", "Root crop after root crop: avoid"),
     "rot_maizeMaize": ("옥수수 후 옥수수: 가능하지만 곧 윤작하세요", "Maize after maize: works, but rotate soon"),

@@ -159,7 +159,7 @@ TEXTS = {
     "rot_permanent": ("Évelő termény: nyugodtan maradhat", "Permanent crop: fine to keep"),
     "rot_same": ("Ugyanaz a termény újra: több betegség és gyom", "Same crop again: more disease and weeds"),
     "rot_afterLegume": ("Pillangós után: a talaj nitrogént kapott", "After a legume: the soil got nitrogen"),
-    "rot_afterCatch": ("Takarónövény után: jó talaj", "After a catch crop: good soil"),
+    "rot_afterCatch": ("Takarónövény után: jó talaj", "After a cover crop: good soil"),
     "rot_cerealCereal": ("Gabona gabona után: jobb lenne egy váltónövény", "Cereal after cereal: a break crop would be better"),
     "rot_rootRoot": ("Gyökérgumós gyökérgumós után: kerülendő", "Root crop after root crop: avoid"),
     "rot_maizeMaize": ("Kukorica kukorica után: működik, de hamarosan válts", "Maize after maize: works, but rotate soon"),
