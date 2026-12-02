@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="Jord %d"/>
         <text name="fo_pln_aheadNote" text="Dette bygger på forslaget for året før: anvend begge, ellers kan sædskifterådet ændre sig."/>
         <text name="fo_pln_allPlanned" text="Alle marker er planlagt for de næste fem år."/>
+        <text name="fo_pln_applied" text="%s  ·  %s: %s er i planen"/>
+        <text name="fo_pln_appliedAll" text="%d forslag er i planen"/>
+        <text name="fo_pln_appliedMore" text="%d mere: Anvend alle tager resten"/>
         <text name="fo_pln_apply" text="Anvend"/>
         <text name="fo_pln_applyAll" text="Anvend alle"/>
         <text name="fo_pln_applyAllConfirm" text="Sæt alle %d forslag ind i afgrødeplanen?"/>
         <text name="fo_pln_calendarNote" text="S = så den planlagte afgrøde, H = dens høstmåneder, N = høst af det, der vokser nu, E = såvindue for en efterafgrøde (indstilling). Extra 2 skifter år."/>
         <text name="fo_pln_catchTip" text="Efterafgrøde: så %s efter høsten (fra %s) for at dække jorden indtil den næste afgrøde."/>
         <text name="fo_pln_clear" text="Ryd"/>
+        <text name="fo_pln_clearAll" text="Ryd plan"/>
+        <text name="fo_pln_clearAllConfirm" text="Fjern alle %d planlagte afgrøder (fra i år) fra afgrødeplanen? Indstillinger og fravalgte afgrøder bliver."/>
+        <text name="fo_pln_clearedAll" text="Afgrødeplanen er tom igen"/>
         <text name="fo_pln_colAdvice" text="Råd"/>
         <text name="fo_pln_colCatch" text="Efterafgrøde"/>
         <text name="fo_pln_colCover" text="Dækket"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="rodfrugt"/>
         <text name="fo_pln_group_special" text="specialafgrøde"/>
         <text name="fo_pln_group_vegetable" text="grøntsag"/>
+        <text name="fo_pln_growingCell" text="%s (vokser)"/>
         <text name="fo_pln_harvestNow" text="Høst af den nuværende afgrøde"/>
         <text name="fo_pln_howTo" text="Vælg en afgrøde med &lt; Afgrøde og Afgrøde &gt;. Hele gården deler denne plan; Markarbejde og kalenderen bruger den."/>
         <text name="fo_pln_kpiAheadSub" text="hvert ledigt år, %d år frem"/>

@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="土壤 %d"/>
         <text name="fo_pln_aheadNote" text="这建立在前一年的建议之上：两者都应用，否则轮作建议可能改变。"/>
         <text name="fo_pln_allPlanned" text="每块田地未来五年都已有计划。"/>
+        <text name="fo_pln_applied" text="%s  ·  %s：%s 已加入计划"/>
+        <text name="fo_pln_appliedAll" text="%d 条建议已加入计划"/>
+        <text name="fo_pln_appliedMore" text="还有 %d 条：全部采用可加入其余"/>
         <text name="fo_pln_apply" text="采用"/>
         <text name="fo_pln_applyAll" text="全部采用"/>
         <text name="fo_pln_applyAllConfirm" text="将全部 %d 条建议放入种植计划？"/>
         <text name="fo_pln_calendarNote" text="播 = 播种计划作物，收 = 其收获月份，今 = 当前作物的收获，填 = 填闲作物的播种窗口（设置）。Extra 2 切换年份。"/>
         <text name="fo_pln_catchTip" text="填闲作物：收获后播种 %s（从 %s 起），在下一季作物之前覆盖土壤。"/>
         <text name="fo_pln_clear" text="清除"/>
+        <text name="fo_pln_clearAll" text="清空计划"/>
+        <text name="fo_pln_clearAllConfirm" text="从作物计划中移除全部 %d 个已计划作物（从今年起）？设置和排除的作物保留。"/>
+        <text name="fo_pln_clearedAll" text="作物计划已清空"/>
         <text name="fo_pln_colAdvice" text="建议"/>
         <text name="fo_pln_colCatch" text="填闲作物"/>
         <text name="fo_pln_colCover" text="满足度"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="根茎作物"/>
         <text name="fo_pln_group_special" text="特种作物"/>
         <text name="fo_pln_group_vegetable" text="蔬菜"/>
+        <text name="fo_pln_growingCell" text="%s（生长中）"/>
         <text name="fo_pln_harvestNow" text="当前作物的收获"/>
         <text name="fo_pln_howTo" text="用 &lt; 作物 和 作物 &gt; 选择作物。全农场共享此计划；田间作业和日历都会使用它。"/>
         <text name="fo_pln_kpiAheadSub" text="所有空闲年份，提前 %d 年"/>

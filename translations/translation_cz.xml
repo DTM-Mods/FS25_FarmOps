@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="Půda %d"/>
         <text name="fo_pln_aheadNote" text="Navazuje na návrh pro předchozí rok: použijte oba, jinak se doporučení osevního postupu může změnit."/>
         <text name="fo_pln_allPlanned" text="Všechna pole jsou naplánována na příštích pět let."/>
+        <text name="fo_pln_applied" text="%s  ·  %s: %s je v plánu"/>
+        <text name="fo_pln_appliedAll" text="%d návrhů je v plánu"/>
+        <text name="fo_pln_appliedMore" text="Dalších %d: Použít vše přidá zbytek"/>
         <text name="fo_pln_apply" text="Použít"/>
         <text name="fo_pln_applyAll" text="Použít vše"/>
         <text name="fo_pln_applyAllConfirm" text="Vložit všechny návrhy (%d) do osevního plánu?"/>
         <text name="fo_pln_calendarNote" text="V = výsev plánované plodiny, S = její měsíce sklizně, N = sklizeň toho, co roste nyní, M = okno pro setí meziplodiny (nastavení). Extra 2 přepíná rok."/>
         <text name="fo_pln_catchTip" text="Meziplodina: zasejte %s po sklizni (od %s), aby pokryla půdu až do další plodiny."/>
         <text name="fo_pln_clear" text="Vymazat"/>
+        <text name="fo_pln_clearAll" text="Vymazat plán"/>
+        <text name="fo_pln_clearAllConfirm" text="Odebrat všech %d plánovaných plodin (od letoška) z osevního plánu? Nastavení a vynechané plodiny zůstanou."/>
+        <text name="fo_pln_clearedAll" text="Osevní plán je opět prázdný"/>
         <text name="fo_pln_colAdvice" text="Rada"/>
         <text name="fo_pln_colCatch" text="Meziplodina"/>
         <text name="fo_pln_colCover" text="Pokryto"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="okopanina"/>
         <text name="fo_pln_group_special" text="speciální plodina"/>
         <text name="fo_pln_group_vegetable" text="zelenina"/>
+        <text name="fo_pln_growingCell" text="%s (roste)"/>
         <text name="fo_pln_harvestNow" text="Sklizeň současné plodiny"/>
         <text name="fo_pln_howTo" text="Plodinu vyberte tlačítky &lt; Plodina a Plodina &gt;. Tento plán sdílí celá farma; používají ho Polní práce i kalendář."/>
         <text name="fo_pln_kpiAheadSub" text="každý volný rok, %d let dopředu"/>

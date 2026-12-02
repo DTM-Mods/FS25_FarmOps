@@ -25,6 +25,9 @@ HUD: saldo, det mest presserende varselet, jordet du står på, hva maskinen din
 Precision Farming: jordtype, pH og nitrogen vises i jordlisten, jordedetaljene, på kartet og i HUD-en når DLC-en er aktiv.
 Flerspiller: støttet. Avlingsplanen, oppgavetavlen, kartmarkørene, behandlingsplanen, påminnelsene, målene, budsjettene, prisvarslene og jordeområdene tilhører gården og lagres av serveren; bare gårdens egne spillere (eller en administrator) kan endre dem. Serveren fører også gårdens logger for penger, høsting, maskiner og lager, så alle spillere på gården ser den samme historikken.
 
+Changelog 1.3.3.1:
+- Avlingsplan: inneværende år viser avlingen som vokser nå, Bruk sier hva som kom i planen, og Tøm plan (Avlingsplan > Innstillinger) starter planen på nytt
+
 Changelog 1.3.3.0:
 - Avlingsforslag: en maks. andel per avling sprer avlingene over gårdens jord, pluss en reserve for eget behov (Avlingsplan > Innstillinger)
 

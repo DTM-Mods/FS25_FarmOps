@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="Gleba %d"/>
         <text name="fo_pln_aheadNote" text="To opiera się na propozycji na rok wcześniej: zastosuj obie, inaczej zalecenie płodozmianu może się zmienić."/>
         <text name="fo_pln_allPlanned" text="Każde pole jest zaplanowane na następne pięć lat."/>
+        <text name="fo_pln_applied" text="%s  ·  %s: %s jest w planie"/>
+        <text name="fo_pln_appliedAll" text="%d propozycji jest w planie"/>
+        <text name="fo_pln_appliedMore" text="Jeszcze %d: Zastosuj wszystko doda resztę"/>
         <text name="fo_pln_apply" text="Zastosuj"/>
         <text name="fo_pln_applyAll" text="Zastosuj wszystko"/>
         <text name="fo_pln_applyAllConfirm" text="Wpisać wszystkie sugestie (%d) do planu upraw?"/>
         <text name="fo_pln_calendarNote" text="S = siew zaplanowanej uprawy, Z = jej miesiące zbioru, T = zbiór tego, co rośnie teraz, M = okno siewu międzyplonu (ustawienie). Extra 2 zmienia rok."/>
         <text name="fo_pln_catchTip" text="Międzyplon: wysiej %s po zbiorze (od %s), aby okryć glebę do następnej uprawy."/>
         <text name="fo_pln_clear" text="Wyczyść"/>
+        <text name="fo_pln_clearAll" text="Wyczyść plan"/>
+        <text name="fo_pln_clearAllConfirm" text="Usunąć wszystkie %d zaplanowanych upraw (od tego roku) z planu upraw? Ustawienia i pominięte uprawy zostają."/>
+        <text name="fo_pln_clearedAll" text="Plan upraw jest znowu pusty"/>
         <text name="fo_pln_colAdvice" text="Porada"/>
         <text name="fo_pln_colCatch" text="Międzyplon"/>
         <text name="fo_pln_colCover" text="Pokrycie"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="roślina okopowa"/>
         <text name="fo_pln_group_special" text="uprawa specjalna"/>
         <text name="fo_pln_group_vegetable" text="warzywo"/>
+        <text name="fo_pln_growingCell" text="%s (rośnie)"/>
         <text name="fo_pln_harvestNow" text="Zbiór obecnej uprawy"/>
         <text name="fo_pln_howTo" text="Wybierz uprawę przyciskami &lt; Uprawa i Uprawa &gt;. Całe gospodarstwo dzieli ten plan; korzystają z niego Prace polowe i kalendarz."/>
         <text name="fo_pln_kpiAheadSub" text="każdy wolny rok, %d lat naprzód"/>

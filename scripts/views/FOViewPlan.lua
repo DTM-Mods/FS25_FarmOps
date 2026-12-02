@@ -177,14 +177,23 @@ local function scoreBadge(score)
     return {text = T("pln_ok"), color = "info"}
 end
 
-local function setPlan(ctx, info, year, crop)
+-- quiet: no "sent" toast (the caller shows its own); returns true, and whether the request went out
+local function setPlan(ctx, info, year, crop, quiet)
     local ok = FOShared.request({kind = "plan", fieldId = info.id, year = year, crop = crop ~= nil and crop.name or ""})
     if not ok then
         ctx.toast(T("ui_notAllowed"), "bad")
-    elseif F.isMultiplayer() and not F.isServer() then
+    elseif not quiet and F.isMultiplayer() and not F.isServer() then
         ctx.toast(T("ui_sent"), "good")
     end
-    return true
+    return true, ok
+end
+
+-- the crop in the ground this year when the plan has none for it (the plan's first year starts with what grows)
+local function growingIn(info, year)
+    if year == F.now().year and growsNow(info) and plannedCrop(info.id, year) == nil then
+        return info.crop
+    end
+    return nil
 end
 
 -- the next / previous plantable crop (nil = nothing planned)
@@ -261,6 +270,9 @@ local function buildPlan(ctx)
                     color = score <= -2 and "bad" or (score < 0 and "warn" or "accent")
                 end
                 cells["y" .. i] = {text = crop.title, color = color}
+            elseif growingIn(info, year) ~= nil then
+                -- (the column is narrow: the name only, dimmed; the card says "growing")
+                cells["y" .. i] = {text = info.crop.title, color = "dim"}
             else
                 cells["y" .. i] = {text = "-", color = i == state.yearIndex and "dim" or "faint"}
             end
@@ -268,7 +280,7 @@ local function buildPlan(ctx)
         if plannedCrop(info.id, selected) ~= nil then
             planned = planned + 1
             area = area + info.areaHa
-        else
+        elseif growingIn(info, selected) == nil then
             unplanned = unplanned + 1
         end
         table.insert(rows, {key = info.id, icon = cropIcon(info.crop), cells = cells, sort = {field = info.number, area = info.areaHa}})
@@ -303,6 +315,8 @@ local function buildPlan(ctx)
                     local badge = scoreBadge(FOViewPlan.verdict(info, year, crop).score)
                     table.insert(lines, {label = label, value = crop.title .. "  ·  " .. badge.text,
                                          color = i == state.yearIndex and "accent" or badge.color})
+                elseif growingIn(info, year) ~= nil then
+                    table.insert(lines, {label = label, value = T("pln_growingCell", info.crop.title), color = "dim"})
                 else
                     table.insert(lines, {label = label, value = T("pln_unplanned"), color = "faint"})
                 end
@@ -326,7 +340,9 @@ local function buildPlan(ctx)
                 title = FOFields.displayName(info) .. "  ·  " .. T("ui_year", selected),
                 sub = F.formatArea(info.areaHa) .. "  ·  " .. (info.crop ~= nil and info.crop.title or T("growth_empty")),
                 image = current ~= nil and current.icon or nil, icon = "plan",
-                badge = current ~= nil and {text = current.title, color = "accent"} or {text = T("pln_unplanned"), color = "faint"},
+                badge = current ~= nil and {text = current.title, color = "accent"}
+                    or (growingIn(info, selected) ~= nil and {text = T("pln_growingCell", info.crop.title), color = "dim"})
+                    or {text = T("pln_unplanned"), color = "faint"},
                 lines = lines, notes = notes,
                 actions = {
                     {text = T("pln_prevCrop"), run = function(_, c2) return setPlan(c2, info, selected, stepCrop(current, -1)) end},
@@ -929,8 +945,16 @@ local function buildSuggest(ctx)
                     reason = s.reason == "need" and 0 or (s.reason == "share" and 2 or 1)},
         })
     end
-    local function apply(ctx2, s)
-        return setPlan(ctx2, s.info, s.year, s.crop)
+    local function apply(ctx2, s, quiet)
+        local _, ok = setPlan(ctx2, s.info, s.year, s.crop, true)
+        if ok and not quiet then
+            local text = T("pln_applied", FOFields.displayName(s.info), T("ui_year", s.year), s.crop.title)
+            if #rows > 1 then
+                text = text .. "  ·  " .. T("pln_appliedMore", #rows - 1)
+            end
+            ctx2.toast(text, "good")
+        end
+        return true
     end
     local needsOn = setting("planForNeeds") ~= false
     return {
@@ -992,7 +1016,7 @@ local function buildSuggest(ctx)
             if s.verdict.catchSuggested ~= nil then
                 table.insert(notes, T("pln_catchTip", s.verdict.catchSuggested.title, F.periodName(s.verdict.sowPeriod or 1)))
             end
-            if s.year > now.year and plannedCrop(s.info.id, s.year - 1) == nil then
+            if s.year > firstOpenYear(s.info) and plannedCrop(s.info.id, s.year - 1) == nil then
                 table.insert(notes, T("pln_aheadNote"))
             end
             -- (a crop grown for a need: its need note says why, not the margin)
@@ -1009,8 +1033,9 @@ local function buildSuggest(ctx)
         tabAction = #rows > 0 and {text = T("pln_applyAll"), run = function(c)
             c.confirm(T("pln_applyAllConfirm", #rows), function()
                 for _, s in ipairs(plan.proposals) do
-                    apply(c, s)
+                    apply(c, s, true)
                 end
+                c.toast(T("pln_appliedAll", #plan.proposals), "good")
                 return true
             end)
             return false
@@ -1085,7 +1110,9 @@ local function buildCalendar(ctx)
             dim = crop == nil,
             cells = {
                 field = FOFields.displayName(info),
-                crop = crop ~= nil and {text = crop.title, color = "good"} or {text = T("pln_unplanned"), color = "faint"},
+                crop = crop ~= nil and {text = crop.title, color = "good"}
+                    or (growingIn(info, year) ~= nil and {text = T("pln_growingCell", info.crop.title), color = "dim"})
+                    or {text = T("pln_unplanned"), color = "faint"},
                 months = planStrip(info, year, crop, catch),
                 harvest = harvest ~= nil and {text = FOCrops.rangeText(harvest), color = "accent"} or {text = "-", color = "faint"},
             },
@@ -1146,7 +1173,9 @@ local function buildCalendar(ctx)
                 sub = F.formatArea(info.areaHa),
                 icon = "calendar",
                 image = crop ~= nil and crop.icon or nil,
-                badge = crop ~= nil and {text = crop.title, color = "good"} or {text = T("pln_unplanned"), color = "faint"},
+                badge = crop ~= nil and {text = crop.title, color = "good"}
+                    or (growingIn(info, year) ~= nil and {text = T("pln_growingCell", info.crop.title), color = "dim"})
+                    or {text = T("pln_unplanned"), color = "faint"},
                 lines = lines,
                 notes = T("pln_calendarNote"),
                 actions = {
@@ -1338,6 +1367,40 @@ end
 -- settings (the module's settings and the crops the farm leaves out)
 ---------------------------------------------------------------------------------------------------------------------
 
+-- Clear plan (Settings, Extra 2): every planned crop of the farm from this year on back to "not planned" (a fresh
+-- start before Apply all); settings and left-out crops stay. nil when nothing is planned.
+local function plannedEntries()
+    local list, thisYear = {}, F.now().year
+    for fieldId, years in pairs(FOShared.getPlan()) do
+        for year, crop in pairs(years) do
+            if crop ~= nil and year >= thisYear then
+                table.insert(list, {fieldId = fieldId, year = year})
+            end
+        end
+    end
+    return list
+end
+
+local function clearPlanAction()
+    local list = plannedEntries()
+    if #list == 0 then
+        return nil
+    end
+    return {text = T("pln_clearAll"), run = function(c)
+        c.confirm(T("pln_clearAllConfirm", #list), function()
+            local sent = 0
+            for _, e in ipairs(plannedEntries()) do
+                if FOShared.request({kind = "plan", fieldId = e.fieldId, year = e.year, crop = ""}) then
+                    sent = sent + 1
+                end
+            end
+            c.toast(sent > 0 and T("pln_clearedAll") or T("ui_notAllowed"), sent > 0 and "good" or "bad")
+            return true
+        end)
+        return false
+    end}
+end
+
 local function buildSettings(ctx)
     local rows = FOViewWork ~= nil and FOViewWork.settingRows ~= nil and FOViewWork.settingRows(FOViewPlan.SETTING_KEYS) or {}
     local base = #rows
@@ -1381,6 +1444,7 @@ local function buildSettings(ctx)
         sort = {key = "name"},
         empty = T("pln_noSettings"),
         summary = {title = T("tab_plan_settings"), icon = "gear", notes = T("pln_settingsNote")},
+        tabAction = clearPlanAction(),
         detail = function(row)
             if string.sub(row.key, 1, 2) == "s_" then
                 return FOViewWork.settingDetail(string.sub(row.key, 3), T("pln_settingsSub"))

@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="Ґрунт %d"/>
         <text name="fo_pln_aheadNote" text="Це спирається на пропозицію на попередній рік: застосуйте обидві, інакше порада щодо сівозміни може змінитися."/>
         <text name="fo_pln_allPlanned" text="Кожне поле заплановано на наступні п'ять років."/>
+        <text name="fo_pln_applied" text="%s  ·  %s: %s у плані"/>
+        <text name="fo_pln_appliedAll" text="%d пропозицій у плані"/>
+        <text name="fo_pln_appliedMore" text="Ще %d: «Застосувати все» додасть решту"/>
         <text name="fo_pln_apply" text="Застосувати"/>
         <text name="fo_pln_applyAll" text="Застосувати все"/>
         <text name="fo_pln_applyAllConfirm" text="Внести всі пропозиції (%d) у план посівів?"/>
         <text name="fo_pln_calendarNote" text="С = сівба запланованої культури, З = її місяці збирання, Т = збирання того, що росте тепер, П = вікно посіву проміжної культури (налаштування). Extra 2 змінює рік."/>
         <text name="fo_pln_catchTip" text="Проміжна культура: посійте %s після збирання (з %s), щоб укрити ґрунт до наступної культури."/>
         <text name="fo_pln_clear" text="Очистити"/>
+        <text name="fo_pln_clearAll" text="Очистити план"/>
+        <text name="fo_pln_clearAllConfirm" text="Прибрати всі %d запланованих культур (з цього року) з плану посівів? Налаштування та виключені культури залишаться."/>
+        <text name="fo_pln_clearedAll" text="План посівів знову порожній"/>
         <text name="fo_pln_colAdvice" text="Порада"/>
         <text name="fo_pln_colCatch" text="Проміжна"/>
         <text name="fo_pln_colCover" text="Покрито"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="коренеплід"/>
         <text name="fo_pln_group_special" text="спецкультура"/>
         <text name="fo_pln_group_vegetable" text="овочі"/>
+        <text name="fo_pln_growingCell" text="%s (росте)"/>
         <text name="fo_pln_harvestNow" text="Збирання поточної культури"/>
         <text name="fo_pln_howTo" text="Виберіть культуру кнопками &lt; Культура і Культура &gt;. Цей план спільний для всієї ферми; його використовують «Польові роботи» й календар."/>
         <text name="fo_pln_kpiAheadSub" text="кожен вільний рік, на %d років уперед"/>

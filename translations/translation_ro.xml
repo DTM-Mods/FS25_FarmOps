@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="Sol %d"/>
         <text name="fo_pln_aheadNote" text="Se bazează pe sugestia pentru anul dinainte: aplică-le pe amândouă, altfel sfatul de rotație se poate schimba."/>
         <text name="fo_pln_allPlanned" text="Fiecare câmp e planificat pentru următorii cinci ani."/>
+        <text name="fo_pln_applied" text="%s  ·  %s: %s este în plan"/>
+        <text name="fo_pln_appliedAll" text="%d sugestii sunt în plan"/>
+        <text name="fo_pln_appliedMore" text="Încă %d: Aplică tot le adaugă pe celelalte"/>
         <text name="fo_pln_apply" text="Aplică"/>
         <text name="fo_pln_applyAll" text="Aplică tot"/>
         <text name="fo_pln_applyAllConfirm" text="Pui toate cele %d sugestii în planul de culturi?"/>
         <text name="fo_pln_calendarNote" text="S = semănatul culturii planificate, R = lunile ei de recoltare, A = recolta a ce crește acum, I = fereastra de semănat a unei culturi intermediare (setare). Extra 2 schimbă anul."/>
         <text name="fo_pln_catchTip" text="Cultură intermediară: seamănă %s după recoltare (din %s) ca să acoperi solul până la următoarea cultură."/>
         <text name="fo_pln_clear" text="Golește"/>
+        <text name="fo_pln_clearAll" text="Golește planul"/>
+        <text name="fo_pln_clearAllConfirm" text="Elimini toate cele %d culturi planificate (de anul acesta) din planul de culturi? Setările și culturile excluse rămân."/>
+        <text name="fo_pln_clearedAll" text="Planul de culturi este din nou gol"/>
         <text name="fo_pln_colAdvice" text="Sfat"/>
         <text name="fo_pln_colCatch" text="Cult. intermediară"/>
         <text name="fo_pln_colCover" text="Acoperit"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="rădăcinoasă"/>
         <text name="fo_pln_group_special" text="cultură specială"/>
         <text name="fo_pln_group_vegetable" text="legumă"/>
+        <text name="fo_pln_growingCell" text="%s (crește)"/>
         <text name="fo_pln_harvestNow" text="Recolta culturii actuale"/>
         <text name="fo_pln_howTo" text="Alege o cultură cu &lt; Cultură și Cultură &gt;. Toată ferma folosește acest plan; Lucrări câmp și calendarul îl folosesc."/>
         <text name="fo_pln_kpiAheadSub" text="fiecare an liber, %d ani înainte"/>

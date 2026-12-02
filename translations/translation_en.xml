@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="Soil %d"/>
         <text name="fo_pln_aheadNote" text="This builds on the suggestion for the year before: apply both, or the rotation advice may change."/>
         <text name="fo_pln_allPlanned" text="Every field is planned for the next five years."/>
+        <text name="fo_pln_applied" text="%s  ·  %s: %s is in the plan"/>
+        <text name="fo_pln_appliedAll" text="%d suggestions are in the plan"/>
+        <text name="fo_pln_appliedMore" text="%d more: Apply all takes the rest"/>
         <text name="fo_pln_apply" text="Apply"/>
         <text name="fo_pln_applyAll" text="Apply all"/>
         <text name="fo_pln_applyAllConfirm" text="Put all %d suggestions into the crop plan?"/>
         <text name="fo_pln_calendarNote" text="S = sow the planned crop, H = its harvest months, N = harvest of what grows now, C = sowing window of a catch crop (setting). Extra 2 switches the year."/>
         <text name="fo_pln_catchTip" text="Catch crop: sow %s after the harvest (from %s) to cover the soil until the next crop."/>
         <text name="fo_pln_clear" text="Clear"/>
+        <text name="fo_pln_clearAll" text="Clear plan"/>
+        <text name="fo_pln_clearAllConfirm" text="Remove all %d planned crops (this year on) from the crop plan? Settings and left-out crops stay."/>
+        <text name="fo_pln_clearedAll" text="The crop plan is empty again"/>
         <text name="fo_pln_colAdvice" text="Advice"/>
         <text name="fo_pln_colCatch" text="Catch crop"/>
         <text name="fo_pln_colCover" text="Covered"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="root crop"/>
         <text name="fo_pln_group_special" text="special crop"/>
         <text name="fo_pln_group_vegetable" text="vegetable"/>
+        <text name="fo_pln_growingCell" text="%s (growing)"/>
         <text name="fo_pln_harvestNow" text="Harvest of the crop now"/>
         <text name="fo_pln_howTo" text="Pick a crop with &lt; Crop and Crop &gt;. The whole farm shares this plan; Field work and the calendar use it."/>
         <text name="fo_pln_kpiAheadSub" text="every open year, %d years ahead"/>

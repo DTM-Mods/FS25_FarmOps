@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="Suolo %d"/>
         <text name="fo_pln_aheadNote" text="Si basa sul suggerimento dell'anno precedente: applicali entrambi, o il consiglio di rotazione può cambiare."/>
         <text name="fo_pln_allPlanned" text="Ogni campo è pianificato per i prossimi cinque anni."/>
+        <text name="fo_pln_applied" text="%s  ·  %s: %s è nel piano"/>
+        <text name="fo_pln_appliedAll" text="%d suggerimenti sono nel piano"/>
+        <text name="fo_pln_appliedMore" text="Altri %d: Applica tutti aggiunge il resto"/>
         <text name="fo_pln_apply" text="Applica"/>
         <text name="fo_pln_applyAll" text="Applica tutti"/>
         <text name="fo_pln_applyAllConfirm" text="Inserire tutti i %d suggerimenti nel piano colture?"/>
         <text name="fo_pln_calendarNote" text="S = semina della coltura pianificata, R = i suoi mesi di raccolta, O = raccolta di ciò che cresce ora, I = finestra di semina di una coltura intercalare (impostazione). Extra 2 cambia l'anno."/>
         <text name="fo_pln_catchTip" text="Coltura intercalare: semina %s dopo il raccolto (da %s) per coprire il suolo fino alla prossima coltura."/>
         <text name="fo_pln_clear" text="Svuota"/>
+        <text name="fo_pln_clearAll" text="Svuota piano"/>
+        <text name="fo_pln_clearAllConfirm" text="Togliere tutte le %d colture pianificate (da quest'anno) dal piano colturale? Impostazioni e colture escluse restano."/>
+        <text name="fo_pln_clearedAll" text="Il piano colturale è di nuovo vuoto"/>
         <text name="fo_pln_colAdvice" text="Consiglio"/>
         <text name="fo_pln_colCatch" text="Intercalare"/>
         <text name="fo_pln_colCover" text="Coperto"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="coltura a radice"/>
         <text name="fo_pln_group_special" text="coltura speciale"/>
         <text name="fo_pln_group_vegetable" text="ortaggio"/>
+        <text name="fo_pln_growingCell" text="%s (in crescita)"/>
         <text name="fo_pln_harvestNow" text="Raccolta della coltura attuale"/>
         <text name="fo_pln_howTo" text="Scegli una coltura con &lt; Coltura e Coltura &gt;. Tutta la fattoria condivide questo piano; Lavorazioni e il calendario lo usano."/>
         <text name="fo_pln_kpiAheadSub" text="ogni anno libero, %d anni avanti"/>

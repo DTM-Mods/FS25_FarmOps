@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="Suelo %d"/>
         <text name="fo_pln_aheadNote" text="Esto se basa en la sugerencia del año anterior: aplica ambas, o la recomendación de rotación puede cambiar."/>
         <text name="fo_pln_allPlanned" text="Todos los campos están planificados para los próximos cinco años."/>
+        <text name="fo_pln_applied" text="%s  ·  %s: %s está en el plan"/>
+        <text name="fo_pln_appliedAll" text="%d sugerencias están en el plan"/>
+        <text name="fo_pln_appliedMore" text="%d más: Aplicar todo añade el resto"/>
         <text name="fo_pln_apply" text="Aplicar"/>
         <text name="fo_pln_applyAll" text="Aplicar todo"/>
         <text name="fo_pln_applyAllConfirm" text="¿Poner las %d sugerencias en el plan de cultivos?"/>
         <text name="fo_pln_calendarNote" text="S = sembrar el cultivo planificado, C = sus meses de cosecha, A = cosecha de lo que crece ahora, I = ventana de siembra de un cultivo intermedio (ajuste). Extra 2 cambia el año."/>
         <text name="fo_pln_catchTip" text="Cultivo intermedio: siembra %s tras la cosecha (desde %s) para cubrir el suelo hasta el próximo cultivo."/>
         <text name="fo_pln_clear" text="Borrar"/>
+        <text name="fo_pln_clearAll" text="Vaciar plan"/>
+        <text name="fo_pln_clearAllConfirm" text="¿Quitar los %d cultivos planificados (desde este año) del plan de cultivos? Los ajustes y los cultivos excluidos se mantienen."/>
+        <text name="fo_pln_clearedAll" text="El plan de cultivos está vacío de nuevo"/>
         <text name="fo_pln_colAdvice" text="Consejo"/>
         <text name="fo_pln_colCatch" text="Cultivo intermedio"/>
         <text name="fo_pln_colCover" text="Cubierto"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="cultivo de raíz"/>
         <text name="fo_pln_group_special" text="cultivo especial"/>
         <text name="fo_pln_group_vegetable" text="hortaliza"/>
+        <text name="fo_pln_growingCell" text="%s (creciendo)"/>
         <text name="fo_pln_harvestNow" text="Cosecha del cultivo actual"/>
         <text name="fo_pln_howTo" text="Elige un cultivo con &lt; Cultivo y Cultivo &gt;. Toda la granja comparte este plan; Labores y el calendario lo usan."/>
         <text name="fo_pln_kpiAheadSub" text="cada año libre, a %d años vista"/>

@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="토양 %d"/>
         <text name="fo_pln_aheadNote" text="전년도 제안을 바탕으로 합니다. 둘 다 적용하지 않으면 윤작 조언이 바뀔 수 있습니다."/>
         <text name="fo_pln_allPlanned" text="모든 밭이 앞으로 5년간 계획되어 있습니다."/>
+        <text name="fo_pln_applied" text="%s  ·  %s: %s 계획에 추가됨"/>
+        <text name="fo_pln_appliedAll" text="제안 %d개가 계획에 추가됨"/>
+        <text name="fo_pln_appliedMore" text="%d개 더: 모두 적용으로 나머지 추가"/>
         <text name="fo_pln_apply" text="적용"/>
         <text name="fo_pln_applyAll" text="모두 적용"/>
         <text name="fo_pln_applyAllConfirm" text="추천 %d개를 모두 작물 계획에 넣을까요?"/>
         <text name="fo_pln_calendarNote" text="파 = 계획 작물 파종, 수 = 그 수확 달, 지 = 지금 자라는 작물의 수확, 녹 = 녹비 작물 파종 시기 (설정). Extra 2로 연도를 전환합니다."/>
         <text name="fo_pln_catchTip" text="녹비 작물: 수확 후 %s 파종 (%s부터), 다음 작물까지 토양을 덮어 줍니다."/>
         <text name="fo_pln_clear" text="지우기"/>
+        <text name="fo_pln_clearAll" text="계획 비우기"/>
+        <text name="fo_pln_clearAllConfirm" text="작물 계획에서 계획된 작물 %d개(올해부터)를 모두 지울까요? 설정과 제외한 작물은 유지됩니다."/>
+        <text name="fo_pln_clearedAll" text="작물 계획이 다시 비었습니다"/>
         <text name="fo_pln_colAdvice" text="조언"/>
         <text name="fo_pln_colCatch" text="녹비 작물"/>
         <text name="fo_pln_colCover" text="충족률"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="뿌리 작물"/>
         <text name="fo_pln_group_special" text="특수 작물"/>
         <text name="fo_pln_group_vegetable" text="채소"/>
+        <text name="fo_pln_growingCell" text="%s (생장 중)"/>
         <text name="fo_pln_harvestNow" text="현재 작물 수확"/>
         <text name="fo_pln_howTo" text="&lt; 작물 및 작물 &gt;로 작물을 고르세요. 농장 전체가 이 계획을 공유하며, 밭 작업과 달력에서 사용됩니다."/>
         <text name="fo_pln_kpiAheadSub" text="비어 있는 모든 해, %d년 앞까지"/>

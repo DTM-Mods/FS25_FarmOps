@@ -4,6 +4,20 @@
 
 # Patch notes
 
+## 1.3.3.1
+
+- **The plan's first year shows what grows**: a field with a crop in the ground and nothing planned for this year
+  now reads "Poppy (growing)" in the 5-year plan and the calendar instead of "Not planned", and the *Not planned*
+  tile counts only fields that really have nothing this year. Suggestions start the year after a growing crop, so
+  the first year looked empty even after applying them.
+- **Apply says what it did**: *Apply* puts only the selected suggestion into the plan; it now tells you which field,
+  year and crop went in, and how many suggestions *Apply all* would still take. *Apply all* says how many it added.
+- **Clear plan** (Crop plan > Settings, Extra 2): takes every planned crop from this year on out of the plan, for a
+  fresh start before *Apply all*. Settings and left-out crops stay.
+- The card of a suggestion no longer warns about "the suggestion for the year before" when the year before is the
+  crop growing now.
+- Reported by a player trying the plan ahead on their farm.
+
 ## 1.3.3.0
 
 - **Crop share limit** (Crop plan > Settings, default 35 %, choices off / 20 to 60 %): a crop picked for its margin

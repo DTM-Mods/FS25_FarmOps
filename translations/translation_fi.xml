@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="Maaperä %d"/>
         <text name="fo_pln_aheadNote" text="Tämä perustuu edellisen vuoden ehdotukseen: ota molemmat käyttöön, muuten viljelykiertoneuvo voi muuttua."/>
         <text name="fo_pln_allPlanned" text="Jokainen pelto on suunniteltu seuraaviksi viideksi vuodeksi."/>
+        <text name="fo_pln_applied" text="%s  ·  %s: %s on suunnitelmassa"/>
+        <text name="fo_pln_appliedAll" text="%d ehdotusta on suunnitelmassa"/>
+        <text name="fo_pln_appliedMore" text="%d lisää: Käytä kaikki lisää loput"/>
         <text name="fo_pln_apply" text="Käytä"/>
         <text name="fo_pln_applyAll" text="Käytä kaikki"/>
         <text name="fo_pln_applyAllConfirm" text="Viedäänkö kaikki %d ehdotusta viljelysuunnitelmaan?"/>
         <text name="fo_pln_calendarNote" text="K = suunnitellun kasvin kylvö, S = sen sadonkorjuukuukaudet, N = nyt kasvavan sadonkorjuu, V = väli- eli kerääjäkasvin kylvöikkuna (asetus). Extra 2 vaihtaa vuoden."/>
         <text name="fo_pln_catchTip" text="Kerääjäkasvi: kylvä %s sadonkorjuun jälkeen (alkaen: %s) peittämään maata seuraavaan kasviin asti."/>
         <text name="fo_pln_clear" text="Tyhjennä"/>
+        <text name="fo_pln_clearAll" text="Tyhjennä suunnitelma"/>
+        <text name="fo_pln_clearAllConfirm" text="Poistetaanko kaikki %d suunniteltua viljelykasvia (tästä vuodesta alkaen) viljelysuunnitelmasta? Asetukset ja pois jätetyt kasvit säilyvät."/>
+        <text name="fo_pln_clearedAll" text="Viljelysuunnitelma on taas tyhjä"/>
         <text name="fo_pln_colAdvice" text="Neuvo"/>
         <text name="fo_pln_colCatch" text="Kerääjäkasvi"/>
         <text name="fo_pln_colCover" text="Katettu"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="juurikasvi"/>
         <text name="fo_pln_group_special" text="erikoiskasvi"/>
         <text name="fo_pln_group_vegetable" text="vihannes"/>
+        <text name="fo_pln_growingCell" text="%s (kasvaa)"/>
         <text name="fo_pln_harvestNow" text="Nykyisen kasvin korjuu"/>
         <text name="fo_pln_howTo" text="Valitse kasvi painikkeilla &lt; Kasvi ja Kasvi &gt;. Koko tila jakaa tämän suunnitelman; Peltotyöt ja kalenteri käyttävät sitä."/>
         <text name="fo_pln_kpiAheadSub" text="jokainen vapaa vuosi, %d vuotta eteenpäin"/>

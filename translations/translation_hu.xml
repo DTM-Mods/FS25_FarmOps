@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="Talaj %d"/>
         <text name="fo_pln_aheadNote" text="Ez az előző évi javaslatra épül: alkalmazd mindkettőt, különben a vetésforgó-tanács változhat."/>
         <text name="fo_pln_allPlanned" text="Minden szántóföld be van tervezve a következő öt évre."/>
+        <text name="fo_pln_applied" text="%s  ·  %s: %s bekerült a tervbe"/>
+        <text name="fo_pln_appliedAll" text="%d javaslat bekerült a tervbe"/>
+        <text name="fo_pln_appliedMore" text="Még %d: az Összes alkalmazása a többit is felveszi"/>
         <text name="fo_pln_apply" text="Alkalmazás"/>
         <text name="fo_pln_applyAll" text="Összes alkalmazása"/>
         <text name="fo_pln_applyAllConfirm" text="Beírod a vetéstervbe az összes javaslatot (%d)?"/>
         <text name="fo_pln_calendarNote" text="V = a tervezett termény vetése, B = a betakarítási hónapjai, M = a most növő termény betakarítása, T = takarónövény vetési ablaka (beállítás). Az Extra 2 évet vált."/>
         <text name="fo_pln_catchTip" text="Takarónövény: a betakarítás után vess ilyet: %s (kezdés: %s), hogy a talaj fedett legyen a következő terményig."/>
         <text name="fo_pln_clear" text="Törlés"/>
+        <text name="fo_pln_clearAll" text="Terv törlése"/>
+        <text name="fo_pln_clearAllConfirm" text="Mind a %d tervezett növényt (az idei évtől) törlöd a vetéstervből? A beállítások és a kihagyott növények maradnak."/>
+        <text name="fo_pln_clearedAll" text="A vetésterv újra üres"/>
         <text name="fo_pln_colAdvice" text="Tanács"/>
         <text name="fo_pln_colCatch" text="Takarónövény"/>
         <text name="fo_pln_colCover" text="Fedezet"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="gyökérgumós"/>
         <text name="fo_pln_group_special" text="különleges növény"/>
         <text name="fo_pln_group_vegetable" text="zöldség"/>
+        <text name="fo_pln_growingCell" text="%s (nő)"/>
         <text name="fo_pln_harvestNow" text="A mostani termény betakarítása"/>
         <text name="fo_pln_howTo" text="Válassz terményt a &lt; Termény és Termény &gt; gombokkal. Az egész farm közösen használja ezt a tervet; a Munkák és a Naptár is ebből dolgozik."/>
         <text name="fo_pln_kpiAheadSub" text="minden szabad év, %d évre előre"/>

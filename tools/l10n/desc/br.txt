@@ -25,6 +25,9 @@ HUD: saldo, o alerta mais urgente, o campo em que você está, o que a sua máqu
 Precision Farming: tipo de solo, pH e nitrogênio aparecem na lista de campos, nos detalhes do campo, no mapa e no HUD quando o DLC está ativo.
 Multijogador: suportado. O plano de cultivo, o quadro de tarefas, os marcadores do mapa, o plano de trabalho, os lembretes, as metas, os orçamentos, os alertas de preço e as áreas de campo pertencem à fazenda e são salvos pelo servidor; só os jogadores da própria fazenda (ou um admin) podem mudá-los. O servidor também guarda os registros de dinheiro, colheita, máquinas e estoque da fazenda, então todos os jogadores da fazenda veem o mesmo histórico.
 
+Changelog 1.3.3.1:
+- Plano de cultivo: o ano atual mostra a cultura crescendo, Aplicar diz o que entrou no plano e Limpar plano (Plano de cultivo > Configurações) recomeça o plano
+
 Changelog 1.3.3.0:
 - Sugestões de culturas: uma cota máx. por cultura distribui as culturas pelas terras da fazenda, e uma reserva no consumo próprio (Plano de cultivo > Configurações)
 

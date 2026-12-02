@@ -25,6 +25,9 @@ HUD: balance, the most urgent alert, the field you stand on, what your machine i
 Precision Farming: soil type, pH and nitrogen show in the field list, field details, the map and the HUD when the DLC is active.
 Multiplayer: supported. The crop plan, task board, map pins, treatment plan, reminders, goals, budgets, price alerts and field areas belong to the farm and are saved by the server; only the farm's own players (or an admin) can change them. The server also keeps the farm's money, harvest, machine and stock logs, so every player of the farm sees the same history.
 
+Changelog 1.3.3.1:
+- Crop plan: the current year shows the crop growing now, Apply says what went into the plan, and Clear plan (Crop plan > Settings) starts the plan over
+
 Changelog 1.3.3.0:
 - Crop suggestions: a crop share limit spreads the crops over the farm's land, and a reserve on top of the farm's own needs (Crop plan > Settings)
 

@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="Đất %d"/>
         <text name="fo_pln_aheadNote" text="Điều này dựa trên gợi ý cho năm trước: hãy áp dụng cả hai, nếu không lời khuyên luân canh có thể thay đổi."/>
         <text name="fo_pln_allPlanned" text="Mọi ruộng đã có kế hoạch cho năm năm tới."/>
+        <text name="fo_pln_applied" text="%s  ·  %s: %s đã vào kế hoạch"/>
+        <text name="fo_pln_appliedAll" text="%d gợi ý đã vào kế hoạch"/>
+        <text name="fo_pln_appliedMore" text="Còn %d: Áp dụng tất cả thêm phần còn lại"/>
         <text name="fo_pln_apply" text="Áp dụng"/>
         <text name="fo_pln_applyAll" text="Áp dụng tất cả"/>
         <text name="fo_pln_applyAllConfirm" text="Đưa cả %d gợi ý vào kế hoạch trồng?"/>
         <text name="fo_pln_calendarNote" text="G = gieo cây theo kế hoạch, T = tháng thu hoạch của nó, H = thu hoạch cây hiện đang lớn, C = khung gieo cây che phủ (cài đặt). Extra 2 đổi năm."/>
         <text name="fo_pln_catchTip" text="Cây che phủ: gieo %s sau thu hoạch (từ %s) để phủ đất cho đến cây tiếp theo."/>
         <text name="fo_pln_clear" text="Xóa"/>
+        <text name="fo_pln_clearAll" text="Xóa kế hoạch"/>
+        <text name="fo_pln_clearAllConfirm" text="Xóa tất cả %d cây trồng đã lên kế hoạch (từ năm nay) khỏi kế hoạch trồng? Cài đặt và cây bị loại vẫn giữ nguyên."/>
+        <text name="fo_pln_clearedAll" text="Kế hoạch trồng đã trống lại"/>
         <text name="fo_pln_colAdvice" text="Lời khuyên"/>
         <text name="fo_pln_colCatch" text="Cây che phủ"/>
         <text name="fo_pln_colCover" text="Đáp ứng"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="cây lấy củ"/>
         <text name="fo_pln_group_special" text="cây đặc biệt"/>
         <text name="fo_pln_group_vegetable" text="rau"/>
+        <text name="fo_pln_growingCell" text="%s (đang lớn)"/>
         <text name="fo_pln_harvestNow" text="Thu hoạch cây hiện tại"/>
         <text name="fo_pln_howTo" text="Chọn cây trồng bằng &lt; Cây và Cây &gt;. Cả trang trại dùng chung kế hoạch này; Việc đồng áng và lịch sử dụng nó."/>
         <text name="fo_pln_kpiAheadSub" text="mọi năm còn trống, %d năm tới"/>

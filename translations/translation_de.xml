@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="Boden %d"/>
         <text name="fo_pln_aheadNote" text="Das baut auf dem Vorschlag fürs Vorjahr auf: beide übernehmen, sonst kann sich die Fruchtfolge-Empfehlung ändern."/>
         <text name="fo_pln_allPlanned" text="Jedes Feld ist für die nächsten fünf Jahre geplant."/>
+        <text name="fo_pln_applied" text="%s  ·  %s: %s steht im Plan"/>
+        <text name="fo_pln_appliedAll" text="%d Vorschläge stehen im Plan"/>
+        <text name="fo_pln_appliedMore" text="%d weitere: Alle übernehmen holt den Rest"/>
         <text name="fo_pln_apply" text="Übernehmen"/>
         <text name="fo_pln_applyAll" text="Alle übernehmen"/>
         <text name="fo_pln_applyAllConfirm" text="Alle %d Vorschläge in den Anbauplan übernehmen?"/>
         <text name="fo_pln_calendarNote" text="S = geplante Frucht säen, E = ihre Erntemonate, J = Ernte dessen, was jetzt wächst, Z = Saatfenster einer Zwischenfrucht (Einstellung). Extra 2 wechselt das Jahr."/>
         <text name="fo_pln_catchTip" text="Zwischenfrucht: %s nach der Ernte säen (ab %s), sie deckt den Boden bis zur nächsten Frucht."/>
         <text name="fo_pln_clear" text="Leeren"/>
+        <text name="fo_pln_clearAll" text="Plan leeren"/>
+        <text name="fo_pln_clearAllConfirm" text="Alle %d geplanten Früchte (ab diesem Jahr) aus dem Anbauplan entfernen? Einstellungen und ausgelassene Früchte bleiben."/>
+        <text name="fo_pln_clearedAll" text="Der Anbauplan ist wieder leer"/>
         <text name="fo_pln_colAdvice" text="Tipp"/>
         <text name="fo_pln_colCatch" text="Zwischenfrucht"/>
         <text name="fo_pln_colCover" text="Gedeckt"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="Hackfrucht"/>
         <text name="fo_pln_group_special" text="Sonderkultur"/>
         <text name="fo_pln_group_vegetable" text="Gemüse"/>
+        <text name="fo_pln_growingCell" text="%s (wächst)"/>
         <text name="fo_pln_harvestNow" text="Ernte der jetzigen Frucht"/>
         <text name="fo_pln_howTo" text="Wähle eine Frucht mit &lt; Frucht und Frucht &gt;. Der ganze Hof teilt diesen Plan; Feldarbeit und Kalender nutzen ihn."/>
         <text name="fo_pln_kpiAheadSub" text="jedes offene Jahr, %d Jahre voraus"/>

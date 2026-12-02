@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="Jord %d"/>
         <text name="fo_pln_aheadNote" text="Dette bygger på forslaget for året før: bruk begge, ellers kan vekstskifterådet endre seg."/>
         <text name="fo_pln_allPlanned" text="Alle jorder er planlagt for de neste fem årene."/>
+        <text name="fo_pln_applied" text="%s  ·  %s: %s er i planen"/>
+        <text name="fo_pln_appliedAll" text="%d forslag er i planen"/>
+        <text name="fo_pln_appliedMore" text="%d til: Bruk alle tar resten"/>
         <text name="fo_pln_apply" text="Bruk"/>
         <text name="fo_pln_applyAll" text="Bruk alle"/>
         <text name="fo_pln_applyAllConfirm" text="Legge alle %d forslagene inn i avlingsplanen?"/>
         <text name="fo_pln_calendarNote" text="S = så den planlagte avlingen, H = høstemånedene, N = høsting av det som vokser nå, F = såvindu for en fangvekst (innstilling). Extra 2 bytter år."/>
         <text name="fo_pln_catchTip" text="Fangvekst: så %s etter høsting (fra %s) for å dekke jorda til neste avling."/>
         <text name="fo_pln_clear" text="Tøm"/>
+        <text name="fo_pln_clearAll" text="Tøm plan"/>
+        <text name="fo_pln_clearAllConfirm" text="Fjerne alle %d planlagte avlinger (fra i år) fra avlingsplanen? Innstillinger og utelatte avlinger blir."/>
+        <text name="fo_pln_clearedAll" text="Avlingsplanen er tom igjen"/>
         <text name="fo_pln_colAdvice" text="Råd"/>
         <text name="fo_pln_colCatch" text="Fangvekst"/>
         <text name="fo_pln_colCover" text="Dekket"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="rotvekst"/>
         <text name="fo_pln_group_special" text="spesialvekst"/>
         <text name="fo_pln_group_vegetable" text="grønnsak"/>
+        <text name="fo_pln_growingCell" text="%s (vokser)"/>
         <text name="fo_pln_harvestNow" text="Høsting av avlingen nå"/>
         <text name="fo_pln_howTo" text="Velg en avling med &lt; Avling og Avling &gt;. Hele gården deler denne planen; Markarbeid og kalenderen bruker den."/>
         <text name="fo_pln_kpiAheadSub" text="hvert ledige år, %d år fram"/>

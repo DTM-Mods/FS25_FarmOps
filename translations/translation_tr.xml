@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="Toprak %d"/>
         <text name="fo_pln_aheadNote" text="Bu, önceki yılın önerisine dayanır: ikisini de uygulayın, yoksa münavebe önerisi değişebilir."/>
         <text name="fo_pln_allPlanned" text="Her tarla önümüzdeki beş yıl için planlandı."/>
+        <text name="fo_pln_applied" text="%s  ·  %s: %s planda"/>
+        <text name="fo_pln_appliedAll" text="%d öneri planda"/>
+        <text name="fo_pln_appliedMore" text="%d tane daha: Tümünü uygula kalanları ekler"/>
         <text name="fo_pln_apply" text="Uygula"/>
         <text name="fo_pln_applyAll" text="Tümünü uygula"/>
         <text name="fo_pln_applyAllConfirm" text="%d önerinin tümü ekin planına konsun mu?"/>
         <text name="fo_pln_calendarNote" text="E = planlı ekini ekin, H = onun hasat ayları, Ş = şu an büyüyenin hasadı, A = ara ekinin ekim penceresi (ayar). Extra 2 yılı değiştirir."/>
         <text name="fo_pln_catchTip" text="Ara ekin: hasattan sonra %s ekin (%s itibarıyla), böylece toprak sonraki ekine kadar örtülü kalır."/>
         <text name="fo_pln_clear" text="Temizle"/>
+        <text name="fo_pln_clearAll" text="Planı temizle"/>
+        <text name="fo_pln_clearAllConfirm" text="Planlanan %d ürünün tümü (bu yıldan itibaren) ekim planından kaldırılsın mı? Ayarlar ve hariç tutulan ürünler kalır."/>
+        <text name="fo_pln_clearedAll" text="Ekim planı yeniden boş"/>
         <text name="fo_pln_colAdvice" text="Öneri"/>
         <text name="fo_pln_colCatch" text="Ara ekin"/>
         <text name="fo_pln_colCover" text="Karşılanan"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="kök bitkisi"/>
         <text name="fo_pln_group_special" text="özel ekin"/>
         <text name="fo_pln_group_vegetable" text="sebze"/>
+        <text name="fo_pln_growingCell" text="%s (büyüyor)"/>
         <text name="fo_pln_harvestNow" text="Şimdiki ekinin hasadı"/>
         <text name="fo_pln_howTo" text="&lt; Ekin ve Ekin &gt; ile bir ekin seçin. Tüm çiftlik bu planı paylaşır; Tarla işleri ve takvim bunu kullanır."/>
         <text name="fo_pln_kpiAheadSub" text="her boş yıl, %d yıl ileriye"/>

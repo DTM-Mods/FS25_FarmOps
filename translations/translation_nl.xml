@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="Bodem %d"/>
         <text name="fo_pln_aheadNote" text="Dit bouwt voort op de suggestie voor het jaar ervoor: neem beide over, anders kan het vruchtwisselingsadvies veranderen."/>
         <text name="fo_pln_allPlanned" text="Elk veld is gepland voor de komende vijf jaar."/>
+        <text name="fo_pln_applied" text="%s  ·  %s: %s staat in het plan"/>
+        <text name="fo_pln_appliedAll" text="%d voorstellen staan in het plan"/>
+        <text name="fo_pln_appliedMore" text="Nog %d: Alles toepassen neemt de rest"/>
         <text name="fo_pln_apply" text="Toepassen"/>
         <text name="fo_pln_applyAll" text="Alles toepassen"/>
         <text name="fo_pln_applyAllConfirm" text="Alle %d suggesties in het bouwplan zetten?"/>
         <text name="fo_pln_calendarNote" text="Z = het geplande gewas zaaien, O = de oogstmaanden ervan, N = oogst van wat nu groeit, V = zaaivenster van een vanggewas (instelling). Extra 2 wisselt het jaar."/>
         <text name="fo_pln_catchTip" text="Vanggewas: zaai %s na de oogst (vanaf %s) om de bodem te bedekken tot het volgende gewas."/>
         <text name="fo_pln_clear" text="Wissen"/>
+        <text name="fo_pln_clearAll" text="Plan leegmaken"/>
+        <text name="fo_pln_clearAllConfirm" text="Alle %d geplande gewassen (vanaf dit jaar) uit het teeltplan halen? Instellingen en weggelaten gewassen blijven."/>
+        <text name="fo_pln_clearedAll" text="Het teeltplan is weer leeg"/>
         <text name="fo_pln_colAdvice" text="Advies"/>
         <text name="fo_pln_colCatch" text="Vanggewas"/>
         <text name="fo_pln_colCover" text="Gedekt"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="rooigewas"/>
         <text name="fo_pln_group_special" text="speciaal gewas"/>
         <text name="fo_pln_group_vegetable" text="groente"/>
+        <text name="fo_pln_growingCell" text="%s (groeit)"/>
         <text name="fo_pln_harvestNow" text="Oogst van het huidige gewas"/>
         <text name="fo_pln_howTo" text="Kies een gewas met &lt; Gewas en Gewas &gt;. De hele boerderij deelt dit plan; Veldwerk en de kalender gebruiken het."/>
         <text name="fo_pln_kpiAheadSub" text="elk open jaar, %d jaar vooruit"/>

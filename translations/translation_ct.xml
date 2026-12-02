@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="土壤 %d"/>
         <text name="fo_pln_aheadNote" text="這建立在前一年的建議之上：兩者都套用，否則輪作建議可能改變。"/>
         <text name="fo_pln_allPlanned" text="每塊田地未來五年都已規劃。"/>
+        <text name="fo_pln_applied" text="%s  ·  %s：%s 已加入計畫"/>
+        <text name="fo_pln_appliedAll" text="%d 條建議已加入計畫"/>
+        <text name="fo_pln_appliedMore" text="還有 %d 條：全部套用可加入其餘"/>
         <text name="fo_pln_apply" text="套用"/>
         <text name="fo_pln_applyAll" text="全部套用"/>
         <text name="fo_pln_applyAllConfirm" text="要將全部 %d 項建議放入作物計畫嗎？"/>
         <text name="fo_pln_calendarNote" text="播 = 播種計畫作物，收 = 其收穫月，今 = 目前作物的收穫，覆 = 覆蓋作物的播種時段（設定）。Extra 2 可切換年份。"/>
         <text name="fo_pln_catchTip" text="覆蓋作物：收穫後播種 %s（%s 起），在下一種作物之前覆蓋土壤。"/>
         <text name="fo_pln_clear" text="清除"/>
+        <text name="fo_pln_clearAll" text="清空計畫"/>
+        <text name="fo_pln_clearAllConfirm" text="從作物計畫中移除全部 %d 個已計畫作物（從今年起）？設定和排除的作物保留。"/>
+        <text name="fo_pln_clearedAll" text="作物計畫已清空"/>
         <text name="fo_pln_colAdvice" text="建議"/>
         <text name="fo_pln_colCatch" text="覆蓋作物"/>
         <text name="fo_pln_colCover" text="涵蓋率"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="根莖作物"/>
         <text name="fo_pln_group_special" text="特殊作物"/>
         <text name="fo_pln_group_vegetable" text="蔬菜"/>
+        <text name="fo_pln_growingCell" text="%s（生長中）"/>
         <text name="fo_pln_harvestNow" text="目前作物的收穫"/>
         <text name="fo_pln_howTo" text="用 &lt; 作物 和 作物 &gt; 選擇作物。整個農場共用這份計畫；田間作業和行事曆都會使用它。"/>
         <text name="fo_pln_kpiAheadSub" text="所有空閒年份，提前 %d 年"/>

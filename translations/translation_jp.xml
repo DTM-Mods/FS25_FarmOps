@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="土壌 %d"/>
         <text name="fo_pln_aheadNote" text="前年の提案に基づいています。両方を適用しないと輪作の助言が変わることがあります。"/>
         <text name="fo_pln_allPlanned" text="すべての畑が今後5年間計画済みです。"/>
+        <text name="fo_pln_applied" text="%s  ·  %s：%s を計画に追加"/>
+        <text name="fo_pln_appliedAll" text="%d 件の提案を計画に追加"/>
+        <text name="fo_pln_appliedMore" text="残り %d 件：すべて適用で残りも追加"/>
         <text name="fo_pln_apply" text="適用"/>
         <text name="fo_pln_applyAll" text="すべて適用"/>
         <text name="fo_pln_applyAllConfirm" text="%d 件の提案をすべて作付計画に入れますか？"/>
         <text name="fo_pln_calendarNote" text="種 = 計画作物の種まき、収 = その収穫月、今 = 現在育っている作物の収穫、緑 = 緑肥作物の種まき期間（設定）。Extra 2 で年を切り替えます。"/>
         <text name="fo_pln_catchTip" text="緑肥作物：収穫後に%sをまくと（%s から）、次の作物まで土壌を覆えます。"/>
         <text name="fo_pln_clear" text="クリア"/>
+        <text name="fo_pln_clearAll" text="計画をクリア"/>
+        <text name="fo_pln_clearAllConfirm" text="作付計画から計画済みの作物 %d 件（今年以降）をすべて削除しますか？設定と除外した作物はそのままです。"/>
+        <text name="fo_pln_clearedAll" text="作付計画を空にしました"/>
         <text name="fo_pln_colAdvice" text="助言"/>
         <text name="fo_pln_colCatch" text="緑肥作物"/>
         <text name="fo_pln_colCover" text="充足"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="根菜"/>
         <text name="fo_pln_group_special" text="特用作物"/>
         <text name="fo_pln_group_vegetable" text="野菜"/>
+        <text name="fo_pln_growingCell" text="%s（生育中）"/>
         <text name="fo_pln_harvestNow" text="現在の作物の収穫"/>
         <text name="fo_pln_howTo" text="&lt; 作物 と 作物 &gt; で作物を選びます。この計画は農場全体で共有され、畑作業とカレンダーで使われます。"/>
         <text name="fo_pln_kpiAheadSub" text="空いている年すべて、%d 年先まで"/>

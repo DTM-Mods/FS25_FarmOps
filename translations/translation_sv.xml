@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="Jord %d"/>
         <text name="fo_pln_aheadNote" text="Detta bygger på förslaget för året innan: tillämpa båda, annars kan växtföljdsrådet ändras."/>
         <text name="fo_pln_allPlanned" text="Alla fält är planerade för de kommande fem åren."/>
+        <text name="fo_pln_applied" text="%s  ·  %s: %s finns i planen"/>
+        <text name="fo_pln_appliedAll" text="%d förslag finns i planen"/>
+        <text name="fo_pln_appliedMore" text="%d till: Använd alla tar resten"/>
         <text name="fo_pln_apply" text="Använd"/>
         <text name="fo_pln_applyAll" text="Använd alla"/>
         <text name="fo_pln_applyAllConfirm" text="Lägga in alla %d förslag i odlingsplanen?"/>
         <text name="fo_pln_calendarNote" text="P = så eller plantera den planerade grödan, S = dess skördemånader, N = skörd av det som växer nu, F = såfönster för en fånggröda (inställning). Extra 2 byter år."/>
         <text name="fo_pln_catchTip" text="Fånggröda: så %s efter skörden (från %s) för att täcka jorden till nästa gröda."/>
         <text name="fo_pln_clear" text="Rensa"/>
+        <text name="fo_pln_clearAll" text="Töm plan"/>
+        <text name="fo_pln_clearAllConfirm" text="Ta bort alla %d planerade grödor (från i år) från odlingsplanen? Inställningar och uteslutna grödor finns kvar."/>
+        <text name="fo_pln_clearedAll" text="Odlingsplanen är tom igen"/>
         <text name="fo_pln_colAdvice" text="Råd"/>
         <text name="fo_pln_colCatch" text="Fånggröda"/>
         <text name="fo_pln_colCover" text="Täckt"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="rotfrukt"/>
         <text name="fo_pln_group_special" text="specialgröda"/>
         <text name="fo_pln_group_vegetable" text="grönsak"/>
+        <text name="fo_pln_growingCell" text="%s (växer)"/>
         <text name="fo_pln_harvestNow" text="Skörd av nuvarande gröda"/>
         <text name="fo_pln_howTo" text="Välj en gröda med &lt; Gröda och Gröda &gt;. Hela gården delar den här planen; Fältarbete och kalendern använder den."/>
         <text name="fo_pln_kpiAheadSub" text="varje ledigt år, %d år framåt"/>

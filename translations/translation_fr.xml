@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="Sol %d"/>
         <text name="fo_pln_aheadNote" text="Ceci s'appuie sur la suggestion de l'année précédente : appliquez les deux, sinon le conseil de rotation peut changer."/>
         <text name="fo_pln_allPlanned" text="Chaque champ est planifié pour les cinq prochaines années."/>
+        <text name="fo_pln_applied" text="%s  ·  %s : %s est dans le plan"/>
+        <text name="fo_pln_appliedAll" text="%d suggestions sont dans le plan"/>
+        <text name="fo_pln_appliedMore" text="%d de plus : Tout appliquer ajoute le reste"/>
         <text name="fo_pln_apply" text="Appliquer"/>
         <text name="fo_pln_applyAll" text="Tout appliquer"/>
         <text name="fo_pln_applyAllConfirm" text="Inscrire les %d suggestions dans l'assolement ?"/>
         <text name="fo_pln_calendarNote" text="S = semis de la culture prévue, R = ses mois de récolte, M = récolte de ce qui pousse maintenant, I = période de semis d'une culture intermédiaire (réglage). Extra 2 change l'année."/>
         <text name="fo_pln_catchTip" text="Culture intermédiaire : semez %s après la récolte (à partir de %s) pour couvrir le sol jusqu'à la culture suivante."/>
         <text name="fo_pln_clear" text="Effacer"/>
+        <text name="fo_pln_clearAll" text="Vider le plan"/>
+        <text name="fo_pln_clearAllConfirm" text="Retirer les %d cultures planifiées (à partir de cette année) de l'assolement ? Les réglages et les cultures exclues restent."/>
+        <text name="fo_pln_clearedAll" text="L'assolement est de nouveau vide"/>
         <text name="fo_pln_colAdvice" text="Conseil"/>
         <text name="fo_pln_colCatch" text="Interculture"/>
         <text name="fo_pln_colCover" text="Couvert"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="culture racinaire"/>
         <text name="fo_pln_group_special" text="culture spéciale"/>
         <text name="fo_pln_group_vegetable" text="légume"/>
+        <text name="fo_pln_growingCell" text="%s (en croissance)"/>
         <text name="fo_pln_harvestNow" text="Récolte de la culture actuelle"/>
         <text name="fo_pln_howTo" text="Choisissez une culture avec &lt; Culture et Culture &gt;. Toute la ferme partage ce plan ; Travaux et le calendrier l'utilisent."/>
         <text name="fo_pln_kpiAheadSub" text="chaque année libre, %d ans à l'avance"/>

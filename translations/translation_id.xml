@@ -2795,12 +2795,18 @@
         <text name="fo_pf_soil" text="Tanah %d"/>
         <text name="fo_pln_aheadNote" text="Ini berdasar pada saran untuk tahun sebelumnya: terapkan keduanya, atau saran rotasi bisa berubah."/>
         <text name="fo_pln_allPlanned" text="Setiap ladang sudah direncanakan untuk lima tahun ke depan."/>
+        <text name="fo_pln_applied" text="%s  ·  %s: %s masuk rencana"/>
+        <text name="fo_pln_appliedAll" text="%d saran masuk rencana"/>
+        <text name="fo_pln_appliedMore" text="%d lagi: Terapkan semua mengambil sisanya"/>
         <text name="fo_pln_apply" text="Terapkan"/>
         <text name="fo_pln_applyAll" text="Terapkan semua"/>
         <text name="fo_pln_applyAllConfirm" text="Masukkan semua %d saran ke rencana tanam?"/>
         <text name="fo_pln_calendarNote" text="T = tanam tanaman rencana, P = bulan panennya, K = panen tanaman yang tumbuh kini, S = jendela tanam tanaman sela (pengaturan). Extra 2 mengganti tahun."/>
         <text name="fo_pln_catchTip" text="Tanaman sela: tanam %s setelah panen (mulai %s) untuk menutup tanah sampai tanaman berikutnya."/>
         <text name="fo_pln_clear" text="Kosongkan"/>
+        <text name="fo_pln_clearAll" text="Kosongkan rencana"/>
+        <text name="fo_pln_clearAllConfirm" text="Hapus semua %d tanaman terencana (mulai tahun ini) dari rencana tanam? Pengaturan dan tanaman yang dikecualikan tetap."/>
+        <text name="fo_pln_clearedAll" text="Rencana tanam kosong lagi"/>
         <text name="fo_pln_colAdvice" text="Saran"/>
         <text name="fo_pln_colCatch" text="Tanaman sela"/>
         <text name="fo_pln_colCover" text="Tercukupi"/>
@@ -2852,6 +2858,7 @@
         <text name="fo_pln_group_root" text="tanaman umbi"/>
         <text name="fo_pln_group_special" text="tanaman khusus"/>
         <text name="fo_pln_group_vegetable" text="sayuran"/>
+        <text name="fo_pln_growingCell" text="%s (tumbuh)"/>
         <text name="fo_pln_harvestNow" text="Panen tanaman saat ini"/>
         <text name="fo_pln_howTo" text="Pilih tanaman dengan &lt; Tanaman dan Tanaman &gt;. Seluruh pertanian berbagi rencana ini; Kerja ladang dan kalender memakainya."/>
         <text name="fo_pln_kpiAheadSub" text="setiap tahun kosong, %d tahun ke depan"/>
