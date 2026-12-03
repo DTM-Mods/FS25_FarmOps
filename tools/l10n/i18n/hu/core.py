@@ -92,7 +92,7 @@ TEXTS = {
     "tab_plan_suggest": ("Javaslatok", "Suggestions"),
     "season_1": ("Tavasz", "Spring"),
     "season_2": ("Nyár", "Summer"),
-    "season_3": ("Ősz", "Autumn"),
+    "season_3": ("Ősz", "Fall"),
     "season_4": ("Tél", "Winter"),
     "growth_empty": ("Üres", "Empty"),
     "growth_withered": ("Elszáradt", "Withered"),

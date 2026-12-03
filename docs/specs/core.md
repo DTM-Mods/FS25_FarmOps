@@ -13,7 +13,10 @@ the history each PC keeps, the console command and the rules every build must pa
 - **CORE-005** A link (a notification, a tile, a button in another module) opens the window at that module, tab and
   row.
 - **CORE-006** The window's foot shows "FarmOps <version>" and the hint "Alt+C opens · Esc closes".
-- **CORE-007** Alt+C while the window is open closes it. [manual]
+- **CORE-007** The game passes Alt+C to FarmOps while the window is open, so it closes it (CORE-008). [manual]
+- **CORE-008** The FarmOps key closes the window when it is open and opens it otherwise.
+- **CORE-009** modDesc.xml declares the action FARMOPS_MENU for on foot and in vehicles, bound by default to left Alt
+  + C on keyboard and mouse, and the mod supports multiplayer.
 
 ## Top bar
 - **CORE-010** The top bar shows the in-game month, the day of the month when a month has more than one day, and the
@@ -36,14 +39,15 @@ the history each PC keeps, the console command and the rules every build must pa
   notifications).
 - **CORE-025** The tab bar shows the module's tabs (at most 8), the open one in the accent color; clicking a tab opens
   it.
-- **CORE-026** The game's previous / next page keys go to the previous / next tab of the module, wrapping around at the
-  ends. [manual]
+- **CORE-026** The game's previous / next page keys reach the window's tab bar (CORE-031). [manual]
 - **CORE-027** Every tab of every module builds without an error on the test farm.
 - **CORE-028** Every row of a tab has its own key, and every cell fits its column's kind (text, bar, badge, months).
 - **CORE-029** A player without a farm (spectator) sees "Join a farm to see its data here." in the tabs; the Settings
   module works without a farm.
 - **CORE-030** Each tab keeps its own filters, sort order and selected row while the game runs, also when the window
   is closed and opened again.
+- **CORE-031** Previous / next page go to the previous / next tab of the module, wrapping around at the ends; in a
+  module with one tab they do nothing.
 
 ## Refresh
 - **CORE-040** An open tab reads the game again every few seconds (Settings > Look > Refresh, default 3 s); tabs that
@@ -142,7 +146,7 @@ the history each PC keeps, the console command and the rules every build must pa
   notifications (the clock when there are none); Settings > HUD switches it off.
 - **CORE-141** It sits top right (default), top left, center right or center left, at 80 to 140 % size.
 - **CORE-142** It is hidden while a game menu or the FarmOps window is open (unless HUD in menus is on) and while the
-  game's own HUD is hidden. [manual]
+  game's own HUD is hidden: the game reports these as in CORE-150. [manual]
 - **CORE-143** It shows the farm's balance, and the most urgent warning or critical alert in its color with "+ n more",
   or "Nothing urgent".
 - **CORE-144** It shows the field the player or their vehicle is on: name, size, the owner when it isn't the farm's,
@@ -157,6 +161,8 @@ the history each PC keeps, the console command and the rules every build must pa
 - **CORE-148** Each part (balance, alerts, field, machine, next job) has its own switch in Settings > HUD.
 - **CORE-149** The HUD reads the field every second, the machine twice a second and the next job every 2 seconds; a
   dedicated server draws none.
+- **CORE-150** Nothing of the HUD is drawn while HUD on is off, while the game says a menu or dialog is open (unless
+  HUD in menus is on) or while the game's own HUD is hidden.
 
 ## Notifications
 - **CORE-160** Every 10 seconds the farm's warning and critical alerts are compared with the ones seen before; each new
@@ -206,7 +212,7 @@ the history each PC keeps, the console command and the rules every build must pa
 - **CORE-201** Each log keeps its newest entries up to its limit; texts with any characters come back unchanged.
 - **CORE-202** Daily records are taken once per in-game day for every farm.
 - **CORE-203** A player gets only their own farm's log entries (an admin any farm's); newer entries come from the
-  server in the background.
+  server in the background, asked for at most every 15 seconds per log.
 - **CORE-204** The server answers a request with at most 400 entries, or as many as make about 48,000 characters;
   the next request picks up the rest.
 - **CORE-205** The money log keeps the newest 3,000 entries and the newest 120 monthly summaries per farm.

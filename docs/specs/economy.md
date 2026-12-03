@@ -11,7 +11,10 @@ It reads the game's finance statistics and FarmOps's money log and never changes
 - **ECO-004** The summary lists today's income, costs and result, the assets per group, the loan, the net worth and
   the change since the first recorded day.
 - **ECO-005** Extra 2 switches between the balance chart and the cash-flow forecast.
-- **ECO-006** "Finances page" closes the window and opens the game's own Finances page. [manual]
+- **ECO-006** The game then shows its own Finances page (ECO-007). [manual]
+- **ECO-007** "Game finances" (on the Overview summary, an income or cost card and the game loan's card) closes the
+  FarmOps window, opens the game's menu and asks it for its Finances page. When the game has no such page the button is
+  grayed out, and pressing it anyway says the game's finances page can't be opened from here.
 
 ## Cash-flow forecast
 - **ECO-020** The forecast charts the balance at the end of each of the next 12 in-game months, after up to 12 recorded
@@ -84,8 +87,11 @@ It reads the game's finance statistics and FarmOps's money log and never changes
 - **ECO-121** With the Enhanced Loan System running, the game's credit line shows no "available" figure.
 - **ECO-122** The tiles show the total loan, the credit left, today's interest, the interest of the kept days and the
   debt share of balance + assets.
-- **ECO-123** The loan is shown only: taking or repaying it happens on the game's Finances page, which the card
-  opens. [manual]
+- **ECO-123** The loan is shown only: taking or repaying it happens on the game's Finances page, which the game
+  loan's card opens (ECO-007). [manual]
+- **ECO-124** An Enhanced Loan System loan's card shows what was borrowed, what is still owed (with a bar of the share
+  paid back), the rate, the months left and Running or Paid off; for a running loan also a year's interest on what is
+  still owed.
 
 ## Assets
 - **ECO-140** Assets lists what the farm owns: its own machines at their sell price (not leased or contract vehicles,

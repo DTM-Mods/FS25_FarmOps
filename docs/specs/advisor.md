@@ -62,7 +62,8 @@ cards say how it is made.
 - **ADV-048** Borrowing pays when the best return (the best land deal per year or the best crop's margin on its costs)
   beats the rate.
 - **ADV-049** Each row's card explains that figure; the balance, lowest balance and buffer rows chart the forecast.
-- **ADV-050** The card opens the game's Finances page, where the loan is taken or repaid. [manual]
+- **ADV-050** The card's first button, "Game finances", opens the game's Finances page as in Economy (ECO-007), where
+  the loan is taken or repaid; the other two open Economy > Loan and Advisor > Land deals.
 
 ## Price alerts
 - **ADV-060** Price alerts lists the farm's alerts: good, direction, target per 1000 l, best price now, where, gap,

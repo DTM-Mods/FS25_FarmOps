@@ -47,6 +47,9 @@ the coming work takes.
 - **WORK-032** Without a fitting machine the time shows "-" and the card says which kind of machine is missing.
 - **WORK-033** The card marks the time in the warning color when the machine set isn't free now.
 - **WORK-034** The working widths and speeds read from the farm's machines are right in the game. [manual]
+- **WORK-035** A sprayer counts as a machine for fertilizing when it takes a fertilizer (fertilizer, liquid
+  fertilizer, manure, slurry or digestate), for liming when it takes lime and for weeding when it takes herbicide; a
+  sprayer whose fill types can't be read counts for all three.
 
 ## By work
 - **WORK-040** One row per kind of work: its most urgent job's urgency, fields, hectares, hours ("-" when no job has

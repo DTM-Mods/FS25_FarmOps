@@ -92,7 +92,7 @@ TEXTS = {
     "tab_plan_suggest": ("Gợi ý", "Suggestions"),
     "season_1": ("Mùa xuân", "Spring"),
     "season_2": ("Mùa hè", "Summer"),
-    "season_3": ("Mùa thu", "Autumn"),
+    "season_3": ("Mùa thu", "Fall"),
     "season_4": ("Mùa đông", "Winter"),
     "growth_empty": ("Trống", "Empty"),
     "growth_withered": ("Héo", "Withered"),

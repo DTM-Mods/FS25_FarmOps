@@ -92,7 +92,7 @@ TEXTS = {
     "tab_plan_suggest": ("提案", "Suggestions"),
     "season_1": ("春", "Spring"),
     "season_2": ("夏", "Summer"),
-    "season_3": ("秋", "Autumn"),
+    "season_3": ("秋", "Fall"),
     "season_4": ("冬", "Winter"),
     "growth_empty": ("空き", "Empty"),
     "growth_withered": ("枯死", "Withered"),

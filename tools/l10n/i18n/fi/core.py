@@ -92,7 +92,7 @@ TEXTS = {
     "tab_plan_suggest": ("Ehdotukset", "Suggestions"),
     "season_1": ("Kevät", "Spring"),
     "season_2": ("Kesä", "Summer"),
-    "season_3": ("Syksy", "Autumn"),
+    "season_3": ("Syksy", "Fall"),
     "season_4": ("Talvi", "Winter"),
     "growth_empty": ("Tyhjä", "Empty"),
     "growth_withered": ("Kuihtunut", "Withered"),

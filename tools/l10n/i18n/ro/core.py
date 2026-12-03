@@ -92,7 +92,7 @@ TEXTS = {
     "tab_plan_suggest": ("Sugestii", "Suggestions"),
     "season_1": ("Primăvară", "Spring"),
     "season_2": ("Vară", "Summer"),
-    "season_3": ("Toamnă", "Autumn"),
+    "season_3": ("Toamnă", "Fall"),
     "season_4": ("Iarnă", "Winter"),
     "growth_empty": ("Gol", "Empty"),
     "growth_withered": ("Uscată", "Withered"),

@@ -92,7 +92,7 @@ TEXTS = {
     "tab_plan_suggest": ("Forslag", "Suggestions"),
     "season_1": ("Forår", "Spring"),
     "season_2": ("Sommer", "Summer"),
-    "season_3": ("Efterår", "Autumn"),
+    "season_3": ("Efterår", "Fall"),
     "season_4": ("Vinter", "Winter"),
     "growth_empty": ("Tom", "Empty"),
     "growth_withered": ("Visnet", "Withered"),

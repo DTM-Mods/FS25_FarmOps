@@ -137,6 +137,9 @@ the farm's field areas and the buildings of the map.
   delete it.
 - **MAP-189** An own field must cover at least 100 m² and an excluded area at least 4 m²; a smaller shape is
   refused as too small.
+- **MAP-190** Rename (an own drawn field or an excluded area) asks for the name with the old one offered; the name is
+  trimmed and cut at 40 characters and the card says Saved. An empty name is refused with the message "That name or
+  text is too long." and the old name stays.
 
 ## Objects
 - **MAP-200** Objects lists the farm's own buildings and every selling point, production, animal building, workshop
@@ -147,7 +150,9 @@ the farm's field areas and the buildings of the map.
   compass direction.
 - **MAP-204** An object's card shows kind, owner, distance with direction, position, animals of an animal building
   and the 6 best prices of a selling point.
-- **MAP-205** Set as target puts the game's map target (GPS) on the object; again removes it. [manual]
+- **MAP-205** "Set map target" makes the object's map marker the game's map target (GPS) and says so; on the object
+  that is already the target the button reads "Remove map target" and takes the target off. An object without a map
+  marker can't be a target (the button is grayed out).
 - **MAP-206** Show on map switches to the map and centers on the object, zoomed in to at least 4 times.
 - **MAP-207** Own objects with a module of their own, and selling points, offer to open that module.
 - **MAP-208** With the buildings overlay on, the objects show as markers on the other map tabs; names from zoom 4

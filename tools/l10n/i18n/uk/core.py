@@ -92,7 +92,7 @@ TEXTS = {
     "tab_plan_suggest": ("Пропозиції", "Suggestions"),
     "season_1": ("Весна", "Spring"),
     "season_2": ("Літо", "Summer"),
-    "season_3": ("Осінь", "Autumn"),
+    "season_3": ("Осінь", "Fall"),
     "season_4": ("Зима", "Winter"),
     "growth_empty": ("Порожньо", "Empty"),
     "growth_withered": ("Зів'яло", "Withered"),

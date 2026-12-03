@@ -3604,7 +3604,7 @@
         <text name="fo_rot_unknown" text="No earlier crop known"/>
         <text name="fo_season_1" text="Spring"/>
         <text name="fo_season_2" text="Summer"/>
-        <text name="fo_season_3" text="Autumn"/>
+        <text name="fo_season_3" text="Fall"/>
         <text name="fo_season_4" text="Winter"/>
         <text name="fo_set_accent" text="Accent color"/>
         <text name="fo_set_accent_desc" text="The highlight color of buttons, bars and badges; From the theme keeps the theme's own."/>

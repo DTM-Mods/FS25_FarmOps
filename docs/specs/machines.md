@@ -40,6 +40,10 @@ stopping a helper go through the game's own events and only after the player sai
 - **MACH-027** A tile shows how many kinds of waiting work the farm has a machine set for.
 - **MACH-028** The card shows width and speed, power or the power needed, fuel per hour (measured by the server's fleet
   log when there is enough, else estimated), damage and fuel; buttons Get in, Show on map, Map target.
+- **MACH-029** A kind of work's card (Work view) shows the best set, its state, its working width, speed and rate and
+  the power it needs against the tractor's; then the waiting fields with their area and hours, and every set the farm
+  has with its state (at most 13 lines). It offers Field work, and Get in and Show on map for the best set's machine
+  when the farm has a set.
 
 ## Location
 - **MACH-040** A machine's place is Field N (standing on field ground), At <workshop>, At <own building within 60 m>,
@@ -110,6 +114,9 @@ stopping a helper go through the game's own events and only after the player sai
   costs.
 - **MACH-122** The tiles show the daily costs (and per month), upkeep, leasing (and leased machines), the fleet value and
   the average age (and all hours).
+- **MACH-123** A category's card (totals per category) shows the category's daily costs first, then its machines by
+  daily cost, the most expensive first (leased ones in the accent color), at most 13 lines, and notes the category's
+  value.
 
 ## Alerts
 - **MACH-130** A machine with damage over 60 % raises a warning with its repair price; it opens Service at the machine.
@@ -121,3 +128,16 @@ stopping a helper go through the game's own events and only after the player sai
 ## Shared data
 - **MACH-140** The fleet list is offered to the other modules with each machine's key "v" + the game's unique id, the
   same key the Map uses.
+
+## Fleet log (server)
+- **MACH-150** The server (or the single player) looks at every farm's own machines every 5 seconds. A machine that
+  came is logged in the farm's fleet events as bought ("lease" when leased) with its price; one that left as sold
+  ("return" when leased) with its value. The fleet events keep the newest 2,000 per farm.
+- **MACH-151** Machines found in the first 60 seconds after loading, or already in the daily log, are the
+  savegame's, not bought ones; a machine that leaves and comes back with the same configuration and operating hours
+  (a vehicle reset) is neither sold nor bought.
+- **MACH-152** The fuel a machine uses is the drop of its tank between two looks; refueling counts nothing, and
+  neither does a drop of half the tank or more.
+- **MACH-153** Once per in-game day the server writes a daily entry per machine (hours, damage, value, the fuel used
+  since its last entry, leased) when its hours changed by 0.01 or more, its damage by 0.5 % or more, its value by more
+  than 1 % or it used 0.5 l or more of fuel, else once a month; the daily log keeps the newest 8,000 per farm.

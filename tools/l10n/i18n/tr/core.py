@@ -92,7 +92,7 @@ TEXTS = {
     "tab_plan_suggest": ("Öneriler", "Suggestions"),
     "season_1": ("İlkbahar", "Spring"),
     "season_2": ("Yaz", "Summer"),
-    "season_3": ("Sonbahar", "Autumn"),
+    "season_3": ("Sonbahar", "Fall"),
     "season_4": ("Kış", "Winter"),
     "growth_empty": ("Boş", "Empty"),
     "growth_withered": ("Kurumuş", "Withered"),

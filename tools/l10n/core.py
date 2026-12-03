@@ -104,7 +104,7 @@ TEXTS = {
     # seasons
     "season_1": ("Spring", "Frühling"),
     "season_2": ("Summer", "Sommer"),
-    "season_3": ("Autumn", "Herbst"),
+    "season_3": ("Fall", "Herbst"),
     "season_4": ("Winter", "Winter"),
 
     # growth and ground

@@ -92,7 +92,7 @@ TEXTS = {
     "tab_plan_suggest": ("Saran", "Suggestions"),
     "season_1": ("Musim semi", "Spring"),
     "season_2": ("Musim panas", "Summer"),
-    "season_3": ("Musim gugur", "Autumn"),
+    "season_3": ("Musim gugur", "Fall"),
     "season_4": ("Musim dingin", "Winter"),
     "growth_empty": ("Kosong", "Empty"),
     "growth_withered": ("Layu", "Withered"),

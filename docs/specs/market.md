@@ -16,7 +16,8 @@ Prices are per 1000 l; the trend and history come from the prices this PC record
   month marked).
 - **MKT-006** With the Advisor the card has a "Price alert" action that opens Advisor > Price alerts with the good
   picked; the card keeps at most 3 actions.
-- **MKT-007** Set target puts the game's map target (GPS flag) on the best selling point. [manual]
+- **MKT-007** "Set map target" makes the best selling point's map marker the game's map target (GPS flag) and says so;
+  pressed again it sets it again (only Selling points toggles). Without a map marker the button is grayed out.
 
 ## Deals
 - **MKT-020** Deals lists every good the farm holds (1 l or more): amount, best price, value, share of the total value,
@@ -50,8 +51,8 @@ Prices are per 1000 l; the trend and history come from the prices this PC record
 - **MKT-060** Selling points lists every selling point: goods it takes, goods it pays the most for, distance from the
   player and the value of the farm's stock there; nearest first.
 - **MKT-061** The card lists up to 12 goods with price and stock value; the farm's own selling points are marked.
-- **MKT-062** Set target / Clear target toggles the game's map target on the selling point, and the list marks the
-  current target. [manual]
+- **MKT-062** "Set map target" / "Remove map target" toggles the game's map target on the selling point, and the list
+  marks the current target (a flag icon, "<name> · map target" in the accent color).
 
 ## Price history
 - **MKT-080** Price history charts the best price of one good per recorded day (the last 23, recorded on this PC) and
