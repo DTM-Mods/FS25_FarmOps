@@ -17,12 +17,12 @@ reads; worked-out money and scores are estimates and the tabs say so.
 - **REP-005** The headline joins yesterday's result, the field jobs, reminders, reached price alerts and the weather;
   a day without any of them is a quiet day.
 - **REP-006** The weather line tells when rain comes and the spraying and harvest windows of the day.
-- **REP-007** At the hour of the setting repBriefingHour (4 to 12, default 6) the day's briefing goes out once as one
-  notification (category briefing) when the setting notifyBriefing is on.
+- **REP-007** At the hour of the setting repBriefingHour (4 to 10 or 12, default 6) the day's briefing goes out once as
+  one notification (category briefing) when the setting notifyBriefing is on.
 - **REP-008** At that hour the day's "today" part is kept on this PC for 8 days (also with notifyBriefing off) and
   survives a save and load.
-- **REP-009** On a client the briefing waits 8 seconds for the server's newest log entries before it goes out.
-  [manual]
+- **REP-009** On a multiplayer client the briefing waits 8 seconds for the server's newest log entries before it goes
+  out; single player and the server send it at once.
 - **REP-010** The tiles show yesterday's result, the harvest, today's field jobs, the weather and the day (when it was
   sent, or "logs only").
 
@@ -41,20 +41,21 @@ reads; worked-out money and scores are estimates and the tabs say so.
   storage 15, finances 20; a part the farm doesn't have is left out and the others count more.
 - **REP-041** Fields: the share of the own field area without an urgent job (lime, fertilizer, weeds, a withered crop,
   a ripe crop in the last month of its harvest window).
-- **REP-042** Animals: per building, productivity 50 %, food for 7 days or more 30 %, water for 3 days or more 20 %.
+- **REP-042** Animals: per building, productivity 50 %, food for 7 days or more 30 %, water for 3 days or more 20 %
+  (what a building doesn't tell is left out and the rest counts more); every building counts the same.
 - **REP-043** Machines: per machine, damage 70 % (full up to 10 % damage, nothing from 60 %) and fuel 30 % (full from
-  20 % fuel).
+  20 % fuel); a machine without a motor counts its damage only.
 - **REP-044** Storage: 100 minus 25 per good that is out, 20 per good running out within the stock-out setting, 8 per
   good running out within a week, 15 per full silo and 5 per nearly full one.
 - **REP-045** Finances: cash buffer 60 % (3 months of running costs = full, at most 25 when the forecast dips below
-  zero) and result trend 40 % (the last 3 finished months' operating result against their income: -20 % = 0,
-  0 = 50, +20 % = 100).
+  zero) and result trend 40 % (the last 3 finished months' operating result, investments left out, against the
+  larger of their income and their costs: -20 % = 0, 0 = 50, +20 % = 100).
 - **REP-046** Every part lists the reasons for its score.
 - **REP-047** Tips say what to do and how many points the total would rise (the part's gain x the part's share); only
   tips worth 1 point or more, 15 at most, most points first; each opens its module.
 - **REP-048** The server records every farm's score once a day.
-- **REP-049** Extra 2 switches to the trend chart (the last 24 daily scores and now); a tile shows the change against
-  7 days ago.
+- **REP-049** Extra 2 switches to the trend chart (24 bars at most: the newest daily scores and, while today has no
+  score yet, now); a tile shows the change against the newest score from 7 or more days ago.
 - **REP-050** Home > Overview shows a Farm health tile ("n / 100") and keeps at most 5 tiles.
 
 ## Field map
@@ -63,7 +64,8 @@ reads; worked-out money and scores are estimates and the tabs say so.
 - **REP-061** The legend shows the ranges with the number of fields in each: yield under 70 %, 70-90 %, 90-110 %,
   over 110 %; profit loss, then thirds of the best profit; days up to 1 month, 1 to 3, 3 to 6, over 6 months; and no
   data.
-- **REP-062** Clicking a field on the map selects it and outlines it in the accent color. [manual]
+- **REP-062** A field picked on the map selects its row; its card outlines the field in the accent color and the
+  other fields keep their metric colors.
 - **REP-063** The field card shows the last harvest (yield, against base, value, costs and profit per ha), the average
   profit and the last field work.
 - **REP-064** The last field work is the newest of this PC's field history, the farm's treatment plan and the server's

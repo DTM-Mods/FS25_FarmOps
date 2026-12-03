@@ -1029,7 +1029,7 @@ local COMPARE_GROUPS = {"stock", "crops", "other", "movers"}
 local COMPARE_MAX = 30
 local STRIP = 12
 
--- the price history as 12 cells (oldest left, today right), each coloured by where it sits between min and max
+-- the price history as 12 cells (oldest left, today right), each colored by where it sits between min and max
 local function priceStrip(series)
     local strip = {}
     local prices = series.prices

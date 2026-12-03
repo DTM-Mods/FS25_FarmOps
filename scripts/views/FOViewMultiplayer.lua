@@ -1,6 +1,6 @@
 -- FOViewMultiplayer: the Multiplayer module.
 --   players   everybody online: name, farm, admin / farm manager, what they drive, how far away
---   farms     every farm: colour, players online, owned fields and area, machines, balance
+--   farms     every farm: color, players online, owned fields and area, machines, balance
 --   tasks     the farm's shared task board (FOShared): add, done / undo, assign to me, delete; filter open/done/all
 --   activity  who joined / left / changed farm this session (FOPlayers) and the farm's activity log (FOHistory)
 --   roles     every farm member the game knows (also offline) and everybody online: admin / farm manager / worker and

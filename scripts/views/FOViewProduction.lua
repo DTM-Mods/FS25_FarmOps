@@ -687,7 +687,7 @@ end
 
 local CHAIN_FILTERS = {"all", "inputs", "outputs", "bought"}
 
--- by-products of crop groups (FOCrops.GROUPS): straw from cereals, grass goods from grassland, chaff from maize
+-- by-products of crop groups (FOCrops.GROUPS): straw from cereals, grass goods from grassland, chaff from corn
 local BY_PRODUCT = {STRAW = {cereal = true}, HAY = {grass = true}, GRASS_WINDROW = {grass = true}, DRYGRASS_WINDROW = {grass = true},
                     SILAGE = {grass = true, maize = true}, CHAFF = {maize = true, grass = true}}
 

@@ -1,7 +1,7 @@
 -- FOViewAreas: the Map tab "Areas" (data: FOFieldAreas). Merged fields, excluded areas, own drawn fields and the
 -- fields' notes and labels, on the map.
 --   overview   every own field and every entry: excluded areas red, merged fields violet outlines, own fields in their
---              label colour. Click the map (or a legend entry) to select one; its card has the actions. The first
+--              label color. Click the map (or a legend entry) to select one; its card has the actions. The first
 --              three legend entries start a tool.
 --   tools      exclude / own field: click the corners on the map; Finish (Enter), Undo (Space), Cancel (X). The first
 --              corner of an excluded area picks the field. Merge: click own fields to add or remove them; the first is

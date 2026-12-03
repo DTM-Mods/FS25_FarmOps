@@ -207,6 +207,9 @@ the history each PC keeps, the console command and the rules every build must pa
 - **CORE-202** Daily records are taken once per in-game day for every farm.
 - **CORE-203** A player gets only their own farm's log entries (an admin any farm's); newer entries come from the
   server in the background.
+- **CORE-204** The server answers a request with at most 400 entries, or as many as make about 48,000 characters;
+  the next request picks up the rest.
+- **CORE-205** The money log keeps the newest 3,000 entries and the newest 120 monthly summaries per farm.
 
 ## History on this PC
 - **CORE-210** Each PC keeps its own history of a savegame in modSettings/FS25_FarmOps/history/<savegame>.xml; nothing

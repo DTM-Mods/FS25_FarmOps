@@ -17,7 +17,7 @@ Accepting a contract uses the game's own start event; admins can change the cont
 - **CON-007** The card shows reward, reward per ha, borrowing cost, net and number of borrowed vehicles, time left, the
   estimate with the farm's own machines, and the game's own contract details (13 lines at most).
 - **CON-008** Accept (own machines) and Accept with borrowed vehicles ask for a Yes naming the contract, place and
-  reward (and the borrowing cost), then send the game's own start event. [manual]
+  reward (and the borrowing cost), then send the game's own start event.
 - **CON-009** Accepting is refused with a message when the player may not manage contracts, the contract is no longer
   free, the farm has reached its limit, or (borrowing) there is no room to spawn the vehicles.
 - **CON-010** Show on map opens Map > Crops at the contract's field.
@@ -71,6 +71,8 @@ Accepting a contract uses the game's own start event; admins can change the cont
 - **CON-081** Extra 2 switches to a chart of the money of the last 24 finished contracts, oldest left, colored by
   result.
 - **CON-082** The type card lists its last contracts with their money and shows them as a chart.
+- **CON-083** The chart's amounts are short: whole under 1,000, one decimal and k from 1,000 (1.2k), whole k from
+  10,000 (12k), one decimal and M from 1,000,000 (1.2M).
 
 ## Board
 - **CON-100** The Board lists every contract type the game knows: offered, running (all farms), the farm's own,

@@ -550,7 +550,7 @@ function FOFields.byFarmland(farmlandId)
 end
 
 -- the field at x, z on a farmland: an own drawn field around the point, else the field of the farmland (several
--- fields on one farmland: the one whose centre is nearest) - for the harvest records
+-- fields on one farmland: the one whose center is nearest) - for the harvest records
 function FOFields.fieldAtFarmland(farmlandId, x, z)
     local custom = customAt(x, z)
     if custom ~= nil then
@@ -619,7 +619,7 @@ function FOFields.ownerName(info)
     return FarmOps.text("ui_farmN", info.ownerFarmId)
 end
 
--- the colour of a growth kind
+-- the color of a growth kind
 function FOFields.growthColor(kind)
     if kind == "ready" or kind == "prepare" then
         return "accent"

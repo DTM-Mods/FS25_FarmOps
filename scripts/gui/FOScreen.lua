@@ -92,7 +92,7 @@ function FarmOps.guard(name, fn, ...)
 end
 
 ---------------------------------------------------------------------------------------------------------------------
--- Images and colours
+-- Images and colors
 ---------------------------------------------------------------------------------------------------------------------
 
 local cellIndex = {}
@@ -222,10 +222,10 @@ local function colorOf(value, default)
 end
 
 ---------------------------------------------------------------------------------------------------------------------
--- Theme: every named element gets its sheet cell and its role colour (FOLayout.ROLES / CELL_OF)
+-- Theme: every named element gets its sheet cell and its role color (FOLayout.ROLES / CELL_OF)
 ---------------------------------------------------------------------------------------------------------------------
 
--- list backgrounds with state colours (their profiles define the selected / highlighted colours)
+-- list backgrounds with state colors (their profiles define the selected / highlighted colors)
 local STATE_COLORS = {
     rowBg = {normal = {"row", 0.55}, selected = {"accent", 0.16}, highlighted = {"row", 1}, focused = {"accent", 0.16}},
     rowMark = {normal = {"accent", 0}, selected = {"accent", 1}, focused = {"accent", 1}},
@@ -1500,7 +1500,7 @@ function FOScreen:renderMapPanel(view)
             FOScreen.setIcon(self["legSwatch" .. i], item.icon or "round")
             local swatch = self["legSwatch" .. i]
             if type(item.color) == "table" and swatch ~= nil then
-                -- the game's map colours are already GUI colours
+                -- the game's map colors are already GUI colors
                 swatch:setImageColor(nil, item.color[1], item.color[2], item.color[3], item.off and 0.3 or 1)
             else
                 FOScreen.setColor(swatch, item.color or "accent", item.off and 0.3 or 1)

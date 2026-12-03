@@ -326,7 +326,7 @@ function FOFleet.statusColor(e)
     return STATUS_COLOR[e.status] or "dim"
 end
 
--- colour role of a 0..1 level: damage/wear/dirt (high = bad) or fuel (invert: low = bad)
+-- color role of a 0..1 level: damage/wear/dirt (high = bad) or fuel (invert: low = bad)
 function FOFleet.levelRole(value, invert)
     if value == nil then
         return "faint"
@@ -613,7 +613,7 @@ FOFleet.AREA_KIND = {CULTIVATOR = "cultivate", PLOW = "plow", SOWINGMACHINE = "s
                      MULCHER = "clear", TEDDER = "tedder", WINDROWER = "windrow", BALER = "bale", SPRAYER = "fertilize"}
 -- kinds that other types of machine can do too
 FOFleet.KIND_ALSO = {clear = {"cultivate", "plow"}, topping = {"clear"}}
--- typical working speeds (km/h) and power needs (hp per metre of working width) when the machine does not tell
+-- typical working speeds (km/h) and power needs (hp per meter of working width) when the machine does not tell
 FOFleet.KIND_SPEED = {harvest = 8, mow = 15, topping = 10, clear = 12, sow = 12, weed = 15, fertilize = 15, lime = 15,
                       cultivate = 12, roll = 15, plow = 9, stones = 8, tedder = 15, windrow = 15, bale = 12}
 FOFleet.KIND_HP_PER_M = {harvest = 0, mow = 25, topping = 30, clear = 30, sow = 30, weed = 15, fertilize = 6, lime = 6,
@@ -1232,7 +1232,7 @@ function FOFleet.matchJob(kind, areaHa, list)
     return best
 end
 
--- the state of a set as a short text and a colour ("Ready", "In use", "Tractor too weak", "No tractor", ...)
+-- the state of a set as a short text and a color ("Ready", "In use", "Tractor too weak", "No tractor", ...)
 function FOFleet.setProblem(set)
     if set == nil then
         return T("mach_job_noImplement"), "bad"

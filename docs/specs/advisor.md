@@ -10,7 +10,7 @@ cards say how it is made.
 - **ADV-003** A row's card is the card of its tab with "Open <tab>" as the first action (3 actions at most).
 
 ## Crop margins
-- **ADV-010** Crop margins lists every crop the farm can sow (no cover crop\1, only crops with a yield): yield, price,
+- **ADV-010** Crop margins lists every crop the farm can sow (no cover crop, only crops with a yield): yield, price,
   revenue, costs, margin per ha, margin per hour of work and hours per ha; best margin first.
 - **ADV-011** Revenue per ha = expected yield x price.
 - **ADV-012** The expected yield is the farm's own recorded average (the server's harvest log against the base yield,
@@ -22,7 +22,7 @@ cards say how it is made.
 - **ADV-017** Lime counts only for crops that use up lime, spread over the harvests one liming lasts; herbicide is one
   pass when weeds are on; fertilizer follows the player's passes.
 - **ADV-018** Fuel = work hours (the farm's best machine set per job, else a default ha per hour) x liters per hour
-  (the machine's, or the fixed setting advFuelPerHour) x the diesel price.
+  (the fixed setting advFuelPerHour when set, else the machine set's own, else 20) x the diesel price.
 - **ADV-019** The helper wage is not counted by default; the setting advCountWage adds hours x the helper wage.
 - **ADV-020** The price basis is the best price now (default, setting advPriceBasis), the average of the prices
   recorded on this PC, or the best month ahead by the game's seasonal factors.

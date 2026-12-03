@@ -3,7 +3,7 @@
 --   "fleetDaily"  once per in-game day per machine (only when something changed, else once a month): k = "d",
 --                 u (the game's unique id), y / p (year / period of the work day), h (operating hours, total),
 --                 dm (damage 0..1), v (value: what the dealer pays), fu (fuel taken from the tank since the last
---                 entry, litres), ls (leased)
+--                 entry, liters), ls (leased)
 --   "fleetEvents" k = "buy" | "lease" | "sell" | "return" (bought / leased / left the farm: found by comparing the
 --                 machines every SCAN_INTERVAL), "repair" / "repaint" (pr = price, dm = damage before), "jobStart" /
 --                 "jobEnd" (a helper: hp = helper, fd / fid = field, ds = job, j = job id, min = game minutes,
@@ -17,7 +17,7 @@
 --                                  repaintCost, jobs, jobHours, jobMinutes, bought, sold, name, firstValue, lastValue}}
 --   FOFleetLog.machine(e)          the history of one fleet entry (or nil)
 --   FOFleetLog.farmMonths(farmId, n)  the last n months: {{y, p, key, hours, helperHours, fuel, value}, ...}
---   FOFleetLog.fuelPerHour(e)      measured litres per operating hour (nil while there is too little data)
+--   FOFleetLog.fuelPerHour(e)      measured liters per operating hour (nil while there is too little data)
 --   FOFleetLog.getEvents(farmId) / FOFleetLog.getDaily(farmId)
 -- Fuel is measured as the drop of the tank between two looks (every SCAN_INTERVAL): refuelling is not counted, and a
 -- helper that buys its own fuel (game setting) takes nothing from the tank, so that work shows no fuel. Fuel counted
@@ -50,7 +50,7 @@ FOServerLog.register(FOFleetLog.DAILY, {max = 8000})
 FOServerLog.register(FOFleetLog.EVENTS, {max = 2000})
 
 function FOFleetLog.reset()
-    FOFleetLog.fuelUsed = {}      -- uid -> litres taken from the tank since the last daily entry (server)
+    FOFleetLog.fuelUsed = {}      -- uid -> liters taken from the tank since the last daily entry (server)
     FOFleetLog.lastFuel = {}      -- uid -> tank level at the last look
     FOFleetLog.known = nil        -- uid -> {farmId, name, value, leased, config, hours} of the last look
     FOFleetLog.lastEntry = {}     -- farmId -> uid -> last daily entry (server)
@@ -517,7 +517,7 @@ local function buildHistory(farmId)
                 if delta > 0 then
                     h.hours = h.hours + delta
                     m.hours = m.hours + delta
-                    -- litres per hour only from entries that have both (the first entry's fuel has no hours to it)
+                    -- liters per hour only from entries that have both (the first entry's fuel has no hours to it)
                     if (entry.fu or 0) > 0 then
                         h.fuelHours = h.fuelHours + delta
                         h.rateFuel = (h.rateFuel or 0) + entry.fu
@@ -579,7 +579,7 @@ function FOFleetLog.machine(e, farmId)
     return FOFleetLog.getHistory(farmId or e.farmId)[uid]
 end
 
--- measured litres per operating hour of a machine (nil while too little was measured)
+-- measured liters per operating hour of a machine (nil while too little was measured)
 function FOFleetLog.fuelPerHour(e)
     local h = FOFleetLog.machine(e)
     if h == nil or h.fuelHours < FOFleetLog.MIN_FUEL_HOURS or (h.rateFuel or 0) <= 0 then

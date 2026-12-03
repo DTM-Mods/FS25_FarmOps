@@ -100,7 +100,7 @@ local function stateColor(entry)
     if colors.unpack ~= nil then
         return colorArray(colors)
     end
-    -- a list of colours (growth / fertilizer levels): show the last (strongest)
+    -- a list of colors (growth / fertilizer levels): show the last (strongest)
     return colorArray(colors[#colors] or colors[1])
 end
 
@@ -223,7 +223,7 @@ function FOMap.update(dt)
 end
 
 ---------------------------------------------------------------------------------------------------------------------
--- View window: zoom and centre (world metres). Zoom 1 = the whole terrain fits the area's height.
+-- View window: zoom and center (world meters). Zoom 1 = the whole terrain fits the area's height.
 ---------------------------------------------------------------------------------------------------------------------
 
 FOMap.ZOOMS = {1, 1.5, 2, 3, 4, 6, 8, 12}
@@ -279,13 +279,13 @@ function FOMap.focus(x, z, zoomIndex)
     clampCenter()
 end
 
--- metres per screen pixel (of a 1080 px high screen) at the current zoom, for an area of hPx pixels height
+-- meters per screen pixel (of a 1080 px high screen) at the current zoom, for an area of hPx pixels height
 local function metersPerPx(area)
     local hPx = area.absSize[2] * (g_screenHeight or 1080)
     return FOMap.getWorldSize() / (math.max(hPx, 1) * FOMap.getZoom())
 end
 
--- the world window of the area: x0, z0 (top left, north), visible width and height in metres
+-- the world window of the area: x0, z0 (top left, north), visible width and height in meters
 local function window(area)
     local wPx = area.absSize[1] * (g_screenWidth or 1920)
     local hPx = area.absSize[2] * (g_screenHeight or 1080)
@@ -353,7 +353,7 @@ local function getCell(name)
     return overlay
 end
 
--- a sheet cell centred on x, y
+-- a sheet cell centered on x, y
 local function drawCell(name, x, y, w, h, r, g, b, a)
     local overlay = getCell(name)
     if overlay == nil then
@@ -561,7 +561,7 @@ local function drawFields(area, mapView, selectedFieldId, px, py)
             local selected = info.id == selectedFieldId
             if inside(area, sx, sy) then
                 local labelled = selected or (overlays.numbers and (info.isOwn or mapView.labelsAll or zoom >= 2))
-                -- a label colour / text the farm gave the field (field areas)
+                -- a label color / text the farm gave the field (field areas)
                 local lr, lg, lb = 1, 1, 1
                 if info.labelColor ~= nil and info.labelColor ~= "" then
                     lr, lg, lb = FarmOps.getColor(info.labelColor)
@@ -697,7 +697,7 @@ end
 
 FOMap.SCALE_STEPS = {5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000}
 
--- the bar length in metres and pixels for a bar of at most maxPx pixels
+-- the bar length in meters and pixels for a bar of at most maxPx pixels
 function FOMap.scaleBar(area, maxPx)
     local mpp = metersPerPx(area)
     local best = FOMap.SCALE_STEPS[1]
@@ -875,7 +875,7 @@ function FOMap.pick(screen, area, posX, posY)
 end
 
 -- the field at a point: an own drawn field (its polygon), the field of the farmland there (a merged member's farmland
--- gives the merged field), else the closest field centre within 150 m
+-- gives the merged field), else the closest field center within 150 m
 function FOMap.fieldAt(x, z)
     local found = FOMapLayers ~= nil and FOMapLayers.fieldAt ~= nil and FOMapLayers.fieldAt(x, z) or nil
     if found ~= nil then

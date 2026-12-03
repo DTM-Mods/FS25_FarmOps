@@ -59,7 +59,7 @@ local function addHarvestRecords()
          period = 8, hour = 9, src = "combine", byproduct = false, day = 22})
     log({fieldId = 4, farmlandId = 4, crop = "SUGARBEET", fill = "SUGARBEET", liters = 78000, ha = 1.6, fieldHa = 2.8, year = 1,
          period = 8, hour = 10, src = "combine", byproduct = false, day = 22})
-    -- field 5 (6 ha, now merged into 4): maize in year 1 (good), canola this year (weak: 50 %)
+    -- field 5 (6 ha, now merged into 4): corn in year 1 (good), canola this year (weak: 50 %)
     log({fieldId = 5, farmlandId = 5, crop = "MAIZE", fill = "MAIZE", liters = 70000, ha = 6.0, fieldHa = 6.0, year = 1, period = 7,
          hour = 16, src = "combine", byproduct = false, day = 20})
     log({fieldId = 5, farmlandId = 5, crop = "CANOLA", fill = "CANOLA", liters = 30000, ha = 6.0, fieldHa = 6.0, year = 2, period = 5,
@@ -86,7 +86,7 @@ local function harvestPasses()
     Baler.processBalerArea(baler, {start = {x = 250, z = 150}}, 16)
     local strawBaler = {isServer = true, fakeLiters = 6000, spec_baler = {fillEffectType = fillIndex("STRAW")}}
     Baler.processBalerArea(strawBaler, {start = {x = -440, z = -290}}, 16)
-    -- farm 1's combine on farm 2's field 7 (help for the neighbour, a contract): not farm 1's harvest
+    -- farm 1's combine on farm 2's field 7 (help for the neighbor, a contract): not farm 1's harvest
     local helper = {isServer = true, rootNode = {x = 450, z = -300}}
     Combine.addCutterArea(helper, 4000, 900, WHEAT.index, WHEAT.fillType.index, 1, 1, 1)
     fakeFields.openBeforeFlush = FarmOps.count(FOHarvestLog.open)

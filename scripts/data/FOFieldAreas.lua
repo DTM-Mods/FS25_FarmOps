@@ -3,7 +3,7 @@
 --               under the lead field's id (crop plan, field work, calendar and the map number use the lead)
 --   exclusions  polygons drawn inside an own field (buildings, ponds, strips): their area comes off the field's area
 --   own fields  polygons drawn on own farmland the game has no field for (e.g. a meadow): a field info of their own
---   notes       a shared note per field and an optional label (name + colour) the map can use
+--   notes       a shared note per field and an optional label (name + color) the map can use
 -- All of it is farm data shared through the server (FOShared kinds below). FOFields.getAll() hands every field info
 -- to FOFieldAreas.postProcess(list), which applies the farm's entries and returns the list every module uses.
 --
@@ -29,7 +29,7 @@
 --                   isOwn = true, number = 100000 + gid (sorts after the game's fields); ground state read with
 --                   FOFields.readGround at a point inside the polygon, needs from FOFields.computeNeeds
 --
--- Area maths, in world metres (x / z plane): a polygon's area by the shoelace formula; the game measures a field's
+-- Area math, in world meters (x / z plane): a polygon's area by the shoelace formula; the game measures a field's
 -- areaHa the same way (Field.lua:88, MathUtil.getPolygon2DSize of the field's polygon points). What exclusions take off
 -- is the area of field ∩ (union of the field's exclusions), EXACT, by integrating along the boundary (Green's
 -- theorem): the pieces of the field's edges inside an exclusion plus the pieces of each exclusion's edges inside the
@@ -66,7 +66,7 @@ A.MAX_NOTE = 120
 A.MAX_LABEL = 24
 A.MIN_STEP = 0.5
 A.CUSTOM_NUMBER = 100000
--- label colours (theme roles), first = default
+-- label colors (theme roles), first = default
 A.COLORS = {"accent", "good", "info", "warn", "bad", "violet", "rose", "lime"}
 
 -- caches: polygons of game fields (by field object, weak: a new map has new fields), decoded points, clipped areas
@@ -113,7 +113,7 @@ local function textLength(text)
 end
 
 ---------------------------------------------------------------------------------------------------------------------
--- Polygon maths (points = {{x, z}, ...}, world metres)
+-- Polygon math (points = {{x, z}, ...}, world meters)
 ---------------------------------------------------------------------------------------------------------------------
 
 function A.signedArea(points)
@@ -188,7 +188,7 @@ local function segmentsMeet(a, b, c, d)
         or (o3 == 0 and onSegment(c, d, a)) or (o4 == 0 and onSegment(c, d, b))
 end
 
--- a simple polygon: no two edges that are not neighbours meet, and it has an area
+-- a simple polygon: no two edges that are not neighbors meet, and it has an area
 function A.isSimple(points)
     local n = points ~= nil and #points or 0
     if n < 3 then
@@ -909,7 +909,7 @@ function A.rename(kind, gid, name)
     return send(kind, gid, data)
 end
 
--- note / label / colour of a field (nil = keep); everything empty removes the entry
+-- note / label / color of a field (nil = keep); everything empty removes the entry
 function A.setNote(fieldId, changes)
     local farmId = FarmOps.getFarmId()
     local gid = A.noteGid(fieldId)

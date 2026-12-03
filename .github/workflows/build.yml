@@ -28,5 +28,5 @@ jobs:
       test-tag: ${{ inputs.test-tag || '' }}
       # Settings for this mod (all optional, see DTM-Mods/.github ci/README.md):
       # max-files: 0                 # no GIANTS ModHub 128-file limit (big mods that never go to ModHub)
-      test-command: pip install --quiet lupa && python tests/test_offline.py
-      spec-check: report             # docs/specs: lists requirements no test names (strict once none are left)
+      test-command: python tests/test_offline.py
+      spec-check: strict             # docs/specs: every requirement has a test, [manual] or [todo]

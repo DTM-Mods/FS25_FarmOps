@@ -41,7 +41,7 @@ chain = lua.eval("""(function(list)
         if before ~= nil then
             checked = checked + 1
             local prev = p.verdict.previous
-            -- a catch crop in between counts the main crop before it
+            -- a cover crop in between counts the main crop before it
             if prev == before.crop or (p.verdict.catchSuggested ~= nil) then ok = ok + 1 end
         end
     end

@@ -71,8 +71,8 @@ the coming work takes.
 - **WORK-060** The plan belongs to the farm and is shared through the server: every player of the farm sees the same.
 - **WORK-061** The server takes plan entries only for the farm's own fields, known kinds of work, a status of planned,
   done or skipped, an assignee of up to 60 characters and a month of 0 to 12.
-- **WORK-062** Rows: every job of the fields now (skipped ones too), plus planned or done entries whose need is gone,
-  marked "no longer needed".
+- **WORK-062** Rows: every job of the fields now (skipped ones too), plus entries that still count (planned, done or
+  skipped, see WORK-067) whose need is gone, marked "no longer needed".
 - **WORK-063** The card's first button moves the status on: Open, Planned, Done, Skipped, Open again; Open deletes
   the entry.
 - **WORK-064** A job set to Planned without a month gets this month.
@@ -116,8 +116,8 @@ the coming work takes.
 ## Inputs
 - **WORK-100** Per field: seed for the next planned crop, fertilizer up to the Fertilize rule's level for it plus the
   levels missing now when the field needs fertilizer, lime where it needs lime, herbicide where it needs weeding.
-- **WORK-101** The next planned crop is this year's for a bare, harvested or withered field, else next year's; a
-  regrowing crop that already grows needs no seed.
+- **WORK-101** The next planned crop is this year's for a bare, harvested or withered field (next year's when this year
+  has none), and next year's for a field where a crop grows; a regrowing crop that already grows needs no seed.
 - **WORK-102** Seed is what an own seeder for that crop uses, else the game's seeds.
 - **WORK-103** Fertilizer is counted as the rule Fertilizer for planning says (solid, liquid or slurry).
 - **WORK-104** Rates per hectare come from the game's spray types, else from estimates; a tile says which.

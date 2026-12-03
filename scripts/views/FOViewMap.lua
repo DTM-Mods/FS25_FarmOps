@@ -440,7 +440,7 @@ local function nextSoilLayer(current)
     return SOIL_LAYERS[1]
 end
 
--- tiles of a Precision Farming layer (own fields; the values at each field's centre, samples over the field)
+-- tiles of a Precision Farming layer (own fields; the values at each field's center, samples over the field)
 local function pfKpis(sub, own)
     if not FOPF.isActive() then
         return {{label = T("map_kpiPf"), value = T("ui_off"), sub = T("map_pfOffShort"), color = "faint", icon = "leaf"}}

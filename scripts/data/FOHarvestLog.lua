@@ -147,7 +147,7 @@ function FOHarvestLog.record(x, z, liters, areaHa, fruitIndex, fillTypeIndex, fa
     end
     local owner = farmland.getFarmlandOwner ~= nil and farmland:getFarmlandOwner(farmlandId) or nil
     if farmId ~= nil and farmId > 0 and farmId ~= owner then
-        -- the land is somebody else's (a contract field, a neighbour's field): not this farm's harvest
+        -- the land is somebody else's (a contract field, a neighbor's field): not this farm's harvest
         return
     end
     if owner == nil or owner <= 0 then

@@ -72,7 +72,8 @@ Prices are per 1000 l; the trend and history come from the prices this PC record
 ## Special demands
 - **MKT-120** Special demands lists the game's running and planned special demands: good, selling point, price
   factor, state, start, end and the farm's stock; running ones first.
-- **MKT-121** The end of a running demand is an estimate.
+- **MKT-121** The end of a running demand is its start plus its duration; once that has passed, the duration is taken
+  as what is left (an estimate).
 - **MKT-122** The tiles show the running demands, the planned ones (with the next start), the best factor and the
   stock value under a running demand.
 

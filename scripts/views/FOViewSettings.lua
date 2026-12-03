@@ -1,10 +1,10 @@
 -- FOViewSettings: the Settings module (this player's own settings, FOSettings; nothing goes over the network).
---   look          theme, accent colour, remember the last tab, refresh interval, FarmOps's language
+--   look          theme, accent color, remember the last tab, refresh interval, FarmOps's language
 --   hud           the small HUD: on/off, corner, size, what it shows
 --   notify        pop-up notifications: the main switch and one per category
 --   menu          which modules the side menu shows (Home and Settings always stay)
 --   data          Precision Farming and debug settings, plus what FarmOps sees (version, savegame, counts); clear the
---                 notification centre
+--                 notification center
 --   game          the savegame's own game settings, read-only (difficulty, growth, plowing / lime / weeds / stones, fuel,
 --                 what helpers buy, time scale, ...)
 --   integrations  which known mods / DLCs and which map are active (FOIntegrations) and what FarmOps does with each

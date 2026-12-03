@@ -9,7 +9,7 @@
 --         harvest {[period] = true} | nil, fruitType, windrowLiterPerSqm, windrowFillTypeIndex}
 --
 -- Also here: crops the farm leaves out of suggestions (FOShared kind "planSkip", gid = crop name, shared by the farm),
--- catch crops (FruitTypeDesc.isCatchCrop, e.g. oilseed radish: grown between two main crops) and the rotation check
+-- cover crops (FruitTypeDesc.isCatchCrop, e.g. oilseed radish: grown between two main crops) and the rotation check
 -- with the player's strictness (FOCrops.rotationCheck; FOCrops.rotationScore stays the plain rule).
 -- Game fields used: fruitType.isCatchCrop (FruitTypeDesc.lua:180, 266), literPerSqm (:494), seedUsagePerSqm (:531),
 --   windrowLiterPerSqm (:572), g_fruitTypeManager:getWindrowFillTypeIndexByFruitTypeIndex (FruitTypeManager.lua:677),
@@ -444,10 +444,10 @@ function FOCrops.baseYieldForFill(crop, fillTypeName)
 end
 
 ---------------------------------------------------------------------------------------------------------------------
--- Catch crops and crops the farm leaves out
+-- Cover crops and crops the farm leaves out
 ---------------------------------------------------------------------------------------------------------------------
 
--- the catch crops of the map (crops grown between two main crops: they cover the soil, nobody harvests them)
+-- the cover crops of the map (crops grown between two main crops: they cover the soil, nobody harvests them)
 function FOCrops.getCatchCrops()
     local list = {}
     for _, crop in ipairs(FOCrops.getPlantable()) do
@@ -490,7 +490,7 @@ end
 
 FOCrops.STRICTNESS = {"relaxed", "normal", "strict"}
 
--- the rotation verdict for `nextCrop` after `previous` (a catch crop in between: `previous` is the catch crop and
+-- the rotation verdict for `nextCrop` after `previous` (a cover crop in between: `previous` is the cover crop and
 -- `earlier` the main crop before it). strictness: "relaxed" | "normal" | "strict".
 -- Returns {score (-2 .. 2), reason (text key), steps = {{key, args = {...}}, ...}, main (the crop the rule compared)}
 function FOCrops.rotationCheck(previous, nextCrop, strictness, earlier)
@@ -535,8 +535,8 @@ function FOCrops.rotationCheck(previous, nextCrop, strictness, earlier)
     return {score = score, reason = reason, steps = steps, main = main, catch = catch}
 end
 
--- months between the end of `previous`'s harvest and the first sowing month of `nextCrop` (the gap a catch crop can
--- fill), and the first catch crop that can be sown in that gap. Returns catchCrop, sowPeriod or nil.
+-- months between the end of `previous`'s harvest and the first sowing month of `nextCrop` (the gap a cover crop can
+-- fill), and the first cover crop that can be sown in that gap. Returns catchCrop, sowPeriod or nil.
 function FOCrops.catchCropFor(previous, nextCrop)
     if previous == nil or nextCrop == nil or previous.isCatchCrop or nextCrop.isCatchCrop then
         return nil

@@ -28,7 +28,7 @@ def P(x, y):
     return (x * S, y * S)
 
 
-# a window frame: the "command centre" of the farm
+# a window frame: the "command center" of the farm
 d.rounded_rectangle([P(96, 70), P(416, 330)], radius=26 * S, outline=WHITE, width=14 * S)
 d.line([P(96, 116), P(416, 116)], fill=WHITE, width=12 * S)
 for i, x in enumerate((122, 148, 174)):

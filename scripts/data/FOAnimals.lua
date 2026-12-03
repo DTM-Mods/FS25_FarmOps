@@ -64,12 +64,12 @@
 --                                                                                   VS MixerWagon.lua:147-160 (shares 0..1: :552)
 --   animalFoodSystem:getMixtureByFillType(ft).ingredients {weight, fillTypes}       VS PlaceableHusbandryFood.lua:546-553
 --   spec_husbandry.productionThreshold / productionChangePerHourIncrease            VS PlaceableHusbandry.lua:160-162, :452-475
--- Game behaviour relied on (VS): a full milk tank stops milk (Milk :195-210); no straw: productivity x0.9, full manure or
+-- Game behavior relied on (VS): a full milk tank stops milk (Milk :195-210); no straw: productivity x0.9, full manure or
 -- slurry store x0.75 (Straw :158-175, LM :85-97); manual water short: x the share of the hour's water there was
 -- (Water :141-158); the productivity climbs towards the production factor by up to 10 % an hour (Husbandry :452-475);
 -- births = one young per grown animal when the progress reaches 100 %, capped by the free places of the building
 -- (PlaceableHusbandryAnimals.lua:611-645).
--- UNVERIFIED (the game's AnimalFoodSystem:consumeFood is not in the stripped source; FS22 behaviour): serial feeding
+-- UNVERIFIED (the game's AnimalFoodSystem:consumeFood is not in the stripped source; FS22 behavior): serial feeding
 -- eats the first food group in the list that has food and gives that group's production weight; parallel feeding eats
 -- every group by its eat weight and gives the sum of the weights of the groups that have food.
 

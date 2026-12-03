@@ -182,7 +182,7 @@ TEXTS = {
     "area_saved": ("Saved", "Gespeichert"),
     "area_removed": ("Removed", "Entfernt"),
 
-    # label colours
+    # label colors
     "area_color_accent": ("theme", "Design"),
     "area_color_good": ("green", "grün"),
     "area_color_info": ("blue", "blau"),

@@ -2,7 +2,7 @@
 -- a note, put through FOShared like the window does. This file loads before the scripts, so the entries are added when
 -- the mission has finished loading (after the listeners' loadMap, which resets the shared data).
 -- fakegame.lua's fields: farm 1 owns fields 1-6, field 7 is farm 2's; each field's outline is a right triangle
--- (x - 50, z - 50), (x + 50, z - 50), (x + 50, z + 50) around its centre.
+-- (x - 50, z - 50), (x + 50, z - 50), (x + 50, z + 50) around its center.
 
 fakeAreas = {}
 

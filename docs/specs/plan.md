@@ -236,8 +236,8 @@ kind "planSkip"). History: PATCH_NOTES.md 1.3.1.0 to 1.3.3.2.
 - **PLAN-245** Apply on the card puts the suggestion into the plan; it is grayed out without a suggestion or when the
   plan has that crop already.
 - **PLAN-247** Apply on the card says which field, year and crop went into the plan, like Apply in Suggestions.
-- **PLAN-246** Tiles: the selected year, To rethink (planned crops below OK), Better crop possible (the plan differs
-  from the suggestion) and the rotation strictness.
+- **PLAN-246** Tiles: the selected year, To rethink (planned crops below OK; in the current year also a growing crop
+  below OK), Better crop possible (the plan differs from the suggestion) and the rotation strictness.
 
 ## Settings
 - **PLAN-260** The tab lists the module's settings with their value and whether they are changed; a setting's card

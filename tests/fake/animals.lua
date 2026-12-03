@@ -419,7 +419,7 @@ local sheepPasture = newHusbandry({name = "Sheep Pasture", farmId = 1, typeIndex
     food = {GRASS = 3000, HAY = 1000}, foodCapacity = 8000, water = "auto", pallets = {WOOL = {950, 1000}},
     productivity = {0.75, 1}})
 
--- farm 2: the neighbour's barn with an empty trough (not ours: must not show)
+-- farm 2: the neighbor's barn with an empty trough (not ours: must not show)
 newHusbandry({name = "Neighbour Barn", farmId = 2, typeIndex = AnimalType.COW, capacity = 40, x = 600, z = -200,
     clusters = {newCluster(HOLSTEIN, 20, 30, 70, 0)}, food = {}, foodCapacity = 20000, water = {0, 10000},
     milk = {0, 10000}, productivity = {0.5, 0}})

@@ -7,7 +7,7 @@
 --        | the best month ahead by the game's seasonal factors (FOMarket.getAdvice(...).expected)
 --        costs = seed (not for regrowing crops) + fertilizer (every pass the player's rule asks for) + lime (one liming
 --        lasts as many harvests as the game's lime levels, only for crops that use up lime) + herbicide (one pass when
---        weeds are on) + fuel (work hours of the farm's best machine set for each job, FOTreatments.estimate, x litres
+--        weeds are on) + fuel (work hours of the farm's best machine set for each job, FOTreatments.estimate, x liters
 --        per hour x diesel price) + optionally the helper wage for those hours. Input amounts and prices come from
 --        FOTreatments (litersPerHa, buyPrice, getInputs). Machine upkeep and wear are not counted.
 --   2. Farmland for sale ranked by payback: price / (best crop's margin per ha, scaled by Precision Farming's yield
@@ -132,7 +132,7 @@ end
 -- 1. Margins
 ---------------------------------------------------------------------------------------------------------------------
 
--- the crops the farm can grow (sown, with a yield; no catch crops)
+-- the crops the farm can grow (sown, with a yield; no cover crops)
 function FOAdvisor.getCrops()
     local list = {}
     if FOCrops == nil or FOCrops.getPlantable == nil then

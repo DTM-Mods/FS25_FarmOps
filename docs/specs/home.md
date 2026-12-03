@@ -27,7 +27,7 @@ center, the activity log, the farm's numbers over time, the farm's own goals and
 
 ## To do
 - **HOME-020** To do lists every alert of every module and the 25 most urgent field jobs from Field work.
-- **HOME-021** A field job is left out when an alert already points at the same field.
+- **HOME-021** A field job is left out when an alert already points at the same field job (its Field work row).
 - **HOME-022** Field jobs of priority 80 or more count as warnings, the others as info; the list is sorted most
   urgent first.
 - **HOME-023** Extra 2 cycles the filter: all, fields, animals, production, storage, machines, contracts, market.
@@ -62,7 +62,7 @@ center, the activity log, the farm's numbers over time, the farm's own goals and
   with the next in-game day.
 - **HOME-056** Game rows with a daily history (play time, distance, worked hectares, contracts) compare with the
   records; the others show this session's change when the game gives one.
-- **HOME-057** Distances show in km, or in miles when the game is set to miles. [manual]
+- **HOME-057** Distances show in km, or in miles when the game is set to miles.
 - **HOME-058** A Server log row shows its entries in all and in the comparison window; the money log adds up the
   amounts and the harvest log the liters without by-products. Its card opens the module of a known log.
 - **HOME-059** A Farm row's card shows now, the compared value, the change, the days recorded and a chart of the
@@ -84,7 +84,7 @@ center, the activity log, the farm's numbers over time, the farm's own goals and
 - **HOME-076** Each goal shows progress from live data (bar), the value now, the target and its state: Reached,
   Open or No data. The list is sorted by state, open goals first.
 - **HOME-077** When a goal reaches its target, the day is recorded once for everybody and an alert "goal reached"
-  appears for a few days.
+  appears for that day and the next.
 - **HOME-078** A goal's card shows kind, now, target, progress, what is left, who set it, since when and the day it
   was reached; actions Change target (not for free of debt), Open (the module of the goal's kind) and Delete
   (asks first).

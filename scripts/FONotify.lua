@@ -1,8 +1,8 @@
 -- FONotify: turns alerts (FOData.getAlerts) into notifications.
 -- Every CHECK_INTERVAL the alerts are compared with the ones already seen. A new warning or critical alert goes into the
--- notification centre (Home > Notifications, the bell in the window, the HUD) and, when the player's settings allow its
+-- notification center (Home > Notifications, the bell in the window, the HUD) and, when the player's settings allow its
 -- category, pops up as the game's own on-screen notification. The same alert pops up again at most once a game day.
--- Alerts that exist when the savegame starts go into the centre quietly.
+-- Alerts that exist when the savegame starts go into the center quietly.
 
 FONotify = {}
 FONotify.CHECK_INTERVAL = 10000
@@ -100,7 +100,7 @@ function FONotify.clear()
 end
 
 ---------------------------------------------------------------------------------------------------------------------
--- File: modSettings/FS25_FarmOps/notifications/<savegame>.xml (this PC; the centre survives quitting)
+-- File: modSettings/FS25_FarmOps/notifications/<savegame>.xml (this PC; the center survives quitting)
 ---------------------------------------------------------------------------------------------------------------------
 
 function FONotify.getPath()

@@ -2,7 +2,7 @@
 --   overview       the farm at a glance (balance, fields, animals, machines) and what needs you now
 --   start          getting started: short guides in the order a new farm needs them, Enter opens the screen
 --   todo           one list of everything waiting: alerts of every module and the most urgent field jobs
---   notifications  the notification centre (FONotify): what popped up, read or not
+--   notifications  the notification center (FONotify): what popped up, read or not
 --   activity       the farm's activity log (FOHistory): sowings, harvests and more, newest first
 --   statistics     the farm over time: balance, loan, land, animals, machines now and N days ago (the server's daily
 --                  "farmStats" log, FOPlayers), the game's own farm statistics (distance, hours, worked hectares, ...),

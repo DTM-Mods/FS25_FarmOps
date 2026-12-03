@@ -72,8 +72,8 @@ forecast. Months run from March to February, as the game counts them.
   list.
 - **CAL-051** The first row, New reminder, has a card with the date the next reminder gets (starting today), its link,
   the open reminders and the room used (of 60).
-- **CAL-052** Next date moves the new reminder's date on by a quarter of a month's days, into the next month after
-  its last day.
+- **CAL-052** Next date moves the new reminder's date on by a quarter of a month's days (rounded down, at least one
+  day), into the next month after its last day.
 - **CAL-053** Extra 2 switches the link: none, the own field the player stands on, then the modules Fields, Field
   work, Crop plan, Animals, Production, Storage, Machines, Contracts, Economy and Market.
 - **CAL-054** Add once asks for the text and adds a reminder for the next time the date comes (this year, or next
@@ -98,8 +98,9 @@ forecast. Months run from March to February, as the game counts them.
 - **CAL-072** Spraying suits when it is dry, without frost and the wind is no stronger than the setting "Most wind for
   spraying" (3, 4, 5, 6 or 8 m/s, default 5).
 - **CAL-073** Harvesting suits when it is dry; field work suits without snow, hail, storm and frost.
-- **CAL-074** The window badge says All work, No spraying, Field work only or Wait, and "unknown" when the weather is
-  unknown.
+- **CAL-074** The window badge says All work (all three suit), No spraying (harvesting and field work), Field work
+  only (field work, no harvesting) or Wait (also on a dry day with frost, when only harvesting suits), and "unknown"
+  when the weather is unknown.
 - **CAL-075** Rain falling now counts as rain whatever weather type the game reports.
 - **CAL-076** Tiles: the weather now with its temperature, the next rain within 24 hours, days that suit spraying and
   days that suit harvesting (of 6), and own fields ready to harvest.

@@ -6,7 +6,7 @@
 --   FOPlayers.getFarms()           every farm except the spectator farm: {key, farmId, farm, name, color, isOwn,
 --                                   players = {names}, playerKeys, fieldCount, fieldAreaHa, machineCount, machineValue,
 --                                   balance, loan}
---   FOPlayers.getFarmColor(farm)   a farm's colour as an sRGB table {r, g, b} (usable as a colour role), or nil
+--   FOPlayers.getFarmColor(farm)   a farm's color as an sRGB table {r, g, b} (usable as a color role), or nil
 --   FOPlayers.getSessionEvents()   who joined, left or changed farm since this PC loaded the savegame (newest first)
 --   FOPlayers.update(dt)           optional tick for FOListener:update (see "Session" below)
 --   FOPlayers.getRoles()           every farm's members (also offline ones the game remembers) and everybody online:
@@ -134,7 +134,7 @@ local function ownName()
     return T("ui_player")
 end
 
--- linear 0..1 -> sRGB 0..1 (the game's colours are linear, the palette roles are sRGB)
+-- linear 0..1 -> sRGB 0..1 (the game's colors are linear, the palette roles are sRGB)
 local function toSRGB(c)
     c = FarmOps.clamp(tonumber(c) or 0, 0, 1)
     if c <= 0.0031308 then

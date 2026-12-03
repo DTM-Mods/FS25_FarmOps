@@ -14,7 +14,8 @@ store runs full.
   day x the days per month.
 - **ANIM-005** Days are colored red below half a day, orange below 2 days and green above; a stock nothing uses is
   gray and says "not in use".
-- **ANIM-006** When the farm has no animal building, the tabs show a card that says so instead of an empty table.
+- **ANIM-006** When the farm has no animal building, every tab but History shows a card that says so instead of an
+  empty table (History reads the snapshots: see ANIM-086).
 - **ANIM-007** The values on a multiplayer client match what the server shows (pallet goods included). [manual]
 
 ## Barns

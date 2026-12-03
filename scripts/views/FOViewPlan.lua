@@ -2,19 +2,19 @@
 -- the farm sees and edits the same plan).
 --   plan      up to five years per field; pick a year (Extra 2) and change its crop with Previous / Next / Clear
 --   rotation  each field's sequence of crops with rotation advice (FOCrops.rotationCheck: FarmOps's own rules, with
---             the player's strictness and catch crops between main crops)
+--             the player's strictness and cover crops between main crops)
 --   demand    what the farm's animals and productions use per year against stock and the planned harvest
 --   forecast  this year's expected harvest and income per field (base yield x field factor x best price)
 --   suggest   plan ahead: a crop for every open year of every field, up to the years planned. Year by year: first the
 --             farm's own needs (Demand: what the animals and productions use, less stock and what is already planned)
 --             with the fields and crops that suit them best, then the margin (or value) per ha for the other fields;
 --             each year's rotation follows the year before, proposals included. Crops the farm left out are never
---             suggested; a catch crop for the gap after the harvest when the setting wants them. Settings: a safety
+--             suggested; a cover crop for the gap after the harvest when the setting wants them. Settings: a safety
 --             reserve on top of the needs, a max. share of the farm's land per crop and year. Apply all fills it in.
 --   calendar  the plan per field as a 12-month strip for the selected year: sowing and harvest months of the planned
---             crop, the harvest of what grows now, the catch crop window
+--             crop, the harvest of what grows now, the cover crop window
 --   why       for each field and the selected year: why the rotation verdict and the suggestion, step by step
---   settings  the module's settings (group "plan": years to plan, rotation strictness, prefer catch crops, own needs,
+--   settings  the module's settings (group "plan": years to plan, rotation strictness, prefer cover crops, own needs,
 --             safety reserve, max. share of one crop) and the crops the farm leaves out of suggestions (FOShared kind
 --             "planSkip", shared by the farm)
 
@@ -140,7 +140,7 @@ local function previousOf(info, year, extra)
     return nil, nil, nil
 end
 
--- the rotation verdict of `crop` in `year`: a planned catch crop in between, or (setting) a catch crop that fits the
+-- the rotation verdict of `crop` in `year`: a planned cover crop in between, or (setting) a cover crop that fits the
 -- gap after the harvest. Returns the FOCrops.rotationCheck result (+ .catchSuggested, .sowPeriod, .source)
 function FOViewPlan.verdict(info, year, crop, extra)
     local previous, source, prevYear = previousOf(info, year, extra)
@@ -1173,7 +1173,7 @@ end
 -- calendar (the plan per field as a 12-month strip)
 ---------------------------------------------------------------------------------------------------------------------
 
--- a 12-month strip (March .. February): S sow the planned crop, H its harvest, N harvest of what grows now, C catch crop
+-- a 12-month strip (March .. February): S sow the planned crop, H its harvest, N harvest of what grows now, C cover crop
 local function planStrip(info, year, crop, catch)
     local now = F.now()
     local months = {}

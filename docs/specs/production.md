@@ -17,7 +17,8 @@ recipes and output modes only through the game's own events, after the player sa
 - **PROD-010** Plants has one row per production point: status, recipes on of all, which recipes are on, the state of
   its inputs and its output mode (or "Mixed"); points with nothing switched on are dimmed.
 - **PROD-011** A point's status is Waiting for inputs when a recipe waits for inputs, else Output full when a recipe
-  or a kept product is full, else Running when a recipe is on, else Off; the list is sorted in that order.
+  has no room for its products or a kept product that a switched-on recipe makes is full, else Running when a recipe
+  is on, else Off; the list is sorted in that order.
 - **PROD-012** The Inputs column names the missing inputs, else the inputs that last less than 24 in-game hours, else
   says OK.
 - **PROD-013** The tiles show points (and recipes on), recipes running of those on, points waiting for inputs, points
@@ -64,8 +65,8 @@ recipes and output modes only through the game's own events, after the player sa
 - **PROD-050** Chains has one row per input and product of each point: where it comes from (inputs) or where it goes
   (products), up to three names then "+N", and a chain state.
 - **PROD-051** An input comes from own fields whose crop or by-product is the good (straw from cereals, hay, grass and
-  silage from grassland, silage and chaff from corn), animal products, other production points, bunker silos, or stock
-  elsewhere on the farm.
+  silage from grassland, silage and chaff from corn and grassland), animal products, other production points, bunker
+  silos, or stock elsewhere on the farm.
 - **PROD-052** A product goes to other points' recipes, animal buildings that eat it or bed on it, its output mode and
   the best selling point.
 - **PROD-053** An input is Made on the farm, From stock only or Not made on the farm; a product is Used on the farm or

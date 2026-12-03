@@ -7,10 +7,10 @@ the farm's field areas and the buildings of the map.
 - **MAP-001** The Map module has the tabs Crops, Growth, Soil, Farmlands, Machines, Pins, Areas and Objects.
 - **MAP-002** The map shows the game's own map picture with north up, and the tab's data drawn on top of it.
   [manual]
-- **MAP-003** The mouse wheel zooms in and out at the mouse, keeping the point under the mouse in place. [manual]
+- **MAP-003** The mouse wheel over the map zooms in and out at the mouse, keeping the point under the mouse in place.
 - **MAP-004** The zoom steps are 1, 1.5, 2, 3, 4, 6, 8 and 12 times; zoom 1 shows the whole map, centered.
-- **MAP-005** Dragging with the left mouse button moves the map, never past the map's edge; a click without
-  dragging selects what is under the mouse. [manual]
+- **MAP-005** Dragging with the left mouse button moves the map (its center never leaves the map) and selects
+  nothing; a click without dragging selects what is under the mouse.
 - **MAP-006** Buttons zoom in, zoom out and reset the view; a Zoom tile shows the zoom now.
 - **MAP-007** Picking a row in the list while zoomed in centers the map on it.
 - **MAP-008** The map shows a scale bar with a round length, a north arrow, the player's position and "loading"
@@ -24,8 +24,7 @@ the farm's field areas and the buildings of the map.
 - **MAP-022** Clicking a legend entry hides that crop or state on the map, clicking again shows it; hidden entries
   are dimmed.
 - **MAP-023** The Farmlands legend lists every farm in its color, yours marked, and land for sale.
-- **MAP-024** The list shows the fields the field filter lets through (own fields; on Farmlands every field) with
-  field, crop and state.
+- **MAP-024** The list shows the fields the field filter lets through, on every layer, with field, crop and state.
 - **MAP-025** The tiles per layer: Crops the number of crops and the biggest crop by area, Growth fields ready,
   growing and empty, Soil fields needing lime, weeds or fertilizer, Farmlands owned area and land for sale; then
   fields shown and zoom.
@@ -35,7 +34,7 @@ the farm's field areas and the buildings of the map.
 ## Field card
 - **MAP-040** The field card shows the field's details as in the Fields module, with map actions.
 - **MAP-041** Teleport puts the player on the field (its teleport point, else its center) and closes the window;
-  in a vehicle it says to get out first. [manual]
+  in a vehicle it says to get out first.
 - **MAP-042** An own field's card offers Plan crop (Crop plan at that field) and Details (Fields > Field list).
 - **MAP-043** A field marked not farmed offers Farm it again and Details.
 - **MAP-044** A field nobody owns offers Buy for its price, which opens Fields > Farmlands at that field.
@@ -43,8 +42,8 @@ the farm's field areas and the buildings of the map.
   field) and its number is drawn larger. [manual]
 
 ## Overlays and legend pages
-- **MAP-060** The legend of every map tab has three pages, legend, overlays and field filter; its first entry goes
-  to the next page.
+- **MAP-060** The legend of every map tab but Areas (and Objects while it shows the list, which has no map) has
+  three pages, legend, overlays and field filter; its first entry goes to the next page.
 - **MAP-061** The overlays page switches field borders (on), field numbers (on), field areas (off), ownership
   (off), buildings (on), machines (off), pins (on), needs attention (on) and work going on now (on).
 - **MAP-062** The switches and the filter are the player's own settings, kept between sessions.
@@ -65,7 +64,7 @@ the farm's field areas and the buildings of the map.
 ## Field filter
 - **MAP-080** The filter offers all fields, own fields, own fields needing work and one crop, each with its number
   of fields.
-- **MAP-081** The filter works on every map tab: the list, labels and marks leave the other fields out.
+- **MAP-081** The filter works on every map tab but Areas: the list, labels and marks leave the other fields out.
 - **MAP-082** Choosing one crop again steps to the next crop; the crops are those growing on some field, by name.
   When no field has a crop the filter shows all fields.
 - **MAP-083** When the filter is not "all fields", the land of the fields it leaves out is darkened. [manual]
@@ -92,10 +91,13 @@ the farm's field areas and the buildings of the map.
   the optimum, nitrogen against the target, sample state and sampling price.
 - **MAP-126** Order soil samples asks first with the field, number of samples and price, then orders them through
   Precision Farming and draws the layers again. [manual]
+- **MAP-127** A field's sample state is the share of each state over a grid of points inside the field: 13 x 13
+  over its bounds, 9 x 9 over each part of a merged field; without an outline, its center.
 
 ## Machines
-- **MAP-140** Machines lists the farm's own machines (no pallets, no attached implements) with name, state (helper,
-  driven, parked) and distance, nearest first.
+- **MAP-140** Machines lists every vehicle the farm owns (no pallets, no attached implements, no other farm's
+  machines; big bags and machines borrowed for a contract are listed too) with name, state (helper, driven, parked)
+  and distance, nearest first.
 - **MAP-141** On the map a helper is green, a driven machine blue, a parked one gray; the selected machine is bigger
   and named. [manual]
 - **MAP-142** Clicking near a machine selects it; the reach gets smaller when zoomed in.
@@ -133,6 +135,8 @@ the farm's field areas and the buildings of the map.
 - **MAP-187** A field can have a note, a label and a label color (one of 8); the label shows on the map.
 - **MAP-188** An entry that no longer applies (e.g. the field was sold) is dimmed with the reason, and its card can
   delete it.
+- **MAP-189** An own field must cover at least 100 m² and an excluded area at least 4 m²; a smaller shape is
+  refused as too small.
 
 ## Objects
 - **MAP-200** Objects lists the farm's own buildings and every selling point, production, animal building, workshop

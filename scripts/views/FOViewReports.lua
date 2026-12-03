@@ -7,7 +7,7 @@
 --              productions, machines and contracts; "Result by month" shows a chart of both years
 --   health     the farm health score (0-100) from five parts with their reasons, tips with the points they add, and the
 --              trend of the server's daily score (Extra 2: parts / trend)
---   fieldmap   the own fields coloured by one metric (Extra 2): yield of the last harvest against the base, profit per
+--   fieldmap   the own fields colored by one metric (Extra 2): yield of the last harvest against the base, profit per
 --              ha of the last harvest, days since the last field work; the legend shows the ranges, a click selects
 --   ranking    own fields ranked by their average profit per ha over the recorded seasons, with the yield trend, the
 --              last crop and the best crop on that field

@@ -1,9 +1,9 @@
 -- Fake map engine and Precision Farming for the Map module, the HUD and FOPF (loaded after tests/fakegame.lua).
---   - the engine's density map visualization overlays (create / reset / state colours / generate / ready), the farmland
+--   - the engine's density map visualization overlays (create / reset / state colors / generate / ready), the farmland
 --     bit vector map, the field ground map (FieldDensityMap.GROUND_TYPE), setOverlayColor, delete
 --   - Precision Farming (FS25_precisionFarming.g_precisionFarming): soil, pH, nitrogen and cover (sample) maps whose
 --     values depend on the position (field 1 sampled and fresh, field 2 samples too old, field 3 never sampled, field 4
---     sampled by half, the rest sampled), its configuration XML, soil types with colours, yield potentials, the price
+--     sampled by half, the rest sampled), its configuration XML, soil types with colors, yield potentials, the price
 --     of a soil sample and PurchaseSoilMapsEvent
 --   - two buildings with map hotspots (an own farmhouse, a farm supply shop of the map) and the game's map target
 -- The HUD's machine part is not run here (the player stands on field 2, on foot); see the area report.
@@ -78,7 +78,7 @@ function g_currentMission.fieldGroundSystem:getDensityMapData(kind)
     return FAKE_MAP.groundMap, 0, 4
 end
 
--- the farmland map: value = farmland id (the fake field's farmland around its centre)
+-- the farmland map: value = farmland id (the fake field's farmland around its center)
 FAKE_MAP.farmlandMap = newBitMap(1024, 8, function(px, pz)
     local x, z = world(px, pz)
     return g_farmlandManager:getFarmlandIdAtWorldPosition(x, z)

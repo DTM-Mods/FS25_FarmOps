@@ -78,8 +78,8 @@ game; its alerts warn about full silos, bunker silos ready to open and stock abo
 - **STOR-072** A good several needs use is drained by all of them; a food group of several goods spreads its use over
   them by their stock.
 - **STOR-073** Days left = stock / use per day, with the in-game date it runs out.
-- **STOR-074** The state is Out (no stock), Runs out soon (below the alert limit), This week (below 7 days), Enough, or
-  not in use; the soonest first.
+- **STOR-074** The state is Out (no stock), Runs out soon (below the alert limit), This week (below 7 days) or Enough;
+  the soonest first. A need nothing uses right now is not listed.
 - **STOR-075** The alert limit is the setting "storeOutDays" under Settings > Modules: 1, 2, 3, 5 or 7 days, default 3.
 - **STOR-076** The tiles show the soonest to run out, how many run out soon, how many are out, and the needs of
   productions and of animals.

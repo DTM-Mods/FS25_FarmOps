@@ -190,7 +190,7 @@ class Shot:
             x -= 34
 
     def map(self, x, y, w, h):
-        # a stand-in for the game's map: patchwork fields, the own ones labelled
+        # a stand-in for the game's map: patchwork fields, the own ones labeled
         self.draw.rectangle([x, y, x + w, y + h], fill=(58, 74, 48, 255))
         lua = self.lua
         area = self.screen.mapArea

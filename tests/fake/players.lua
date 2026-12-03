@@ -1,5 +1,5 @@
 -- Fakes for the Multiplayer module (scripts/data/FOPlayers.lua): the players behind the two users of fakegame.lua,
--- farm colours and a farm manager. Player Two sits in a tractor (seen through player:getCurrentVehicle, so the
+-- farm colors and a farm manager. Player Two sits in a tractor (seen through player:getCurrentVehicle, so the
 -- vehicle is not added to the vehicle list other modules read).
 
 -- the players of the player system (the game's PlayerSystem:getPlayerByUserId)
@@ -34,7 +34,7 @@ system.playersByUserId[2] = system.playersByUserId[2] or {
     getCurrentVehicle = function() return fakePlayerTwoTractor end,
 }
 
--- farm colours (Farm:getColor gives linear rgba) and who manages a farm
+-- farm colors (Farm:getColor gives linear rgba) and who manages a farm
 if farms ~= nil then
     if farms[2] ~= nil then
         farms[2].getColor = function(_) return {0.55, 0.12, 0.05, 1} end

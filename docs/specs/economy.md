@@ -20,12 +20,13 @@ It reads the game's finance statistics and FarmOps's money log and never changes
   seasonal factor of the harvest month against this month's) in its next harvest month.
 - **ECO-022** An empty field adds its planned crop, sown in the crop's next sowing month, when it is harvested within
   the 12 months.
-- **ECO-023** Crops that regrow, grass, cover crop\1 and crops nobody buys add no harvest.
+- **ECO-023** Crops that regrow, grass, cover crops and crops nobody buys add no harvest.
 - **ECO-024** Every month adds the money log's average income of animals and productions over the last 3 months.
 - **ECO-025** Every month subtracts machine upkeep and leasing, building upkeep, production running costs, loan
   interest and the money log's other running costs; contracts and buying or selling machines, land or buildings are
   not counted.
-- **ECO-026** The current month counts only its part still to come.
+- **ECO-026** In the current month the monthly income and costs count only the part of the month still to come (a
+  harvest due this month counts in full).
 - **ECO-027** The lowest month is marked; the tiles show the balance in 12 months, the lowest point, the harvest
   income, the monthly costs and the monthly income.
 
@@ -39,6 +40,8 @@ It reads the game's finance statistics and FarmOps's money log and never changes
   without any money are left out.
 - **ECO-044** The card shows the category per period with its share of that period, the total, the average per
   day / month / year, the share of all, and in the month and year views the 4 newest money log entries.
+- **ECO-045** A day's income of 0.5 or less, or cost of -0.5 or more (a rounding rest), counts as no money in its
+  category.
 
 ## History
 - **ECO-060** History shows income, costs and result month by month from the money log: a chart of the last 24

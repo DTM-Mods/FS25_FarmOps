@@ -1,7 +1,7 @@
 -- FOData: small cache for what the data readers collect, and the alert registry.
 -- Readers (scripts/data/*.lua) call FOData.cached(name, ttl, builder): the builder runs again only when its result is
 -- older than ttl ms (g_time), so the window, the HUD and the alerts can all ask for the same list in one frame.
--- Alerts: every domain registers a source; FOData.getAlerts() collects them for Home, the notification centre, the
+-- Alerts: every domain registers a source; FOData.getAlerts() collects them for Home, the notification center, the
 -- side menu badges and the HUD. An alert is
 --   {key = unique string, severity = 1 info | 2 warning | 3 critical, category = "fields" | "animals" | ...,
 --    title = short text, text = longer text, module = id, tab = id, rowKey = row to select, icon = sheet cell}

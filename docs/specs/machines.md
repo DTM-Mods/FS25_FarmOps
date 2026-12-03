@@ -24,8 +24,8 @@ stopping a helper go through the game's own events and only after the player sai
   needs; buttons Repair, Show on map, Get in.
 
 ## Availability
-- **MACH-020** A machine is Helper (an AI helper drives it), Driven, Too damaged (60 % or more), Free, hitched (hangs on
-  a free machine) or Free.
+- **MACH-020** A machine is Helper (an AI helper drives it or the machine it hangs on), else Driven (someone drives it
+  or the machine it hangs on), else Too damaged (60 % or more), else Hitched (hangs on another machine), else Free.
 - **MACH-021** Each row shows role, availability, what it is doing (helper and job, who drives it, what it hangs on),
   place and fuel.
 - **MACH-022** The tiles show free tractors (and the strongest one's hp), free implements, machines working, machines
@@ -35,7 +35,8 @@ stopping a helper go through the game's own events and only after the player sai
 - **MACH-024** Sets are ordered ready first, then tractor too weak, damaged, in use, missing a machine; within that the
   fastest first.
 - **MACH-025** A set's state is Ready, In use, Tractor too weak, Damaged, No machine, No tractor or No combine.
-- **MACH-026** The rate is working width x working speed x the setting "machJobEfficiency" (60 to 90 %, default 80 %).
+- **MACH-026** The rate in ha/h is working width (m) x working speed (km/h) x the setting "machJobEfficiency" (60 to
+  90 %, default 80 %) / 10.
 - **MACH-027** A tile shows how many kinds of waiting work the farm has a machine set for.
 - **MACH-028** The card shows width and speed, power or the power needed, fuel per hour (measured by the server's fleet
   log when there is enough, else estimated), damage and fuel; buttons Get in, Show on map, Map target.
@@ -47,9 +48,10 @@ stopping a helper go through the game's own events and only after the player sai
   target; the nearest first.
 - **MACH-042** Extra 2 cycles the filter All / Vehicles / On a field / Away from the yard.
 - **MACH-043** The tiles show machines on a field, at the yard, away, the nearest one and the current map target.
-- **MACH-044** Map target sets the machine as the game's GPS target; pressed again it removes it. [manual]
+- **MACH-044** Map target sets the machine's map marker (an implement without one: its tractor's) as the game's map
+  target; pressed again it removes it.
 - **MACH-045** Get in closes the window and puts the player in the machine (or the tractor it hangs on); a machine
-  someone else drives is refused with a message. [manual]
+  someone else drives is refused with a message.
 - **MACH-046** Show on map opens Map > Machines at the machine.
 
 ## Attention

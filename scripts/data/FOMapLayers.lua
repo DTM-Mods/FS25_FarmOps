@@ -637,7 +637,7 @@ local function finishBuilding(slot)
 end
 
 -- the overlay id of slot `name` showing `key`, or nil while it isn't ready; builds it when the key changed or the
--- picture is older than ttl. build(overlayId) sets the colours and returns false when there is nothing to draw.
+-- picture is older than ttl. build(overlayId) sets the colors and returns false when there is nothing to draw.
 function FOMapLayers.request(name, key, ttl, alpha, build)
     if not FOMapLayers.canDraw() or key == nil then
         return nil
@@ -697,7 +697,7 @@ function FOMapLayers.update()
 end
 
 ---------------------------------------------------------------------------------------------------------------------
--- Colours (linear GUI colours, as the overlays and the legend swatches take them)
+-- Colors (linear GUI colors, as the overlays and the legend swatches take them)
 ---------------------------------------------------------------------------------------------------------------------
 
 local function linear(c)
@@ -753,7 +753,7 @@ local function fieldMask()
 end
 FOMapLayers.fieldMask = fieldMask
 
--- cover map values 2 and more (a sample was analysed): all channel bits but the lowest
+-- cover map values 2 and more (a sample was analyzed): all channel bits but the lowest
 local function sampledMask(cover)
     if cover == nil or cover.num < 2 then
         return 0, 0
@@ -956,7 +956,7 @@ local function ownerOfFarmland(id)
     return g_farmlandManager:getFarmlandOwner(id) or 0
 end
 
--- own = good, other farms = their colour, for sale = accent (whole farmlands)
+-- own = good, other farms = their color, for sale = accent (whole farmlands)
 function FOMapLayers.requestTint()
     local map, num = farmlandMap()
     if map == nil then

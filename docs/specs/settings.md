@@ -8,8 +8,8 @@ are kept on the player's PC; nothing here goes over the network.
   player on a server can choose differently, and nothing is sent to the server.
 - **SET-002** Settings are read when a savegame loads; a missing file or value, or a value that is no longer one of
   the choices, gives the default.
-- **SET-003** A change is written about 1.5 seconds after the last click, and also when the window closes and when
-  leaving the savegame.
+- **SET-003** A change is written about 1.5 seconds after the last click; closing the window writes the settings the
+  same way, about 1.5 seconds later; leaving the savegame writes them at once.
 - **SET-004** Every setting, numbers included, is the same after writing and reading it again.
 - **SET-005** A change takes effect at once (window colors, HUD, language, notifications), without reopening anything.
 

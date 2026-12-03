@@ -40,7 +40,7 @@ W = 255
 
 
 def leaf(im, cx, cy, rx, ry, angle):
-    """draws a leaf (a pointed ellipse) centred on cx, cy, rotated by angle degrees, into the L image"""
+    """draws a leaf (a pointed ellipse) centered on cx, cy, rotated by angle degrees, into the L image"""
     big = Image.new("L", (CELL * S, CELL * S), 0)
     d = ImageDraw.Draw(big)
     pts = []
