@@ -43,7 +43,7 @@ end
 
 GRAIN_ELEVATOR = addStation("Grain Elevator", -700, 400, {WHEAT = 0.452, BARLEY = 0.401, CANOLA = 0.836, MAIZE = 0.418,
     SOYBEAN = 0.781, SUGARBEET = 0.118})
-HARBOUR = addStation("Harbour", -900, -800, {WHEAT = 0.471, BARLEY = 0.372, CANOLA = 0.889, SOYBEAN = 0.824, MAIZE = 0.391,
+HARBOR = addStation("Harbor", -900, -800, {WHEAT = 0.471, BARLEY = 0.372, CANOLA = 0.889, SOYBEAN = 0.824, MAIZE = 0.391,
     FLOUR = 0.62, SUGAR = 1.05})
 addStation("Farmers Market", 200, 700, {MILK = 0.71, EGG = 0.95, WOOL = 1.32, BREAD = 1.6, FLOUR = 0.66})
 addStation("Sugar Factory", 900, -600, {SUGARBEET = 0.131, MAIZE = 0.405})
@@ -100,12 +100,12 @@ economy.greatDemands = economy.greatDemands or {}
 for _, demand in ipairs({
     {sellStation = GRAIN_ELEVATOR, fillTypeIndex = ft("WHEAT"), demandMultiplier = 1.2, demandStart = {day = 52, hour = 5},
      demandDuration = 18, isRunning = true, isValid = true},
-    {sellStation = HARBOUR, fillTypeIndex = ft("CANOLA"), demandMultiplier = 1.3, demandStart = {day = 53, hour = 14},
+    {sellStation = HARBOR, fillTypeIndex = ft("CANOLA"), demandMultiplier = 1.3, demandStart = {day = 53, hour = 14},
      demandDuration = 12, isRunning = false, isValid = true},
     {sellStation = FAKE_STATIONS[3], fillTypeIndex = ft("MILK"), demandMultiplier = 1.1, demandStart = {day = 55, hour = 9},
      demandDuration = 24, isRunning = false, isValid = true},
     -- over already / not valid: not shown
-    {sellStation = HARBOUR, fillTypeIndex = ft("BARLEY"), demandMultiplier = 1.4, demandStart = {day = 50, hour = 2},
+    {sellStation = HARBOR, fillTypeIndex = ft("BARLEY"), demandMultiplier = 1.4, demandStart = {day = 50, hour = 2},
      demandDuration = 6, isRunning = false, isValid = true},
     {sellStation = GRAIN_ELEVATOR, fillTypeIndex = ft("MAIZE"), demandMultiplier = 1.2, demandStart = {day = 54, hour = 2},
      demandDuration = 6, isRunning = false, isValid = false},

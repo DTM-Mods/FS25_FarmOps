@@ -696,7 +696,7 @@ def _spec_review():
         out.wantToast = S.T("mkt_targetSet", good.bestInfo.name)
         g_currentMission.currentMapTargetHotspot = nil
         -- MKT-062 Selling points: toggles, the list marks the target
-        local st = S.station("Harbour")
+        local st = S.station("Harbor")
         local key = st.owningPlaceable.uniqueId
         view, c = S.build("stations")
         a = find(view.detail({key = key}, c).actions, set, clear)

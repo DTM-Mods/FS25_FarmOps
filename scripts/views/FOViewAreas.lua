@@ -7,7 +7,7 @@
 --              corner of an excluded area picks the field. Merge: click own fields to add or remove them; the first is
 --              the lead (its crop plan and work list are used).
 -- Map API used (docs/DEV_GUIDE.md "Map tools"): view.map = {layer, fields, legend, legendTitle, pick, onClick, shapes}.
--- The selected entry's shapes are recoloured when its card is built (detail runs on every selection).
+-- The selected entry's shapes are recolored when its card is built (detail runs on every selection).
 
 local T = function(key, ...) return FarmOps.text(key, ...) end
 local F = FarmOps

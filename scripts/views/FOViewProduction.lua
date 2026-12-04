@@ -976,7 +976,7 @@ end
 local ANALYSIS_MODES = {"table", "value", "profit"}
 
 -- every recipe over the recorded days, per 24 in-game hours
-local function analyse(snaps)
+local function analyze(snaps)
     local list, byKey = {}, {}
     for index, snap in ipairs(snaps) do
         for _, r in ipairs(snap.recipes) do
@@ -1120,7 +1120,7 @@ end
 
 local function buildAnalysis(ctx)
     local snaps = FOSnapshots.getProduction()
-    local list, byKey = analyse(snaps)
+    local list, byKey = analyze(snaps)
     ctx.state.mode = ctx.state.mode or 1
     if ANALYSIS_MODES[ctx.state.mode] == nil then
         ctx.state.mode = 1

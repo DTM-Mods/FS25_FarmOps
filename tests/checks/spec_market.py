@@ -148,7 +148,7 @@ ok("MKT-001 the trend over 6 recorded days, against the base price and the stock
 local names = {}
 for _, info in ipairs(FOMarket.getStations()) do names[#names + 1] = info.name end
 ok("MKT-002 selling points: the map's stations; productions, hidden ones and other farms' are left out",
-   table.concat(names, ",") == "Biogas Plant,Farmers Market,Grain Elevator,Harbour,Sawmill,Sugar Factory", table.concat(names, ","))
+   table.concat(names, ",") == "Biogas Plant,Farmers Market,Grain Elevator,Harbor,Sawmill,Sugar Factory", table.concat(names, ","))
 S.set(S.station("Neighbor's Shop").owningPlaceable, "ownerFarmId", 1)
 S.set(S.station("Sawmill").owningPlaceable, "spec_husbandry", {})
 FOData.invalidate()
@@ -224,7 +224,7 @@ local d = view.detail({key = wheat})
 local offers = {}
 for i = 2, 5 do offers[#offers + 1] = d.lines[i].label end
 ok("MKT-005 up to 4 offers, best first, and the lowest", #good.offers == 5
-   and table.concat(offers, ",") == "Grain Elevator,Harbour,Extra 3,Extra 2"
+   and table.concat(offers, ",") == "Grain Elevator,Harbor,Extra 3,Extra 2"
    and S.line(d, T("mkt_lowest", "Extra 1")).value == FarmOps.formatPrice(0.301), table.concat(offers, ","))
 local base = FOMarket.getBasePrice(wheat)
 local stats = FOMarket.getHistoryStats(wheat)
@@ -321,7 +321,7 @@ ok("MKT-041 expected price and the gain from waiting", S.near(a.expected, expect
 ok("MKT-045 waiting pays when the best month is 5 % or more above today: wait", a.advice == "wait")
 local wheat = S.ft("WHEAT")
 local w = FOMarket.getAdvice(wheat, 1000)
-local normal = math.max(S.station("Grain Elevator").priceList[wheat] / 1.2, S.station("Harbour").priceList[wheat])
+local normal = math.max(S.station("Grain Elevator").priceList[wheat] / 1.2, S.station("Harbor").priceList[wheat])
 local _, _, wexp = expect("WHEAT", normal)
 ok("MKT-042 while a special demand runs the curve applies to the normal price", S.near(w.normal, normal) and S.near(w.expected, wexp)
    and w.demand ~= nil, w.normal)
@@ -461,7 +461,7 @@ for _, line in ipairs(d.lines) do if line.bar ~= nil then priced = priced + 1 en
 ok("MKT-061 the card lists up to 12 goods with price and stock value", priced == 12 and d.lines[13] ~= nil
    and d.lines[13].label == T("mkt_moreGoods", 2), priced)
 ok("MKT-061 the farm's own selling points are marked", d.badge ~= nil and d.badge.text == T("mkt_own")
-   and view.detail({key = S.station("Harbour").owningPlaceable.uniqueId}).badge == nil)
+   and view.detail({key = S.station("Harbor").owningPlaceable.uniqueId}).badge == nil)
 """)
 
 # ---------------------------------------------------------------------------------------------------------------------

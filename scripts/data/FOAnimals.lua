@@ -700,7 +700,7 @@ end
 
 -- limits = {list = {{kind, factor, loss}}, target (the production factor it moves to), current, rising, hoursToFull,
 --           food = foodFactor result, health, clean, extra = {{product, perDay, perMonth, value}}, extraValue}
-local function analyseLimits(barn, placeable)
+local function analyzeLimits(barn, placeable)
     local limits = {list = {}, current = barn.rawProductivity}
     local function add(kind, factor, data)
         local entry = data or {}
@@ -932,7 +932,7 @@ local function readBarn(placeable)
     barn.straw = readStraw(placeable, barn)
     readProducts(placeable, barn)
     barn.conditions = readConditions(placeable)
-    barn.limits = analyseLimits(barn, placeable)
+    barn.limits = analyzeLimits(barn, placeable)
     barn.issues = findIssues(barn)
     barn.worst = barn.issues[1] ~= nil and barn.issues[1].severity or 0
     return barn

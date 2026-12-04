@@ -130,7 +130,7 @@ the history each PC keeps, the console command and the rules every build must pa
 - **CORE-121** An accent color can replace the theme's: Gold, Straw, Sage, Sky, Coral, Lime or Violet; text on the
   accent is dark on a light accent and light on a dark one.
 - **CORE-122** The status colors (good green, warning yellow, bad red, info blue) are the same in every theme.
-- **CORE-123** A new theme or accent recolours the open window, its lists and the HUD at once.
+- **CORE-123** A new theme or accent recolors the open window, its lists and the HUD at once.
 - **CORE-124** The window and HUD show the theme's colors as designed (the game's GUI takes linear colors). [manual]
 
 ## Languages and formats
