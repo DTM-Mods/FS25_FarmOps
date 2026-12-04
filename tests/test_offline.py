@@ -60,6 +60,22 @@ for rel in scripts:
 
 texts, _ = make_l10n.load_tables()
 make_l10n.write(texts)
+# CORE-241: a second run leaves the translation files alone; a changed file is moved into place from a temporary file
+_tr = ROOT / "translations"
+_stamps = {p.name: p.stat().st_mtime_ns for p in _tr.glob("*.xml")}
+make_l10n.write(texts)
+check(_stamps == {p.name: p.stat().st_mtime_ns for p in _tr.glob("*.xml")} and not list(_tr.glob(".*.tmp")),
+      "CORE-241 make_l10n rewrites no translation file whose text is unchanged")
+import tempfile  # noqa: E402
+
+with tempfile.TemporaryDirectory() as _tmp:
+    _f = pathlib.Path(_tmp) / "translation_xx.xml"
+    _steps = [make_l10n.write_if_changed(_f, "a b"), make_l10n.write_if_changed(_f, "a b"),
+              make_l10n.write_if_changed(_f, "a c")]
+    check(_steps == [True, False, True] and _f.read_text(encoding="utf-8") == "a c"
+          and [p.name for p in pathlib.Path(_tmp).iterdir()] == ["translation_xx.xml"],
+          "CORE-241 a translation file is written only when its text changes, through a temporary file moved into place",
+          str(_steps))
 missing_static = make_l10n.check(texts)
 check(not missing_static, "CORE-131 every literal text key exists", ", ".join(missing_static))
 lua_texts = {}

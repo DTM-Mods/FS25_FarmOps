@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="可維持"/>
         <text name="fo_store_outEmpty" text="你的農場目前沒有東西在消耗：沒有啟用的配方，也沒有動物在進食。"/>
         <text name="fo_store_outGoods" text="貨物"/>
-        <text name="fo_store_outNoUse" text="未使用"/>
         <text name="fo_store_outNote" text="庫存 = 農場持有的全部（筒倉、生產設施、動物建築、草捆、棧板）加上飼料槽中的飼料；用量 = 已啟用的配方和動物目前每天的消耗。低於 %s 天時會發出警告（設定 &gt; 模組）。"/>
         <text name="fo_store_outNow" text="已用完"/>
         <text name="fo_store_outOk" text="足夠"/>

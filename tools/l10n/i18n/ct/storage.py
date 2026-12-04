@@ -205,7 +205,6 @@ TEXTS = {
     "store_colLastDay": ("最後一天", "Last day"),
     "store_colRange": ("最低 - 最高", "Low - high"),
     "store_colOfMax": ("佔最高值", "Of the highest"),
-    "store_outNoUse": ("未使用", "Not used"),
     "store_outNow": ("已用完", "Out"),
     "store_outSoon": ("即將用完", "Runs out soon"),
     "store_outWeek": ("本週", "This week"),

@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Riittää"/>
         <text name="fo_store_outEmpty" text="Mitään tilallasi ei kulu juuri nyt: yksikään resepti ei ole päällä eivätkä eläimet syö."/>
         <text name="fo_store_outGoods" text="Tuotteet"/>
-        <text name="fo_store_outNoUse" text="Ei käytössä"/>
         <text name="fo_store_outNote" text="Varasto = kaikki, mitä tilalla on (siilot, tuotantolaitokset, eläinrakennukset, paalit, lavat), ja ruoka kaukaloissa; kulutus = mitä päälle kytketyt reseptit ja eläimet käyttävät nyt päivässä. Varoitus tulee, kun aikaa on alle %s päivää (Asetukset &gt; Moduulit)."/>
         <text name="fo_store_outNow" text="Loppu"/>
         <text name="fo_store_outOk" text="Riittää"/>

@@ -39,6 +39,8 @@ the history each PC keeps, the console command and the rules every build must pa
 - **CORE-024** A module's badge in the side menu counts its warning and critical alerts (99+ above 99), colored by
   the worst one (yellow for warning, red for critical); a module may count its own badge instead (Home: unread
   notifications).
+- **CORE-239** A module that counts its own badge may also give its color: Home's badge is red when an unread
+  notification is critical; otherwise the badge takes the color of the module's worst alert, yellow when it has none.
 - **CORE-025** The tab bar shows the module's tabs (at most 8), the open one in the accent color; clicking a tab opens
   it.
 - **CORE-026** The game's previous / next page keys reach the window's tab bar (CORE-031). [manual]
@@ -107,8 +109,10 @@ the history each PC keeps, the console command and the rules every build must pa
 
 ## Messages and dialogs
 - **CORE-100** A short message appears at the bottom of the window with a colored bar and goes away after 3.5 seconds.
-- **CORE-101** An action that changes the game or the farm's shared data asks first in a Yes / No dialog titled
-  FarmOps; only Yes does it, and the tab is built again afterwards.
+- ~~**CORE-101**~~ Retired in 1.3.4.3, replaced by CORE-240 (not every change asks first: each module's requirements
+  say which actions do).
+- **CORE-240** An action that asks first (each module's requirements say which, for example buying or selling a field,
+  repairs, Clear) asks in a Yes / No dialog titled FarmOps; only Yes does it, and the tab is built again afterwards.
 - **CORE-102** Where the player types a name or note, a text dialog asks for it (up to 120 characters); Cancel changes
   nothing.
 
@@ -255,3 +259,6 @@ the history each PC keeps, the console command and the rules every build must pa
 - **CORE-236** Every script loads in Lua 5.1 (no goto) and no Lua line is longer than 200 characters.
 - **CORE-237** Every description language in modDesc.xml has the changelog of the current version.
 - **CORE-238** The ids of the window's elements are unique.
+- **CORE-241** `tools/make_l10n.py` (run by the build and the offline tests) rewrites a translation file only when its
+  text changes, through a temporary file it then moves into place, so a run at the same time never reads a half-written
+  file.

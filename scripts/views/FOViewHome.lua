@@ -1244,7 +1244,8 @@ FarmOps.registerModule({
         {id = "goals", build = buildGoals},
         {id = "search", build = buildSearch},
     },
+    -- the unread notifications; red when one of them is critical (CORE-239)
     badge = function()
-        return FONotify.getUnreadCount()
+        return FONotify.getUnreadCount(), FONotify.getUnreadSeverity()
     end,
 })

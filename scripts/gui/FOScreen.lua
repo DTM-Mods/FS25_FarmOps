@@ -414,7 +414,8 @@ function FOScreen:onClose()
     if FOMap ~= nil then
         FOMap.onScreenClosed()
     end
-    FOSettings.markDirty()
+    -- the last module and tab (and any change not written yet) are written at once (SET-094)
+    FOSettings.save()
 end
 
 function FOScreen:applyPending()
@@ -1059,10 +1060,15 @@ function FOScreen:populateModule(cell, module)
     show(els.navBar, active)
     local counts = self.alertCounts ~= nil and self.alertCounts[module.id] or nil
     local count = counts ~= nil and counts.count or 0
+    local severity = counts ~= nil and counts.severity or FOData.SEVERITY_WARN
     if module.badge ~= nil then
-        local ok, value = FarmOps.guard("badge " .. module.id, module.badge)
+        -- a module's own count, optionally with its own severity (CORE-239)
+        local ok, value, ownSeverity = FarmOps.guard("badge " .. module.id, module.badge)
         if ok and value ~= nil then
             count = value
+            if ownSeverity ~= nil then
+                severity = ownSeverity
+            end
         end
     end
     local hasBadge = count ~= nil and count > 0
@@ -1070,7 +1076,6 @@ function FOScreen:populateModule(cell, module)
     show(els.navBadge, hasBadge)
     if hasBadge then
         setText(els.navBadge, count > 99 and "99+" or tostring(count))
-        local severity = counts ~= nil and counts.severity or 2
         FOScreen.setColor(els.navBadgeBg, FOData.severityColor(severity))
         FOScreen.setTextColor(els.navBadge, "bg")
     end

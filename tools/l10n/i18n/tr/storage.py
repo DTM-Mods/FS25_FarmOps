@@ -205,7 +205,6 @@ TEXTS = {
     "store_colLastDay": ("Son gün", "Last day"),
     "store_colRange": ("Düşük - yüksek", "Low - high"),
     "store_colOfMax": ("En yükseğe göre", "Of the highest"),
-    "store_outNoUse": ("Kullanılmıyor", "Not used"),
     "store_outNow": ("Bitti", "Out"),
     "store_outSoon": ("Yakında bitiyor", "Runs out soon"),
     "store_outWeek": ("Bu hafta", "This week"),

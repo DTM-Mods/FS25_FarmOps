@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Rækker"/>
         <text name="fo_store_outEmpty" text="Intet på din gård bliver brugt op lige nu: ingen opskrift er slået til, og ingen dyr æder."/>
         <text name="fo_store_outGoods" text="Varer"/>
-        <text name="fo_store_outNoUse" text="Bruges ikke"/>
         <text name="fo_store_outNote" text="Lager = alt, hvad gården har (siloer, produktioner, dyrebygninger, baller, paller), og foderet i krybberne; forbrug = det, opskrifterne der er slået til og dyrene tager pr. dag nu. En advarsel kommer under %s dage (Indstillinger &gt; Moduler)."/>
         <text name="fo_store_outNow" text="Tom"/>
         <text name="fo_store_outOk" text="Nok"/>

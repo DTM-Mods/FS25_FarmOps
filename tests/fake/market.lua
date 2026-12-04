@@ -51,7 +51,7 @@ addStation("Biogas Plant", -200, 900, {SILAGE = 0.11, GRASS = 0.09, MANURE = 0.0
 addStation("Sawmill", 1000, 300, {BOARDS = 1.9, WOODCHIPS = 0.07})
 -- must be skipped: the farm's own production (not a selling point), another farm's selling point, a hidden one
 addStation("Own Bakery", 100, 100, {FLOUR = 9.99, SUGAR = 9.99}, {owner = 1, production = true, isSellingPoint = false})
-addStation("Neighbour's Shop", 1200, 1200, {WHEAT = 9.99}, {owner = 2})
+addStation("Neighbor's Shop", 1200, 1200, {WHEAT = 9.99}, {owner = 2})
 addStation("Hidden Dock", 0, 1500, {WHEAT = 9.99}, {hidden = true})
 
 g_currentMission.storageSystem = g_currentMission.storageSystem or {}

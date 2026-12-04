@@ -155,6 +155,12 @@ end
 FAKE_XML[g_currentModDirectory .. "translations/translation_en.xml"] = languageFile({fo_tab_settings_game = "Game"})
 FAKE_XML[g_currentModDirectory .. "translations/translation_de.xml"] = languageFile({fo_tab_settings_game = "Spiel",
     fo_set_language = "Sprache"})
+-- the other 25 languages FarmOps ships, as in the game (one text each; the full files are checked by the static tests)
+for _, code in ipairs({"fr", "es", "it", "pl", "cz", "nl", "pt", "br", "ru", "uk", "hu", "ro", "tr", "da", "sv", "no", "fi",
+                       "jp", "kr", "cs", "ct", "ea", "fc", "id", "vi"}) do
+    FAKE_XML[g_currentModDirectory .. "translations/translation_" .. code .. ".xml"] =
+        languageFile({fo_tab_settings_game = "Game (" .. code .. ")"})
+end
 
 ---------------------------------------------------------------------------------------------------------------------
 -- A seasonal price curve for milk (the market fake gives the cereals one)

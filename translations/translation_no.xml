@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Holder"/>
         <text name="fo_store_outEmpty" text="Ingenting på gården din blir brukt opp akkurat nå: ingen oppskrift er slått på og ingen dyr spiser."/>
         <text name="fo_store_outGoods" text="Varer"/>
-        <text name="fo_store_outNoUse" text="Ikke brukt"/>
         <text name="fo_store_outNote" text="Beholdning = alt gården har (siloer, produksjoner, dyrebygninger, baller, paller) og fôret i trauene; forbruk = det oppskriftene som er slått på og dyrene tar per dag nå. En advarsel kommer under %s dager (Innstillinger &gt; Moduler)."/>
         <text name="fo_store_outNow" text="Tomt"/>
         <text name="fo_store_outOk" text="Nok"/>

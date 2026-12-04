@@ -205,7 +205,6 @@ TEXTS = {
     "store_colLastDay": ("Último dia", "Last day"),
     "store_colRange": ("Mín. - máx.", "Low - high"),
     "store_colOfMax": ("Do máximo", "Of the highest"),
-    "store_outNoUse": ("Não usado", "Not used"),
     "store_outNow": ("Esgotado", "Out"),
     "store_outSoon": ("Acaba em breve", "Runs out soon"),
     "store_outWeek": ("Esta semana", "This week"),

@@ -25,6 +25,9 @@ HUD: Kontostand, die dringendste Meldung, das Feld unter dir, was deine Maschine
 Precision Farming: Bodenart, pH-Wert und Stickstoff erscheinen in der Feldliste, den Felddetails, auf der Karte und im HUD, wenn das DLC aktiv ist.
 Mehrspieler: unterstützt. Anbauplan, Aufgabentafel, Kartenmarkierungen, Arbeitsplan, Erinnerungen, Ziele, Budgets, Preisalarme und Feldflächen gehören dem Hof und werden vom Server gespeichert; ändern können sie nur die Spieler des Hofs (oder ein Admin). Der Server führt auch die Protokolle des Hofs zu Geld, Ernten, Maschinen und Beständen, so sieht jeder Spieler des Hofs denselben Verlauf.
 
+Changelog 1.3.4.3:
+- Korrekturen: die Einstellungen werden gespeichert, sobald du das Fenster schließt; das Home-Abzeichen wird rot, wenn eine ungelesene Meldung kritisch ist; Erinnerungstexte werden immer bei 120 Zeichen gekürzt
+
 Changelog 1.3.4.2:
 - Korrekturen: das Wetter-Abzeichen zeigt an trockenen Tagen mit Frost Nur Ernte; Karte > Maschinen listet keine Big Bags und für einen Auftrag geliehenen Maschinen mehr; ein ausgeblendetes Modul, das über einen Link geöffnet wurde, erscheint beim nächsten Öffnen des Fensters nicht wieder im Menü
 

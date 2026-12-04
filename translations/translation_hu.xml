@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Kitart"/>
         <text name="fo_store_outEmpty" text="A farmodon most semmi sem fogy: egy recept sincs bekapcsolva, és egy állat sem eszik."/>
         <text name="fo_store_outGoods" text="Áruk"/>
-        <text name="fo_store_outNoUse" text="Nincs felhasználva"/>
         <text name="fo_store_outNote" text="Készlet = minden, ami a farmon van (silók, termelések, állatépületek, bálák, raklapok), és a takarmány a vályúkban; felhasználás = amit a bekapcsolt receptek és az állatok most naponta elvisznek. Figyelmeztetés %s nap alatt jön (Beállítások &gt; Modulok)."/>
         <text name="fo_store_outNow" text="Kifogyott"/>
         <text name="fo_store_outOk" text="Elég"/>

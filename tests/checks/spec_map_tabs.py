@@ -126,7 +126,7 @@ def _spec_map_tabs():
         local M = fakeMachines
         local function has(v) return SPT.row(view, "v" .. v:getUniqueId()) ~= nil end
         out.left = tostring(has(M.karat)) .. tostring(has(M.convio)) .. tostring(has(M.spreader)) .. tostring(has(M.pallet))
-            .. tostring(has(M["neigh" .. "bour"]))
+            .. tostring(has(M.neighbor))
         out.states = SPT.row(view, "vvehicle05").cells.status.text .. "|" .. SPT.row(view, "vvehicle01").cells.status.text .. "|"
             .. SPT.row(view, "vvehicle03").cells.status.text
         -- MAP-142 clicking near a machine: the reach is 60 m / zoom + 15 m

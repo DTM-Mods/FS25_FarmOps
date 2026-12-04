@@ -197,8 +197,8 @@ function A.isSimple(points)
     for i = 1, n do
         local a, b = points[i], points[i % n + 1]
         for j = i + 1, n do
-            local neighbours = (i % n + 1 == j) or (j % n + 1 == i)
-            if not neighbours and segmentsMeet(a, b, points[j], points[j % n + 1]) then
+            local neighbors = (i % n + 1 == j) or (j % n + 1 == i)
+            if not neighbors and segmentsMeet(a, b, points[j], points[j % n + 1]) then
                 return false
             end
         end

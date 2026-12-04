@@ -8,10 +8,13 @@ are kept on the player's PC; nothing here goes over the network.
   player on a server can choose differently, and nothing is sent to the server.
 - **SET-002** Settings are read when a savegame loads; a missing file or value, or a value that is no longer one of
   the choices, gives the default.
-- **SET-003** A change is written about 1.5 seconds after the last click; closing the window writes the settings the
-  same way, about 1.5 seconds later; leaving the savegame writes them at once.
+- ~~**SET-003**~~ Retired in 1.3.4.3, replaced by SET-094 (closing the window waited 1.5 seconds before writing).
 - **SET-004** Every setting, numbers included, is the same after writing and reading it again.
 - **SET-005** A change takes effect at once (window colors, HUD, language, notifications), without reopening anything.
+- **SET-094** A change is written about 1.5 seconds after the last click; closing the window and leaving the savegame
+  write the settings at once.
+- **SET-095** A setting that has no value is not written, so reading the file again gives its default (an on / off
+  setting that is on by default is not saved as off).
 
 ## The module
 - **SET-010** Settings is the last module of the side menu, with the tabs Look, HUD, Notifications, Menu, Data, Game,

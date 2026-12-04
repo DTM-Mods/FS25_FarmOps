@@ -137,18 +137,40 @@ def _spec_settings():
         steps[#steps + 1] = n
         FOSettings.update(5000)
         steps[#steps + 1] = n
-        -- closing the window writes them a moment later too
+        -- closing the window writes them at once (the last tab too), and nothing is left to write a moment later
         FOScreen.open("settings", "look")
+        FOSettings.set("hudScale", 1.1)
         FOScreen.instance:close()
-        FOSettings.update(1499)
         steps[#steps + 1] = n
-        FOSettings.update(1)
+        local path = FOSettings.getPath()
+        steps[#steps + 1] = tostring(files[path] ~= nil and files[path]["farmOps.last#module"] == "settings")
+        FOSettings.update(5000)
         steps[#steps + 1] = n
+        FOSettings.set("hudScale", 1.0)
+        FOSettings.update(5000)
         FOSettings.save = save
         return table.concat(steps, ",")
     """)
-    check(timing == "0,0,0,1,1,1,2",
-          "SET-003 a change is written about 1.5 seconds after the last click, also after the window closes", timing)
+    check(timing == "0,0,0,1,1,2,true,2",
+          "SET-094 a change is written about 1.5 seconds after the last click; closing the window writes the settings at once",
+          timing)
+
+    unset = ev("""
+        -- a setting with no value (an on / off one that is on by default): not written, so it reads back as on
+        local path = FOSettings.getPath()
+        local def = FOSettings.byKey.hudEnabled
+        local before = FarmOps.settings.hudEnabled
+        FarmOps.settings.hudEnabled = nil
+        FOSettings.save()
+        local stored = files[path]["farmOps.settings.hudEnabled"]
+        local s = FOSettings.load()
+        local out = tostring(def.default) .. "/" .. tostring(stored) .. "/" .. tostring(s.hudEnabled)
+        FarmOps.settings.hudEnabled = before
+        FOSettings.save()
+        return out
+    """)
+    check(unset == "true/nil/true",
+          "SET-095 a setting with no value is not written, so it reads back as its default (not as off)", unset)
 
     at_once = ev("""
         local out = {}
@@ -407,7 +429,7 @@ def _spec_settings():
           "SET-025 a new language applies at once: the side menu and tabs switch, the window stays on Settings > Look > Language",
           f"{langs.language} {langs.where} {langs.menu} {langs.tab}")
     check(langs.cardLines == 13, "SET-012 the card lists as many choices as fit in 13 lines", str(langs.cardLines))
-    check(langs.leaving == "ocean" and langs.errors == 0, "SET-003 the settings are written when leaving the savegame",
+    check(langs.leaving == "ocean" and langs.errors == 0, "SET-094 the settings are written when leaving the savegame",
           f"{langs.leaving} {langs.errors}")
 
     tiles = ev("""

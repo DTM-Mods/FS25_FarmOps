@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Ajunge"/>
         <text name="fo_store_outEmpty" text="Nimic de la ferma ta nu se consumă acum: nicio rețetă nu e pornită și niciun animal nu mănâncă."/>
         <text name="fo_store_outGoods" text="Produse"/>
-        <text name="fo_store_outNoUse" text="Nefolosit"/>
         <text name="fo_store_outNote" text="Stoc = tot ce deține ferma (silozuri, producții, clădiri pentru animale, baloți, paleți) și hrana din jgheaburi; consum = ce iau acum pe zi rețetele pornite și animalele. Avertizarea vine sub %s zile (Setări &gt; Module)."/>
         <text name="fo_store_outNow" text="Epuizat"/>
         <text name="fo_store_outOk" text="Destul"/>

@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Reikt"/>
         <text name="fo_store_outEmpty" text="Op je boerderij wordt nu niets verbruikt: er is geen recept aangezet en er eten geen dieren."/>
         <text name="fo_store_outGoods" text="Producten"/>
-        <text name="fo_store_outNoUse" text="Niet gebruikt"/>
         <text name="fo_store_outNote" text="Voorraad = alles wat de boerderij heeft (silo's, producties, stallen, balen, pallets) en het voer in de voerbakken; verbruik = wat de aangezette recepten en de dieren nu per dag nemen. Onder %s dagen komt een waarschuwing (Instellingen &gt; Modules)."/>
         <text name="fo_store_outNow" text="Leeg"/>
         <text name="fo_store_outOk" text="Genoeg"/>

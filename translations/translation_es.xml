@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Dura"/>
         <text name="fo_store_outEmpty" text="Ahora mismo no se consume nada en tu granja: no hay recetas activadas y ningún animal está comiendo."/>
         <text name="fo_store_outGoods" text="Productos"/>
-        <text name="fo_store_outNoUse" text="Sin uso"/>
         <text name="fo_store_outNote" text="Existencias = todo lo que tiene la granja (silos, producciones, edificios de animales, pacas, palés) y el alimento de los comederos; consumo = lo que toman al día ahora las recetas activadas y los animales. El aviso llega por debajo de %s días (Ajustes &gt; Módulos)."/>
         <text name="fo_store_outNow" text="Agotado"/>
         <text name="fo_store_outOk" text="Suficiente"/>

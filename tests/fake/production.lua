@@ -187,7 +187,7 @@ add(newProductionPoint(newPlaceable("fake_sugarmill", "Sugar Mill", 1, 0, 340), 
 }, newStorage({SUGARBEET = 80000, SUGAR = 20000}, {SUGARBEET = 200000, SUGAR = 20000})))
 
 -- farm 2's sawmill: must not show anywhere
-add(newProductionPoint(newPlaceable("fake_sawmill2", "Neighbour Sawmill", 2, 500, 500), {
+add(newProductionPoint(newPlaceable("fake_sawmill2", "Neighbor Sawmill", 2, 500, 500), {
     {id = "boards", name = "Boards", inputs = {{"WOODCHIPS", 2}}, outputs = {{"BOARDS", 1}}, cyclesPerHour = 30,
      costsPerActiveHour = 3, on = true},
 }, newStorage({WOODCHIPS = 5000, BOARDS = 900}, {WOODCHIPS = 50000, BOARDS = 50000})))

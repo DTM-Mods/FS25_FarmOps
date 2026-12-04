@@ -62,7 +62,7 @@ newPlaceable("fake_silo2", "Small Silo", 1, -380, 240).spec_silo = {storages = {
 newPlaceable("fake_mapsilo", "Village Silo", 0, 100, 600).spec_silo = {storagePerFarm = true, storages = {
     newStorage({FERTILIZER = 3000, LIME = 0}, nil, 40000, 1), newStorage({FERTILIZER = 0, LIME = 9000}, nil, 40000, 2)}}
 -- farm 2's silo: must not show
-newPlaceable("fake_silo_farm2", "Neighbour Silo", 2, 600, 400).spec_silo = {storages = {
+newPlaceable("fake_silo_farm2", "Neighbor Silo", 2, 600, 400).spec_silo = {storages = {
     newStorage({WHEAT = 99999}, nil, 150000, 2)}}
 
 -- a silo extension (PlaceableSiloExtension: spec_siloExtension.storage)

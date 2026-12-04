@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Dura"/>
         <text name="fo_store_outEmpty" text="Nada na sua fazenda está sendo consumido agora: nenhuma receita está ligada e nenhum animal está comendo."/>
         <text name="fo_store_outGoods" text="Produtos"/>
-        <text name="fo_store_outNoUse" text="Sem uso"/>
         <text name="fo_store_outNote" text="Estoque = tudo o que a fazenda tem (silos, produções, construções de animais, fardos, paletes) e a comida nos cochos; consumo = o que as receitas ligadas e os animais usam por dia agora. Um aviso aparece abaixo de %s dias (Configurações &gt; Módulos)."/>
         <text name="fo_store_outNow" text="Acabou"/>
         <text name="fo_store_outOk" text="Suficiente"/>

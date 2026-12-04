@@ -241,7 +241,6 @@ TEXTS = {
     "store_colRange": ("Low - high", "Tief - hoch"),
     "store_colOfMax": ("Of the highest", "Vom Höchststand"),
 
-    "store_outNoUse": ("Not used", "Kein Verbrauch"),
     "store_outNow": ("Out", "Leer"),
     "store_outSoon": ("Runs out soon", "Bald leer"),
     "store_outWeek": ("This week", "Diese Woche"),

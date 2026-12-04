@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Dura"/>
         <text name="fo_store_outEmpty" text="Nada na sua quinta está a ser gasto neste momento: nenhuma receita está ligada e nenhum animal está a comer."/>
         <text name="fo_store_outGoods" text="Produtos"/>
-        <text name="fo_store_outNoUse" text="Não usado"/>
         <text name="fo_store_outNote" text="Stock = tudo o que a quinta tem (silos, produções, edifícios de animais, fardos, paletes) e a comida nos comedouros; consumo = o que as receitas ligadas e os animais gastam por dia agora. Aparece um aviso abaixo de %s dias (Definições &gt; Módulos)."/>
         <text name="fo_store_outNow" text="Esgotado"/>
         <text name="fo_store_outOk" text="Suficiente"/>

@@ -25,6 +25,9 @@ HUD: saldo, najpilniejszy alert, pole, na którym stoisz, co robi Twoja maszyna 
 Precision Farming: rodzaj gleby, pH i azot są widoczne na liście pól, w szczegółach pola, na mapie i w HUD, gdy DLC jest aktywne.
 Multiplayer: obsługiwany. Plan upraw, tablica zadań, pinezki na mapie, plan zabiegów, przypomnienia, cele, budżety, alerty cenowe i obszary pól należą do gospodarstwa i są zapisywane przez serwer; zmieniać je mogą tylko gracze tego gospodarstwa (lub admin). Serwer prowadzi też dzienniki pieniędzy, zbiorów, maszyn i zapasów gospodarstwa, więc każdy gracz gospodarstwa widzi tę samą historię.
 
+Changelog 1.3.4.3:
+- Poprawki: ustawienia są zapisywane od razu po zamknięciu okna; plakietka Start robi się czerwona, gdy nieprzeczytane powiadomienie jest krytyczne; teksty przypomnień są zawsze przycinane do 120 znaków
+
 Changelog 1.3.4.2:
 - Poprawki: pogoda pokazuje „Tylko zbiór” w suchy dzień z mrozem; Mapa > Maszyny nie pokazuje już big bagów ani maszyn wypożyczonych do zlecenia; ukryty moduł otwarty przez link nie wraca do menu po ponownym otwarciu okna
 

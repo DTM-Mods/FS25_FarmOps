@@ -5,7 +5,7 @@
 --   farm 1  Chicken Coop    everything fine, eggs on pallets
 --   farm 1  Pig Barn        sows close to giving birth (more young than free places), water empty, no straw, no manure heap
 --   farm 1  Sheep Pasture   automatic water, wool pallets almost full
---   farm 2  Neighbour Barn  an empty trough: must NOT show (and must not alert)
+--   farm 2  Neighbor Barn  an empty trough: must NOT show (and must not alert)
 -- The husbandries' rates (litersPerHour) are worked out from the animals like the game does (onHusbandryAnimalsUpdate).
 
 AnimalType = AnimalType or {COW = 1, PIG = 2, SHEEP = 3, HORSE = 4, CHICKEN = 5}
@@ -420,7 +420,7 @@ local sheepPasture = newHusbandry({name = "Sheep Pasture", farmId = 1, typeIndex
     productivity = {0.75, 1}})
 
 -- farm 2: the neighbor's barn with an empty trough (not ours: must not show)
-newHusbandry({name = "Neighbour Barn", farmId = 2, typeIndex = AnimalType.COW, capacity = 40, x = 600, z = -200,
+newHusbandry({name = "Neighbor Barn", farmId = 2, typeIndex = AnimalType.COW, capacity = 40, x = 600, z = -200,
     clusters = {newCluster(HOLSTEIN, 20, 30, 70, 0)}, food = {}, foodCapacity = 20000, water = {0, 10000},
     milk = {0, 10000}, productivity = {0.5, 0}})
 

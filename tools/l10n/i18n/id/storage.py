@@ -205,7 +205,6 @@ TEXTS = {
     "store_colLastDay": ("Hari terakhir", "Last day"),
     "store_colRange": ("Rendah - tinggi", "Low - high"),
     "store_colOfMax": ("Dari tertinggi", "Of the highest"),
-    "store_outNoUse": ("Tidak dipakai", "Not used"),
     "store_outNow": ("Habis", "Out"),
     "store_outSoon": ("Segera habis", "Runs out soon"),
     "store_outWeek": ("Minggu ini", "This week"),

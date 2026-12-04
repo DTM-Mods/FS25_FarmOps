@@ -25,6 +25,9 @@ HUD: số dư, cảnh báo gấp nhất, ruộng bạn đang đứng, máy của
 Precision Farming: loại đất, pH và nitơ hiện trong danh sách ruộng, chi tiết ruộng, bản đồ và HUD khi DLC đang hoạt động.
 Nhiều người chơi: được hỗ trợ. Kế hoạch trồng, bảng nhiệm vụ, ghim bản đồ, kế hoạch chăm sóc, lời nhắc, mục tiêu, ngân sách, cảnh báo giá và vùng ruộng thuộc về trang trại và được máy chủ lưu lại; chỉ người chơi của trang trại (hoặc quản trị viên) mới có thể thay đổi chúng. Máy chủ cũng lưu nhật ký tiền, thu hoạch, máy móc và tồn kho của trang trại, nên mọi người chơi của trang trại đều thấy cùng một lịch sử.
 
+Changelog 1.3.4.3:
+- Sửa lỗi: cài đặt được lưu ngay khi đóng cửa sổ; huy hiệu Trang chủ chuyển đỏ khi có thông báo chưa đọc ở mức nghiêm trọng; nội dung lời nhắc luôn được cắt ở 120 ký tự
+
 Changelog 1.3.4.2:
 - Sửa lỗi: thời tiết hiển thị "Chỉ thu hoạch" vào ngày khô có sương giá; Bản đồ > Máy móc không còn liệt kê bao jumbo và máy mượn cho hợp đồng; mô-đun ẩn mở qua liên kết không còn quay lại menu khi mở lại cửa sổ
 

@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Vydrží"/>
         <text name="fo_store_outEmpty" text="Na vaší farmě se teď nic nespotřebovává: žádný recept není zapnutý a žádná zvířata nežerou."/>
         <text name="fo_store_outGoods" text="Zboží"/>
-        <text name="fo_store_outNoUse" text="Nepoužívá se"/>
         <text name="fo_store_outNote" text="Zásoba = vše, co farma má (sila, výrobny, budovy pro zvířata, balíky, palety), a krmivo ve žlabech; spotřeba = co nyní denně berou zapnuté recepty a zvířata. Varování přichází pod %s dní (Nastavení &gt; Moduly)."/>
         <text name="fo_store_outNow" text="Došlo"/>
         <text name="fo_store_outOk" text="Dostatek"/>

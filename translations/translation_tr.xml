@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Süre"/>
         <text name="fo_store_outEmpty" text="Çiftliğinizde şu an tükenen bir şey yok: hiçbir tarif açık değil ve yem yiyen hayvan yok."/>
         <text name="fo_store_outGoods" text="Ürünler"/>
-        <text name="fo_store_outNoUse" text="Kullanılmıyor"/>
         <text name="fo_store_outNote" text="Stok = çiftliğin elindeki her şey (silolar, üretimler, hayvan binaları, balyalar, paletler) ve yemliklerdeki yem; kullanım = açık tariflerin ve hayvanların şu an günlük aldığı miktar. %s günün altında uyarı gelir (Ayarlar &gt; Modüller)."/>
         <text name="fo_store_outNow" text="Bitti"/>
         <text name="fo_store_outOk" text="Yeterli"/>

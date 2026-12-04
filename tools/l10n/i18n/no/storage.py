@@ -205,7 +205,6 @@ TEXTS = {
     "store_colLastDay": ("Siste dag", "Last day"),
     "store_colRange": ("Lav - høy", "Low - high"),
     "store_colOfMax": ("Av det høyeste", "Of the highest"),
-    "store_outNoUse": ("Ikke brukt", "Not used"),
     "store_outNow": ("Tomt", "Out"),
     "store_outSoon": ("Tar snart slutt", "Runs out soon"),
     "store_outWeek": ("Denne uken", "This week"),

@@ -726,9 +726,7 @@ local function addReminder(ctx, yearly)
                 year = now.year + 1
             end
         end
-        if utf8Strlen ~= nil and utf8Substr ~= nil and utf8Strlen(text) > FOReminders.MAX_TEXT then
-            text = utf8Substr(text, 0, FOReminders.MAX_TEXT)
-        end
+        text = F.cutText(text, FOReminders.MAX_TEXT)
         local ok = FOReminders.addReminder({text = text, period = period, day = day,
             year = year, fieldId = choice.fieldId or 0, module = choice.module or "", author = FOShared.getOwnName()})
         if not ok then

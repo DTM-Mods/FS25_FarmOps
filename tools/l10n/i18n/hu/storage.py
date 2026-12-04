@@ -205,7 +205,6 @@ TEXTS = {
     "store_colLastDay": ("Utolsó nap", "Last day"),
     "store_colRange": ("Min - max", "Low - high"),
     "store_colOfMax": ("A legtöbbhöz képest", "Of the highest"),
-    "store_outNoUse": ("Nincs felhasználva", "Not used"),
     "store_outNow": ("Kifogyott", "Out"),
     "store_outSoon": ("Hamarosan kifogy", "Runs out soon"),
     "store_outWeek": ("Ezen a héten", "This week"),

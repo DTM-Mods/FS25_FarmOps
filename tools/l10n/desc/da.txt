@@ -25,6 +25,9 @@ HUD: saldo, den mest hastende advarsel, marken du står på, hvad din maskine la
 Precision Farming: jordtype, pH og kvælstof vises i marklisten, markdetaljerne, på kortet og i HUD'en, når DLC'en er aktiv.
 Multiplayer: understøttet. Afgrødeplanen, opgavetavlen, kortnålene, behandlingsplanen, påmindelser, mål, budgetter, prisalarmer og markarealer tilhører gården og gemmes af serveren; kun gårdens egne spillere (eller en admin) kan ændre dem. Serveren gemmer også gårdens logge over penge, høst, maskiner og lager, så alle gårdens spillere ser den samme historik.
 
+Changelog 1.3.4.3:
+- Rettelser: indstillingerne gemmes, så snart du lukker vinduet; Hjem-mærket bliver rødt, når en ulæst notifikation er kritisk; påmindelsestekster afkortes altid ved 120 tegn
+
 Changelog 1.3.4.2:
 - Rettelser: vejret viser "Kun høst" på en tør dag med frost; Kort > Maskiner viser ikke længere big bags og maskiner lånt til en kontrakt; et skjult modul åbnet via et link kommer ikke længere tilbage i menuen, når vinduet åbnes igen
 

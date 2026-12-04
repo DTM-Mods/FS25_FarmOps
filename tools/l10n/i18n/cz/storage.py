@@ -205,7 +205,6 @@ TEXTS = {
     "store_colLastDay": ("Poslední den", "Last day"),
     "store_colRange": ("Min. - max.", "Low - high"),
     "store_colOfMax": ("Z maxima", "Of the highest"),
-    "store_outNoUse": ("Nepoužívá se", "Not used"),
     "store_outNow": ("Došlo", "Out"),
     "store_outSoon": ("Brzy dojde", "Runs out soon"),
     "store_outWeek": ("Tento týden", "This week"),

@@ -205,7 +205,6 @@ TEXTS = {
     "store_colLastDay": ("Ngày cuối", "Last day"),
     "store_colRange": ("Thấp - cao", "Low - high"),
     "store_colOfMax": ("So với cao nhất", "Of the highest"),
-    "store_outNoUse": ("Không dùng", "Not used"),
     "store_outNow": ("Đã hết", "Out"),
     "store_outSoon": ("Sắp hết", "Runs out soon"),
     "store_outWeek": ("Tuần này", "This week"),

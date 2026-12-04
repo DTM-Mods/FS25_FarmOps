@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Lasts"/>
         <text name="fo_store_outEmpty" text="Nothing on your farm is used up right now: no recipe is switched on and no animals are eating."/>
         <text name="fo_store_outGoods" text="Goods"/>
-        <text name="fo_store_outNoUse" text="Not used"/>
         <text name="fo_store_outNote" text="Stock = everything the farm holds (silos, productions, animal buildings, bales, pallets) and the food in the troughs; use = what the recipes switched on and the animals take per day now. A warning comes below %s days (Settings &gt; Modules)."/>
         <text name="fo_store_outNow" text="Out"/>
         <text name="fo_store_outOk" text="Enough"/>

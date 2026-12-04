@@ -165,7 +165,9 @@ end)
 The source id is the notification category: the setting `notify<Id>` (notifyAnimals, notifyProduction,
 notifyStorage, notifyMachines, notifyContracts, notifyMarket, notifyFields) switches its pop-ups off. Severity 2+
 becomes a notification and a badge in the side menu; keep alerts few and real (a key must stay stable while the
-problem lasts).
+problem lasts). A module may count its own badge instead: `badge = function() return count, severity end` in
+`registerModule` (severity optional; without it the badge takes the color of the module's worst alert, yellow when it
+has none; CORE-239).
 
 ## Shared interfaces between domains (implement yours exactly; use others' with nil checks)
 

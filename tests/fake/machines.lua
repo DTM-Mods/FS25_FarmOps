@@ -212,7 +212,7 @@ fakeMachines.mower = addVehicle({uid = "vehicle16", file = "fake/machines/easycu
     x = 300, z = 120, area = "MOWER", width = 3.2, speed = 18})
 -- must not show in the fleet
 fakeMachines.pallet = addVehicle({uid = "vehicle09", file = "fake/machines/seedpallet.xml", pallet = true, x = 10, z = 10})
-fakeMachines.neighbour = addVehicle({uid = "vehicle10", file = "fake/machines/jd6r250.xml", farm = 2, motor = true, tractor = true,
+fakeMachines.neighbor = addVehicle({uid = "vehicle10", file = "fake/machines/jd6r250.xml", farm = 2, motor = true, tractor = true,
     fuel = 0.03, damage = 0.9, x = 450, z = -300})
 fakeMachines.borrowed = addVehicle({uid = "vehicle11", file = "fake/machines/mission_seeder.xml", state = VehiclePropertyState.MISSION,
     damage = 0.7, x = 0, z = -300})
@@ -244,7 +244,7 @@ local aiSystem = g_currentMission.aiSystem
 aiSystem.activeJobs = aiSystem.activeJobs or {}
 aiSystem.stoppedJobs = aiSystem.stoppedJobs or {}
 table.insert(aiSystem.activeJobs, newJob(7, 1, 1, fakeMachines.lexion, -450, -300))
-table.insert(aiSystem.activeJobs, newJob(8, 2, 2, fakeMachines.neighbour, 450, -300))
+table.insert(aiSystem.activeJobs, newJob(8, 2, 2, fakeMachines.neighbor, 450, -300))
 function aiSystem:getActiveJobs() return self.activeJobs end
 function aiSystem:getAILimitedReached() return false end
 function aiSystem:stopJob(job, message)

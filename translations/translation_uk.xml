@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Вистачить"/>
         <text name="fo_store_outEmpty" text="Зараз на вашій фермі нічого не витрачається: жоден рецепт не ввімкнено, і жодні тварини не їдять."/>
         <text name="fo_store_outGoods" text="Товари"/>
-        <text name="fo_store_outNoUse" text="Не витрачається"/>
         <text name="fo_store_outNote" text="Запас = усе, що має ферма (силоси, виробництва, будівлі для тварин, тюки, палети), і корм у годівницях; витрата = що зараз щодня беруть увімкнені рецепти й тварини. Попередження з'являється, коли менше %s дн. (Налаштування &gt; Модулі)."/>
         <text name="fo_store_outNow" text="Закінчилось"/>
         <text name="fo_store_outOk" text="Достатньо"/>

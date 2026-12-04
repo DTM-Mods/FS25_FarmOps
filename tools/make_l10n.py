@@ -9,6 +9,7 @@ come from tools/l10n/i18n/<lang>/<area>.py (made with tools/l10n_sheets.py); a m
 English. The mod description of every language (tools/l10n/desc/<lang>.txt) is written into modDesc.xml.
 """
 import importlib.util
+import os
 import re
 import sys
 from pathlib import Path
@@ -73,7 +74,18 @@ def write(texts):
             name = key if key.startswith(RAW_PREFIXES) else PREFIX + key
             lines.append(f"        <text name={quoteattr(name)} text={quoteattr(values[key])}/>")
         lines += ["    </texts>", "</l10n>", ""]
-        (out / f"translation_{lang}.xml").write_text(nl.join(lines), encoding="utf-8")
+        write_if_changed(out / f"translation_{lang}.xml", nl.join(lines))
+
+
+def write_if_changed(path, text):
+    """Writes text to path only when it differs, through a temporary file moved into place (CORE-241): a build or
+    test running at the same time never reads a half-written file. Returns True when the file was written."""
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return False
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+    return True
 
 
 def write_description():

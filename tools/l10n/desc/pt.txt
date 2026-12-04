@@ -25,6 +25,9 @@ HUD: saldo, o alerta mais urgente, o campo onde está, o que a sua máquina est�
 Precision Farming: o tipo de solo, o pH e o azoto aparecem na lista de campos, nos detalhes do campo, no mapa e no HUD quando o DLC está ativo.
 Multijogador: suportado. O plano de culturas, o quadro de tarefas, os marcadores do mapa, o plano de tratamentos, os lembretes, os objetivos, os orçamentos, os alertas de preço e as áreas de campo pertencem à quinta e são guardados pelo servidor; só os jogadores da própria quinta (ou um admin) os podem alterar. O servidor também guarda os registos de dinheiro, colheitas, máquinas e stock da quinta, para que todos os jogadores da quinta vejam o mesmo histórico.
 
+Changelog 1.3.4.3:
+- Correções: as definições são guardadas assim que fechas a janela; o indicador Início fica vermelho quando uma notificação por ler é crítica; os textos dos lembretes são sempre cortados aos 120 caracteres
+
 Changelog 1.3.4.2:
 - Correções: o tempo indica "Só colheita" num dia seco com geada; Mapa > Máquinas já não lista big bags nem máquinas emprestadas para um contrato; um módulo oculto aberto por uma ligação já não volta ao menu ao reabrir a janela
 

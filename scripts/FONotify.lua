@@ -89,6 +89,16 @@ function FONotify.getUnreadCount()
     return n
 end
 
+-- the critical severity when an unread notification is critical, else nil (the side menu badge keeps its color)
+function FONotify.getUnreadSeverity()
+    for _, entry in ipairs(FONotify.list) do
+        if not entry.read and (entry.severity or 0) >= FOData.SEVERITY_CRITICAL then
+            return FOData.SEVERITY_CRITICAL
+        end
+    end
+    return nil
+end
+
 function FONotify.markAllRead()
     for _, entry in ipairs(FONotify.list) do
         entry.read = true

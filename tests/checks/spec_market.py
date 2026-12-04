@@ -149,12 +149,12 @@ local names = {}
 for _, info in ipairs(FOMarket.getStations()) do names[#names + 1] = info.name end
 ok("MKT-002 selling points: the map's stations; productions, hidden ones and other farms' are left out",
    table.concat(names, ",") == "Biogas Plant,Farmers Market,Grain Elevator,Harbour,Sawmill,Sugar Factory", table.concat(names, ","))
-S.set(S.station("Neighbour's Shop").owningPlaceable, "ownerFarmId", 1)
+S.set(S.station("Neighbor's Shop").owningPlaceable, "ownerFarmId", 1)
 S.set(S.station("Sawmill").owningPlaceable, "spec_husbandry", {})
 FOData.invalidate()
 local own, saw = nil, false
 for _, info in ipairs(FOMarket.getStations()) do
-    if info.name == "Neighbour's Shop" then own = info end
+    if info.name == "Neighbor's Shop" then own = info end
     if info.name == "Sawmill" then saw = true end
 end
 ok("MKT-002 the farm's own selling point counts", own ~= nil and own.own == true)

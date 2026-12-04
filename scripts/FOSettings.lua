@@ -158,7 +158,9 @@ function FOSettings.save()
     for _, def in ipairs(FOSettings.DEFS) do
         local key = "farmOps.settings." .. def.key
         local v = s[def.key]
-        if def.kind == "bool" then
+        if v == nil then
+            -- not written: reading the file again gives the default (SET-095)
+        elseif def.kind == "bool" then
             xml:setBool(key, v == true)
         elseif type(v) == "number" then
             xml:setFloat(key, v)

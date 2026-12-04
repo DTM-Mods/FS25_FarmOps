@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Đủ dùng"/>
         <text name="fo_store_outEmpty" text="Hiện không có gì trong trang trại của bạn bị tiêu hao: không có công thức nào đang bật và không có vật nuôi nào đang ăn."/>
         <text name="fo_store_outGoods" text="Hàng hóa"/>
-        <text name="fo_store_outNoUse" text="Không dùng"/>
         <text name="fo_store_outNote" text="Tồn kho = mọi thứ trang trại có (xi-lô, cơ sở sản xuất, chuồng trại, kiện, pallet) và thức ăn trong máng; mức dùng = lượng mà các công thức đang bật và vật nuôi dùng mỗi ngày hiện nay. Cảnh báo xuất hiện khi dưới %s ngày (Cài đặt &gt; Mô-đun)."/>
         <text name="fo_store_outNow" text="Đã hết"/>
         <text name="fo_store_outOk" text="Đủ"/>

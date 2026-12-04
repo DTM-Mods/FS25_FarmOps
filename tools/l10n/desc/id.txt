@@ -25,6 +25,9 @@ HUD: saldo, peringatan paling mendesak, ladang tempat Anda berdiri, apa yang dik
 Precision Farming: jenis tanah, pH, dan nitrogen tampil di daftar ladang, detail ladang, peta, dan HUD saat DLC aktif.
 Multiplayer: didukung. Rencana tanam, papan tugas, penanda peta, rencana perawatan, pengingat, target, anggaran, peringatan harga, dan area ladang adalah milik pertanian dan disimpan oleh server; hanya pemain pertanian itu sendiri (atau admin) yang bisa mengubahnya. Server juga menyimpan log uang, panen, mesin, dan stok pertanian, sehingga setiap pemain pertanian melihat riwayat yang sama.
 
+Changelog 1.3.4.3:
+- Perbaikan: pengaturan disimpan begitu jendela ditutup; lencana Beranda menjadi merah saat ada notifikasi belum dibaca yang kritis; teks pengingat selalu dipotong pada 120 karakter
+
 Changelog 1.3.4.2:
 - Perbaikan: cuaca menampilkan "Hanya panen" pada hari kering dengan embun beku; Peta > Mesin tidak lagi mencantumkan big bag dan mesin pinjaman untuk kontrak; modul tersembunyi yang dibuka lewat tautan tidak lagi muncul kembali di menu saat jendela dibuka lagi
 

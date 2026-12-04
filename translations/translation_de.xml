@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Reicht"/>
         <text name="fo_store_outEmpty" text="Auf deinem Hof wird gerade nichts verbraucht: Kein Rezept ist eingeschaltet und keine Tiere fressen."/>
         <text name="fo_store_outGoods" text="Waren"/>
-        <text name="fo_store_outNoUse" text="Kein Verbrauch"/>
         <text name="fo_store_outNote" text="Vorrat = alles, was der Hof lagert (Silos, Produktionen, Ställe, Ballen, Paletten), und das Futter in den Trögen; Verbrauch = was die eingeschalteten Rezepte und die Tiere jetzt pro Tag nehmen. Eine Warnung kommt unter %s Tagen (Einstellungen &gt; Module)."/>
         <text name="fo_store_outNow" text="Leer"/>
         <text name="fo_store_outOk" text="Genug"/>

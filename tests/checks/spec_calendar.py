@@ -735,10 +735,11 @@ out = lua.eval("""(function()
     out.emptyToast = add("cal_remAddOnce", "   ", 6, 2)
     out.emptyAdded = #FOReminders.getReminders() - count
     out.emptyWant = T("cal_remEmpty")
-    utf8Strlen = function(s) return string.len(s) end
-    utf8Substr = function(s, start, length) return string.sub(s, start + 1, start + length) end
-    add("cal_remAddOnce", string.rep("x", 130), 6, 2)
+    -- cut by FarmOps itself, also where the game's utf8 functions are missing
+    local u1, u2 = utf8Strlen, utf8Substr
     utf8Strlen, utf8Substr = nil, nil
+    add("cal_remAddOnce", string.rep("x", 130), 6, 2)
+    utf8Strlen, utf8Substr = u1, u2
     local long
     for _, e in ipairs(FOReminders.getReminders()) do if string.sub(e.text, 1, 3) == "xxx" then long = e end end
     out.longLength = long ~= nil and string.len(long.text) or -1

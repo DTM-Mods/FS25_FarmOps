@@ -882,10 +882,9 @@ end
 -- forecast: when production inputs and animal feed run out at today's use
 ---------------------------------------------------------------------------------------------------------------------
 
+-- every need is used (FOStorage.getStockOut lists only uses above 0), so it always has its days left
 local function outState(entry, limit)
-    if entry.days == nil then
-        return {text = T("store_outNoUse"), color = "faint"}, 5
-    elseif entry.stock < 0.5 then
+    if entry.stock < 0.5 then
         return {text = T("store_outNow"), color = "bad"}, 0
     elseif entry.days < limit then
         return {text = T("store_outSoon"), color = "bad"}, 1

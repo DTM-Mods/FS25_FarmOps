@@ -205,7 +205,6 @@ TEXTS = {
     "store_colLastDay": ("Ultima zi", "Last day"),
     "store_colRange": ("Min - max", "Low - high"),
     "store_colOfMax": ("Din maxim", "Of the highest"),
-    "store_outNoUse": ("Nefolosit", "Not used"),
     "store_outNow": ("Epuizat", "Out"),
     "store_outSoon": ("Se termină curând", "Runs out soon"),
     "store_outWeek": ("Săptămâna aceasta", "This week"),

@@ -205,7 +205,6 @@ TEXTS = {
     "store_colLastDay": ("마지막 날", "Last day"),
     "store_colRange": ("최저 - 최고", "Low - high"),
     "store_colOfMax": ("최고 대비", "Of the highest"),
-    "store_outNoUse": ("사용 안 함", "Not used"),
     "store_outNow": ("소진", "Out"),
     "store_outSoon": ("곧 소진", "Runs out soon"),
     "store_outWeek": ("이번 주", "This week"),

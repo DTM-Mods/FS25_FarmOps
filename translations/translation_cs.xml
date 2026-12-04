@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="可维持"/>
         <text name="fo_store_outEmpty" text="你的农场目前没有任何消耗：没有开启配方，也没有动物在进食。"/>
         <text name="fo_store_outGoods" text="货物"/>
-        <text name="fo_store_outNoUse" text="未使用"/>
         <text name="fo_store_outNote" text="库存 = 农场持有的全部物资（筒仓、生产设施、动物建筑、草捆、托盘）以及饲料槽中的饲料；用量 = 已开启的配方和动物当前每天的消耗。低于 %s 天时发出警告（设置 &gt; 模块）。"/>
         <text name="fo_store_outNow" text="已耗尽"/>
         <text name="fo_store_outOk" text="充足"/>

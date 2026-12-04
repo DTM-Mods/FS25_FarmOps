@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="持ち"/>
         <text name="fo_store_outEmpty" text="今、農場で消費されているものはありません：オンのレシピも、食べている動物もいません。"/>
         <text name="fo_store_outGoods" text="品目"/>
-        <text name="fo_store_outNoUse" text="不使用"/>
         <text name="fo_store_outNote" text="在庫 = 農場が持っているすべて（サイロ、生産施設、畜舎、ベール、パレット）と飼料槽内の飼料。使用量 = オンのレシピと動物が現在1日に消費する量。%s 日を下回ると警告します（設定 &gt; モジュール）。"/>
         <text name="fo_store_outNow" text="在庫切れ"/>
         <text name="fo_store_outOk" text="十分"/>

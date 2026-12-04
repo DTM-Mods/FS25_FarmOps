@@ -205,7 +205,6 @@ TEXTS = {
     "store_colLastDay": ("Останній день", "Last day"),
     "store_colRange": ("Мін. - макс.", "Low - high"),
     "store_colOfMax": ("Від максимуму", "Of the highest"),
-    "store_outNoUse": ("Не витрачається", "Not used"),
     "store_outNow": ("Закінчилось", "Out"),
     "store_outSoon": ("Скоро закінчиться", "Runs out soon"),
     "store_outWeek": ("Цього тижня", "This week"),

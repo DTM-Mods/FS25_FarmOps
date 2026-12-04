@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Räcker"/>
         <text name="fo_store_outEmpty" text="Inget på din gård förbrukas just nu: inget recept är påslaget och inga djur äter."/>
         <text name="fo_store_outGoods" text="Varor"/>
-        <text name="fo_store_outNoUse" text="Används ej"/>
         <text name="fo_store_outNote" text="Lager = allt gården har (silor, produktioner, djurbyggnader, balar, pallar) och fodret i trågen; förbrukning = vad de påslagna recepten och djuren tar per dag nu. En varning kommer under %s dagar (Inställningar &gt; Moduler)."/>
         <text name="fo_store_outNow" text="Slut"/>
         <text name="fo_store_outOk" text="Räcker"/>

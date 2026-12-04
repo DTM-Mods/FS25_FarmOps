@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Wystarczy na"/>
         <text name="fo_store_outEmpty" text="Nic w Twoim gospodarstwie nie jest teraz zużywane: żadna receptura nie jest włączona i żadne zwierzęta nie jedzą."/>
         <text name="fo_store_outGoods" text="Towary"/>
-        <text name="fo_store_outNoUse" text="Nieużywane"/>
         <text name="fo_store_outNote" text="Zapas = wszystko, co ma gospodarstwo (silosy, produkcje, budynki dla zwierząt, bele, palety) i pasza w korytach; zużycie = to, co włączone receptury i zwierzęta zużywają teraz dziennie. Ostrzeżenie pojawia się poniżej %s dni (Ustawienia &gt; Moduły)."/>
         <text name="fo_store_outNow" text="Brak"/>
         <text name="fo_store_outOk" text="Wystarczy"/>

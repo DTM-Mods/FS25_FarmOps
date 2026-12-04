@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="지속"/>
         <text name="fo_store_outEmpty" text="지금 내 농장에서 소비되는 것이 없습니다: 켜진 레시피도 없고 먹는 동물도 없습니다."/>
         <text name="fo_store_outGoods" text="제품"/>
-        <text name="fo_store_outNoUse" text="사용 안 함"/>
         <text name="fo_store_outNote" text="재고 = 농장이 보유한 모든 것 (사일로, 생산 시설, 축사, 곤포, 팔레트)과 여물통의 사료. 사용량 = 켜진 레시피와 동물이 현재 하루에 쓰는 양. %s일 미만이면 경고가 나옵니다 (설정 &gt; 모듈)."/>
         <text name="fo_store_outNow" text="소진"/>
         <text name="fo_store_outOk" text="충분"/>

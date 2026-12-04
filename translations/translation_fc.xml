@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Dure"/>
         <text name="fo_store_outEmpty" text="Rien sur votre ferme n'est consommé pour l'instant : aucune recette n'est activée et aucun animal ne mange."/>
         <text name="fo_store_outGoods" text="Produits"/>
-        <text name="fo_store_outNoUse" text="Pas utilisé"/>
         <text name="fo_store_outNote" text="Inventaire = tout ce que la ferme détient (silos, productions, bâtiments d'élevage, balles, palettes) et la nourriture dans les auges ; consommation = ce que les recettes activées et les animaux prennent par jour actuellement. Une alerte apparaît sous %s jours (Paramètres &gt; Modules)."/>
         <text name="fo_store_outNow" text="Épuisé"/>
         <text name="fo_store_outOk" text="Suffisant"/>

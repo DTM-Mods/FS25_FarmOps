@@ -270,6 +270,21 @@ def _spec_core_window():
         local saved = FONotify.list
         FONotify.list = {{key = "a", read = false}, {key = "b", read = false}, {key = "c", read = true}, {key = "d", read = false}}
         out.home = badge("home")
+        -- CORE-239: red when an unread notification is critical (a read critical one doesn't count)
+        FONotify.list = {{key = "a", severity = 2, read = false}, {key = "b", severity = 3, read = true}}
+        out.homeWarn = badge("home")
+        FONotify.list = {{key = "a", severity = 2, read = false}, {key = "b", severity = 3, read = false}}
+        out.homeCrit = badge("home")
+        -- a module's own count with its own severity; without one it takes its worst alert's color
+        local own = FarmOps.getModule("zzspec")
+        own.badge = function() return 4, FOData.SEVERITY_CRITICAL end
+        alerts(1, 0, 0)
+        out.ownCrit = badge("zzspec")
+        own.badge = function() return 4 end
+        out.ownPlain = badge("zzspec")
+        alerts(1, 1, 0)
+        out.ownAlertCrit = badge("zzspec")
+        own.badge = nil
         FONotify.list = saved
         -- a module's own count that fails: its alert count is shown
         local module = FarmOps.getModule("zzspec")
@@ -291,6 +306,12 @@ def _spec_core_window():
           "CORE-024 a module's badge counts its warning and critical alerts (99+), yellow for warning and red for critical",
           f"{badges.warn} {badges.crit} {badges.many} {badges.info}")
     check(badges.home.startswith("3:"), "CORE-024 Home counts its own badge: the unread notifications", badges.home)
+    check(badges.homeWarn == "1:yellow" and badges.homeCrit == "2:red",
+          "CORE-239 Home's badge is red when an unread notification is critical, else yellow",
+          f"{badges.homeWarn} {badges.homeCrit}")
+    check(badges.ownCrit == "4:red" and badges.ownPlain == "4:yellow" and badges.ownAlertCrit == "4:red",
+          "CORE-239 a module's own badge may give its color; without one it takes the color of the module's worst alert",
+          f"{badges.ownCrit} {badges.ownPlain} {badges.ownAlertCrit}")
     check(badges.broken == "2:yellow", "CORE-111 when a module's own badge count fails, its alert count is shown", badges.broken)
     check(badges.log is True, "CORE-112 a caught error in a badge writes '[FarmOps] ERROR in badge <module>: <message>' to the log")
 
@@ -716,7 +737,7 @@ def _spec_core_window():
         return a .. "|" .. SPEC.runs .. SPEC.builds
     """)
     check(dialog == "Delete it?|FarmOps|00|11",
-          "CORE-101 a change asks first in a Yes / No dialog titled FarmOps; only Yes does it, and the tab is built again", dialog)
+          "CORE-240 an action that asks first asks in a Yes / No dialog titled FarmOps; only Yes does it, and the tab is built again", dialog)
 
     text_in = ev("""
         local s = FOScreen.instance

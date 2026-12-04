@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Cukup untuk"/>
         <text name="fo_store_outEmpty" text="Saat ini tidak ada yang terpakai di pertanian Anda: tidak ada resep yang aktif dan tidak ada hewan yang makan."/>
         <text name="fo_store_outGoods" text="Barang"/>
-        <text name="fo_store_outNoUse" text="Tidak dipakai"/>
         <text name="fo_store_outNote" text="Stok = semua yang dimiliki pertanian (silo, produksi, bangunan hewan, bal, palet) dan pakan di palung; pemakaian = yang diambil resep aktif dan hewan per hari saat ini. Peringatan muncul di bawah %s hari (Pengaturan &gt; Modul)."/>
         <text name="fo_store_outNow" text="Habis"/>
         <text name="fo_store_outOk" text="Cukup"/>

@@ -120,7 +120,7 @@ local view = S.build("barns")
 local rows, n = S.rows(view)
 local neighbor
 for _, p in ipairs(g_currentMission.placeableSystem.placeables) do
-    if p.nameCustom == "Neighbour Barn" then neighbor = p.uniqueId end
+    if p.nameCustom == "Neighbor Barn" then neighbor = p.uniqueId end
 end
 ok("ANIM-003 the Barns tab has no row of another farm's building", n == 4 and rows[neighbor] == nil, n)
 local alien = false

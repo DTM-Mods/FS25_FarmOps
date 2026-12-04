@@ -4158,7 +4158,6 @@
         <text name="fo_store_outDays" text="Dura"/>
         <text name="fo_store_outEmpty" text="Al momento niente nella tua fattoria si consuma: nessuna ricetta è attiva e nessun animale mangia."/>
         <text name="fo_store_outGoods" text="Merci"/>
-        <text name="fo_store_outNoUse" text="Non usato"/>
         <text name="fo_store_outNote" text="Scorte = tutto ciò che la fattoria possiede (silos, produzioni, edifici per animali, balle, pallet) e il cibo nelle mangiatoie; consumo = ciò che le ricette attive e gli animali prendono al giorno ora. Un avviso arriva sotto i %s giorni (Impostazioni &gt; Moduli)."/>
         <text name="fo_store_outNow" text="Esaurito"/>
         <text name="fo_store_outOk" text="Sufficiente"/>

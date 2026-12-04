@@ -476,7 +476,7 @@ local function newFarm(id, name, money)
     function farm:getColor() return {0.2, 0.6, 0.2, 1} end
     return farm
 end
-farms = {[1] = newFarm(1, "Green Acres", 193325), [2] = newFarm(2, "Neighbour Farm", 50000)}
+farms = {[1] = newFarm(1, "Green Acres", 193325), [2] = newFarm(2, "Neighbor Farm", 50000)}
 g_farmManager = {}
 function g_farmManager:getFarmById(id) return farms[id] end
 function g_farmManager:getFarms() return {farms[1], farms[2]} end

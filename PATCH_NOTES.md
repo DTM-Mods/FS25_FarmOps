@@ -4,6 +4,14 @@
 
 # Patch notes
 
+## 1.3.4.3
+
+- Fixed: closing the window saves your settings (and the last tab) at once; it waited about 1.5 seconds before.
+- Fixed: the **Home** badge in the side menu turns red when an unread notification is critical; it was always yellow.
+- Fixed: a reminder's text is always cut at 120 characters, also where the game's own text functions are missing.
+- Fixed: an on / off setting with no value is no longer saved as off, so it keeps its default.
+- Removed the *Not used* state of **Storage > Forecast**, which could never show (every need listed is in use).
+
 ## 1.3.4.2
 
 - Fixed: **Calendar > Weather** says *Harvest only* on a dry day with frost (only harvesting suits then); it said
