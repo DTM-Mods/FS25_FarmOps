@@ -901,6 +901,7 @@
         <text name="fo_cal_w_unknown" text="未知"/>
         <text name="fo_cal_winAll" text="所有作業"/>
         <text name="fo_cal_winFieldOnly" text="僅限田間作業"/>
+        <text name="fo_cal_winHarvestOnly" text="僅限收穫"/>
         <text name="fo_cal_winNoSpray" text="不可噴灑"/>
         <text name="fo_cal_winWait" text="等待"/>
         <text name="fo_cal_windValue" text="%s m/s"/>

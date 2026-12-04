@@ -901,6 +901,7 @@
         <text name="fo_cal_w_unknown" text="Bilinmiyor"/>
         <text name="fo_cal_winAll" text="Tüm işler"/>
         <text name="fo_cal_winFieldOnly" text="Yalnızca tarla işi"/>
+        <text name="fo_cal_winHarvestOnly" text="Yalnızca hasat"/>
         <text name="fo_cal_winNoSpray" text="İlaçlama yok"/>
         <text name="fo_cal_winWait" text="Bekleyin"/>
         <text name="fo_cal_windValue" text="%s m/s"/>

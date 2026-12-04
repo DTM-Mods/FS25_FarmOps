@@ -1068,6 +1068,8 @@ local function windowBadge(spray, harvest, field)
         return {text = T("cal_winNoSpray"), color = "info"}
     elseif field then
         return {text = T("cal_winFieldOnly"), color = "warn"}
+    elseif harvest then
+        return {text = T("cal_winHarvestOnly"), color = "warn"}
     end
     return {text = T("cal_winWait"), color = "bad"}
 end

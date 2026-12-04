@@ -901,6 +901,7 @@
         <text name="fo_cal_w_unknown" text="Neznámé"/>
         <text name="fo_cal_winAll" text="Všechny práce"/>
         <text name="fo_cal_winFieldOnly" text="Jen polní práce"/>
+        <text name="fo_cal_winHarvestOnly" text="Jen sklizeň"/>
         <text name="fo_cal_winNoSpray" text="Bez postřiku"/>
         <text name="fo_cal_winWait" text="Čekat"/>
         <text name="fo_cal_windValue" text="%s m/s"/>

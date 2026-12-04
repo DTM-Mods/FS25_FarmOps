@@ -901,6 +901,7 @@
         <text name="fo_cal_w_unknown" text="Unknown"/>
         <text name="fo_cal_winAll" text="All work"/>
         <text name="fo_cal_winFieldOnly" text="Field work only"/>
+        <text name="fo_cal_winHarvestOnly" text="Harvest only"/>
         <text name="fo_cal_winNoSpray" text="No spraying"/>
         <text name="fo_cal_winWait" text="Wait"/>
         <text name="fo_cal_windValue" text="%s m/s"/>

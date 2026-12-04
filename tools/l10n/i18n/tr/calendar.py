@@ -160,6 +160,7 @@ TEXTS = {
     "cal_winAll": ("Tüm işler", "All work"),
     "cal_winNoSpray": ("İlaçlama yok", "No spraying"),
     "cal_winFieldOnly": ("Yalnızca tarla işi", "Field work only"),
+    "cal_winHarvestOnly": ("Yalnızca hasat", "Harvest only"),
     "cal_winWait": ("Bekleyin", "Wait"),
     "cal_jobSpray": ("İlaçlama", "Spraying"),
     "cal_jobHarvest": ("Hasat", "Harvest"),

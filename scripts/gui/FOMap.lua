@@ -619,11 +619,17 @@ local function drawMarkers(area, markers, selectedKey, px, py)
     end
 end
 
+-- a machine the map shows: one of the farm's own machines as Machines > Fleet counts them (no pallets, big bags,
+-- machines borrowed for a contract or shop previews), with a node, and not hanging on another vehicle
+function FOMap.isMapMachine(vehicle, farmId)
+    return vehicle ~= nil and vehicle.rootNode ~= nil and FOFleet.isOwnMachine(vehicle, farmId)
+        and (vehicle.getAttacherVehicle == nil or vehicle:getAttacherVehicle() == nil)
+end
+
 local function drawVehicles(area, selectedVehicle, px, py)
     local farmId = FarmOps.getFarmId()
     for _, vehicle in ipairs(FOData.getVehicles()) do
-        if vehicle.rootNode ~= nil and vehicle.getOwnerFarmId ~= nil and vehicle:getOwnerFarmId() == farmId
-            and vehicle.spec_pallet == nil and (vehicle.getAttacherVehicle == nil or vehicle:getAttacherVehicle() == nil) then
+        if FOMap.isMapMachine(vehicle, farmId) then
             local x, _, z = getWorldTranslation(vehicle.rootNode)
             local sx, sy = toScreen(area, x, z)
             if inside(area, sx, sy) then

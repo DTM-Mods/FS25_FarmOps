@@ -33,7 +33,9 @@ the history each PC keeps, the console command and the rules every build must pa
   plan, Animals, Production, Storage, Machines, Contracts, Economy, Market, Advisor, Reports, Multiplayer, Settings.
 - **CORE-021** Every module and every tab has a title text; the title line above the table reads "<module> · <tab>".
 - **CORE-022** Modules hidden in Settings > Menu are left out of the side menu; Home and Settings are always there.
-- **CORE-023** A link to a hidden module still opens it; it then shows in the side menu until the window closes.
+- **CORE-023** A link to a hidden module still opens it; it then shows in the side menu until the window closes. With
+  Remember the last tab on (SET-022), the next window doesn't open it again: a last module that is hidden by then
+  opens Home instead, and the side menu stays without it.
 - **CORE-024** A module's badge in the side menu counts its warning and critical alerts (99+ above 99), colored by
   the worst one (yellow for warning, red for critical); a module may count its own badge instead (Home: unread
   notifications).

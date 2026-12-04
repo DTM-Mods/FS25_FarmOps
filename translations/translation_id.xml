@@ -901,6 +901,7 @@
         <text name="fo_cal_w_unknown" text="Tidak diketahui"/>
         <text name="fo_cal_winAll" text="Semua pekerjaan"/>
         <text name="fo_cal_winFieldOnly" text="Hanya kerja ladang"/>
+        <text name="fo_cal_winHarvestOnly" text="Hanya panen"/>
         <text name="fo_cal_winNoSpray" text="Tanpa semprot"/>
         <text name="fo_cal_winWait" text="Tunggu"/>
         <text name="fo_cal_windValue" text="%s m/s"/>

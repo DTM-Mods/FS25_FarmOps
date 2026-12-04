@@ -160,6 +160,7 @@ TEXTS = {
     "cal_winAll": ("Todo o trabalho", "All work"),
     "cal_winNoSpray": ("Sem pulverização", "No spraying"),
     "cal_winFieldOnly": ("Só trabalho de campo", "Field work only"),
+    "cal_winHarvestOnly": ("Só colheita", "Harvest only"),
     "cal_winWait": ("Esperar", "Wait"),
     "cal_jobSpray": ("Pulverização", "Spraying"),
     "cal_jobHarvest": ("Colheita", "Harvest"),

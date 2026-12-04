@@ -25,6 +25,9 @@ HUD: zůstatek, nejnaléhavější upozornění, pole, na kterém stojíte, co d
 Precision Farming: typ půdy, pH a dusík se zobrazují v seznamu polí, v podrobnostech pole, na mapě a v HUD, když je DLC aktivní.
 Multiplayer: podporován. Osevní plán, nástěnka úkolů, značky na mapě, plán ošetření, připomínky, cíle, rozpočty, cenové alarmy a plochy polí patří farmě a ukládá je server; měnit je mohou jen hráči dané farmy (nebo admin). Server také vede deníky peněz, sklizní, strojů a zásob farmy, takže všichni hráči farmy vidí stejnou historii.
 
+Changelog 1.3.4.2:
+- Opravy: počasí ukazuje „Jen sklizeň“ za suchého dne s mrazem; Mapa > Stroje už neuvádí big bagy ani stroje zapůjčené na zakázku; skrytý modul otevřený odkazem se po novém otevření okna už nevrací do nabídky
+
 Changelog 1.3.4.1:
 - Opravy: uschlá a sklizená pole dostávají na každé obrazovce letošní plán; dozvíte se, když server změnu odmítne; Použít vše, Vymazat plán a značky hlásí jen to, co se opravdu stalo; Opravit vše ukazuje skutečnou cenu; dokončené zakázky zůstanou i po restartu
 

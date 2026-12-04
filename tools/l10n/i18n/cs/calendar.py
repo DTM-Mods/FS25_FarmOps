@@ -160,6 +160,7 @@ TEXTS = {
     "cal_winAll": ("所有作业", "All work"),
     "cal_winNoSpray": ("不宜喷洒", "No spraying"),
     "cal_winFieldOnly": ("仅田间作业", "Field work only"),
+    "cal_winHarvestOnly": ("仅收获", "Harvest only"),
     "cal_winWait": ("等待", "Wait"),
     "cal_jobSpray": ("喷洒", "Spraying"),
     "cal_jobHarvest": ("收获", "Harvest"),

@@ -25,6 +25,9 @@ HUD: saldo, den mest brådskande varningen, fältet du står på, vad din maskin
 Precision Farming: jordart, pH och kväve visas i fältlistan, fältdetaljerna, kartan och HUD:en när DLC:n är aktiv.
 Flerspelare: stöds. Odlingsplanen, uppgiftstavlan, kartnålarna, åtgärdsplanen, påminnelserna, målen, budgetarna, prislarmen och fältområdena tillhör gården och sparas av servern; bara gårdens egna spelare (eller en admin) kan ändra dem. Servern sparar också gårdens loggar för pengar, skörd, maskiner och lager, så alla spelare på gården ser samma historik.
 
+Changelog 1.3.4.2:
+- Rättelser: vädret visar "Bara skörd" en torr dag med frost; Karta > Maskiner visar inte längre storsäckar och maskiner lånade för ett uppdrag; en dold modul som öppnats via en länk kommer inte längre tillbaka i menyn när fönstret öppnas igen
+
 Changelog 1.3.4.1:
 - Rättelser: vissnade och skördade fält får årets plan på alla skärmar; du får veta när servern avvisar en ändring; Använd alla, Töm plan och nålar rapporterar bara det som verkligen hände; Reparera alla visar det verkliga priset; avslutade kontrakt sparas efter en omstart
 

@@ -901,6 +901,7 @@
         <text name="fo_cal_w_unknown" text="Không rõ"/>
         <text name="fo_cal_winAll" text="Mọi việc"/>
         <text name="fo_cal_winFieldOnly" text="Chỉ việc đồng áng"/>
+        <text name="fo_cal_winHarvestOnly" text="Chỉ thu hoạch"/>
         <text name="fo_cal_winNoSpray" text="Không phun thuốc"/>
         <text name="fo_cal_winWait" text="Chờ"/>
         <text name="fo_cal_windValue" text="%s m/s"/>

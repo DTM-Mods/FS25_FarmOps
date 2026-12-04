@@ -95,13 +95,16 @@ the farm's field areas and the buildings of the map.
   over its bounds, 9 x 9 over each part of a merged field; without an outline, its center.
 
 ## Machines
-- **MAP-140** Machines lists every vehicle the farm owns (no pallets, no attached implements, no other farm's
-  machines; big bags and machines borrowed for a contract are listed too) with name, state (helper, driven, parked)
-  and distance, nearest first.
+- ~~**MAP-140**~~ Retired in 1.3.4.2, replaced by MAP-144 (big bags and machines borrowed for a contract were
+  listed as the farm's machines).
 - **MAP-141** On the map a helper is green, a driven machine blue, a parked one gray; the selected machine is bigger
   and named. [manual]
 - **MAP-142** Clicking near a machine selects it; the reach gets smaller when zoomed in.
 - **MAP-143** A machine's card shows state, distance and damage, and Details opens Machines > Fleet.
+- **MAP-144** Machines lists the farm's own machines as Machines > Fleet counts them (MACH-003: no pallets, no big
+  bags, no vehicles borrowed for a contract, no shop previews), without attached implements and other farms'
+  machines, with name, state (helper, driven, parked) and distance, nearest first; the map draws the same machines
+  (also with the machines overlay on other tabs).
 
 ## Pins
 - **MAP-160** Pins belong to the farm: every player of the farm sees the same pins, kept by the server.

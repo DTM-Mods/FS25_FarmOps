@@ -25,6 +25,9 @@ HUD: balance, the most urgent alert, the field you stand on, what your machine i
 Precision Farming: soil type, pH and nitrogen show in the field list, field details, the map and the HUD when the DLC is active.
 Multiplayer: supported. The crop plan, task board, map pins, treatment plan, reminders, goals, budgets, price alerts and field areas belong to the farm and are saved by the server; only the farm's own players (or an admin) can change them. The server also keeps the farm's money, harvest, machine and stock logs, so every player of the farm sees the same history.
 
+Changelog 1.3.4.2:
+- Fixes: the weather badge says Harvest only on a dry day with frost; Map > Machines no longer lists big bags and machines borrowed for a contract; a hidden module opened through a link no longer comes back in the menu when the window is reopened
+
 Changelog 1.3.4.1:
 - Fixes: withered and harvested fields take this year's plan on every screen; you hear when the server refuses a change; Apply all, Clear plan and pins only report what really happened; Repair all shows what it really costs; finished contracts are kept after a restart
 

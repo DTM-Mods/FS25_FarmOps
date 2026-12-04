@@ -160,6 +160,7 @@ TEXTS = {
     "cal_winAll": ("Mọi việc", "All work"),
     "cal_winNoSpray": ("Không phun thuốc", "No spraying"),
     "cal_winFieldOnly": ("Chỉ việc đồng áng", "Field work only"),
+    "cal_winHarvestOnly": ("Chỉ thu hoạch", "Harvest only"),
     "cal_winWait": ("Chờ", "Wait"),
     "cal_jobSpray": ("Phun thuốc", "Spraying"),
     "cal_jobHarvest": ("Thu hoạch", "Harvest"),

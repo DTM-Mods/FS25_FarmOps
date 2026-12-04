@@ -1042,8 +1042,11 @@ out = lua.eval("""(function()
     end
     out.windows = table.concat(win, ",")
     out.windowsWant = table.concat({"h3=" .. T("cal_winAll"), "h6=" .. T("cal_winNoSpray"), "h9=" .. T("cal_winFieldOnly"),
-        "h12=" .. T("cal_winWait"), "h18=" .. T("cal_winWait"), "d2=" .. T("cal_winFieldOnly"), "d3=" .. T("cal_winWait"),
-        "d4=" .. T("cal_winWait"), "d5=" .. T("cal_winNoSpray"), "d6=" .. T("cal_winAll")}, ",")
+        "h12=" .. T("cal_winWait"), "h18=" .. T("cal_winHarvestOnly"), "d2=" .. T("cal_winFieldOnly"), "d3=" .. T("cal_winWait"),
+        "d4=" .. T("cal_winHarvestOnly"), "d5=" .. T("cal_winNoSpray"), "d6=" .. T("cal_winAll")}, ",")
+    -- the badges' colors: Harvest only like Field work only, Wait in the bad color
+    local function color(key) return SPCAL.row(view, key).cells.window.color end
+    out.colors = table.concat({color("h3"), color("h6"), color("h9"), color("d4"), color("h12")}, ",")
     -- a dry day with frost suits harvesting only
     local frost = SPCAL.row(view, "d4").cells.suits
     out.frostSuits = type(frost) == "table" and frost.text or frost
@@ -1080,8 +1083,11 @@ check(out.keylist == "h0,h3,h6,h9,h12,h18,d1,d2,d3,d4,d5,d6" and out.labels == o
 check(out.h0 == out.h0Want and out.d1 == out.d1Want,
       "CAL-071 a row shows the weather, temperature (low / high for days), wind in m/s, the window badge and the work that suits",
       f"{out.h0} | {out.d1}")
-check(out.windows == out.windowsWant, "CAL-072, CAL-073, CAL-074 spraying: dry, no frost, wind up to the setting; harvest: dry; "
-      "field work: no snow, hail, storm or frost; the badge says which", f"{out.windows} vs {out.windowsWant}")
+check(out.windows == out.windowsWant, "CAL-072, CAL-073, CAL-080 spraying: dry, no frost, wind up to the setting; harvest: dry; "
+      "field work: no snow, hail, storm or frost; the badge says which, Harvest only on a dry day with frost",
+      f"{out.windows} vs {out.windowsWant}")
+check(out.colors == "good,info,warn,warn,bad", "CAL-080 Harvest only in the warning color like Field work only, Wait in the bad color",
+      out.colors)
 check(out.frostSuits == T("cal_jobHarvest"), "CAL-073 a dry day with frost suits harvesting, not field work", out.frostSuits)
 check(out.wind6 and out.wind3 and out.windDef == "3,4,5,6,8|5",
       "CAL-072 the setting Most wind for spraying (3, 4, 5, 6 or 8 m/s, default 5)", f"{out.wind6} {out.wind3} {out.windDef}")
@@ -1091,7 +1097,7 @@ check(out.kpis == out.kpisWant and out.ready > 0,
 check(out.cardLines == out.cardWant and out.go.startswith("work/list"), "CAL-078 a forecast card's button opens Field work",
       f"{out.cardLines} {out.go}")
 
-# CAL-074 unknown, CAL-075 rain falling now, CAL-077 the rain alert
+# CAL-080 unknown, CAL-075 rain falling now, CAL-077 the rain alert
 out = lua.eval("""(function()
     local out = {}
     local T = FarmOps.text
@@ -1161,7 +1167,7 @@ out = lua.eval("""(function()
     SPCAL.unweather()
     return out
 end)()""")
-check(out.unknown, "CAL-074 the badge says unknown when the weather is unknown")
+check(out.unknown, "CAL-080 the badge says unknown when the weather is unknown")
 check(out.rainNow and out.drizzle and out.snowStays, "CAL-075 rain falling now counts as rain whatever weather type the game reports",
       f"{out.rainNow} {out.drizzle} {out.snowStays}")
 check(out.alert and out.four, "CAL-077 rain within 1 to 6 hours while own fields are ready is a warning naming up to four fields",

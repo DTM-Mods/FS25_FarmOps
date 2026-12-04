@@ -160,6 +160,7 @@ TEXTS = {
     "cal_winAll": ("모든 작업", "All work"),
     "cal_winNoSpray": ("분무 불가", "No spraying"),
     "cal_winFieldOnly": ("밭 작업만", "Field work only"),
+    "cal_winHarvestOnly": ("수확만", "Harvest only"),
     "cal_winWait": ("대기", "Wait"),
     "cal_jobSpray": ("분무", "Spraying"),
     "cal_jobHarvest": ("수확", "Harvest"),

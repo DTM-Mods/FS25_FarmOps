@@ -39,7 +39,7 @@ function FarmOps.cutText(text, maxChars, maxBytes)
     return string.sub(text, 1, cut)
 end
 
-FarmOps.VERSION = "1.3.4.1"
+FarmOps.VERSION = "1.3.4.2"
 FarmOps.TEXT_PREFIX = "fo_"
 FarmOps.modules = {}
 FarmOps.moduleById = {}

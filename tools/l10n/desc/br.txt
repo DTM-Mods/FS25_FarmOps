@@ -25,6 +25,9 @@ HUD: saldo, o alerta mais urgente, o campo em que você está, o que a sua máqu
 Precision Farming: tipo de solo, pH e nitrogênio aparecem na lista de campos, nos detalhes do campo, no mapa e no HUD quando o DLC está ativo.
 Multijogador: suportado. O plano de cultivo, o quadro de tarefas, os marcadores do mapa, o plano de trabalho, os lembretes, as metas, os orçamentos, os alertas de preço e as áreas de campo pertencem à fazenda e são salvos pelo servidor; só os jogadores da própria fazenda (ou um admin) podem mudá-los. O servidor também guarda os registros de dinheiro, colheita, máquinas e estoque da fazenda, então todos os jogadores da fazenda veem o mesmo histórico.
 
+Changelog 1.3.4.2:
+- Correções: o clima indica "Só colheita" em um dia seco com geada; Mapa > Máquinas não lista mais big bags nem máquinas emprestadas para um contrato; um módulo oculto aberto por um link não volta mais ao menu ao reabrir a janela
+
 Changelog 1.3.4.1:
 - Correções: campos murchos e colhidos recebem o plano deste ano em todas as telas; você é avisado quando o servidor recusa uma mudança; Aplicar tudo, Limpar plano e os marcadores só informam o que realmente aconteceu; Reparar tudo mostra o custo real; os contratos concluídos ficam salvos após reiniciar
 

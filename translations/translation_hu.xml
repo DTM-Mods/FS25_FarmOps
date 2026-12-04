@@ -901,6 +901,7 @@
         <text name="fo_cal_w_unknown" text="Ismeretlen"/>
         <text name="fo_cal_winAll" text="Minden munka"/>
         <text name="fo_cal_winFieldOnly" text="Csak szántóföldi munka"/>
+        <text name="fo_cal_winHarvestOnly" text="Csak betakarítás"/>
         <text name="fo_cal_winNoSpray" text="Nincs permetezés"/>
         <text name="fo_cal_winWait" text="Várakozás"/>
         <text name="fo_cal_windValue" text="%s m/s"/>

@@ -655,8 +655,7 @@ local function ownVehicles()
     local list = {}
     local farmId = F.getFarmId()
     for _, vehicle in ipairs(FOData.getVehicles()) do
-        if vehicle.rootNode ~= nil and vehicle.getOwnerFarmId ~= nil and vehicle:getOwnerFarmId() == farmId
-            and vehicle.spec_pallet == nil and (vehicle.getAttacherVehicle == nil or vehicle:getAttacherVehicle() == nil) then
+        if FOMap.isMapMachine(vehicle, farmId) then
             table.insert(list, vehicle)
         end
     end

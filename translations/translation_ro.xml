@@ -901,6 +901,7 @@
         <text name="fo_cal_w_unknown" text="Necunoscut"/>
         <text name="fo_cal_winAll" text="Orice lucrare"/>
         <text name="fo_cal_winFieldOnly" text="Doar lucrări pe câmp"/>
+        <text name="fo_cal_winHarvestOnly" text="Doar recoltare"/>
         <text name="fo_cal_winNoSpray" text="Fără stropit"/>
         <text name="fo_cal_winWait" text="Așteaptă"/>
         <text name="fo_cal_windValue" text="%s m/s"/>

@@ -25,6 +25,9 @@ HUD: egyenleg, a legsürgősebb figyelmeztetés, a szántóföld, amelyen állsz
 Precision Farming: a talajtípus, a pH és a nitrogén megjelenik a szántóföldlistában, a szántóföld részleteiben, a térképen és a HUD-on, ha a DLC aktív.
 Többjátékos: támogatott. A vetésterv, a feladattábla, a térképjelölők, a kezelési terv, az emlékeztetők, a célok, a költségvetések, az árfigyelők és a szántóföld-területek a farmhoz tartoznak, és a szerver menti őket; csak a farm saját játékosai (vagy egy admin) módosíthatják őket. A szerver a farm pénz-, betakarítási, gép- és készletnaplóit is vezeti, így a farm minden játékosa ugyanazokat az előzményeket látja.
 
+Changelog 1.3.4.2:
+- Javítások: az időjárás száraz, fagyos napon „Csak betakarítás” jelzést mutat; a Térkép > Gépek már nem sorolja fel a big bageket és a megbízáshoz kölcsönzött gépeket; a linkkel megnyitott rejtett modul az ablak újranyitásakor nem jelenik meg újra a menüben
+
 Changelog 1.3.4.1:
 - Javítások: a kiszáradt és learatott földek minden képernyőn az idei tervet kapják; értesülsz, ha a szerver elutasít egy módosítást; az Összes alkalmazása, a Terv törlése és a jelölők csak azt jelzik, ami tényleg megtörtént; az Összes javítása a valós költséget mutatja; a befejezett megbízások újraindítás után is megmaradnak
 

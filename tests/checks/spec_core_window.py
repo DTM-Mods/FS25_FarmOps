@@ -219,17 +219,23 @@ def _spec_core_window():
         FOScreen.open("map", "crops")
         out.linked = s.module.id == "map" and has(s.modules, "map") and s.moduleList.count == #s.modules
         s:close()
-        FarmOps.settings.lastModule = "home"
+        -- Remember the last tab on: the hidden module isn't opened again, and stays out of the menu
+        local remember = FarmOps.settings.rememberTab
+        FarmOps.settings.rememberTab = true
         FOScreen.open()
         out.afterClose = not has(s.modules, "map")
+        out.reopened = s.module.id .. "/" .. tostring(s.moduleList.count == #s.modules)
+        s:close()
+        FarmOps.settings.rememberTab = remember
         FarmOps.settings.hiddenModules = saved
         s:reloadModules()
         return out
     """)
     check(menu.hiddenOut is True and menu.fixedIn is True and menu.listed is True,
           "CORE-022 hidden modules are left out of the side menu; Home and Settings always stay", str(dict(menu)))
-    check(menu.linked is True and menu.afterClose is True,
-          "CORE-023 a link to a hidden module opens it and shows it in the menu until the window closes", str(dict(menu)))
+    check(menu.linked is True and menu.afterClose is True and menu.reopened == "home/true",
+          "CORE-023 a link to a hidden module opens it and shows it in the menu until the window closes; with Remember "
+          "the last tab on, the next window opens Home without it", str(dict(menu)))
 
     badges = ev("""
         local s = FOScreen.instance

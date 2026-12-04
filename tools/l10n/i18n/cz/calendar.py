@@ -160,6 +160,7 @@ TEXTS = {
     "cal_winAll": ("Všechny práce", "All work"),
     "cal_winNoSpray": ("Bez postřiku", "No spraying"),
     "cal_winFieldOnly": ("Jen polní práce", "Field work only"),
+    "cal_winHarvestOnly": ("Jen sklizeň", "Harvest only"),
     "cal_winWait": ("Čekat", "Wait"),
     "cal_jobSpray": ("Postřik", "Spraying"),
     "cal_jobHarvest": ("Sklizeň", "Harvest"),

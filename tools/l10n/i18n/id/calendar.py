@@ -160,6 +160,7 @@ TEXTS = {
     "cal_winAll": ("Semua pekerjaan", "All work"),
     "cal_winNoSpray": ("Tanpa semprot", "No spraying"),
     "cal_winFieldOnly": ("Hanya kerja ladang", "Field work only"),
+    "cal_winHarvestOnly": ("Hanya panen", "Harvest only"),
     "cal_winWait": ("Tunggu", "Wait"),
     "cal_jobSpray": ("Penyemprotan", "Spraying"),
     "cal_jobHarvest": ("Panen", "Harvest"),

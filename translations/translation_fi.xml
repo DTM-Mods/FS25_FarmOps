@@ -901,6 +901,7 @@
         <text name="fo_cal_w_unknown" text="Tuntematon"/>
         <text name="fo_cal_winAll" text="Kaikki työt"/>
         <text name="fo_cal_winFieldOnly" text="Vain peltotyöt"/>
+        <text name="fo_cal_winHarvestOnly" text="Vain sadonkorjuu"/>
         <text name="fo_cal_winNoSpray" text="Ei ruiskutusta"/>
         <text name="fo_cal_winWait" text="Odota"/>
         <text name="fo_cal_windValue" text="%s m/s"/>

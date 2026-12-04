@@ -160,6 +160,7 @@ TEXTS = {
     "cal_winAll": ("Minden munka", "All work"),
     "cal_winNoSpray": ("Nincs permetezés", "No spraying"),
     "cal_winFieldOnly": ("Csak szántóföldi munka", "Field work only"),
+    "cal_winHarvestOnly": ("Csak betakarítás", "Harvest only"),
     "cal_winWait": ("Várakozás", "Wait"),
     "cal_jobSpray": ("Permetezés", "Spraying"),
     "cal_jobHarvest": ("Betakarítás", "Harvest"),

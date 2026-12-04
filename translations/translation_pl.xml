@@ -901,6 +901,7 @@
         <text name="fo_cal_w_unknown" text="Nieznane"/>
         <text name="fo_cal_winAll" text="Wszystkie prace"/>
         <text name="fo_cal_winFieldOnly" text="Tylko prace polowe"/>
+        <text name="fo_cal_winHarvestOnly" text="Tylko zbiór"/>
         <text name="fo_cal_winNoSpray" text="Bez oprysków"/>
         <text name="fo_cal_winWait" text="Czekaj"/>
         <text name="fo_cal_windValue" text="%s m/s"/>

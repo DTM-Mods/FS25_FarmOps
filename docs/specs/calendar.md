@@ -98,9 +98,8 @@ forecast. Months run from March to February, as the game counts them.
 - **CAL-072** Spraying suits when it is dry, without frost and the wind is no stronger than the setting "Most wind for
   spraying" (3, 4, 5, 6 or 8 m/s, default 5).
 - **CAL-073** Harvesting suits when it is dry; field work suits without snow, hail, storm and frost.
-- **CAL-074** The window badge says All work (all three suit), No spraying (harvesting and field work), Field work
-  only (field work, no harvesting) or Wait (also on a dry day with frost, when only harvesting suits), and "unknown"
-  when the weather is unknown.
+- ~~**CAL-074**~~ Retired in 1.3.4.2, replaced by CAL-080 (a dry day with frost, when only harvesting suits, said
+  Wait).
 - **CAL-075** Rain falling now counts as rain whatever weather type the game reports.
 - **CAL-076** Tiles: the weather now with its temperature, the next rain within 24 hours, days that suit spraying and
   days that suit harvesting (of 6), and own fields ready to harvest.
@@ -108,3 +107,6 @@ forecast. Months run from March to February, as the game counts them.
   fields; none while it is already wet, none with the setting "Warn of rain at harvest" off (default on).
 - **CAL-078** A forecast card's button opens Field work.
 - **CAL-079** The weather, temperatures and wind match the game's own forecast and wind. [manual]
+- **CAL-080** The window badge says All work (all three suit), No spraying (harvesting and field work), Field work
+  only (field work, no harvesting), Harvest only (harvesting, no field work: a dry day with frost; in the warning
+  color, like Field work only) or Wait (nothing suits, in the bad color), and "unknown" when the weather is unknown.

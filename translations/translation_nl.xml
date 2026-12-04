@@ -901,6 +901,7 @@
         <text name="fo_cal_w_unknown" text="Onbekend"/>
         <text name="fo_cal_winAll" text="Al het werk"/>
         <text name="fo_cal_winFieldOnly" text="Alleen veldwerk"/>
+        <text name="fo_cal_winHarvestOnly" text="Alleen oogsten"/>
         <text name="fo_cal_winNoSpray" text="Niet spuiten"/>
         <text name="fo_cal_winWait" text="Wachten"/>
         <text name="fo_cal_windValue" text="%s m/s"/>

@@ -160,6 +160,7 @@ TEXTS = {
     "cal_winAll": ("Orice lucrare", "All work"),
     "cal_winNoSpray": ("Fără stropit", "No spraying"),
     "cal_winFieldOnly": ("Doar lucrări pe câmp", "Field work only"),
+    "cal_winHarvestOnly": ("Doar recoltare", "Harvest only"),
     "cal_winWait": ("Așteaptă", "Wait"),
     "cal_jobSpray": ("Stropit", "Spraying"),
     "cal_jobHarvest": ("Recoltare", "Harvest"),

@@ -1,4 +1,4 @@
-# Map module, part 2 (docs/specs/map.md MAP-140 to MAP-207): the tabs Machines, Pins, Areas and Objects, with the fakes
+# Map module, part 2 (docs/specs/map.md MAP-141 to MAP-207): the tabs Machines, Pins, Areas and Objects, with the fakes
 # of tests/fake/machines.lua, areas.lua, map.lua, market.lua, animals.lua and storage.lua. Runs inside
 # tests/test_offline.py with its globals (lua, check, ...). Everything added here (pins, area entries, placeables) is
 # taken away again before the next check.
@@ -69,7 +69,7 @@ def _spec_map_tabs():
     """)
 
     # -----------------------------------------------------------------------------------------------------------------
-    # MAP-140 / 142 / 143 Machines
+    # MAP-144 / 142 / 143 Machines
     # -----------------------------------------------------------------------------------------------------------------
     out = ev(r"""
         local T, F = FarmOps.text, FarmOps
@@ -80,10 +80,30 @@ def _spec_map_tabs():
         local want, bad = {}, {}
         for _, v in ipairs(g_currentMission.vehicleSystem.vehicles) do
             if v.getOwnerFarmId ~= nil and v:getOwnerFarmId() == 1 and v.rootNode ~= nil and v.spec_pallet == nil
+                and v.spec_bigBag == nil and v.propertyState ~= VehiclePropertyState.MISSION
                 and (v.getAttacherVehicle == nil or v:getAttacherVehicle() == nil) then
                 want[#want + 1] = "v" .. tostring(v:getUniqueId())
             end
         end
+        -- the Fleet's machines (without the attached ones): the same list
+        local fleet = {}
+        for _, e in ipairs(FOFleet.getAll()) do
+            if e.vehicle.getAttacherVehicle == nil or e.vehicle:getAttacherVehicle() == nil then
+                fleet[#fleet + 1] = "v" .. tostring(e.vehicle:getUniqueId())
+            end
+        end
+        table.sort(fleet)
+        out.fleet = table.concat(fleet, ",")
+        -- a big bag and a machine borrowed for a contract of the farm: not on the list, not drawn
+        local bigBag, borrowed
+        for _, v in ipairs(g_currentMission.vehicleSystem.vehicles) do
+            if v.spec_bigBag ~= nil and v:getOwnerFarmId() == 1 then bigBag = v end
+        end
+        borrowed = fakeMachines.borrowed
+        out.hasBigBag = bigBag ~= nil and borrowed ~= nil and borrowed:getOwnerFarmId() == 1
+        out.leftOut = tostring(SPT.row(view, "v" .. tostring(bigBag and bigBag:getUniqueId())) ~= nil) .. tostring(SPT.row(view, "v" .. borrowed:getUniqueId()) ~= nil)
+            .. tostring(FOMap.isMapMachine(bigBag, 1)) .. tostring(FOMap.isMapMachine(borrowed, 1))
+            .. tostring(FOMap.isMapMachine(fakeMachines.deere, 1))
         table.sort(want)
         local got = {}
         for _, row in ipairs(view.rows) do
@@ -130,13 +150,15 @@ def _spec_map_tabs():
         out.go = SPT.go()
         return out
     """)
-    check(out.got == out.want and out.bad == "" and out.sortKey == "distance",
-          "MAP-140 Machines lists the farm's machines with name, state and distance, nearest first",
-          f"{out.got} vs {out.want} bad={out.bad}")
-    check(out.left == "falsefalsefalsefalsefalse", "MAP-140 no attached implements, no pallets, no other farm's machines",
+    check(out.got == out.want and out.got == out.fleet and out.bad == "" and out.sortKey == "distance",
+          "MAP-144 Machines lists the Fleet's machines (no attached ones) with name, state and distance, nearest first",
+          f"{out.got} vs {out.want} vs fleet {out.fleet} bad={out.bad}")
+    check(out.left == "falsefalsefalsefalsefalse", "MAP-144 no attached implements, no pallets, no other farm's machines",
           out.left)
+    check(out.hasBigBag is True and out.leftOut == "falsefalsefalsefalsetrue",
+          "MAP-144 no big bags, no machines borrowed for a contract: not listed, not drawn on the map", out.leftOut)
     check(out.states == "|".join([T("map_helper"), T("map_driven"), T("map_parked")]),
-          "MAP-140 the state: helper, driven or parked", out.states)
+          "MAP-144 the state: helper, driven or parked", out.states)
     check(out.zoom1 == "vvehicle13" and out.zoom1far == "nil" and out.zoom12 == "nil" and out.zoom12near == "vvehicle13",
           "MAP-142 clicking near a machine selects it; the reach gets smaller when zoomed in",
           f"{out.zoom1} {out.zoom1far} {out.zoom12} {out.zoom12near}")

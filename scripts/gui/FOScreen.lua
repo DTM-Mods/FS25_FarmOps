@@ -392,11 +392,12 @@ function FOScreen:onOpen()
     local pending = self.pending or {}
     self.pending = nil
     local settings = FarmOps.settings or {}
-    local moduleId = pending.moduleId
-    if moduleId == nil and settings.rememberTab ~= false then
-        moduleId = settings.lastModule
+    local index = self:findModuleIndex(pending.moduleId)
+    if pending.moduleId == nil and settings.rememberTab ~= false then
+        -- only a module of the side menu: a hidden one opened through a link last time stays hidden (CORE-023)
+        index = self:findVisibleModuleIndex(settings.lastModule)
     end
-    self:selectModule(self:findModuleIndex(moduleId) or 1, pending.tabId, pending.rowKey)
+    self:selectModule(index or 1, pending.tabId, pending.rowKey)
     self:updateTopBar()
     if FocusManager ~= nil and FocusManager.setFocus ~= nil and self.itemList ~= nil then
         if FocusManager.linkElements ~= nil and self.moduleList ~= nil then
@@ -493,7 +494,8 @@ function FOScreen:reloadModules()
     self.suppress = false
 end
 
-function FOScreen:findModuleIndex(id)
+-- the module's place in the side menu as it is (nil when it isn't there)
+function FOScreen:findVisibleModuleIndex(id)
     if id == nil then
         return nil
     end
@@ -501,6 +503,17 @@ function FOScreen:findModuleIndex(id)
         if module.id == id then
             return i
         end
+    end
+    return nil
+end
+
+function FOScreen:findModuleIndex(id)
+    if id == nil then
+        return nil
+    end
+    local index = self:findVisibleModuleIndex(id)
+    if index ~= nil then
+        return index
     end
     -- a link to a module the player hid: show it in the menu until the window closes
     local module = FarmOps.getModule(id)

@@ -4,6 +4,15 @@
 
 # Patch notes
 
+## 1.3.4.2
+
+- Fixed: **Calendar > Weather** says *Harvest only* on a dry day with frost (only harvesting suits then); it said
+  *Wait* before.
+- Fixed: **Map > Machines** and the machines on the map no longer show big bags and machines borrowed for a
+  contract as your own: the same machines as Machines > Fleet.
+- Fixed: a module you hid in Settings > Menu and opened through a link no longer comes back in the side menu (and
+  opens) the next time you open the window with *Remember the last tab* on; the window opens at Home instead.
+
 ## 1.3.4.1
 
 Bug fixes (1.3.4.0 was never released on its own: its new features are below).
