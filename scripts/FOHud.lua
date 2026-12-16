@@ -1,4 +1,4 @@
--- FOHud: the small FarmOps panel on the game screen (Settings > HUD: on/off, corner, size, what it shows).
+-- FOHud: the small FarmOps panel on the game screen (Settings > HUD: on/off, place, size, what it shows).
 --   header   : FARMOPS, unread notifications
 --   money    : the farm's balance
 --   alerts   : the most urgent alert, "+ n more"
@@ -29,6 +29,9 @@ FOHud.WIDTH = 300
 FOHud.FIELD_INTERVAL = 1000
 FOHud.MACHINE_INTERVAL = 500
 FOHud.JOB_INTERVAL = 2000
+FOHud.TOP_RIGHT = 0.76      -- top edge: below the game's side messages (SideNotification.lua: at most 5 lines)
+FOHud.OPACITY = 0.92
+FOHud.INPUT_CONTEXT = "FARMOPS_HUD_MOVE"
 
 local T = function(key, ...) return FarmOps.text(key, ...) end
 
@@ -42,6 +45,10 @@ function FOHud.reset()
     FOHud.field = nil
     FOHud.machine = nil
     FOHud.job = nil
+    FOHud.panel = nil           -- {x, top, w, h} of the panel as last drawn, nil while it is hidden
+    FOHud.grab = nil            -- {dx, dy, x, y} while the player drags it
+    FOHud.movePending = false
+    FOHud.moving = false
 end
 FOHud.reset()
 
@@ -359,10 +366,96 @@ local function jobLines(lines, job)
 end
 
 ---------------------------------------------------------------------------------------------------------------------
+-- Place and moving it with the mouse
+---------------------------------------------------------------------------------------------------------------------
+
+-- left and top edge of the panel (w, h = its size, shares of the screen), always whole on the screen
+function FOHud.place(settings, w, h)
+    local pos = settings.hudPosition
+    local x, top = 1 - 0.012 - w, FOHud.TOP_RIGHT
+    if pos == "custom" and settings.hudX ~= nil and settings.hudTop ~= nil then
+        x, top = settings.hudX, settings.hudTop
+    elseif pos == "topLeft" then
+        x, top = 0.012, 0.70
+    elseif pos == "centerLeft" then
+        x, top = 0.012, 0.5 + h / 2
+    elseif pos == "centerRight" then
+        top = 0.5 + h / 2
+    end
+    return FarmOps.clamp(x, 0, math.max(0, 1 - w)), FarmOps.clamp(top, math.min(h, 1), 1)
+end
+
+local function isMenuOpen()
+    return g_gui ~= nil and g_gui.getIsGuiVisible ~= nil and g_gui:getIsGuiVisible()
+end
+
+-- Settings > HUD > Position > Move with the mouse: moving starts in update(), once the window is gone
+function FOHud.requestMove()
+    FOHud.movePending = true
+    if FOScreen.getIsOpen() then
+        FOScreen.instance:close()
+    end
+end
+
+local function startMove()
+    FOHud.movePending = false
+    if g_inputBinding == nil then
+        return
+    end
+    FOHud.moving = true
+    g_inputBinding:setContext(FOHud.INPUT_CONTEXT, true, false)
+    local _, eventId = g_inputBinding:registerActionEvent(InputAction.MENU_BACK, FOHud, FOHud.stopMove, false, true, false, true)
+    if eventId ~= nil then
+        g_inputBinding:setActionEventTextVisibility(eventId, false)
+    end
+    g_inputBinding:setShowMouseCursor(true)
+end
+
+function FOHud.stopMove()
+    FOHud.grab = nil
+    FOHud.movePending = false
+    if FOHud.moving then
+        FOHud.moving = false
+        g_inputBinding:revertContext(true)
+        g_inputBinding:setShowMouseCursor(false)
+    end
+end
+
+-- from the mod event listener; also works with the cursor another mod shows
+function FOHud.mouseEvent(posX, posY, isDown, isUp, button)
+    local panel = FOHud.panel
+    if panel == nil or isMenuOpen() or g_inputBinding == nil or not g_inputBinding:getShowMouseCursor() then
+        FOHud.grab = nil
+        return
+    end
+    if isDown and button == Input.MOUSE_BUTTON_RIGHT then
+        FOHud.stopMove()
+    elseif isDown and button == Input.MOUSE_BUTTON_LEFT then
+        if posX >= panel.x and posX <= panel.x + panel.w and posY <= panel.top and posY >= panel.top - panel.h then
+            FOHud.grab = {dx = panel.x - posX, dy = panel.top - posY, x = posX, y = posY}
+        end
+    elseif isUp and button == Input.MOUSE_BUTTON_LEFT then
+        FOHud.grab = nil
+    elseif FOHud.grab ~= nil and (posX ~= FOHud.grab.x or posY ~= FOHud.grab.y) then
+        local settings = FarmOps.settings
+        settings.hudX, settings.hudTop = posX + FOHud.grab.dx, posY + FOHud.grab.dy
+        FOSettings.set("hudPosition", "custom")
+        settings.hudX, settings.hudTop = FOHud.place(settings, panel.w, panel.h)
+    end
+end
+
+---------------------------------------------------------------------------------------------------------------------
 
 function FOHud.update(dt)
     if not FarmOps.isLoaded or g_dedicatedServer ~= nil then
         return
+    end
+    if isMenuOpen() then
+        if FOHud.moving then
+            FOHud.stopMove()
+        end
+    elseif FOHud.movePending then
+        startMove()
     end
     local settings = FarmOps.settings or {}
     local hudOn = settings.hudEnabled ~= false
@@ -466,6 +559,7 @@ end
 FOHud.collectLines = collectLines
 
 function FOHud.draw()
+    FOHud.panel = nil
     if not FarmOps.isLoaded or g_dedicatedServer ~= nil then
         return
     end
@@ -473,7 +567,7 @@ function FOHud.draw()
     if settings.hudEnabled == false then
         return
     end
-    if g_gui ~= nil and g_gui.getIsGuiVisible ~= nil and g_gui:getIsGuiVisible() and not settings.hudInMenus then
+    if isMenuOpen() and not settings.hudInMenus then
         return
     end
     local mission = g_currentMission
@@ -484,6 +578,9 @@ function FOHud.draw()
         return
     end
     local lines = collectLines(settings)
+    if FOHud.moving then
+        table.insert(lines, 1, {kind = "small", text = T("hudx_moveHint"), color = "accent"})
+    end
     local scale = settings.hudScale or 1
     local uy = scale / 1080
     local aspect = (g_screenWidth ~= nil and g_screenHeight ~= nil and g_screenHeight > 0) and (g_screenWidth / g_screenHeight) or (16 / 9)
@@ -504,19 +601,10 @@ function FOHud.draw()
         end
     end
     h = h + pad
-    local pos = settings.hudPosition or "topRight"
-    local x, top
-    if pos == "topLeft" then
-        x, top = 0.012, 0.70
-    elseif pos == "centerLeft" then
-        x, top = 0.012, 0.5 + h * uy / 2
-    elseif pos == "centerRight" then
-        x, top = 1 - 0.012 - w, 0.5 + h * uy / 2
-    else
-        x, top = 1 - 0.012 - w, 0.865
-    end
+    local x, top = FOHud.place(settings, w, h * uy)
+    FOHud.panel = {x = x, top = top, w = w, h = h * uy}
     local bottom = top - h * uy
-    rect(x, bottom, w, h * uy, "bg", 0.82)
+    rect(x, bottom, w, h * uy, "bg", FOHud.OPACITY)
     rect(x, bottom, 3 * ux, h * uy, "accent", 1)
     -- header
     local y = top - 22 * uy
@@ -561,6 +649,7 @@ function FOHud.draw()
 end
 
 function FOHud.delete()
+    FOHud.stopMove()
     if FOHud.box ~= nil and FOHud.box.delete ~= nil then
         FOHud.box:delete()
     end

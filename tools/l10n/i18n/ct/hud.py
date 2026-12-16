@@ -32,6 +32,8 @@ TEXTS = {
     "hudx_kind_collect": ("收集中", "Collecting"),
     "hudx_kind_header": ("割台", "Header"),
     "hudx_kind_load": ("裝載", "Load"),
+    "hudx_moveHint": ("拖曳我。按 Esc 完成。", "Drag me. Esc when done."),
+    "set_hudMove": ("用滑鼠移動", "Move with the mouse"),
     "set_hudxMachine": ("你駕駛的機具", "Machine you drive"),
     "set_hudxMachine_desc": ("HUD 會顯示你的機具正在做什麼：作業、產品與用量、糧箱裝了多滿、連接了什麼。", "The HUD shows what your machine does: the work, the product and its rate, how full the tank is, what is attached."),
     "set_hudxNearestJob": ("最近的作業", "Nearest job"),

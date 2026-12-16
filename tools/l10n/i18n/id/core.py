@@ -188,4 +188,5 @@ TEXTS = {
     "hudPos_topLeft": ("Kiri atas", "Top left"),
     "hudPos_centerRight": ("Tengah kanan", "Middle right"),
     "hudPos_centerLeft": ("Tengah kiri", "Middle left"),
+    "hudPos_custom": ("Tempat sendiri", "Your own spot"),
 }

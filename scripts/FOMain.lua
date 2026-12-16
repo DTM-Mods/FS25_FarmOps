@@ -101,6 +101,12 @@ function FOListener:update(dt)
     end
 end
 
+function FOListener:mouseEvent(posX, posY, isDown, isUp, button)
+    if FarmOps.isLoaded then
+        FOHud.mouseEvent(posX, posY, isDown, isUp, button)
+    end
+end
+
 function FOListener:draw()
     if FarmOps.isLoaded then
         FOHud.draw()

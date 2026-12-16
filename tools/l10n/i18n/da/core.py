@@ -188,4 +188,5 @@ TEXTS = {
     "hudPos_topLeft": ("Øverst til venstre", "Top left"),
     "hudPos_centerRight": ("Midt til højre", "Middle right"),
     "hudPos_centerLeft": ("Midt til venstre", "Middle left"),
+    "hudPos_custom": ("Dit eget sted", "Your own spot"),
 }

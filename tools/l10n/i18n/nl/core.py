@@ -188,4 +188,5 @@ TEXTS = {
     "hudPos_topLeft": ("Linksboven", "Top left"),
     "hudPos_centerRight": ("Rechtsmidden", "Middle right"),
     "hudPos_centerLeft": ("Linksmidden", "Middle left"),
+    "hudPos_custom": ("Eigen plek", "Your own spot"),
 }

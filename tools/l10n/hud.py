@@ -32,7 +32,9 @@ TEXTS = {
     "hudx_kind_collect": ("Collecting", "Sammelt"),
     "hudx_kind_header": ("Header", "Schneidwerk"),
     "hudx_kind_load": ("Load", "Ladung"),
+    "hudx_moveHint": ("Drag me. Esc when done.", "Zieh mich. Esc, wenn fertig."),
     # settings (Settings > HUD)
+    "set_hudMove": ("Move with the mouse", "Mit der Maus verschieben"),
     "set_hudxMachine": ("Machine you drive", "Maschine, die du fährst"),
     "set_hudxMachine_desc": ("The HUD shows what your machine does: the work, the product and its rate, how full the tank is, what is attached.",
                              "Das HUD zeigt, was deine Maschine tut: die Arbeit, das Mittel und die Menge, wie voll der Tank ist, was angehängt ist."),

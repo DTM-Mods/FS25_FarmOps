@@ -188,4 +188,5 @@ TEXTS = {
     "hudPos_topLeft": ("왼쪽 위", "Top left"),
     "hudPos_centerRight": ("오른쪽 가운데", "Middle right"),
     "hudPos_centerLeft": ("왼쪽 가운데", "Middle left"),
+    "hudPos_custom": ("사용자 지정 위치", "Your own spot"),
 }

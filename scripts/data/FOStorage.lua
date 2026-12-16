@@ -521,6 +521,18 @@ function FOStorage.groupByKey(key)
     return FOStorage.collect().groupByKey[key]
 end
 
+-- true when the place holds water and nothing else (automatic water tanks are always full)
+function FOStorage.holdsOnlyWater(location)
+    local water = false
+    for fillTypeIndex in pairs(location.goods) do
+        if F.getFillTypeName(fillTypeIndex) ~= "WATER" then
+            return false
+        end
+        water = true
+    end
+    return water
+end
+
 -- a silo or silo extension that counts for the "almost full" alert
 function FOStorage.isSilo(location)
     return location.kind == "silo" or location.kind == "extension"
@@ -743,7 +755,8 @@ FOData.registerAlertSource("storage", function()
     local alerts = {}
     local data = FOStorage.collect()
     for _, location in ipairs(data.locations) do
-        if FOStorage.isSilo(location) and location.capacity > 0 and location.fullest >= FOStorage.FULL_SHARE then
+        if FOStorage.isSilo(location) and location.capacity > 0 and location.fullest >= FOStorage.FULL_SHARE
+            and not FOStorage.holdsOnlyWater(location) then
             table.insert(alerts, {key = "store_full_" .. location.key, severity = FOData.SEVERITY_WARN, module = "storage",
                 tab = "locations", rowKey = location.key, icon = "silo", title = T("store_alertFull", location.name),
                 text = T("store_alertFullText", F.formatPercent(location.fullest),

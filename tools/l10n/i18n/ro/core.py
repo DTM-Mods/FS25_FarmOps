@@ -188,4 +188,5 @@ TEXTS = {
     "hudPos_topLeft": ("Sus stânga", "Top left"),
     "hudPos_centerRight": ("Mijloc dreapta", "Middle right"),
     "hudPos_centerLeft": ("Mijloc stânga", "Middle left"),
+    "hudPos_custom": ("Locul tău", "Your own spot"),
 }

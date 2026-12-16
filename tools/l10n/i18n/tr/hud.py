@@ -32,6 +32,8 @@ TEXTS = {
     "hudx_kind_collect": ("Toplama", "Collecting"),
     "hudx_kind_header": ("Tabla", "Header"),
     "hudx_kind_load": ("Yük", "Load"),
+    "hudx_moveHint": ("Beni sürükle. Bitince Esc.", "Drag me. Esc when done."),
+    "set_hudMove": ("Fareyle taşı", "Move with the mouse"),
     "set_hudxMachine": ("Sürdüğünüz makine", "Machine you drive"),
     "set_hudxMachine_desc": ("HUD makinenizin ne yaptığını gösterir: iş, ürün ve oranı, deponun ne kadar dolu olduğu, neyin takılı olduğu.", "The HUD shows what your machine does: the work, the product and its rate, how full the tank is, what is attached."),
     "set_hudxNearestJob": ("En yakın iş", "Nearest job"),

@@ -188,4 +188,5 @@ TEXTS = {
     "hudPos_topLeft": ("Vlevo nahoře", "Top left"),
     "hudPos_centerRight": ("Vpravo uprostřed", "Middle right"),
     "hudPos_centerLeft": ("Vlevo uprostřed", "Middle left"),
+    "hudPos_custom": ("Vlastní místo", "Your own spot"),
 }

@@ -32,6 +32,8 @@ TEXTS = {
     "hudx_kind_collect": ("Keruu", "Collecting"),
     "hudx_kind_header": ("Leikkuupöytä", "Header"),
     "hudx_kind_load": ("Lastaus", "Load"),
+    "hudx_moveHint": ("Raahaa minua. Esc, kun valmis.", "Drag me. Esc when done."),
+    "set_hudMove": ("Siirrä hiirellä", "Move with the mouse"),
     "set_hudxMachine": ("Ajamasi kone", "Machine you drive"),
     "set_hudxMachine_desc": ("HUD näyttää, mitä koneesi tekee: työn, tuotteen ja sen määrän, säiliön täyttöasteen ja mitä on kiinnitetty.", "The HUD shows what your machine does: the work, the product and its rate, how full the tank is, what is attached."),
     "set_hudxNearestJob": ("Lähin työ", "Nearest job"),

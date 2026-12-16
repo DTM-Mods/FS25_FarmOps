@@ -57,7 +57,8 @@ crops, animals, productions, storage, machines, contracts, money, prices) and tu
 
 **HUD**: a small panel with your balance, the most urgent alert and, while you stand on a field, its crop, growth,
 what it needs and the Precision Farming soil data; what the machine you drive is doing (spraying at which rate,
-harvesting into which tank) and the nearest field that needs work. Corner, size and content are set in Settings.
+harvesting into which tank) and the nearest field that needs work. Size and content are set in Settings, and you can drag
+the panel to any spot (Settings > HUD > HUD position > Move with the mouse).
 
 **Notifications**: when something needs you (a field is ready, a barn runs out of food, a production lacks inputs, a
 machine is badly damaged), FarmOps shows the game's own notification once and keeps it in Home > Notifications.

@@ -32,6 +32,8 @@ TEXTS = {
     "hudx_kind_collect": ("Підбирання", "Collecting"),
     "hudx_kind_header": ("Жатка", "Header"),
     "hudx_kind_load": ("Вантаж", "Load"),
+    "hudx_moveHint": ("Перетягніть мене. Esc — готово.", "Drag me. Esc when done."),
+    "set_hudMove": ("Перемістити мишею", "Move with the mouse"),
     "set_hudxMachine": ("Техніка, якою ви керуєте", "Machine you drive"),
     "set_hudxMachine_desc": ("HUD показує, що робить ваша техніка: роботу, продукт і норму, наскільки заповнений бункер, що причеплено.", "The HUD shows what your machine does: the work, the product and its rate, how full the tank is, what is attached."),
     "set_hudxNearestJob": ("Найближча робота", "Nearest job"),

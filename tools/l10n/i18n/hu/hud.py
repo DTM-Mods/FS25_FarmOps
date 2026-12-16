@@ -32,6 +32,8 @@ TEXTS = {
     "hudx_kind_collect": ("Gyűjtés", "Collecting"),
     "hudx_kind_header": ("Vágóasztal", "Header"),
     "hudx_kind_load": ("Rakodás", "Load"),
+    "hudx_moveHint": ("Húzz arrébb. Esc, ha kész.", "Drag me. Esc when done."),
+    "set_hudMove": ("Mozgatás egérrel", "Move with the mouse"),
     "set_hudxMachine": ("Vezetett gép", "Machine you drive"),
     "set_hudxMachine_desc": ("A HUD mutatja, mit csinál a géped: a munkát, a terméket és a kijuttatott mennyiséget, a tartály töltöttségét és azt, hogy mi van csatlakoztatva.", "The HUD shows what your machine does: the work, the product and its rate, how full the tank is, what is attached."),
     "set_hudxNearestJob": ("Legközelebbi munka", "Nearest job"),

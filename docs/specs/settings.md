@@ -24,7 +24,7 @@ are kept on the player's PC; nothing here goes over the network.
 - **SET-012** A setting's card shows the current and the default value, the list of choices with the current one
   marked (as many as fit in 13 lines) and what the setting does.
 - **SET-013** An on / off setting has one button, Switch on or Switch off; a setting with choices has Next and
-  Previous, which wrap around at the ends.
+  Previous, which wrap around at the ends (the Position: SET-033).
 - **SET-014** Every setting has Back to default, which is grayed out while the setting is at its default.
 - **SET-015** With no row selected, the side card says what the tab is for.
 
@@ -42,11 +42,14 @@ are kept on the player's PC; nothing here goes over the network.
   number of languages offered).
 
 ## HUD
-- **SET-030** HUD settings: HUD on (default on); Position top right (default), top left, center right or center left;
-  Size 80, 90, 100 (default), 110, 125 or 140 %; Field, Money, Alerts, Machine and Next job (each on by default); HUD
+- ~~**SET-030**~~ Retired in 1.3.5.0, replaced by SET-032 (the position can be the player's own spot).
+- **SET-032** HUD settings: HUD on (default on); Position top right (default), top left, center right, center left or
+  own spot; Size 80, 90, 100 (default), 110, 125 or 140 %; Field, Money, Alerts, Machine and Next job (each on by default); HUD
   in menus (default off).
 - **SET-031** The tiles show HUD on or off, the position, the size, how many of field, money and alerts are shown, and
   HUD in menus.
+- **SET-033** The Position's card has Move with the mouse in place of Previous (a card has three buttons), which closes the window and starts moving the panel
+  (CORE-155); it is off while the HUD is off.
 
 ## Notifications
 - **SET-040** Pop-up notifications (the main switch) and one switch per category: Fields, Animals, Production,

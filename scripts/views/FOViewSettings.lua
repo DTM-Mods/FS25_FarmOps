@@ -242,6 +242,13 @@ local function settingDetail(def)
     else
         actions = {stepAction(def, 1, T("set_next")), stepAction(def, -1, T("set_previous"))}
     end
+    if def.key == "hudPosition" then
+        -- the card has three buttons: this one takes the place of Previous (Next goes round)
+        table.remove(actions)
+        table.insert(actions, {text = T("set_hudMove"), enabled = FOSettings.get("hudEnabled") ~= false, run = function()
+            FOHud.requestMove()
+        end})
+    end
     table.insert(actions, {text = T("set_reset"), enabled = isChanged(def), run = function(_, c)
         FOSettings.set(def.key, def.default)
         afterChange(def, c)

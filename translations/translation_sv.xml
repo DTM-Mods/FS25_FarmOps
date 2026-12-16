@@ -1807,6 +1807,7 @@
         <text name="fo_home_year" text="År"/>
         <text name="fo_hudPos_centerLeft" text="Mitten vänster"/>
         <text name="fo_hudPos_centerRight" text="Mitten höger"/>
+        <text name="fo_hudPos_custom" text="Din egen plats"/>
         <text name="fo_hudPos_topLeft" text="Uppe till vänster"/>
         <text name="fo_hudPos_topRight" text="Uppe till höger"/>
         <text name="fo_hud_allGood" text="Inget brådskande"/>
@@ -1839,6 +1840,7 @@
         <text name="fo_hudx_kind_topping" text="Krossar blast"/>
         <text name="fo_hudx_kind_weed" text="Rensar ogräs"/>
         <text name="fo_hudx_kind_windrow" text="Strängar"/>
+        <text name="fo_hudx_moveHint" text="Dra mig. Esc när du är klar."/>
         <text name="fo_hudx_nextJob" text="Nästa jobb"/>
         <text name="fo_hudx_overload" text="lossar under körning"/>
         <text name="fo_hudx_rate" text="~%s l/ha"/>
@@ -3734,6 +3736,7 @@
         <text name="fo_set_hudInMenus_desc" text="Behåller HUD:en på skärmen medan en spelmeny är öppen."/>
         <text name="fo_set_hudMoney" text="Saldo"/>
         <text name="fo_set_hudMoney_desc" text="HUD:en visar din gårds pengar."/>
+        <text name="fo_set_hudMove" text="Flytta med musen"/>
         <text name="fo_set_hudPosition" text="HUD-position"/>
         <text name="fo_set_hudPosition_desc" text="Platsen på skärmen där HUD:en sitter."/>
         <text name="fo_set_hudScale" text="HUD-storlek"/>

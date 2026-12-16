@@ -32,6 +32,8 @@ TEXTS = {
     "hudx_kind_collect": ("Mengumpulkan", "Collecting"),
     "hudx_kind_header": ("Header", "Header"),
     "hudx_kind_load": ("Muatan", "Load"),
+    "hudx_moveHint": ("Seret saya. Esc jika selesai.", "Drag me. Esc when done."),
+    "set_hudMove": ("Pindahkan dengan mouse", "Move with the mouse"),
     "set_hudxMachine": ("Mesin yang Anda kemudikan", "Machine you drive"),
     "set_hudxMachine_desc": ("HUD menampilkan apa yang dikerjakan mesin Anda: pekerjaannya, produk dan takarannya, seberapa penuh tangkinya, dan apa yang terpasang.", "The HUD shows what your machine does: the work, the product and its rate, how full the tank is, what is attached."),
     "set_hudxNearestJob": ("Kerja terdekat", "Nearest job"),

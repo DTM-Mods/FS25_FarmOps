@@ -490,8 +490,35 @@ def _spec_settings():
     """)
     check(hud.rows == "hudAlerts=true hudEnabled=true hudField=true hudInMenus=false hudMoney=true hudPosition=topRight hudScale=1 "
           "hudxMachine=true hudxNearestJob=true" and hud.draw == "0/true/0/true",
-          "SET-030 HUD settings: HUD on, Position, Size, Field, Money, Alerts, Machine, Next job (on), HUD in menus (off)",
+          "SET-032 HUD settings: HUD on, Position, Size, Field, Money, Alerts, Machine, Next job (on), HUD in menus (off)",
           f"{hud.rows} {hud.draw}")
+    move = ev("""
+        local s = FarmOps.settings
+        local request, calls = FOHud.requestMove, 0
+        FOHud.requestMove = function() calls = calls + 1 end
+        local function card(key)
+            FOScreen.open("settings", "hud")
+            local view = FOScreen.instance.view
+            local actions
+            for _, row in ipairs(view.rows) do if row.key == key then actions = view.detail(row).actions end end
+            FOScreen.instance:close()
+            local names = {}
+            for i, a in ipairs(actions) do names[i] = a.text .. "=" .. tostring(a.enabled ~= false) end
+            return table.concat(names, "|"), actions
+        end
+        s.hudEnabled = true
+        local on, actions = card("hudPosition")
+        actions[2].run()
+        s.hudEnabled = false
+        local off = card("hudPosition")
+        s.hudEnabled = true
+        FOHud.requestMove = request
+        return {on = on, off = off, calls = calls, scale = (card("hudScale"))}
+    """)
+    mv, nx, pv, rs = T("set_hudMove"), T("set_next"), T("set_previous"), T("set_reset")
+    check(move.on == f"{nx}=true|{mv}=true|{rs}=false" and move.off == f"{nx}=true|{mv}=false|{rs}=false" and move.calls == 1
+          and move.scale == f"{nx}=true|{pv}=true|{rs}=false",
+          "SET-033 the Position's card has Move with the mouse in place of Previous, off while the HUD is off", str(dict(move)))
     k = hud.kpis.split("|")
     check(len(k) == 5 and k[0].startswith(f"{T('set_kpiHud')}={T('ui_on')}/") and k[1].startswith(f"{T('set_hudPosition')}={T('hudPos_topRight')}/")
           and k[2].startswith(f"{T('set_hudScale')}=100 %/") and k[3].startswith(f"{T('set_kpiParts')}={T('set_kpiOf', 2, 3)}/")

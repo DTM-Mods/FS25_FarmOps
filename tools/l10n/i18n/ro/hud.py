@@ -32,6 +32,8 @@ TEXTS = {
     "hudx_kind_collect": ("Colectează", "Collecting"),
     "hudx_kind_header": ("Heder", "Header"),
     "hudx_kind_load": ("Încărcătură", "Load"),
+    "hudx_moveHint": ("Trage-mă. Esc când ai terminat.", "Drag me. Esc when done."),
+    "set_hudMove": ("Mută cu mouse-ul", "Move with the mouse"),
     "set_hudxMachine": ("Utilajul pe care îl conduci", "Machine you drive"),
     "set_hudxMachine_desc": ("HUD-ul arată ce face utilajul tău: lucrarea, produsul și doza lui, cât de plin e rezervorul, ce e atașat.", "The HUD shows what your machine does: the work, the product and its rate, how full the tank is, what is attached."),
     "set_hudxNearestJob": ("Lucrarea apropiată", "Nearest job"),

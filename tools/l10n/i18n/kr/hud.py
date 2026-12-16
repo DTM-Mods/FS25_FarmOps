@@ -32,6 +32,8 @@ TEXTS = {
     "hudx_kind_collect": ("수집 중", "Collecting"),
     "hudx_kind_header": ("헤더", "Header"),
     "hudx_kind_load": ("적재", "Load"),
+    "hudx_moveHint": ("끌어서 옮기세요. Esc로 완료.", "Drag me. Esc when done."),
+    "set_hudMove": ("마우스로 이동", "Move with the mouse"),
     "set_hudxMachine": ("운전 중인 기계", "Machine you drive"),
     "set_hudxMachine_desc": ("HUD에 운전 중인 기계의 상태가 표시됩니다: 작업, 제품과 살포량, 탱크 충전량, 연결된 장비.", "The HUD shows what your machine does: the work, the product and its rate, how full the tank is, what is attached."),
     "set_hudxNearestJob": ("가장 가까운 작업", "Nearest job"),

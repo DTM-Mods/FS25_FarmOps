@@ -150,7 +150,7 @@ the history each PC keeps, the console command and the rules every build must pa
 ## HUD
 - **CORE-140** While playing, a small FarmOps panel is on the screen with "FARMOPS" and the number of new
   notifications (the clock when there are none); Settings > HUD switches it off.
-- **CORE-141** It sits top right (default), top left, center right or center left, at 80 to 140 % size.
+- ~~**CORE-141**~~ Retired in 1.3.5.0, replaced by CORE-151 (the top right place covered the game's own messages).
 - **CORE-142** It is hidden while a game menu or the FarmOps window is open (unless HUD in menus is on) and while the
   game's own HUD is hidden: the game reports these as in CORE-150. [manual]
 - **CORE-143** It shows the farm's balance, and the most urgent warning or critical alert in its color with "+ n more",
@@ -169,6 +169,21 @@ the history each PC keeps, the console command and the rules every build must pa
   dedicated server draws none.
 - **CORE-150** Nothing of the HUD is drawn while HUD on is off, while the game says a menu or dialog is open (unless
   HUD in menus is on) or while the game's own HUD is hidden.
+- **CORE-151** It sits top right (default; its top edge at 76 % of the screen height, below the game's list of up to 5
+  messages), top left, center right, center left or at the player's own spot, at 80 to 140 % size.
+- **CORE-152** While the mouse cursor shows and no menu is open, the player drags the panel with the left mouse button;
+  that makes the position the player's own spot. A click without moving changes nothing, and a press beside the panel
+  drags nothing.
+- **CORE-153** The own spot (left and top edge as shares of the screen) is saved with the player's settings and is there
+  again after loading; an own spot without saved values sits top right.
+- **CORE-154** The panel always stays whole on the screen: a spot past an edge, also after a change of size, content or
+  screen, is moved in.
+- **CORE-155** Moving from the settings (SET-033) starts once the window has closed: the mouse cursor shows, the player's
+  other controls rest and the panel says how to finish. Esc, a right click, a menu opening or leaving the savegame ends
+  it and gives the controls back.
+- **CORE-156** The panel's background is 92 % opaque, so the game behind it does not disturb reading.
+- **CORE-157** In the running game the panel follows the mouse, also with the cursor another mod shows (AutoDrive,
+  Courseplay), and the camera stands still while moving it from the settings. [manual]
 
 ## Notifications
 - **CORE-160** Every 10 seconds the farm's warning and critical alerts are compared with the ones seen before; each new
@@ -182,6 +197,7 @@ the history each PC keeps, the console command and the rules every build must pa
 - **CORE-165** The center is kept per savegame on this PC (modSettings/FS25_FarmOps/notifications/<savegame>.xml) and
   is there again after quitting and loading.
 - **CORE-166** A player without a farm gets no notifications; a dedicated server makes none.
+- **CORE-167** New alerts with the same title in one check pop up once; each still goes into the center.
 
 ## Shared farm data
 - **CORE-180** The crop plan, the task board, the map pins and the data modules share (Not farmed fields, price alerts,

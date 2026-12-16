@@ -1807,6 +1807,7 @@
         <text name="fo_home_year" text="År"/>
         <text name="fo_hudPos_centerLeft" text="Midt til venstre"/>
         <text name="fo_hudPos_centerRight" text="Midt til høyre"/>
+        <text name="fo_hudPos_custom" text="Ditt eget sted"/>
         <text name="fo_hudPos_topLeft" text="Øverst til venstre"/>
         <text name="fo_hudPos_topRight" text="Øverst til høyre"/>
         <text name="fo_hud_allGood" text="Ingenting haster"/>
@@ -1839,6 +1840,7 @@
         <text name="fo_hudx_kind_topping" text="Risknuser"/>
         <text name="fo_hudx_kind_weed" text="Luker"/>
         <text name="fo_hudx_kind_windrow" text="Raker"/>
+        <text name="fo_hudx_moveHint" text="Dra meg. Esc når du er ferdig."/>
         <text name="fo_hudx_nextJob" text="Neste jobb"/>
         <text name="fo_hudx_overload" text="tømmer under kjøring"/>
         <text name="fo_hudx_rate" text="~%s l/ha"/>
@@ -3734,6 +3736,7 @@
         <text name="fo_set_hudInMenus_desc" text="Holder HUD-en på skjermen mens en spillmeny er åpen."/>
         <text name="fo_set_hudMoney" text="Saldo"/>
         <text name="fo_set_hudMoney_desc" text="HUD-en viser gårdens penger."/>
+        <text name="fo_set_hudMove" text="Flytt med musen"/>
         <text name="fo_set_hudPosition" text="HUD-posisjon"/>
         <text name="fo_set_hudPosition_desc" text="Stedet på skjermen der HUD-en står."/>
         <text name="fo_set_hudScale" text="HUD-størrelse"/>

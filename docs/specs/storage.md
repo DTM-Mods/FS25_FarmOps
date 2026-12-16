@@ -87,13 +87,15 @@ game; its alerts warn about full silos, bunker silos ready to open and stock abo
   it; buttons open the good, Production > Chains and Animals > Feed planner.
 
 ## Alerts
-- **STOR-090** A silo or silo extension where one good fills 95 % raises a warning; it opens Locations at the place.
+- ~~**STOR-090**~~ Retired in 1.3.5.0, replaced by STOR-096 (a full water tank is nothing to act on).
 - **STOR-091** A bunker silo that has finished fermenting raises a warning that it is ready to open.
 - **STOR-092** A need that still has stock but runs out within the alert limit raises a warning; it opens Forecast.
 - **STOR-093** A stock-out alert stays until the need lasts half a day longer than the limit, so it does not flicker.
 - **STOR-094** At most 5 stock-out alerts show at a time, the soonest first; empty stock is left to the production and
   animal alerts.
 - **STOR-095** Settings > Notifications > Storage switches these pop-ups off; the alerts still show in the window.
+- **STOR-096** A silo or silo extension where one good fills 95 % raises a warning; it opens Locations at the place. A
+  place that holds only water raises none.
 
 ## Shared data
 - **STOR-100** Everything the farm holds per fill type is offered to the other modules (feed planner, production

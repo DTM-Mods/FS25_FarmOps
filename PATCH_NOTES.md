@@ -4,6 +4,16 @@
 
 # Patch notes
 
+## 1.3.5.0
+
+- New: **drag the HUD panel** to any spot. Open Settings > HUD > HUD position and pick *Move with the mouse*, or just
+  grab it whenever another mod shows the mouse cursor. Your spot is saved, and the panel never ends up off the screen.
+- Changed: the panel's top right place is lower, so it no longer covers the game's own messages, and its background is
+  less see-through.
+- Changed: several new alerts with the same text pop up once instead of filling the screen; all of them are still under
+  Home > Notifications.
+- Fixed: places that hold only water, like automatic water tanks, no longer warn that they are almost full.
+
 ## 1.3.4.3
 
 - Fixed: closing the window saves your settings (and the last tab) at once; it waited about 1.5 seconds before.

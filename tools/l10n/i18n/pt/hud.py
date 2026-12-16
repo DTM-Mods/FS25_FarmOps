@@ -32,6 +32,8 @@ TEXTS = {
     "hudx_kind_collect": ("A recolher", "Collecting"),
     "hudx_kind_header": ("Barra de corte", "Header"),
     "hudx_kind_load": ("Carga", "Load"),
+    "hudx_moveHint": ("Arrasta-me. Esc para terminar.", "Drag me. Esc when done."),
+    "set_hudMove": ("Mover com o rato", "Move with the mouse"),
     "set_hudxMachine": ("Máquina que conduz", "Machine you drive"),
     "set_hudxMachine_desc": ("O HUD mostra o que a sua máquina faz: o trabalho, o produto e a sua taxa, quão cheio está o depósito e o que está acoplado.", "The HUD shows what your machine does: the work, the product and its rate, how full the tank is, what is attached."),
     "set_hudxNearestJob": ("Trabalho mais próximo", "Nearest job"),

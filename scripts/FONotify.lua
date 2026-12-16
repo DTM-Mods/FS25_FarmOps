@@ -52,6 +52,7 @@ function FONotify.check()
     end
     local day = FarmOps.now().monotonicDay
     local current = {}
+    local shown = {}
     for _, alert in ipairs(FOData.getAlerts()) do
         if alert.severity >= FOData.SEVERITY_WARN and alert.key ~= nil then
             current[alert.key] = true
@@ -59,7 +60,10 @@ function FONotify.check()
                 local last = FONotify.seen[alert.key]
                 if last == nil or day > last then
                     FONotify.seen[alert.key] = day
-                    FONotify.push(alert, FONotify.first)
+                    -- five full silos of the same name: one pop-up, five entries in the center
+                    local title = tostring(alert.title)
+                    FONotify.push(alert, FONotify.first or shown[title])
+                    shown[title] = true
                 end
             end
         end

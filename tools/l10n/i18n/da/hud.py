@@ -32,6 +32,8 @@ TEXTS = {
     "hudx_kind_collect": ("Samler op", "Collecting"),
     "hudx_kind_header": ("Skærebord", "Header"),
     "hudx_kind_load": ("Last", "Load"),
+    "hudx_moveHint": ("Træk mig. Esc, når du er færdig.", "Drag me. Esc when done."),
+    "set_hudMove": ("Flyt med musen", "Move with the mouse"),
     "set_hudxMachine": ("Maskinen du kører", "Machine you drive"),
     "set_hudxMachine_desc": ("HUD'en viser, hvad din maskine laver: arbejdet, produktet og dets dosering, hvor fuld tanken er, og hvad der er tilkoblet.", "The HUD shows what your machine does: the work, the product and its rate, how full the tank is, what is attached."),
     "set_hudxNearestJob": ("Nærmeste opgave", "Nearest job"),

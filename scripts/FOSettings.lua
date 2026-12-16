@@ -10,7 +10,7 @@ FOSettings.saveTimer = 0
 local T = function(key, ...) return FarmOps.text(key, ...) end
 
 -- choice lists
-local HUD_POSITIONS = {"topRight", "topLeft", "centerRight", "centerLeft"}
+local HUD_POSITIONS = {"topRight", "topLeft", "centerRight", "centerLeft", "custom"}
 local REFRESH = {2, 3, 5, 10}
 local SCALES = {0.8, 0.9, 1.0, 1.1, 1.25, 1.4}
 
@@ -129,6 +129,7 @@ function FOSettings.load()
             s.lastTab[module] = xml:getString(base .. "#tab")
             i = i + 1
         end
+        s.hudX, s.hudTop = xml:getFloat("farmOps.hud#x"), xml:getFloat("farmOps.hud#top")
         xml:delete()
     end
     FarmOps.settings = s
@@ -174,6 +175,10 @@ function FOSettings.save()
             xml:setString(string.format("farmOps.hiddenModules.module(%d)#id", i), id)
             i = i + 1
         end
+    end
+    if s.hudX ~= nil and s.hudTop ~= nil then
+        xml:setFloat("farmOps.hud#x", s.hudX)
+        xml:setFloat("farmOps.hud#top", s.hudTop)
     end
     xml:setString("farmOps.last#module", s.lastModule or "home")
     i = 0

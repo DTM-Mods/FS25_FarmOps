@@ -188,4 +188,5 @@ TEXTS = {
     "hudPos_topLeft": ("Ylhäällä vasemmalla", "Top left"),
     "hudPos_centerRight": ("Keskellä oikealla", "Middle right"),
     "hudPos_centerLeft": ("Keskellä vasemmalla", "Middle left"),
+    "hudPos_custom": ("Oma paikka", "Your own spot"),
 }

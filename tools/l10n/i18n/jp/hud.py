@@ -32,6 +32,8 @@ TEXTS = {
     "hudx_kind_collect": ("回収中", "Collecting"),
     "hudx_kind_header": ("ヘッダー", "Header"),
     "hudx_kind_load": ("積載", "Load"),
+    "hudx_moveHint": ("ドラッグして移動。Escで終了。", "Drag me. Esc when done."),
+    "set_hudMove": ("マウスで移動", "Move with the mouse"),
     "set_hudxMachine": ("運転中の機械", "Machine you drive"),
     "set_hudxMachine_desc": ("運転中の機械の作業をHUDに表示します：作業、製品と散布量、タンクの充填量、連結しているもの。", "The HUD shows what your machine does: the work, the product and its rate, how full the tank is, what is attached."),
     "set_hudxNearestJob": ("最寄りの作業", "Nearest job"),

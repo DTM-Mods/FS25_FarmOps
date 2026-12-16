@@ -188,4 +188,5 @@ TEXTS = {
     "hudPos_topLeft": ("Угорі ліворуч", "Top left"),
     "hudPos_centerRight": ("Посередині праворуч", "Middle right"),
     "hudPos_centerLeft": ("Посередині ліворуч", "Middle left"),
+    "hudPos_custom": ("Власне місце", "Your own spot"),
 }

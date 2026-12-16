@@ -188,4 +188,5 @@ TEXTS = {
     "hudPos_topLeft": ("Balra fent", "Top left"),
     "hudPos_centerRight": ("Jobbra középen", "Middle right"),
     "hudPos_centerLeft": ("Balra középen", "Middle left"),
+    "hudPos_custom": ("Saját hely", "Your own spot"),
 }

@@ -1807,6 +1807,7 @@
         <text name="fo_home_year" text="Year"/>
         <text name="fo_hudPos_centerLeft" text="Middle left"/>
         <text name="fo_hudPos_centerRight" text="Middle right"/>
+        <text name="fo_hudPos_custom" text="Your own spot"/>
         <text name="fo_hudPos_topLeft" text="Top left"/>
         <text name="fo_hudPos_topRight" text="Top right"/>
         <text name="fo_hud_allGood" text="Nothing urgent"/>
@@ -1839,6 +1840,7 @@
         <text name="fo_hudx_kind_topping" text="Topping"/>
         <text name="fo_hudx_kind_weed" text="Weeding"/>
         <text name="fo_hudx_kind_windrow" text="Windrowing"/>
+        <text name="fo_hudx_moveHint" text="Drag me. Esc when done."/>
         <text name="fo_hudx_nextJob" text="Next job"/>
         <text name="fo_hudx_overload" text="unloads while driving"/>
         <text name="fo_hudx_rate" text="~%s l/ha"/>
@@ -3734,6 +3736,7 @@
         <text name="fo_set_hudInMenus_desc" text="Keeps the HUD on the screen while a game menu is open."/>
         <text name="fo_set_hudMoney" text="Balance"/>
         <text name="fo_set_hudMoney_desc" text="The HUD shows your farm's money."/>
+        <text name="fo_set_hudMove" text="Move with the mouse"/>
         <text name="fo_set_hudPosition" text="HUD position"/>
         <text name="fo_set_hudPosition_desc" text="The place on the screen where the HUD sits."/>
         <text name="fo_set_hudScale" text="HUD size"/>

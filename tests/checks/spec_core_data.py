@@ -255,11 +255,12 @@ def _spec_core_data():
         local cr = box("centerRight", 1.0)
         local cl = box("centerLeft", 1.0)
         local close = function(a, b) return math.abs(a - b) < 1e-6 end
-        out.topRight = close(tr.x + tr.w, 0.988) and close(tr.y + tr.h, 0.865)
+        out.topRight = close(tr.x + tr.w, 0.988) and close(tr.y + tr.h, 0.76)
         out.topLeft = close(tl.x, 0.012) and close(tl.y + tl.h, 0.70)
         out.centerRight = close(cr.x + cr.w, 0.988) and close(cr.y + cr.h / 2, 0.5)
         out.centerLeft = close(cl.x, 0.012) and close(cl.y + cl.h / 2, 0.5)
         local small, big = box("topRight", 0.8), box("topRight", 1.4)
+        out.alpha = tr.color[4]
         out.scale = close(big.w / small.w, 1.75) and close(big.h / small.h, 1.75)
         out.default = FOSettings.byKey.hudPosition.default .. "/" .. FOSettings.byKey.hudScale.default
         local choices = {}
@@ -272,9 +273,160 @@ def _spec_core_data():
         return out
     """)
     check(hudpos.topRight is True and hudpos.topLeft is True and hudpos.centerRight is True and hudpos.centerLeft is True
-          and hudpos.scale is True and hudpos.default == "topRight/1" and hudpos.positions == "topRight topLeft centerRight centerLeft"
+          and hudpos.scale is True and hudpos.default == "topRight/1" and hudpos.positions == "topRight topLeft centerRight centerLeft custom"
           and hudpos.sizes == "80 %,90 %,100 %,110 %,125 %,140 %",
-          "CORE-141 the HUD sits top right (default), top left, center right or center left, at 80 to 140 % size", str(dict(hudpos)))
+          "CORE-151 the HUD sits top right (default, below the game's messages), top left, center right, center left or at "
+          "the own spot, at 80 to 140 % size", str(dict(hudpos)))
+    check(abs(hudpos.alpha - 0.92) < 1e-6, "CORE-156 the panel's background is 92 % opaque", str(hudpos.alpha))
+
+    drag = ev("""
+        local s = FarmOps.settings
+        local savedInput, savedPos, savedFns = Input, s.hudPosition, {}
+        local B = {MOUSE_BUTTON_LEFT = 1, MOUSE_BUTTON_RIGHT = 3}
+        Input = B
+        local ib = g_inputBinding
+        local cursor, contexts = false, {}
+        for _, k in ipairs({"getShowMouseCursor", "setShowMouseCursor", "setContext", "revertContext", "registerActionEvent"}) do
+            savedFns[k] = ib[k] or false
+        end
+        local back
+        ib.getShowMouseCursor = function() return cursor end
+        ib.setShowMouseCursor = function(_, v) cursor = v end
+        ib.setContext = function(_, name) contexts[#contexts + 1] = name end
+        ib.revertContext = function() contexts[#contexts] = nil end
+        ib.registerActionEvent = function(_, action, target, fn) back = {action = action, run = function() fn(target) end} return true, 1 end
+        local close = function(a, b) return math.abs(a - b) < 1e-6 end
+        local function draw() return SPEC.capture(function() FOHud.draw() end) end
+        local function mouse(x, y, down, up, button) FOListener:mouseEvent(x, y, down == true, up == true, button or 0) end
+        local out = {}
+        s.hudPosition, s.hudX, s.hudTop = "topRight", nil, nil
+        FOHud.reset()
+        draw()
+        local p = FOHud.panel
+        local function dragBy(dx, dy)
+            local px, py = p.x + p.w / 2, p.top - 0.01
+            mouse(px, py, true, false, B.MOUSE_BUTTON_LEFT)
+            mouse(px + dx / 2, py + dy / 2)
+            mouse(px + dx, py + dy)
+            mouse(px + dx, py + dy, false, true, B.MOUSE_BUTTON_LEFT)
+            mouse(0.5, 0.5)     -- the released panel stays
+        end
+        -- no cursor: nothing moves
+        dragBy(-0.3, -0.1)
+        out.noCursor = s.hudPosition
+        cursor = true
+        -- a menu is open: nothing moves
+        g_gui.open = {}
+        dragBy(-0.3, -0.1)
+        g_gui.open = nil
+        out.inMenu = s.hudPosition
+        -- beside the panel, and a click without moving
+        mouse(p.x - 0.01, p.top - 0.01, true, false, B.MOUSE_BUTTON_LEFT)
+        mouse(0.4, 0.4)
+        mouse(0.4, 0.4, false, true, B.MOUSE_BUTTON_LEFT)
+        mouse(p.x + 0.01, p.top + 0.01, true, false, B.MOUSE_BUTTON_LEFT)
+        mouse(0.4, 0.4)
+        mouse(0.4, 0.4, false, true, B.MOUSE_BUTTON_LEFT)
+        out.beside = s.hudPosition
+        dragBy(0, 0)
+        out.click = s.hudPosition
+        dragBy(-0.3, -0.1)
+        local r = draw().rects[1]
+        out.dragged = s.hudPosition == "custom" and close(r.x, p.x - 0.3) and close(r.y + r.h, p.top - 0.1)
+        out.dragInfo = s.hudPosition .. " " .. r.x .. " " .. (r.y + r.h) .. " from " .. p.x .. " " .. p.top
+        -- a hidden panel can't be grabbed
+        s.hudEnabled = false
+        draw()
+        out.hidden = FOHud.panel == nil
+        s.hudEnabled = true
+        -- saved and read again
+        local path = FOSettings.getPath()
+        local file = files[path]
+        local x, top = s.hudX, s.hudTop
+        FOSettings.save()
+        s = FOSettings.load()
+        out.saved = s.hudPosition == "custom" and s.hudX ~= nil and close(s.hudX, x) and close(s.hudTop, top)
+        s.hudX, s.hudTop = nil, nil
+        r = draw().rects[1]
+        out.noValues = close(r.x + r.w, 0.988) and close(r.y + r.h, 0.76)
+        -- always whole on the screen
+        local function at(px, ptop)
+            s.hudX, s.hudTop = px, ptop
+            local q = draw().rects[1]
+            return q.x > -1e-6 and q.x + q.w < 1 + 1e-6 and q.y > -1e-6 and q.y + q.h < 1 + 1e-6, q
+        end
+        local ok1, q1 = at(-0.2, 1.4)
+        local ok2, q2 = at(1.5, -0.3)
+        s.hudScale = 1.4
+        local ok3 = at(0.95, 0.02)
+        s.hudScale = 1
+        out.inside = ok1 and ok2 and ok3 and close(q1.x, 0) and close(q1.y + q1.h, 1) and close(q2.x + q2.w, 1) and close(q2.y, 0)
+        -- dragged past the edge: the saved spot is the one on the screen
+        s.hudX, s.hudTop = 0.5, 0.6
+        draw()
+        p = FOHud.panel
+        dragBy(0.9, 0.9)
+        out.edge = close(s.hudX, 1 - p.w) and close(s.hudTop, 1)
+        -- moving from the settings
+        cursor = false
+        FOScreen.open("settings", "hud")
+        FOHud.requestMove()
+        out.closes = not FOScreen.getIsOpen() and FOHud.movePending
+        g_gui.open = {}
+        FOHud.update(1)
+        out.waits = not FOHud.moving and #contexts == 0
+        g_gui.open = nil
+        FOHud.update(1)
+        local hint
+        local function hasHint()
+            for _, t in ipairs(draw().texts) do if t.text == FarmOps.text("hudx_moveHint") then return true end end
+            return false
+        end
+        out.starts = FOHud.moving and cursor and #contexts == 1 and back.action == InputAction.MENU_BACK and hasHint()
+        FOHud.update(1)
+        out.once = #contexts == 1
+        local function ended() return not FOHud.moving and not cursor and #contexts == 0 and not hasHint() end
+        back.run()
+        out.esc = ended()
+        local function again() FOHud.requestMove() FOHud.update(1) draw() return FOHud.moving end
+        out.right = again()
+        mouse(0.5, 0.5, true, false, B.MOUSE_BUTTON_RIGHT)
+        out.right = out.right and ended()
+        out.menu = again()
+        g_gui.open = {}
+        FOHud.update(1)
+        g_gui.open = nil
+        out.menu = out.menu and ended()
+        out.quit = again()
+        FOHud.delete()
+        out.quit = out.quit and ended()
+        -- a right click with another mod's cursor leaves that cursor alone
+        cursor = true
+        draw()
+        mouse(0.5, 0.5, true, false, B.MOUSE_BUTTON_RIGHT)
+        out.othersCursor = cursor and #contexts == 0
+        for k, v in pairs(savedFns) do ib[k] = v or nil end
+        Input = savedInput
+        files[path] = file
+        s.hudX, s.hudTop = nil, nil
+        FOSettings.set("hudPosition", savedPos)
+        FOSettings.dirty = false
+        FOHud.reset()
+        return out
+    """)
+    info = str(dict(drag))
+    check(drag.dragged is True, "CORE-152 the player drags the panel with the mouse; that makes the position the own spot", info)
+    check(drag.noCursor == "topRight" and drag.inMenu == "topRight" and drag.hidden is True,
+          "CORE-152 nothing is dragged without a mouse cursor, in a menu or while the panel is hidden", info)
+    check(drag.beside == "topRight" and drag.click == "topRight",
+          "CORE-152 a click without moving and a press beside the panel change nothing", info)
+    check(drag.saved is True and drag.noValues is True,
+          "CORE-153 the own spot is saved and read again; without saved values it is top right", info)
+    check(drag.inside is True and drag.edge is True, "CORE-154 the panel always stays whole on the screen", info)
+    check(drag.closes is True and drag.waits is True and drag.starts is True and drag.once is True,
+          "CORE-155 moving starts once the window has closed: cursor, own controls, and the panel says how to finish", info)
+    check(drag.esc is True and drag.right is True and drag.menu is True and drag.quit is True and drag.othersCursor is True,
+          "CORE-155 Esc, a right click, a menu or leaving the savegame ends moving and gives the controls back", info)
 
     alerts = ev("""
         local getAlerts = FOData.getAlerts
@@ -556,6 +708,14 @@ def _spec_core_data():
         out.entry = tostring(e.read) .. "/" .. tostring(e.module) .. "/" .. tostring(e.tab) .. "/" .. tostring(e.rowKey) .. "/"
             .. tostring(type(e.stamp) == "table" and e.stamp.monotonicDay == day + 1)
         env.currentMonotonicDay = day
+        -- same title twice in one check, and another one
+        FONotify.reset()
+        FONotify.first = false
+        p0 = popups()
+        SPEC.alerts = {{key = "s1", severity = 2, category = "storage", title = "Silo full"}, {key = "s2", severity = 2, category = "storage", title = "Silo full"},
+                       {key = "s3", severity = 2, category = "storage", title = "Barn full"}}
+        FONotify.check()
+        out.sameTitle = #FONotify.list .. "/" .. (popups() - p0)
         -- the 100 newest
         FONotify.list = {}
         for i = 1, 105 do FONotify.push({key = "n" .. i, severity = 2, category = "fields", title = "N" .. i}, true) end
@@ -589,6 +749,7 @@ def _spec_core_data():
           and notify.back == "2/1/" + T("ui_brand") + ": Field 3 needs lime",
           "CORE-163 the same alert pops up at most once per in-game day, and again only after it went away",
           f"{notify.still} {notify.sameDay} {notify.nextDayStill} {notify.back}")
+    check(notify.sameTitle == "3/2", "CORE-167 new alerts with the same title pop up once; each goes into the center", notify.sameTitle)
     check(notify.entry == "false/fields/list/3/true" and notify.max == "100/N105/N6/100",
           "CORE-164 the center keeps the 100 newest notifications with their time, read or unread, and a link to the tab and row",
           f"{notify.entry} {notify.max}")

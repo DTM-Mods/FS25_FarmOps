@@ -183,7 +183,7 @@ function removeConsoleCommand(name) consoleCommands[name] = nil end
 modListeners = {}
 function addModEventListener(l) modListeners[#modListeners + 1] = l end
 
-InputAction = {FARMOPS_MENU = "FARMOPS_MENU", MENU_PAGE_PREV = "MENU_PAGE_PREV", MENU_PAGE_NEXT = "MENU_PAGE_NEXT"}
+InputAction = {FARMOPS_MENU = "FARMOPS_MENU", MENU_PAGE_PREV = "MENU_PAGE_PREV", MENU_PAGE_NEXT = "MENU_PAGE_NEXT", MENU_BACK = "MENU_BACK"}
 g_inputBinding = {events = {}}
 function g_inputBinding:registerActionEvent(action, target, fn, up, down, always, active)
     self.events[#self.events + 1] = {action = action, target = target, fn = fn}

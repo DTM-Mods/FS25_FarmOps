@@ -839,7 +839,7 @@ check(out.emptySummary and out.noSummary, "STOR-065 before the first snapshot th
       f"{out.emptySummary} {out.noSummary}")
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Forecast (STOR-070 to STOR-077) and alerts (STOR-090 to STOR-095)
+# Forecast (STOR-070 to STOR-077) and alerts (STOR-091 to STOR-096)
 # ---------------------------------------------------------------------------------------------------------------------
 
 # the forecast from known recipes and barns (FOProduction.getRecipes and FOAnimals.getBarns stubbed for this check)
@@ -1144,6 +1144,27 @@ out = lua.eval("""(function()
     local extAlert
     for _, a in ipairs(FOData.getAlerts()) do if a.key == "store_full_efake_ext1" then extAlert = a end end
     out.ext = extAlert ~= nil
+    -- only water in it: no warning; water beside another good: the warning stays
+    local saved = {}
+    for ft, level in pairs(ext.fillLevels) do saved[ft] = level end
+    local caps = ext.capacities
+    local water = SPST.ft("WATER")
+    local function waterAlert(wheat)
+        for ft in pairs(saved) do ext.fillLevels[ft] = 0 end
+        ext.fillLevels[SPST.ft("WHEAT")] = wheat
+        ext.fillLevels[water] = 5000
+        ext.capacities = setmetatable({[water] = 5000}, {__index = caps})
+        FOData.invalidate()
+        local full = FOStorage.collect().locations
+        for _, l in ipairs(full) do if l.key == "efake_ext1" then out.waterShare = l.fullest end end
+        for _, a in ipairs(FOData.getAlerts()) do if a.key == "store_full_efake_ext1" then return true end end
+        return false
+    end
+    out.waterOnly = waterAlert(0)
+    out.waterAndWheat = waterAlert(100)
+    ext.capacities = caps
+    ext.fillLevels[water] = nil
+    for ft, level in pairs(saved) do ext.fillLevels[ft] = level end
     ext.fillLevels[SPST.ft("WHEAT")] = 30000
     FOData.invalidate()
     local ready = alerts["store_ready_bfake_bunker1"]
@@ -1173,9 +1194,12 @@ out = lua.eval("""(function()
     return out
 end)()""")
 check(out.full and out.barnNoAlert and out.smallNoAlert,
-      "STOR-090 a silo where one good fills 95 % raises a warning that opens Locations at the place (not other places)",
+      "STOR-096 a silo where one good fills 95 % raises a warning that opens Locations at the place (not other places)",
       f"{out.full} {out.barnNoAlert} {out.smallNoAlert}")
-check(out.ext, "STOR-090 a silo extension where one good fills 95 % raises the warning")
+check(out.ext, "STOR-096 a silo extension where one good fills 95 % raises the warning")
+check(out.waterShare == 1 and out.waterOnly is False and out.waterAndWheat is True,
+      "STOR-096 a full place that holds only water raises no warning; water beside another good does",
+      f"{out.waterShare} {out.waterOnly} {out.waterAndWheat}")
 check(out.ready and out.fermentingNoAlert, "STOR-091 a fermented bunker silo raises a warning that it is ready to open",
       f"{out.ready} {out.fermentingNoAlert}")
 check(out.category == "storage" and out.offPopups == 0 and out.offList == 1 and out.stillInWindow and out.onPopups == 1,

@@ -25,6 +25,9 @@ HUD: soldul, cea mai urgentă alertă, câmpul pe care stai, ce face utilajul t�
 Precision Farming: tipul de sol, pH-ul și azotul apar în lista de câmpuri, în detaliile câmpului, pe hartă și în HUD când DLC-ul e activ.
 Multiplayer: suportat. Planul de culturi, panoul de sarcini, marcajele de pe hartă, planul de tratamente, mementourile, obiectivele, bugetele, alertele de preț și zonele câmpurilor aparțin fermei și sunt salvate de server; doar jucătorii fermei (sau un admin) le pot schimba. Serverul păstrează și jurnalele de bani, recolte, utilaje și stocuri ale fermei, așa că fiecare jucător al fermei vede același istoric.
 
+Changelog 1.3.5.0:
+- Trage HUD-ul oriunde cu mouse-ul (Setări > HUD); nu mai acoperă mesajele jocului. Alertele cu același text apar o singură dată, iar rezervoarele de apă pline nu mai avertizează
+
 Changelog 1.3.4.3:
 - Remedieri: setările se salvează imediat ce închizi fereastra; insigna Acasă devine roșie când o notificare necitită este critică; textele mementourilor sunt tăiate mereu la 120 de caractere
 

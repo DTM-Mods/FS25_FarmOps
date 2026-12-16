@@ -32,6 +32,8 @@ TEXTS = {
     "hudx_kind_collect": ("Sběr", "Collecting"),
     "hudx_kind_header": ("Žací lišta", "Header"),
     "hudx_kind_load": ("Náklad", "Load"),
+    "hudx_moveHint": ("Přetáhni mě. Esc ukončí.", "Drag me. Esc when done."),
+    "set_hudMove": ("Přesunout myší", "Move with the mouse"),
     "set_hudxMachine": ("Stroj, který řídíte", "Machine you drive"),
     "set_hudxMachine_desc": ("HUD ukazuje, co dělá váš stroj: práci, produkt a jeho dávku, jak plný je zásobník a co je připojeno.", "The HUD shows what your machine does: the work, the product and its rate, how full the tank is, what is attached."),
     "set_hudxNearestJob": ("Nejbližší práce", "Nearest job"),

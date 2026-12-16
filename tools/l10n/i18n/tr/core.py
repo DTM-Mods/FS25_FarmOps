@@ -188,4 +188,5 @@ TEXTS = {
     "hudPos_topLeft": ("Sol üst", "Top left"),
     "hudPos_centerRight": ("Sağ orta", "Middle right"),
     "hudPos_centerLeft": ("Sol orta", "Middle left"),
+    "hudPos_custom": ("Kendi yerin", "Your own spot"),
 }

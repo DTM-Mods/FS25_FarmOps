@@ -188,4 +188,5 @@ TEXTS = {
     "hudPos_topLeft": ("En haut à gauche", "Top left"),
     "hudPos_centerRight": ("Au milieu à droite", "Middle right"),
     "hudPos_centerLeft": ("Au milieu à gauche", "Middle left"),
+    "hudPos_custom": ("Votre propre endroit", "Your own spot"),
 }

@@ -188,4 +188,5 @@ TEXTS = {
     "hudPos_topLeft": ("Trên trái", "Top left"),
     "hudPos_centerRight": ("Giữa phải", "Middle right"),
     "hudPos_centerLeft": ("Giữa trái", "Middle left"),
+    "hudPos_custom": ("Vị trí riêng", "Your own spot"),
 }

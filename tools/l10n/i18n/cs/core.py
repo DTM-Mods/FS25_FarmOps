@@ -188,4 +188,5 @@ TEXTS = {
     "hudPos_topLeft": ("左上", "Top left"),
     "hudPos_centerRight": ("中右", "Middle right"),
     "hudPos_centerLeft": ("中左", "Middle left"),
+    "hudPos_custom": ("自定义位置", "Your own spot"),
 }

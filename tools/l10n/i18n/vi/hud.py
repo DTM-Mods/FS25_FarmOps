@@ -32,6 +32,8 @@ TEXTS = {
     "hudx_kind_collect": ("Thu gom", "Collecting"),
     "hudx_kind_header": ("Đầu cắt", "Header"),
     "hudx_kind_load": ("Chất hàng", "Load"),
+    "hudx_moveHint": ("Kéo tôi. Nhấn Esc khi xong.", "Drag me. Esc when done."),
+    "set_hudMove": ("Di chuyển bằng chuột", "Move with the mouse"),
     "set_hudxMachine": ("Máy bạn đang lái", "Machine you drive"),
     "set_hudxMachine_desc": ("HUD hiện máy của bạn đang làm gì: công việc, sản phẩm và định mức của nó, bồn đầy đến đâu, những gì đang được gắn.", "The HUD shows what your machine does: the work, the product and its rate, how full the tank is, what is attached."),
     "set_hudxNearestJob": ("Việc gần nhất", "Nearest job"),
